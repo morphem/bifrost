@@ -5,9 +5,18 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.4.0';
+export const VERSION = '0.4.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.4.1',
+    date: '2026-11-27',
+    summary: 'Unified the card artwork with a cohesive futuristic modular hardware series.',
+    items: [
+      'Generated six cohesive dark-titanium and smoked-glass modular engineering renders for Paseo, HAPI, Orca, T3 Code, Zed, and Conduit.',
+      'Preserved the confirmed optical-bridge hero banner along with the OpenCode and Hermes Agent visuals so all top-ranked cards share consistent craft.',
+    ],
+  },
   {
     version: '0.4.0',
     date: '2026-11-26',
