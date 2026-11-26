@@ -1,0 +1,59 @@
+# Bifrost
+
+Bifrost is a static interactive website for `bifrost.blinkneuron.eu`. It compares AI agent control planes, autonomous bots, and ACP-capable editors/harnesses against the reader's owned AI subscriptions and workflow priorities. It is the sibling of Kvasir (`kvasir.blinkneuron.eu`): Kvasir picks the model; Bifrost picks the control plane.
+
+Stack: Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas (zero frontend framework, zero backend, zero tracking), served in production by a read-only non-root (`99:100`) `nginx:1.30.8-alpine` container behind SWAG on Unraid. Preferences persist in browser `localStorage` (`bn.theme`, `bifrost.profile`) and shareable URL fragments (`#...`) so preferences never enter HTTP requests. Lab static preview serves `publish/` at `https://lab.prawdzik.eu/dev/bifrost/`.
+
+## Language and brand
+
+- Write code, comments, documentation, and commit messages in English under ASD-STE100 discipline (`../xreal/CONSTITUTION.md` §1).
+- UI copy is English first (owner-approved on 2026-11-26, matching Kvasir). Polish toggle is deferred.
+- Talk to the owner in Polish.
+- Follow `../xreal/brand-blinkneuron.md`: wordmark set as HTML text (`blinkneuron`), no symbol/logo, dark and light themes sharing `bn.theme`, semantic colors only (cyan = fit, violet = gap/conflict, sky = delegation, amber = caveat/ToS).
+
+## The one invariant that must never break
+
+**Every tool claim carries a verification date and primary HTTPS sources, and the production bundle passes strict zero-`unsafe-inline` CSP.** Guarded by `npm test`, `npm run validate:data`, `npm run check:links`, and `npm run render:nginx` (which hashes the single `#theme-init` pre-paint script into `nginx.generated.conf`). Never add inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
+
+## Domain notes
+
+- **Categories:** `control-plane` (7 tools), `autonomous-bot` (4 tools), `acp-editor` (3 tools) = 14 curated tools in `src/data/tools.json`, plus 10 harnesses/ACP entries in `src/data/harnesses.json` and 5 provider ToS policies in `src/data/policies.json`.
+- **Lab pilot honesty:** `labPilot: true` is reserved strictly for tools piloted or run in the owner's lab (Paseo, T3 Code, Conduit, OpenCode, Claude Code Remote Control), backed by `../lab/docs/handoff-paseo-2026-11-25.md`, `../lab/docs/handoff-t3-pilot.md`, and `../xreal/infra/phone-cockpit.md`.
+- **Provider ToS boundaries:** ChatGPT Plus ("Sign in with ChatGPT") is open for eligible tools; Claude Pro/Max permits the unmodified `claude` binary; Google AI Pro (`agy`) permits human-driven interactive `agy acp` sessions only and forbids automated agent/queue dispatch on consumer OAuth (`google-antigravity/antigravity-cli#1493`).
+- **Deploy exception to §5 single-domain rule:** Lives on `blinkneuron.eu` (`deploy/bifrost.blinkneuron.eu.conf` in SWAG `site-confs/` + `EXTRA_DOMAINS`), public without Authelia, stateless container (no `/data` mount), host port `8692` → container `8080`.
+- **GitHub freshness:** `npm run refresh:github` updates `src/data/github-snapshot.json` via GitHub REST API and preserves checked-in entries on timeout or error.
+
+## Behavioural guidelines (Andrej Karpathy skills)
+
+1. **Think before coding** — state assumptions and surface trade-offs before changing code.
+2. **Simplicity first** — minimum code that solves the problem; no frameworks or speculative abstractions.
+3. **Surgical changes** — touch only what the task needs; match existing style.
+4. **Goal-driven execution** — run `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, and `npm run render:nginx` before calling work done.
+
+## Repo commands
+
+```bash
+npm install                # install Vite + TypeScript
+npm run dev                # Vite dev server on LAN (--host)
+npm test                   # node:test suite (scoring, URL fragment state, data invariants)
+npm run validate:data      # strict schema + HTTPS source validation on src/data/
+npm run build              # tsc --noEmit + vite build -> dist/
+npm run check:links        # verify relative assets at / and /dev/bifrost/ + no inline handlers/styles
+npm run render:nginx       # compute SHA-256 CSP hash of #theme-init -> nginx.generated.conf
+npm run build:preview      # build dist/ and mirror cleanly into publish/ for lab /dev/bifrost/
+npm run refresh:github     # refresh src/data/github-snapshot.json from GitHub REST API
+./deploy/install-unraid.sh --template  # copy Unraid template + SWAG site-conf and update container
+```
+
+## Architecture in one breath
+
+| Path | Responsibility |
+|---|---|
+| `src/core/` | Pure TypeScript types (`types.ts`), weighted fit + ToS scoring (`scoring.ts`), fragment state codec (`urlState.ts`). |
+| `src/data/` | Curated verified dataset (`tools.json`, `github-snapshot.json`, `harnesses.json`, `policies.json`, typed exports in `index.ts`). |
+| `src/assets/` | Four Nano Banana WebP editorial visuals (`bifrost-bridge-hero.webp`, `cat-*.webp`), content-hashed by Vite. |
+| `src/ui/` | Safe DOM builder (`dom.ts`, no `innerHTML`), animated Canvas optical Token Sink router (`bifrostCanvas.ts`), SVG fit-axis tracks (`fitAxis.ts`), `<dialog>` deep audit drawer (`modal.ts`), 5 comparison tab panels (`tables.ts`). |
+| `src/main.ts` · `src/styles/main.css` | App controller (theme toggle, presets, sliders, View Transitions, tabs with `hidden="until-found"` + `beforematch`, mythology popover) and BlinkNeuron stylesheet. |
+| `scripts/` · `tests/` | Offline data validator, dist link/CSP checker, nginx CSP hash renderer, GitHub metadata refresher, `node:test` unit suite. |
+| `Dockerfile` · `deploy/` · `unraid/` · `.github/workflows/` | Hardened `99:100` nginx container, SWAG `site-confs` vhost, Unraid template (port `8692`), CI + GHCR publish workflows. |
+| `docs/requirements.md` · `docs/research/` | Approved requirements and full primary-source research reports (2026-11-26). |

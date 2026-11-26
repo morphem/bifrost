@@ -1,0 +1,23 @@
+{
+  "name": "bifrost",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive comparison of AI agent control planes, autonomous bots, and ACP-capable harnesses.",
+  "scripts": {
+    "dev": "vite --host",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "validate:data": "node --experimental-strip-types scripts/validate-data.mjs",
+    "build": "tsc --noEmit && vite build",
+    "check:links": "node scripts/check-links.mjs",
+    "render:nginx": "node scripts/render-nginx.mjs",
+    "refresh:github": "node scripts/refresh-github.mjs",
+    "build:preview": "npm run build && mkdir -p publish && rsync -r --checksum --delay-updates --delete-delay dist/ publish/ && diff -qr dist/ publish/",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^6.3.0"
+  }
+}

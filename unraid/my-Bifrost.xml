@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>bifrost</Name>
+  <Repository>ghcr.io/morphem/bifrost:latest</Repository>
+  <Registry>https://github.com/morphem/bifrost/pkgs/container/bifrost</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/morphem/bifrost/issues</Support>
+  <Project>https://github.com/morphem/bifrost</Project>
+  <Overview>Compare AI agent control planes, autonomous agents, and ACP-capable tools.</Overview>
+  <Category>Tools: Productivity: Other:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/morphem/bifrost/main/unraid/my-Bifrost.xml</TemplateURL>
+  <!-- Give nginx a writable temporary directory. -->
+  <ExtraParams>--read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777,size=16m</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Config Name="WebUI port" Target="8080" Default="8692" Mode="tcp" Description="Host HTTP port for SWAG." Type="Port" Display="always" Required="true" Mask="false">8692</Config>
+</Container>

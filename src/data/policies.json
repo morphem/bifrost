@@ -1,0 +1,99 @@
+[
+  {
+    "id": "chatgpt-plus",
+    "name": "OpenAI / ChatGPT subscription",
+    "priceLabel": "Plus · Pro · Team plans",
+    "nativeHarness": "Codex CLI, Codex app, Codex Web",
+    "thirdPartyPosture": "Most open. \"Sign in with ChatGPT\" lets subscribers use their plan allowance in eligible third-party tools. Open-source tools are open to all users. Requests count toward the plan's Codex allowance, regardless of tier.",
+    "hardLine": "Do not share credentials or bypass limits or protective measures (OpenAI EEA terms for EU users). The eligible partner list changes over time.",
+    "tone": "cyan",
+    "sources": [
+      { "label": "OpenAI Help: use your ChatGPT plan in other apps", "url": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites" },
+      { "label": "Sign in with ChatGPT", "url": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt" },
+      { "label": "Using Codex with your ChatGPT plan", "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" },
+      { "label": "OpenAI EEA terms of use", "url": "https://openai.com/policies/eu-terms-of-use/" }
+    ]
+  },
+  {
+    "id": "claude-pro",
+    "name": "Anthropic / Claude subscription",
+    "priceLabel": "Pro · Max · Ultra plans",
+    "nativeHarness": "Claude Code (CLI, desktop, IDE, Remote Control)",
+    "thirdPartyPosture": "Narrow. An individual user may sign in to the unmodified Claude Code binary with their own subscription. Agent SDK and `claude -p` signed in with the plan draw from subscription limits.",
+    "hardLine": "OAuth is for \"ordinary use of Claude Code and other native Anthropic applications\". Third-party developers must not offer Claude.ai login or route requests through plan credentials on behalf of their users. Agent SDK developers should use API keys. Enforcement can occur without prior notice.",
+    "tone": "amber",
+    "sources": [
+      { "label": "Claude Code legal and compliance", "url": "https://code.claude.com/docs/en/legal-and-compliance" },
+      { "label": "Use the Claude Agent SDK with your Claude plan", "url": "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan" },
+      { "label": "Anthropic consumer terms", "url": "https://www.anthropic.com/legal/consumer-terms" }
+    ]
+  },
+  {
+    "id": "google-ai-pro",
+    "name": "Google / Antigravity subscription",
+    "priceLabel": "AI Pro · Ultra plans",
+    "nativeHarness": "Antigravity app, `agy` CLI, official IDE extensions",
+    "thirdPartyPosture": "Human-driven only. Any interactive ACP v1 client may launch the unmodified `agy acp` when a human directs the session. The user's own deterministic scripts, Git hooks, or CI with `agy -p` on one account are allowed.",
+    "hardLine": "Another agent, an autonomous loop, or a background queue must not drive `agy acp` or `agy -p` on consumer OAuth. No personal or single-account exception. No system-identity override and no account rotation. Additional Terms §6 name OpenClaw with Antigravity OAuth as a breach. Use a Gemini API key or Google Cloud for agent-driven work.",
+    "tone": "violet",
+    "sources": [
+      { "label": "Antigravity terms", "url": "https://antigravity.google/terms" },
+      { "label": "Maintainer clarification, antigravity-cli#1493", "url": "https://github.com/google-antigravity/antigravity-cli/issues/1493#issuecomment-6814901159" },
+      { "label": "Antigravity headless mode", "url": "https://antigravity.google/docs/cli/headless" },
+      { "label": "Antigravity ACP docs", "url": "https://antigravity.google/docs/ide/extensions/acp" }
+    ]
+  },
+  {
+    "id": "github-copilot",
+    "name": "GitHub Copilot subscription",
+    "priceLabel": "Pro · Business · Enterprise",
+    "nativeHarness": "GitHub Copilot CLI (`copilot --acp`), IDE extensions",
+    "thirdPartyPosture": "ACP-friendly. GitHub Copilot CLI exposes native ACP v1 (`copilot --acp`) and is listed in the official ACP Registry, so control planes and editors can run it with the user's Copilot plan or organization AI-credit tier.",
+    "hardLine": "Organization policies can disable specific models or CLI agents. Unofficial token proxies that convert a Copilot seat into a raw OpenAI API violate provider terms; use the official Copilot CLI or ACP runtime.",
+    "tone": "cyan",
+    "sources": [
+      { "label": "ACP Registry: github-copilot", "url": "https://github.com/agentclientprotocol/registry/blob/main/github-copilot/agent.json" },
+      { "label": "GitHub Copilot documentation", "url": "https://docs.github.com/en/copilot" }
+    ]
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor subscription",
+    "priceLabel": "Pro · Ultra · Teams plans",
+    "nativeHarness": "Cursor IDE and Cursor CLI (`agent acp`)",
+    "thirdPartyPosture": "Supported via CLI and ACP. Cursor ships its own agent CLI and ACP registry entry, allowing compatible control planes (Paseo, T3 Code, HAPI, Conduit, Zed, NanoClaw) to invoke Cursor using the user's existing subscription.",
+    "hardLine": "Model access and usage caps depend on the active Cursor tier and plan terms. Third-party tools must invoke the official Cursor CLI or SDK rather than extracting session tokens.",
+    "tone": "cyan",
+    "sources": [
+      { "label": "ACP Registry: cursor", "url": "https://github.com/agentclientprotocol/registry/blob/main/cursor/agent.json" },
+      { "label": "Cursor documentation", "url": "https://docs.cursor.com/" }
+    ]
+  },
+  {
+    "id": "opencode-go",
+    "name": "OpenCode Go",
+    "priceLabel": "Optional coding plan",
+    "nativeHarness": "OpenCode (API key for validated harnesses)",
+    "thirdPartyPosture": "Open but niche. Go issues an API key for OpenCode and validated harnesses (Claude Code, Codex, Hermes, Pi). Safe for background and bulk worker runs.",
+    "hardLine": "Requests must carry the required session identifier and follow the coding-agent traffic rules. An arbitrary OpenAI-compatible key field does not prove Go support. Workspace privacy defaults block training endpoints and limit regions to the EU and the US.",
+    "tone": "cyan",
+    "sources": [
+      { "label": "OpenCode Go guide", "url": "https://opencode.ai/docs/console/go/" },
+      { "label": "OpenCode Go docs source", "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/console/go.mdx" }
+    ]
+  },
+  {
+    "id": "api-keys",
+    "name": "Direct API keys",
+    "priceLabel": "Pay per token",
+    "nativeHarness": "Any harness that accepts provider API keys",
+    "thirdPartyPosture": "Open. Normal API billing applies with no consumer plan caps. This is the documented route for Agent SDK apps and for agent-driven Google work (Gemini API key or Google Cloud).",
+    "hardLine": "Normal provider API terms apply. Spend scales directly with token consumption.",
+    "tone": "cyan",
+    "sources": [
+      { "label": "Claude Code legal and compliance", "url": "https://code.claude.com/docs/en/legal-and-compliance" },
+      { "label": "Codex authentication", "url": "https://developers.openai.com/codex/auth" },
+      { "label": "Antigravity ACP authentication", "url": "https://antigravity.google/docs/ide/extensions/acp#authentication" }
+    ]
+  }
+]

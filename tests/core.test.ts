@@ -1,0 +1,286 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority } from '../src/core/scoring.ts';
+import type { SubscriptionRoute, ToolRecord, UserProfile } from '../src/core/types.ts';
+import { decodeProfileFragment, encodeProfileFragment } from '../src/core/urlState.ts';
+
+const neutral: UserProfile = {
+  category: 'all',
+  subscriptions: [],
+  priorities: {
+    mobileRemote: 0,
+    privacy: 0,
+    tokenSink: 0,
+    voice: 0,
+    automation: 0,
+    extensibility: 0,
+  },
+  onlyOpenSource: false,
+};
+const supported: SubscriptionRoute = { level: 'yes', tone: 'cyan', summary: 'Supported.' };
+const source = { label: 'Documentation', url: 'https://example.com/docs' };
+
+function tool(id: string, overrides: Partial<ToolRecord> = {}): ToolRecord {
+  return {
+    id,
+    name: id,
+    tagline: 'Example tool.',
+    category: 'control-plane',
+    openSource: true,
+    licenseLabel: 'MIT',
+    homepage: 'https://example.com',
+    repo: null,
+    verifiedAt: '2026-11-26',
+    labPilot: false,
+    axes: { ...neutral.priorities },
+    subscriptions: {
+      'chatgpt-plus': supported,
+      'claude-pro': supported,
+      'google-ai-pro': supported,
+      'github-copilot': supported,
+      cursor: supported,
+      'opencode-go': supported,
+      'api-keys': supported,
+    },
+    harnesses: ['Example harness'],
+    surfaces: {
+      web: 'yes',
+      desktop: 'no',
+      terminal: 'yes',
+      mobile: 'partial',
+      transport: 'LAN',
+      hosting: 'self-hosted',
+    },
+    privacy: {
+      telemetryDefault: 'none',
+      optOutQuality: 'No telemetry.',
+      authFileReads: 'No credential reads.',
+      relayExposure: 'Direct access.',
+      verdictTone: 'cyan',
+      summary: 'The tool stores data locally.',
+    },
+    capabilities: {
+      voiceDictation: 'no',
+      customStt: 'no',
+      voiceSummary: 'Use the system keyboard.',
+      browserUse: 'no',
+      computerUse: 'no',
+      cicdSchedules: 'no',
+      worktreesDelegation: 'yes',
+      sessionImport: 'no',
+      domainsSummary: 'The tool supports worktrees.',
+    },
+    bestFor: 'Local use.',
+    keyGap: 'No voice input.',
+    demos: [{ ...source, kind: 'docs' }],
+    sources: [source],
+    ...overrides,
+  };
+}
+
+test('rankTools orders tools by overall fit', () => {
+  const profile = { ...neutral, priorities: { ...neutral.priorities, mobileRemote: 100 } };
+  const slower = tool('slower', { axes: { ...neutral.priorities, mobileRemote: 20 } });
+  const stronger = tool('stronger', { axes: { ...neutral.priorities, mobileRemote: 95 } });
+  assert.deepEqual(rankTools([slower, stronger], profile).map(({ tool, score }) => [tool.id, score]), [
+    ['stronger', 97],
+    ['slower', 46],
+  ]);
+});
+
+test('rankTools calculates weighted satisfaction and axis gaps', () => {
+  const profile = { ...neutral, priorities: { ...neutral.priorities, mobileRemote: 80, privacy: 40 } };
+  const candidate = tool('candidate', {
+    axes: { ...neutral.priorities, mobileRemote: 40, privacy: 50, automation: 10 },
+  });
+  const [result] = rankTools([candidate], profile);
+  const mobileGap = { axis: 'mobileRemote', target: 80, capability: 40, gap: 40, aligned: false };
+
+  assert.equal(result.priorityScore, 60);
+  assert.equal(result.score, 73);
+  assert.equal(result.axisBreakdown.length, 6);
+  assert.deepEqual(result.axisBreakdown.slice(0, 2), [
+    mobileGap,
+    { axis: 'privacy', target: 40, capability: 50, gap: 0, aligned: true },
+  ]);
+  assert.deepEqual(result.biggestGap, mobileGap);
+  assert.equal(result.topStrength, 'mobileRemote');
+});
+
+test('rankTools uses weighted gaps and treats a ten-point gap as aligned', () => {
+  const profile = { ...neutral, priorities: { ...neutral.priorities, mobileRemote: 100, privacy: 40, voice: 50 } };
+  const candidate = tool('candidate', {
+    axes: { ...neutral.priorities, mobileRemote: 80, privacy: 10, voice: 40 },
+  });
+  const [result] = rankTools([candidate], profile);
+
+  assert.equal(result.axisBreakdown.find(({ axis }) => axis === 'voice')?.aligned, true);
+  assert.equal(result.biggestGap?.axis, 'mobileRemote');
+});
+
+test('rankTools applies category and open-source filters together', () => {
+  const candidates = [
+    tool('plane'),
+    tool('closed-bot', { category: 'autonomous-bot', openSource: false }),
+    tool('open-bot', { category: 'autonomous-bot' }),
+    tool('editor', { category: 'acp-editor' }),
+  ];
+  const bots: UserProfile = { ...neutral, category: 'autonomous-bot' };
+
+  assert.deepEqual(rankTools(candidates, bots).map(({ tool }) => tool.id), ['closed-bot', 'open-bot']);
+  assert.deepEqual(rankTools(candidates, { ...bots, onlyOpenSource: true }).map(({ tool }) => tool.id), ['open-bot']);
+  assert.deepEqual(rankTools(candidates, { ...neutral, onlyOpenSource: true }).map(({ tool }) => tool.id), [
+    'editor', 'open-bot', 'plane',
+  ]);
+  assert.deepEqual(rankTools([], neutral), []);
+});
+
+test('rankTools applies violet and amber ToS penalties and groups subscription routes', () => {
+  const candidate = tool('candidate');
+  candidate.subscriptions['google-ai-pro'] = { ...supported, tone: 'violet' };
+  candidate.subscriptions['claude-pro'] = { ...supported, level: 'caution', tone: 'amber' };
+  candidate.subscriptions['opencode-go'] = { ...supported, level: 'partial', tone: 'sky' };
+  candidate.subscriptions['api-keys'] = { ...supported, level: 'no', tone: 'dim' };
+  const profile: UserProfile = { ...neutral, subscriptions: [
+    'chatgpt-plus', 'claude-pro', 'google-ai-pro', 'opencode-go', 'api-keys',
+  ] };
+  const [result] = rankTools([candidate], profile);
+
+  assert.equal(result.tosPenalty, 10);
+  assert.equal(result.subscriptionScore, 47);
+  assert.equal(result.score, 53);
+  assert.deepEqual(result.matchedSubscriptions, ['chatgpt-plus']);
+  assert.deepEqual(result.cautionSubscriptions, ['claude-pro', 'opencode-go']);
+  assert.deepEqual(result.missingSubscriptions, ['google-ai-pro', 'api-keys']);
+
+  const [violet] = rankTools([candidate], { ...profile, subscriptions: ['google-ai-pro'] });
+  const [amber] = rankTools([candidate], { ...profile, subscriptions: ['claude-pro'] });
+  assert.equal(violet.tosPenalty, 8);
+  assert.equal(violet.subscriptionScore, 15);
+  assert.equal(amber.tosPenalty, 2);
+  assert.equal(amber.subscriptionScore, 65);
+});
+
+test('rankTools sorts score ties by subscription score and then by tool name', () => {
+  const profile: UserProfile = {
+    ...neutral,
+    subscriptions: ['chatgpt-plus'],
+    priorities: { ...neutral.priorities, mobileRemote: 100 },
+  };
+  const zulu = tool('zulu', { name: 'Zulu', axes: { ...neutral.priorities, mobileRemote: 50 } });
+  const bravo = tool('bravo', { name: 'Bravo', axes: { ...neutral.priorities, mobileRemote: 50 } });
+  const alpha = tool('alpha', { name: 'Alpha', axes: { ...neutral.priorities, mobileRemote: 71 } });
+  alpha.subscriptions['chatgpt-plus'] = { ...supported, level: 'partial' };
+
+  for (const candidates of [[zulu, alpha, bravo], [bravo, alpha, zulu]]) {
+    const ranked = rankTools(candidates, profile);
+    assert.deepEqual(ranked.map(({ score }) => score), [66, 66, 66]);
+    assert.deepEqual(ranked.map(({ tool }) => tool.id), ['bravo', 'zulu', 'alpha']);
+  }
+});
+
+test('rankTools uses neutral subscription fit for an empty selection', () => {
+  const candidate = tool('candidate');
+  candidate.subscriptions['google-ai-pro'] = { ...supported, tone: 'violet' };
+  const [result] = rankTools([candidate], neutral);
+
+  assert.equal(result.subscriptionScore, 100);
+  assert.equal(result.priorityScore, 70);
+  assert.equal(result.tosPenalty, 0);
+  assert.equal(result.score, 80);
+  assert.deepEqual(result.matchedSubscriptions, []);
+  assert.deepEqual(result.cautionSubscriptions, []);
+  assert.deepEqual(result.missingSubscriptions, []);
+  assert.equal(result.biggestGap, null);
+});
+
+test('profile fragments round-trip custom choices and a selected tab', () => {
+  const profile: UserProfile = {
+    category: 'acp-editor',
+    subscriptions: ['github-copilot', 'cursor', 'api-keys'],
+    priorities: { mobileRemote: 25, privacy: 100, tokenSink: 50, voice: 0, automation: 75, extensibility: 75 },
+    onlyOpenSource: true,
+  };
+  const fragment = encodeProfileFragment(profile, 'privacy');
+  assert.ok(fragment.startsWith('#'));
+  assert.deepEqual(decodeProfileFragment(fragment), { profile, tab: 'privacy' });
+  assert.deepEqual(decodeProfileFragment(fragment.slice(1)), { profile, tab: 'privacy' });
+  assert.deepEqual(decodeProfileFragment(encodeProfileFragment(neutral, 'subscriptions')), {
+    profile: neutral,
+    tab: null,
+  });
+});
+
+test('decodeProfileFragment clamps and snaps numeric priorities to 5 levels', () => {
+  const { profile } = decodeProfileFragment('#m=-43&p=131&t=49.7&v=NaN&a=Infinity&e=82');
+  assert.deepEqual(profile.priorities, {
+    ...DEFAULT_PROFILE.priorities,
+    mobileRemote: 0,
+    privacy: 100,
+    tokenSink: 50,
+    extensibility: 75,
+  });
+  assert.equal(snapPriority(12), 0);
+  assert.equal(snapPriority(13), 25);
+  assert.equal(snapPriority(62), 50);
+  assert.equal(snapPriority(88), 100);
+});
+
+test('matchPreset detects exact priority matches regardless of plans or category filter', () => {
+  const privacy = PRESET_PROFILES.find(({ id }) => id === 'privacy-first')!;
+  const matched = matchPreset({
+    category: 'autonomous-bot',
+    onlyOpenSource: true,
+    priorities: { ...privacy.priorities },
+    subscriptions: ['github-copilot', 'cursor'],
+  });
+  assert.equal(matched?.id, 'privacy-first');
+
+  const edited = matchPreset({
+    category: 'all',
+    onlyOpenSource: false,
+    priorities: { ...privacy.priorities, voice: 100 },
+    subscriptions: ['github-copilot'],
+  });
+  assert.equal(edited, null);
+});
+
+test('decodeProfileFragment ignores invalid category and subscription tokens', () => {
+  const { profile } = decodeProfileFragment('#cat=other&oss=maybe&subs=bogus,api-keys,%20claude-pro,api-keys');
+  assert.equal(profile.category, DEFAULT_PROFILE.category);
+  assert.equal(profile.onlyOpenSource, false);
+  assert.deepEqual(profile.subscriptions, ['api-keys', 'claude-pro']);
+});
+
+test('decodeProfileFragment falls back to independent defaults for absent choices', () => {
+  for (const fragment of ['', '#', '#unknown=value']) {
+    const { profile, tab } = decodeProfileFragment(fragment);
+    assert.deepEqual(profile, DEFAULT_PROFILE);
+    assert.equal(tab, null);
+    assert.notEqual(profile.priorities, DEFAULT_PROFILE.priorities);
+    assert.notEqual(profile.subscriptions, DEFAULT_PROFILE.subscriptions);
+  }
+});
+
+const toolsFile = new URL('../src/data/tools.json', import.meta.url);
+test('tool data covers the comparison categories and includes HTTPS sources', {
+  skip: !existsSync(toolsFile) && 'The tool data file is absent.',
+}, () => {
+  const data = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
+
+  assert.ok(Array.isArray(data) && data.length >= 12, 'Include at least 12 tools.');
+  const categories = [...new Set(data.map(({ category }) => category))].sort();
+  assert.deepEqual(categories, ['acp-editor', 'autonomous-bot', 'control-plane']);
+  for (const id of ['paseo', 't3-code', 'openclaw', 'zed']) {
+    assert.ok(data.some((tool) => tool.id === id), 'Include ' + id + '.');
+  }
+  for (const item of data) {
+    assert.ok(item.verifiedAt && Number.isFinite(Date.parse(item.verifiedAt)), item.id + ': Enter a verification date.');
+    assert.ok(Array.isArray(item.sources) && item.sources.length >= 2, item.id + ': Include at least two sources.');
+    for (const source of item.sources) {
+      assert.ok(/^https:\/\//i.test(source.url) && URL.canParse(source.url), item.id + ': Use HTTPS source URLs.');
+    }
+  }
+});

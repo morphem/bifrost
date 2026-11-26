@@ -1,0 +1,69 @@
+name: Publish Docker image
+
+on:
+  workflow_call:
+
+env:
+  IMAGE_NAME: ghcr.io/morphem/bifrost
+
+jobs:
+  publish-image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    # Permit one image publication at a time.
+    concurrency:
+      group: bifrost-ghcr-latest
+      queue: max
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: vars.BIFROST_REFRESH_GITHUB == 'true'
+        with:
+          node-version: "24"
+      - name: Refresh GitHub metadata
+        if: vars.BIFROST_REFRESH_GITHUB == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-github.mjs
+      - name: Build image
+        run: |
+          docker build --pull --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE_NAME:sha-$GITHUB_SHA" .
+      - name: Check image
+        run: |
+          docker run -d --name bifrost-ci --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777,size=16m \
+            -p 127.0.0.1:18080:8080 "$IMAGE_NAME:sha-$GITHUB_SHA"
+          trap 'docker logs bifrost-ci; docker rm -f bifrost-ci' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+            --max-time 3 http://127.0.0.1:18080/health | grep -x ok
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:18080/
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish commit and latest tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$main_sha" != "$GITHUB_SHA" ]; then
+            echo "Skip publication because main advanced."
+            exit 0
+          fi
+          docker push "$IMAGE_NAME:sha-$GITHUB_SHA"
+          docker tag "$IMAGE_NAME:sha-$GITHUB_SHA" "$IMAGE_NAME:latest"
+          docker push "$IMAGE_NAME:latest"
