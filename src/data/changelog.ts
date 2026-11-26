@@ -5,9 +5,18 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.3.0';
+export const VERSION = '0.4.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.4.0',
+    date: '2026-11-26',
+    summary: 'Rebuilt the workflow showcase as a centered, dynamic 16:9 product cockpit.',
+    items: [
+      'Replaced low-level git and diff snippets with four product-level scenes: Parallel build (4 agents), Multi-project cockpit, On the subway (mobile preview, user feedback, and voice), and Shipped.',
+      'Framed the story in a centered 16:9 showcase with animated signal pulses, live progress bars, scanning UI previews, voice equalizer bars, and a step timer.',
+    ],
+  },
   {
     version: '0.3.0',
     date: '2026-11-26',
