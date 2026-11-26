@@ -11,7 +11,7 @@ export const CATEGORY_LABELS: Record<ToolCategory, string> = {
 
 export const SUPPORT_LABELS: Record<SupportLevel, string> = {
   yes: 'Supported',
-  partial: 'Partial',
+  partial: 'Conditional',
   caution: 'Caution',
   no: 'Unavailable',
   unverified: 'Unverified',

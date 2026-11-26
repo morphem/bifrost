@@ -118,17 +118,20 @@ function pathFor(curves: readonly Curve[]): Path2D {
   return path;
 }
 
-/** Short stub: the last part of the direct subscription → tool curve, cut at `start`. */
-function stubFor(full: Curve, start: number): { path: Path2D; cut: Point } {
-  const path = new Path2D();
-  const steps = 12;
-  const cut = pointOn(full, start);
-  path.moveTo(cut.x, cut.y);
-  for (let step = 1; step <= steps; step += 1) {
-    const p = pointOn(full, start + ((1 - start) * step) / steps);
-    path.lineTo(p.x, p.y);
-  }
-  return { path, cut };
+function lerp(a: Point, b: Point, t: number): Point {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+
+/** Blocked route: exact cubic Bezier segment from the subscription node (`t = 0`) to `cutAt`. */
+function blockedCurveFor(full: Curve, cutAt: number): { path: Path2D; cut: Point } {
+  const [p0, p1, p2, p3] = full;
+  const q0 = lerp(p0, p1, cutAt);
+  const q1 = lerp(p1, p2, cutAt);
+  const q2 = lerp(p2, p3, cutAt);
+  const r0 = lerp(q0, q1, cutAt);
+  const r1 = lerp(q1, q2, cutAt);
+  const cut = lerp(r0, r1, cutAt);
+  return { path: pathFor([[p0, q0, r0, cut]]), cut };
 }
 
 export function createOpticalRouter(
@@ -227,7 +230,7 @@ export function createOpticalRouter(
       const from = { x: input, y: row(subscriptions.indexOf(route.subscription), subscriptions.length) };
       const to = { x: output, y: row(ranked.findIndex(({ tool }) => tool.id === route.toolId), ranked.length) };
       if (route.harness === null) {
-        const { path, cut } = stubFor(curve(from, to), .8);
+        const { path, cut } = blockedCurveFor(curve(from, to), .91);
         return { ...route, curves: [], path, cut };
       }
       const centerY = row(harnessNames.indexOf(route.harness), harnessNames.length);
@@ -298,13 +301,13 @@ export function createOpticalRouter(
     ctx.lineCap = 'round';
 
     if (fiber.state === 'blocked') {
-      ctx.setLineDash([3, 4]);
-      ctx.lineWidth = active ? 2 : 1.3;
-      ctx.globalAlpha = active ? 1 : dimmed ? .12 : .7;
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = active ? 2.2 : 1.25;
+      ctx.globalAlpha = active ? 1 : dimmed ? .08 : .52;
       ctx.stroke(fiber.path);
       ctx.setLineDash([]);
       if (fiber.cut) {
-        ctx.globalAlpha = dimmed ? .18 : 1;
+        ctx.globalAlpha = dimmed ? .16 : 1;
         breakNode(fiber.cut, color, active);
       }
       ctx.globalAlpha = 1;

@@ -8,6 +8,7 @@ Stack: Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas (zero frontend framework, ze
 
 - Write code, comments, documentation, and commit messages in English under ASD-STE100 discipline (`../xreal/CONSTITUTION.md` §1).
 - UI copy is English first (owner-approved on 2026-11-26, matching Kvasir). Polish toggle is deferred.
+- Never use cryptic abbreviations in UI pills, buttons, or table headers (write `Conditional`, `Unverified`, `Supported`, `Unavailable`, `Desktop`, `Terminal`, `Mobile`, `Hosting` — never `Cond`, `Unv`, `Desk`, `Term`, `Mob`, `Host`).
 - Talk to the owner in Polish.
 - Follow `../xreal/brand-blinkneuron.md`: wordmark set as HTML text (`blinkneuron`), no symbol/logo, dark and light themes sharing `bn.theme`, semantic colors only (cyan = fit, violet = gap/conflict, sky = delegation, amber = caveat/ToS).
 

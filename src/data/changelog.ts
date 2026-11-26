@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.3.0',
+    date: '2026-11-26',
+    summary: 'Refined hero and card visuals, connected blocked routes in the Optical Router, and stabilized Deep Comparison.',
+    items: [
+      'Replaced the bright hero triangle with the calmer enhanced optical-bridge banner and removed rejected card illustrations in favor of cohesive dark-glass renders.',
+      'Connected violet blocked paths in the Bifrost Optical Router directly from each subscription node to the break marker beside its target tool.',
+      'Replaced cryptic table abbreviations with full status pills and column headers (Supported, Conditional, Caution, Unverified, Unavailable; Desktop, Terminal, Mobile, Hosting).',
+      'Stabilized the Deep Comparison detail panel height and pre-selected the first cell so hovering across rows never shifts the table vertically.',
+    ],
+  },
   {
     version: '0.2.0',
     date: '2026-11-26',

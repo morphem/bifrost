@@ -930,8 +930,10 @@ img { display: block; max-width: 100%; }
 .matrix { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; }
 .matrix-detail {
   display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
   gap: .32rem;
-  min-height: 6.2rem;
+  min-height: 9.25rem;
   padding: .65rem .85rem;
   border: 1px solid var(--edge);
   border-inline-start: 3px solid var(--dim);
@@ -942,7 +944,7 @@ img { display: block; max-width: 100%; }
 }
 .matrix-detail-heading, .matrix-detail-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
 .matrix-detail-links { font-size: .8rem; }
-.matrix-detail-copy { color: var(--text); }
+.matrix-detail-copy { color: var(--text); align-content: start; }
 
 :is(.table-region, .compact-matrix) {
   max-inline-size: 100%;
@@ -1019,10 +1021,11 @@ img { display: block; max-width: 100%; }
   display: block;
   width: 100%;
   min-height: 2.4rem;
-  padding: .35rem .4rem;
+  padding: .35rem .28rem;
   border: 0;
   background: none;
   color: inherit;
+  font-size: .8rem;
   font-weight: 650;
   text-align: start;
   overflow-wrap: anywhere;

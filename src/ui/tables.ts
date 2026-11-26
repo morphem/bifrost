@@ -41,11 +41,11 @@ const HOSTING_LABELS: Record<ToolRecord['surfaces']['hosting'], string> = {
 };
 
 const SUPPORT_MATRIX: Record<SupportLevel, { symbol: string; short: string; tone: SemanticTone; rank: number }> = {
-  yes: { symbol: '✓', short: 'Full', tone: 'cyan', rank: 5 },
-  partial: { symbol: '~', short: 'Cond', tone: 'amber', rank: 4 },
-  caution: { symbol: '!', short: 'Risk', tone: 'amber', rank: 3 },
-  unverified: { symbol: '?', short: 'Unv', tone: 'dim', rank: 2 },
-  no: { symbol: '✗', short: 'No', tone: 'violet', rank: 1 },
+  yes: { symbol: '✓', short: 'Supported', tone: 'cyan', rank: 5 },
+  partial: { symbol: '~', short: 'Conditional', tone: 'amber', rank: 4 },
+  caution: { symbol: '!', short: 'Caution', tone: 'amber', rank: 3 },
+  unverified: { symbol: '?', short: 'Unverified', tone: 'dim', rank: 2 },
+  no: { symbol: '✗', short: 'Unavailable', tone: 'violet', rank: 1 },
 };
 
 export function toolLink(tool: ToolRecord, label = tool.name): HTMLAnchorElement {
@@ -82,6 +82,7 @@ function matrixInspector(id: string) {
   const detail = el('div', { id, class: 'matrix-detail', 'aria-live': 'polite', 'aria-atomic': 'true' },
     el('p', { class: 'muted' }, 'Select a cell to view its verified details.'));
   let active: HTMLButtonElement | undefined;
+  let firstInspect: (() => void) | undefined;
 
   function cell(tool: ToolRecord, column: string, label: string, status: string, tone: SemanticTone,
     summaries: readonly string[]): HTMLButtonElement {
@@ -106,6 +107,8 @@ function matrixInspector(id: string) {
       );
     }
 
+    if (!firstInspect) firstInspect = inspect;
+
     button.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'touch') inspect();
     });
@@ -114,7 +117,13 @@ function matrixInspector(id: string) {
     return button;
   }
 
-  return { detail, cell };
+  return {
+    detail,
+    cell,
+    selectFirst() {
+      firstInspect?.();
+    },
+  };
 }
 
 function policyCard(policy: ProviderPolicy): HTMLElement {
@@ -143,6 +152,7 @@ function subscriptions(): HTMLElement[] {
         SUPPORT_LABELS[route.level], route.tone, summaries);
     })));
   }
+  inspector.selectFirst();
   return [
     el('div', { class: 'matrix' }, inspector.detail, region),
     disclosure('policy-disclosure', `Provider Terms of Service boundaries (${PROVIDER_POLICIES.length} plans)`,
@@ -189,21 +199,21 @@ const HOSTING_MATRIX = {
 
 const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
   capabilityColumn('Web', 'Web', (tool) => tool.surfaces.web, surfaceSummary),
-  capabilityColumn('Desk', 'Desktop', (tool) => tool.surfaces.desktop, surfaceSummary),
-  capabilityColumn('Term', 'Terminal', (tool) => tool.surfaces.terminal, surfaceSummary),
-  capabilityColumn('Mob', 'Mobile', (tool) => tool.surfaces.mobile, surfaceSummary),
+  capabilityColumn('Desktop', 'Desktop', (tool) => tool.surfaces.desktop, surfaceSummary),
+  capabilityColumn('Terminal', 'Terminal', (tool) => tool.surfaces.terminal, surfaceSummary),
+  capabilityColumn('Mobile', 'Mobile', (tool) => tool.surfaces.mobile, surfaceSummary),
   {
-    label: 'Host', name: 'Hosting', describe: surfaceSummary,
+    label: 'Hosting', name: 'Hosting', describe: surfaceSummary,
     read(tool) {
       const hosting = tool.surfaces.hosting;
       return { ...HOSTING_MATRIX[hosting], status: HOSTING_LABELS[hosting] };
     },
   },
   capabilityColumn('Voice', 'Voice dictation', (tool) => tool.capabilities.voiceDictation, voiceSummary),
-  capabilityColumn('STT', 'Custom speech-to-text', (tool) => tool.capabilities.customStt, voiceSummary),
+  capabilityColumn('Custom STT', 'Custom speech-to-text', (tool) => tool.capabilities.customStt, voiceSummary),
   capabilityColumn('Browser', 'Browser use', (tool) => tool.capabilities.browserUse, domainsSummary),
-  capabilityColumn('OS', 'Computer use', (tool) => tool.capabilities.computerUse, domainsSummary),
-  capabilityColumn('CI', 'CI and schedules', (tool) => tool.capabilities.cicdSchedules, domainsSummary),
+  capabilityColumn('Computer use', 'Computer use', (tool) => tool.capabilities.computerUse, domainsSummary),
+  capabilityColumn('Schedules', 'CI and schedules', (tool) => tool.capabilities.cicdSchedules, domainsSummary),
   capabilityColumn('Import', 'Session import', (tool) => tool.capabilities.sessionImport, domainsSummary),
 ];
 
@@ -267,6 +277,7 @@ function capabilities(): HTMLElement[] {
   sortSelect.addEventListener('change', sortFromControls);
   directionSelect.addEventListener('change', sortFromControls);
   sortBy(active, direction, false);
+  inspector.selectFirst();
 
   return [
     el('div', { class: 'mobile-sort' },
@@ -426,7 +437,7 @@ function vitality(): HTMLElement[] {
         el('p', {}, 'Satisfaction is capability divided by priority, capped at 100%. Zero priorities are skipped. If all priorities are zero, priority fit is 70.'),
         el('p', {}, 'Subscription fit averages the selected routes. With no selected subscriptions, subscription fit is 100.'),
         descriptionList([
-          ['Route values', 'Supported 100%. Caution 65%. Partial 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
+          ['Route values', 'Supported 100%. Caution 65%. Conditional 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
           ['Terms penalties', 'Subtract 8 points per violet route and 2 points per amber route.'],
           ['Order', 'Round and clamp the final score to 0–100. Break ties by subscription fit, then tool name.'],
         ]),
