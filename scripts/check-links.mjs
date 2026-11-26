@@ -42,17 +42,18 @@ function* htmlElements(html) {
       if (close) content = html.slice(tags.lastIndex, close.index);
       tags.lastIndex = close ? closeTag.lastIndex : html.length;
     }
-    yield { name, attributes, content };
+    yield { name, attributes, content, start: tag.index, end: tags.lastIndex };
   }
 }
 
-export function themeScript(html) {
-  const scripts = [...htmlElements(html.replace(/\r\n?/g, '\n'))]
+export function themeScript(html, file) {
+  const scripts = [...htmlElements(html)]
     .filter(({ name, attributes }) => name === 'script' && attributes.get('id') === 'theme-init');
   if (scripts.length !== 1 || scripts[0].content === null || scripts[0].attributes.has('src')) {
-    throw new Error('dist/index.html: Include exactly one inline script with id="theme-init".');
+    throw new Error(file + ': Include exactly one inline script with id="theme-init".');
   }
-  return scripts[0].content;
+  const { start, end, content } = scripts[0];
+  return { block: html.slice(start, end), content };
 }
 
 function decodeCss(value) {
@@ -76,15 +77,18 @@ function* cssLinks(css) {
 }
 
 function checkLinks() {
-  const index = readFileSync('dist/index.html', 'utf8');
-  themeScript(index);
+  const toolPages = globSync('tools/*/index.html', { cwd: 'dist' });
+  if (toolPages.length < 14) {
+    throw new Error('dist/tools/: Expected at least 14 tool pages. Found ' + toolPages.length + '.');
+  }
 
   const fragments = new Map();
   const references = [];
   const issues = new Set();
-  const htmlFiles = ['index.html', ...globSync('**/*.html', { cwd: 'dist' }).filter((file) => file !== 'index.html')];
+  const htmlFiles = ['index.html', ...globSync('**/*.html', { cwd: 'dist' }).filter((file) => file !== 'index.html').sort()];
   for (const file of htmlFiles) {
-    const html = file === 'index.html' ? index : readFileSync('dist/' + file, 'utf8');
+    const html = readFileSync('dist/' + file, 'utf8');
+    themeScript(html, 'dist/' + file);
     const anchors = new Set();
     fragments.set(file, anchors);
     for (const { name, attributes, content } of htmlElements(html)) {
@@ -111,8 +115,8 @@ function checkLinks() {
   for (const { file, value, checkFragment } of references) {
     const label = 'dist/' + file + ': ' + JSON.stringify(value);
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value.trim())) continue;
-    if (value.trim().startsWith('/assets/')) {
-      issues.add(label + ' starts with a root-relative asset path.');
+    if (/^\/(?:assets|tools)(?:[/?#]|$)/.test(value.trim())) {
+      issues.add(label + ' starts with a root-relative path.');
       continue;
     }
     for (const base of basePaths) {
@@ -143,7 +147,7 @@ function checkLinks() {
   }
   if (issues.size > 0) throw new Error([...issues].join('\n'));
 
-  console.log('Checked ' + references.length + ' references at / and /dev/bifrost/.');
+  console.log('Checked ' + htmlFiles.length + ' HTML files and ' + references.length + ' references at / and /dev/bifrost/.');
 }
 
 if (import.meta.main) {

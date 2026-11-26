@@ -5,9 +5,21 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.2.0',
+    date: '2026-11-26',
+    summary: 'Expanded the workflow studio and added a dedicated guide for every tool.',
+    items: [
+      'Aligned the 1560 px layout with Kvasir and moved the theme toggle beside the BlinkNeuron wordmark.',
+      'Added a symmetrical Tron-inspired optical hero and an interactive animation for the four-step continuity workflow.',
+      'Placed the Studio controls side by side, with a full-width Optical Router for the eight highest-ranked tools.',
+      'Added custom Nano Banana artwork and a dedicated guide at /tools/<id>/ for each tool.',
+      'Made the comparison matrices easy to scan without horizontal scrolling. Open details on demand.',
+    ],
+  },
   {
     version: '0.1.0',
     date: '2026-11-26',

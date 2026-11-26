@@ -1,9 +1,5 @@
 /// <reference types="vite/client" />
 
-import heroImage from './assets/bifrost-bridge-hero.webp';
-import botImage from './assets/cat-autonomous-bot.webp';
-import editorImage from './assets/cat-acp-editor.webp';
-import planeImage from './assets/cat-control-plane.webp';
 import {
   AXIS_IDS,
   AXIS_META,
@@ -14,44 +10,25 @@ import {
   matchPreset,
   rankTools,
 } from './core/scoring.ts';
-import type { PriorityLevel, RankedTool, SubscriptionId, ToolCategory, UserProfile } from './core/types.ts';
+import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
-import { CHANGELOG, VERSION } from './data/changelog.ts';
-import { DATA_VERIFIED_AT, HARNESSES, TOOLS, getGitHubSnapshot } from './data/index.ts';
+import { DATA_VERIFIED_AT, HARNESSES, TOOLS } from './data/index.ts';
+import { HERO_ART, toolArtFor } from './ui/art.ts';
 import { createOpticalRouter } from './ui/bifrostCanvas.ts';
 import { badge, byId, CATEGORY_LABELS, el, svg } from './ui/dom.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
-import { createAuditDrawer } from './ui/modal.ts';
-import { auditButton, COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
+import { COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
+import { initChangelog, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
+import { mountWorkflowStory } from './ui/workflowStory.ts';
 
-const CATEGORY_ART: Record<ToolCategory, string> = {
-  'control-plane': planeImage,
-  'autonomous-bot': botImage,
-  'acp-editor': editorImage,
-};
 const CATEGORIES = ['all', ...Object.keys(CATEGORY_LABELS)] as UserProfile['category'][];
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
-const PROFILE_KEY = 'bifrost.profile';
-const THEME_KEY = 'bn.theme';
-const SEEN_KEY = 'bifrost.seen';
+const ROUTER_TOOL_COUNT = 8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-byId<HTMLImageElement>('hero-art').src = heroImage;
+byId<HTMLImageElement>('hero-art').src = HERO_ART;
 byId('data-freshness').textContent = `Verified ${DATA_VERIFIED_AT}`;
-
-function readStorage(key: string): string | null {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-
-function writeStorage(key: string, value: string | null) {
-  try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
-  } catch {
-    // Keep the current state when browser storage is unavailable.
-  }
-}
 
 function profileFromLocation() {
   const hash = location.hash;
@@ -66,61 +43,20 @@ let profile = initial.profile;
 let activeTab: ComparisonTab = 'subscriptions';
 let ranked: RankedTool[] = [];
 
-const drawer = createAuditDrawer(HARNESSES);
-const routerRegion = byId('router-scroll');
+const showBlocked = byId<HTMLInputElement>('show-blocked');
 const router = createOpticalRouter(byId<HTMLCanvasElement>('router-canvas'), HARNESSES, (id) => {
-  routerRegion.focus({ preventScroll: true });
-  openAudit(id);
+  location.href = toolPageHref(id);
 });
 
-function openAudit(id: string) {
-  const tool = TOOLS.find((entry) => entry.id === id);
-  if (!tool) return;
-  const verdict = ranked.find((entry) => entry.tool.id === id)
-    ?? rankTools([tool], { ...profile, category: 'all', onlyOpenSource: false })[0];
-  drawer.open(verdict, getGitHubSnapshot(tool.repo), profile.subscriptions);
+function toolPageHref(id: string): string {
+  return `./tools/${id}/`;
 }
 
-function initTheme() {
-  const root = document.documentElement;
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-  const button = byId<HTMLButtonElement>('theme');
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  type Theme = 'dark' | 'light';
-
-  function valid(value: string | null | undefined): Theme | null {
-    return value === 'dark' || value === 'light' ? value : null;
-  }
-  function systemTheme(): Theme { return system.matches ? 'dark' : 'light'; }
-
-  let override = valid(root.dataset.theme) ?? valid(readStorage(THEME_KEY));
-  function apply() {
-    if (override) root.dataset.theme = override;
-    else delete root.dataset.theme;
-    if (meta) meta.content = override ?? 'light dark';
-    const effective = override ?? systemTheme();
-    button.dataset.effective = effective;
-    button.setAttribute('aria-label', effective === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    button.title = button.getAttribute('aria-label') ?? '';
-    router.refreshTheme();
-  }
-
-  button.addEventListener('click', () => {
-    const effective = override ?? systemTheme();
-    const target = effective === 'dark' ? 'light' : 'dark';
-    override = target === systemTheme() ? null : target;
-    writeStorage(THEME_KEY, override);
-    apply();
-  });
-  system.addEventListener('change', apply);
-  window.addEventListener('storage', (event) => {
-    if (event.key !== THEME_KEY && event.key !== null) return;
-    override = valid(event.newValue);
-    apply();
-  });
-  apply();
-  button.hidden = false;
+function updateRouter() {
+  router.update(profile.subscriptions, ranked, showBlocked.checked);
 }
+
+showBlocked.addEventListener('change', updateRouter);
 
 function initMyth() {
   const trigger = byId<HTMLButtonElement>('myth-trigger');
@@ -396,7 +332,7 @@ function verdictCard(item: RankedTool, index: number): HTMLElement {
   const { tool } = item;
   return el('article', { class: 'verdict-card', 'data-view-name': `verdict-${tool.id}` },
     el('div', { class: 'verdict-art' },
-      el('img', { src: CATEGORY_ART[tool.category], alt: '', loading: 'lazy', decoding: 'async', width: 1376, height: 768 }),
+      el('img', { src: toolArtFor(tool), alt: '', loading: 'lazy', decoding: 'async', width: 1376, height: 768 }),
       el('div', { class: 'verdict-art-label' }, CATEGORY_LABELS[tool.category])),
     el('div', { class: 'verdict-content' },
       el('header', { class: 'verdict-heading' },
@@ -404,14 +340,14 @@ function verdictCard(item: RankedTool, index: number): HTMLElement {
           el('div', { class: 'verdict-labels' },
             el('span', { class: 'eyebrow' }, `Rank ${index + 1}`),
             tool.labPilot ? badge('Lab pilot') : null),
-          el('h3', {}, tool.name)),
+          el('h3', {}, el('a', { class: 'card-link', href: toolPageHref(tool.id) }, tool.name))),
         scoreRing(item.score)),
       el('p', { class: 'verdict-best' }, el('strong', {}, 'Best for'), tool.bestFor),
       el('p', { class: 'verdict-gap' }, el('strong', {}, 'Key gap'), tool.keyGap),
       renderFitAxes(item.axisBreakdown),
       el('footer', { class: 'verdict-footer' },
         el('span', {}, `${item.matchedSubscriptions.length}/${profile.subscriptions.length} plans supported`),
-        auditButton(tool, openAudit, 'Open audit'))),
+        el('span', { class: 'card-guide', 'aria-hidden': 'true' }, 'Guide & demo →'))),
   );
 }
 
@@ -424,12 +360,14 @@ function updateRanking(animate: boolean) {
   ranked = rankTools(TOOLS, profile);
   syncControls();
   const order = ranked.map(({ tool }) => tool.id).join(' ');
-  const newRoutes = ranked.slice(0, 4).map(({ tool }) => tool.id).join(' ');
+  const topRoutes = ranked.slice(0, ROUTER_TOOL_COUNT);
+  const newRoutes = topRoutes.map(({ tool }) => tool.id).join(' ');
   if (routerAccess.dataset.tools !== newRoutes) {
     routerAccess.dataset.tools = newRoutes;
-    routerAccess.replaceChildren(...ranked.slice(0, 4).map(({ tool }) => auditButton(tool, openAudit)));
+    routerAccess.replaceChildren(...topRoutes.map(({ tool }) =>
+      el('a', { href: toolPageHref(tool.id) }, tool.name)));
   }
-  router.update(profile.subscriptions, ranked);
+  updateRouter();
   const summary = ranked.length
     ? `${ranked.length} ${ranked.length === 1 ? 'tool' : 'tools'} ranked for this profile.`
     : 'No tools match these filters. Change the category or turn off the open-source filter.';
@@ -477,8 +415,8 @@ const tabs = COMPARISON_TABS.map(([id, label]) => {
   }, label);
   const panel = el('section', {
     id: `panel-${id}`, class: 'comparison-panel', role: 'tabpanel',
-    'aria-labelledby': tab.id, hidden: 'until-found',
-  }, renderComparisonPanel(id, openAudit));
+    'aria-labelledby': tab.id, 'aria-hidden': 'true', hidden: 'until-found',
+  }, renderComparisonPanel(id));
   tabList.append(tab);
   tabPanels.append(panel);
   tab.addEventListener('click', () => selectTab(id, true, true));
@@ -498,8 +436,13 @@ function selectTab(requested: string | null, persist: boolean, reveal = false) {
     const active = item === selected;
     item.tab.setAttribute('aria-selected', String(active));
     item.tab.tabIndex = active ? 0 : -1;
-    if (active) item.panel.removeAttribute('hidden');
-    else item.panel.setAttribute('hidden', 'until-found');
+    if (active) {
+      item.panel.removeAttribute('hidden');
+      item.panel.removeAttribute('aria-hidden');
+    } else {
+      item.panel.setAttribute('hidden', 'until-found');
+      item.panel.setAttribute('aria-hidden', 'true');
+    }
   }
 
   if (reveal) {
@@ -570,55 +513,10 @@ byId('share-profile').addEventListener('click', async () => {
   }
 });
 
-function initChangelog() {
-  const versionLink = byId<HTMLButtonElement>('version-link');
-  const footerLink = byId<HTMLButtonElement>('changelog-link');
-  const dialog = byId<HTMLDialogElement>('changelog-dialog');
-  const body = byId('changelog-body');
-  const kicker = byId('changelog-kicker');
-  const closeBtn = byId<HTMLButtonElement>('changelog-close');
-  const okBtn = byId<HTMLButtonElement>('changelog-ok');
-
-  versionLink.textContent = `v${VERSION}`;
-  versionLink.hidden = false;
-  kicker.textContent = `Bifrost v${VERSION}`;
-
-  body.replaceChildren(
-    ...CHANGELOG.map((entry) =>
-      el('article', { class: 'news-entry' },
-        el('div', { class: 'news-entry-head' },
-          el('strong', {}, `v${entry.version}`),
-          el('span', { class: 'eyebrow' }, entry.date)),
-        el('p', { class: 'news-summary' }, entry.summary),
-        el('ul', { class: 'news-list' }, ...entry.items.map((item) => el('li', {}, item)))),
-    ),
-  );
-
-  function openChangelog() {
-    if (!dialog.open) dialog.showModal();
-  }
-  function dismissChangelog() {
-    writeStorage(SEEN_KEY, VERSION);
-    if (dialog.open) dialog.close();
-  }
-
-  versionLink.addEventListener('click', openChangelog);
-  footerLink.addEventListener('click', openChangelog);
-  closeBtn.addEventListener('click', dismissChangelog);
-  okBtn.addEventListener('click', dismissChangelog);
-  dialog.addEventListener('close', () => writeStorage(SEEN_KEY, VERSION));
-
-  const seen = readStorage(SEEN_KEY);
-  if (!seen) {
-    // First visit records the current version silently (matches Kvasir).
-    writeStorage(SEEN_KEY, VERSION);
-  } else if (seen !== VERSION) {
-    openChangelog();
-  }
-}
-
-initTheme();
+initTheme(() => router.refreshTheme());
+mountWorkflowStory(byId('workflow-story'));
 initMyth();
 initChangelog();
 selectTab(initial.tab, false, true);
+if (location.hash.includes('=')) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
 updateRanking(false);

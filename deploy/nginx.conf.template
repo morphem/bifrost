@@ -19,12 +19,13 @@ http {
     uwsgi_temp_path /tmp/uwsgi;
     scgi_temp_path /tmp/scgi;
 
-    # Apply immutable caching to successful asset responses.
+    # Revalidate HTML and cache versioned assets for one year.
     map "$status:$uri" $cache_control {
-        ~^(200|206|304):/health$   "no-store";
-        ~^(200|206|304):/assets/  "public, max-age=31536000, immutable";
-        ~^(200|206|304):          "no-cache";
-        default                  "no-store";
+        ~^(200|206|304):/health$       "no-store";
+        ~^(200|206|304):.*(?:\.html|/)$ "no-cache";
+        ~^(200|206|304):/assets/       "public, max-age=31536000, immutable";
+        ~^(200|206|304):               "no-cache";
+        default                       "no-store";
     }
 
     map $status $allow_header {
@@ -67,7 +68,7 @@ http {
         }
 
         location / {
-            try_files $uri =404;
+            try_files $uri $uri/index.html =404;
         }
     }
 }

@@ -1,25 +1,18 @@
 import { SUBSCRIPTION_META } from '../core/scoring.ts';
-import type { GitHubSnapshot, ProviderPolicy, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
+import type { GitHubSnapshot, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
 import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot } from '../data/index.ts';
-import { badge, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './dom.ts';
+import { badge, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
 
 export const COMPARISON_TABS = [
   ['subscriptions', 'Subscriptions & ToS'],
-  ['privacy', 'Privacy & Telemetry'],
   ['capabilities', 'Capabilities & Surfaces'],
+  ['privacy', 'Privacy & Telemetry'],
   ['harnesses', 'Harness Ecosystem & ACP'],
   ['vitality', 'Vitality, Demos & Method'],
 ] as const;
 
 export type ComparisonTab = typeof COMPARISON_TABS[number][0];
-type OpenAudit = (id: string) => void;
 type Cell = HTMLElement | string;
-type Column = {
-  label: string;
-  cell: (tool: ToolRecord) => Cell;
-  sort?: (tool: ToolRecord) => string | number;
-  descendingFirst?: boolean;
-};
 
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
 const NUMBER = new Intl.NumberFormat('en');
@@ -33,26 +26,33 @@ const TELEMETRY_LABELS: Record<ToolRecord['privacy']['telemetryDefault'], string
   unverified: 'Unverified',
 };
 
+const PRIVACY_LABELS: Record<SemanticTone, string> = {
+  cyan: 'Favorable',
+  amber: 'Caveat',
+  violet: 'High risk',
+  sky: 'Context dependent',
+  dim: 'Unverified',
+};
+
 const HOSTING_LABELS: Record<ToolRecord['surfaces']['hosting'], string> = {
   'self-hosted': 'Self-hosted',
   hybrid: 'Hybrid',
   cloud: 'Cloud',
 };
 
-const SUPPORT_RANK: Record<SupportLevel, number> = {
-  yes: 5, partial: 4, caution: 3, unverified: 2, no: 1,
+const SUPPORT_MATRIX: Record<SupportLevel, { symbol: string; short: string; tone: SemanticTone; rank: number }> = {
+  yes: { symbol: '✓', short: 'Full', tone: 'cyan', rank: 5 },
+  partial: { symbol: '~', short: 'Cond', tone: 'amber', rank: 4 },
+  caution: { symbol: '!', short: 'Risk', tone: 'amber', rank: 3 },
+  unverified: { symbol: '?', short: 'Unv', tone: 'dim', rank: 2 },
+  no: { symbol: '✗', short: 'No', tone: 'violet', rank: 1 },
 };
 
-export function auditButton(tool: ToolRecord, open: OpenAudit, label = tool.name): HTMLButtonElement {
-  const button = el('button', {
-    type: 'button', class: 'text-button', 'aria-label': `Open audit for ${tool.name}`,
-    'aria-haspopup': 'dialog',
-  }, label);
-  button.addEventListener('click', () => open(tool.id));
-  return button;
+export function toolLink(tool: ToolRecord, label = tool.name): HTMLAnchorElement {
+  return el('a', { class: 'tool-row-link', href: `./tools/${tool.id}/` }, label);
 }
 
-function tableFrame(id: string, caption: string, className = '') {
+function tableFrame(id: string, caption: string, className: string) {
   const captionId = `${id}-caption`;
   const head = el('tr', { role: 'row' });
   const body = el('tbody', { role: 'rowgroup' });
@@ -64,10 +64,57 @@ function tableFrame(id: string, caption: string, className = '') {
   return { region, head, body };
 }
 
+function columnHeading(label: string | HTMLElement) {
+  return el('th', { scope: 'col', role: 'columnheader' }, label);
+}
+
 function cellRow(heading: Cell, labels: readonly string[], cells: readonly Cell[]) {
   return el('tr', { role: 'row' },
     el('th', { scope: 'row', role: 'rowheader' }, heading),
     ...cells.map((cell, index) => el('td', { 'data-label': labels[index], role: 'cell' }, cell)));
+}
+
+function disclosure(className: string, label: string, ...content: HTMLElement[]): HTMLDetailsElement {
+  return el('details', { class: className }, el('summary', {}, label), ...content);
+}
+
+function matrixInspector(id: string) {
+  const detail = el('div', { id, class: 'matrix-detail', 'aria-live': 'polite', 'aria-atomic': 'true' },
+    el('p', { class: 'muted' }, 'Select a cell to view its verified details.'));
+  let active: HTMLButtonElement | undefined;
+
+  function cell(tool: ToolRecord, column: string, label: string, status: string, tone: SemanticTone,
+    summaries: readonly string[]): HTMLButtonElement {
+    const button = el('button', {
+      class: 'matrix-cell-btn badge', type: 'button', 'data-tone': tone,
+      'aria-label': `${tool.name}, ${column}, ${status}`, 'aria-controls': id,
+    }, label);
+
+    function inspect() {
+      if (active === button) return;
+      active?.removeAttribute('data-active');
+      active = button;
+      button.setAttribute('data-active', '');
+      detail.replaceChildren(
+        el('div', { class: 'matrix-detail-heading route-label' },
+          el('strong', {}, tool.name), el('span', {}, `· ${column} ·`), badge(status, tone)),
+        el('div', { class: 'matrix-detail-copy route-cell' },
+          ...summaries.map((summary, index) => el('p', { class: index === 0 ? 'matrix-summary' : 'route-note' }, summary))),
+        el('div', { class: 'matrix-detail-links route-label' },
+          el('span', { class: 'muted' }, `Verified ${tool.verifiedAt}`),
+          toolLink(tool, `Open ${tool.name} guide →`)),
+      );
+    }
+
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') inspect();
+    });
+    button.addEventListener('focus', inspect);
+    button.addEventListener('click', inspect);
+    return button;
+  }
+
+  return { detail, cell };
 }
 
 function policyCard(policy: ProviderPolicy): HTMLElement {
@@ -82,30 +129,166 @@ function policyCard(policy: ProviderPolicy): HTMLElement {
     sourceList(policy.sources));
 }
 
-function subscriptions(open: OpenAudit): HTMLElement[] {
+function subscriptions(): HTMLElement[] {
   const labels = PLAN_IDS.map((id) => SUBSCRIPTION_META[id].shortLabel);
-  const { region, head, body } = tableFrame('routes', 'Subscription route by tool', 'route-table');
-  head.append(...['Tool', ...labels].map((label) => el('th', { scope: 'col', role: 'columnheader' }, label)));
+  const inspector = matrixInspector('subscription-detail');
+  const { region, head, body } = tableFrame('routes', 'Subscription route by tool', 'subscription-matrix');
+  head.append(...['Tool', ...labels].map(columnHeading));
   for (const tool of TOOLS) {
-    body.append(cellRow(auditButton(tool, open), labels, PLAN_IDS.map((id) => {
+    body.append(cellRow(toolLink(tool), labels, PLAN_IDS.map((id) => {
       const route = tool.subscriptions[id];
-      return el('div', { class: 'route-cell' }, support(route.level, route.tone),
-        el('p', {}, route.summary),
-        route.tosNote ? el('p', { class: 'route-note' }, route.tosNote) : null);
+      const { symbol, short } = SUPPORT_MATRIX[route.level];
+      const summaries = route.tosNote ? [route.summary, route.tosNote] : [route.summary];
+      return inspector.cell(tool, SUBSCRIPTION_META[id].label, `${symbol} ${short}`,
+        SUPPORT_LABELS[route.level], route.tone, summaries);
     })));
   }
   return [
-    el('p', { class: 'panel-intro' }, 'Check how each tool uses a plan and which provider terms apply to the route.'),
-    region,
-    el('h4', { class: 'panel-subheading' }, 'Provider policies'),
-    el('div', { class: 'evidence-grid' }, ...PROVIDER_POLICIES.map(policyCard)),
+    el('div', { class: 'matrix' }, inspector.detail, region),
+    disclosure('policy-disclosure', `Provider Terms of Service boundaries (${PROVIDER_POLICIES.length} plans)`,
+      el('div', { class: 'evidence-grid' }, ...PROVIDER_POLICIES.map(policyCard))),
   ];
+}
+
+type CapabilityColumn = {
+  label: string;
+  name: string;
+  describe: (tool: ToolRecord) => readonly string[];
+  read: (tool: ToolRecord) => { text: string; status: string; tone: SemanticTone; rank: number };
+};
+
+function surfaceSummary(tool: ToolRecord): readonly string[] {
+  return [tool.surfaces.transport];
+}
+
+function voiceSummary(tool: ToolRecord): readonly string[] {
+  return [tool.capabilities.voiceSummary];
+}
+
+function domainsSummary(tool: ToolRecord): readonly string[] {
+  return [tool.capabilities.domainsSummary];
+}
+
+function capabilityColumn(label: string, name: string, read: (tool: ToolRecord) => SupportLevel,
+  describe: CapabilityColumn['describe']): CapabilityColumn {
+  return {
+    label, name, describe,
+    read(tool) {
+      const level = read(tool);
+      const { symbol, tone, rank } = SUPPORT_MATRIX[level];
+      return { text: level === 'caution' ? '~' : symbol, status: SUPPORT_LABELS[level], tone, rank };
+    },
+  };
+}
+
+const HOSTING_MATRIX = {
+  'self-hosted': { text: 'Local', tone: 'cyan', rank: 3 },
+  hybrid: { text: 'Hybrid', tone: 'sky', rank: 2 },
+  cloud: { text: 'Cloud', tone: 'dim', rank: 1 },
+} as const;
+
+const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
+  capabilityColumn('Web', 'Web', (tool) => tool.surfaces.web, surfaceSummary),
+  capabilityColumn('Desk', 'Desktop', (tool) => tool.surfaces.desktop, surfaceSummary),
+  capabilityColumn('Term', 'Terminal', (tool) => tool.surfaces.terminal, surfaceSummary),
+  capabilityColumn('Mob', 'Mobile', (tool) => tool.surfaces.mobile, surfaceSummary),
+  {
+    label: 'Host', name: 'Hosting', describe: surfaceSummary,
+    read(tool) {
+      const hosting = tool.surfaces.hosting;
+      return { ...HOSTING_MATRIX[hosting], status: HOSTING_LABELS[hosting] };
+    },
+  },
+  capabilityColumn('Voice', 'Voice dictation', (tool) => tool.capabilities.voiceDictation, voiceSummary),
+  capabilityColumn('STT', 'Custom speech-to-text', (tool) => tool.capabilities.customStt, voiceSummary),
+  capabilityColumn('Browser', 'Browser use', (tool) => tool.capabilities.browserUse, domainsSummary),
+  capabilityColumn('OS', 'Computer use', (tool) => tool.capabilities.computerUse, domainsSummary),
+  capabilityColumn('CI', 'CI and schedules', (tool) => tool.capabilities.cicdSchedules, domainsSummary),
+  capabilityColumn('Import', 'Session import', (tool) => tool.capabilities.sessionImport, domainsSummary),
+];
+
+function capabilities(): HTMLElement[] {
+  const inspector = matrixInspector('capability-detail');
+  const { region, head, body } = tableFrame('capability-matrix', 'Surfaces and capabilities by tool', 'capability-matrix');
+  const fields = [{ label: 'Tool', name: 'Tool' }, ...CAPABILITY_COLUMNS];
+  const labels = CAPABILITY_COLUMNS.map(({ name }) => name);
+  const entries = TOOLS.map((tool) => ({
+    tool,
+    row: cellRow(toolLink(tool), labels, CAPABILITY_COLUMNS.map((column) => {
+      const { text, status, tone } = column.read(tool);
+      return inspector.cell(tool, column.name, text, status, tone, column.describe(tool));
+    })),
+  }));
+
+  const sortSelect = el('select', { id: 'capability-sort-field' }, ...fields.map(({ name }, index) =>
+    el('option', { value: index }, name)));
+  const directionSelect = el('select', { id: 'capability-sort-direction' },
+    el('option', { value: 'ascending' }, 'Ascending'),
+    el('option', { value: 'descending' }, 'Descending'));
+  const sortStatus = el('p', { class: 'visually-hidden', role: 'status' });
+  let active = 0;
+  let direction: 'ascending' | 'descending' = 'ascending';
+
+  const headings = fields.map(({ label, name }, index) => {
+    const button = el('button', { type: 'button', class: 'sort-button', 'aria-label': name }, label);
+    button.addEventListener('click', () => {
+      const descending = active === index ? direction === 'ascending' : index > 0;
+      sortBy(index, descending ? 'descending' : 'ascending');
+    });
+    return columnHeading(button);
+  });
+  head.append(...headings);
+
+  function sortBy(index: number, order: typeof direction, announce = true) {
+    active = index;
+    direction = order;
+    headings.forEach((heading, i) => {
+      if (i === index) heading.setAttribute('aria-sort', order);
+      else heading.removeAttribute('aria-sort');
+    });
+    sortSelect.selectedIndex = index;
+    directionSelect.value = order;
+    const sign = order === 'ascending' ? 1 : -1;
+    const column = CAPABILITY_COLUMNS[index - 1];
+    const ordered = [...entries].sort((a, b) => {
+      const byName = COLLATOR.compare(a.tool.name, b.tool.name);
+      return column
+        ? (column.read(a.tool).rank - column.read(b.tool).rank) * sign || byName
+        : byName * sign;
+    });
+    body.append(...ordered.map(({ row }) => row));
+    if (announce) sortStatus.textContent = `Sorted by ${fields[index].name}, ${order}.`;
+  }
+
+  function sortFromControls() {
+    sortBy(sortSelect.selectedIndex, directionSelect.value === 'descending' ? 'descending' : 'ascending');
+  }
+
+  sortSelect.addEventListener('change', sortFromControls);
+  directionSelect.addEventListener('change', sortFromControls);
+  sortBy(active, direction, false);
+
+  return [
+    el('div', { class: 'mobile-sort' },
+      el('div', {}, el('label', { for: sortSelect.id }, 'Sort by'), sortSelect),
+      el('div', {}, el('label', { for: directionSelect.id }, 'Order'), directionSelect)),
+    sortStatus,
+    el('div', { class: 'matrix' }, inspector.detail, region),
+  ];
+}
+
+export function telemetryBadge(tool: ToolRecord): HTMLElement {
+  const { telemetryDefault } = tool.privacy;
+  const tone = telemetryDefault === 'none' ? 'cyan'
+    : telemetryDefault === 'unverified' ? 'dim'
+      : telemetryDefault === 'minimal' ? 'sky' : 'amber';
+  return badge(TELEMETRY_LABELS[telemetryDefault], tone);
 }
 
 export function privacyDetails(tool: ToolRecord): HTMLElement {
   const audit = tool.privacy;
   return descriptionList([
-    ['Telemetry default', badge(TELEMETRY_LABELS[audit.telemetryDefault], audit.verdictTone)],
+    ['Telemetry default', telemetryBadge(tool)],
     ['Opt-out', audit.optOutQuality],
     ['Auth file access', audit.authFileReads],
     ['Relay exposure', audit.relayExposure],
@@ -114,133 +297,79 @@ export function privacyDetails(tool: ToolRecord): HTMLElement {
   ]);
 }
 
-function privacy(open: OpenAudit): HTMLElement[] {
-  return [
-    el('p', { class: 'panel-intro' }, 'Review the defaults for telemetry, credential access, and network relays.'),
-    el('div', { class: 'evidence-grid' }, ...TOOLS.map((tool) =>
-      el('article', { class: 'evidence-card' },
-        el('h4', {}, auditButton(tool, open)),
-        el('p', {}, tool.privacy.summary),
-        privacyDetails(tool)))),
-  ];
-}
+const PRIVACY_SIGNALS: Readonly<Partial<Record<string, string>>> = {
+  paseo: 'Optional credential polling · Relay off by default',
+  't3-code': 'Antigravity usage reader · Optional T3 Connect',
+  orca: 'Quota checks can read credentials · Optional relay',
+  hapi: 'Agent-owned sign-in · Encrypted push payloads',
+  happy: 'Host credentials for inference · Encrypted sync',
+  'collie-pwa': 'Optional Codex speech sign-in · Optional Web Push',
+  conduit: 'Agent-owned sign-in · No vendor relay',
+  'hermes-agent': 'CLI logins reused by default · Chat service routing',
+  openclaw: 'Claude CLI sign-in · Host execution by default',
+  nanoclaw: 'Credential gateway · Messaging service routing',
+  'openhands-canvas': 'Agent-owned sign-in · Optional cloud execution',
+  zed: 'Agent-owned sign-in · Hosted AI requires telemetry',
+  opencode: 'Local Claude CLI sign-in · No vendor relay',
+  'claude-remote-control': 'Local credentials · Anthropic relay and transcript storage',
+};
 
-function supportColumn(label: string, read: (tool: ToolRecord) => SupportLevel): Column {
-  return { label, cell: (tool) => support(read(tool)), sort: (tool) => SUPPORT_RANK[read(tool)], descendingFirst: true };
-}
-
-function capabilities(open: OpenAudit): HTMLElement[] {
-  const columns: Column[] = [
-    { label: 'Tool', cell: (tool) => auditButton(tool, open), sort: (tool) => tool.name },
-    { label: 'Category', cell: (tool) => CATEGORY_LABELS[tool.category], sort: (tool) => CATEGORY_LABELS[tool.category] },
-    supportColumn('Web', (tool) => tool.surfaces.web),
-    supportColumn('Desktop', (tool) => tool.surfaces.desktop),
-    supportColumn('Terminal', (tool) => tool.surfaces.terminal),
-    supportColumn('Mobile', (tool) => tool.surfaces.mobile),
-    { label: 'Hosting', cell: (tool) => HOSTING_LABELS[tool.surfaces.hosting], sort: (tool) => HOSTING_LABELS[tool.surfaces.hosting] },
-    { label: 'Transport', cell: (tool) => tool.surfaces.transport },
-    supportColumn('Dictation', (tool) => tool.capabilities.voiceDictation),
-    supportColumn('Custom STT', (tool) => tool.capabilities.customStt),
-    supportColumn('Browser use', (tool) => tool.capabilities.browserUse),
-    supportColumn('Computer use', (tool) => tool.capabilities.computerUse),
-    supportColumn('CI & schedules', (tool) => tool.capabilities.cicdSchedules),
-    supportColumn('Delegation', (tool) => tool.capabilities.worktreesDelegation),
-    supportColumn('Session import', (tool) => tool.capabilities.sessionImport),
-  ];
-
-  const { region, head, body } = tableFrame('capability-matrix', 'Surfaces and capabilities by tool', 'capability-table');
-  const labels = columns.slice(1).map(({ label }) => label);
-  const entries = TOOLS.map((tool) => ({
-    tool,
-    row: cellRow(columns[0].cell(tool), labels, columns.slice(1).map(({ cell }) => cell(tool))),
-  }));
-  const sortFields = columns.filter(({ sort }) => sort !== undefined);
-  const sortSelect = el('select', { id: 'capability-sort-field' }, ...sortFields.map(({ label }) =>
-    el('option', { value: label }, label)));
-  const directionSelect = el('select', { id: 'capability-sort-direction' },
-    el('option', { value: 'ascending' }, 'Ascending'),
-    el('option', { value: 'descending' }, 'Descending'));
-  const sortStatus = el('p', { class: 'visually-hidden', role: 'status' });
-  let active = columns[0];
-  let direction: 'ascending' | 'descending' = 'ascending';
-
-  const headings = columns.map((column) => {
-    const heading = el('th', { scope: 'col', role: 'columnheader' }, column.label);
-    if (column.sort) {
-      const sortButton = el('button', { type: 'button', class: 'sort-button' }, column.label);
-      sortButton.addEventListener('click', () => {
-        const descending = active === column ? direction === 'ascending' : column.descendingFirst;
-        sortBy(column, descending ? 'descending' : 'ascending');
-      });
-      heading.replaceChildren(sortButton);
-    }
-    head.append(heading);
-    return heading;
-  });
-
-  function sortBy(column: Column, order: 'ascending' | 'descending', announce = true) {
-    const read = column.sort;
-    if (!read) return;
-    active = column;
-    direction = order;
-    headings.forEach((heading, index) => {
-      if (column === columns[index]) heading.setAttribute('aria-sort', order);
-      else heading.removeAttribute('aria-sort');
-    });
-    sortSelect.value = column.label;
-    directionSelect.value = order;
-    const sign = order === 'ascending' ? 1 : -1;
-    const ordered = [...entries].sort((a, b) => {
-      const left = read(a.tool);
-      const right = read(b.tool);
-      const value = typeof left === 'number' && typeof right === 'number'
-        ? left - right : COLLATOR.compare(String(left), String(right));
-      return value * sign || COLLATOR.compare(a.tool.name, b.tool.name);
-    });
-    ordered.forEach(({ row }) => body.append(row));
-    if (announce) sortStatus.textContent = `Sorted by ${column.label}, ${order}.`;
+function privacy(): HTMLElement[] {
+  const labels = ['Telemetry default', 'Verdict', 'Hosting', 'Auth / relay'];
+  const { region, head, body } = tableFrame('privacy-matrix', 'Privacy defaults by tool', 'privacy-matrix');
+  head.append(...['Tool', ...labels].map(columnHeading));
+  for (const tool of TOOLS) {
+    const { summary, verdictTone } = tool.privacy;
+    body.append(cellRow(toolLink(tool), labels, [
+      telemetryBadge(tool),
+      badge(PRIVACY_LABELS[verdictTone], verdictTone),
+      HOSTING_LABELS[tool.surfaces.hosting],
+      el('div', { class: 'route-cell' },
+        el('span', {}, PRIVACY_SIGNALS[tool.id] ?? 'See the verified notes for this tool.'),
+        disclosure('cell-disclosure', 'Notes',
+          el('p', {}, summary), privacyDetails(tool),
+          el('p', { class: 'muted' }, `Verified ${tool.verifiedAt}`))),
+    ]));
   }
-
-  function sortFromControls() {
-    const field = sortFields.find(({ label }) => label === sortSelect.value);
-    if (field) sortBy(field, directionSelect.value === 'descending' ? 'descending' : 'ascending');
-  }
-
-  sortSelect.addEventListener('change', sortFromControls);
-  directionSelect.addEventListener('change', sortFromControls);
-  sortBy(active, direction, false);
-  return [
-    el('p', { class: 'panel-intro' }, 'Sort the matrix by the interface or capability you need. Open a tool audit for details.'),
-    el('div', { class: 'mobile-sort' },
-      el('div', {}, el('label', { for: sortSelect.id }, 'Sort by'), sortSelect),
-      el('div', {}, el('label', { for: directionSelect.id }, 'Order'), directionSelect)),
-    sortStatus,
-    region,
-  ];
+  return [region];
 }
+
+const HARNESS_PLANS: Readonly<Partial<Record<string, string>>> = {
+  'claude-code': 'Claude plans · API keys',
+  'codex-cli': 'ChatGPT plans · API key',
+  'antigravity-cli': 'Google AI plans · Gemini API · Google Cloud',
+  opencode: 'Go · Zen · Claude via adapter · ChatGPT',
+  pi: 'Claude · ChatGPT · Codex · Copilot · Other OAuth',
+  'oh-my-pi': '60+ providers · Antigravity adapter',
+  hermes: 'ChatGPT · Claude Max extra usage · Nous Portal · API keys',
+  'deepseek-harness': 'DeepSeek API · Pi adapter',
+  'deep-agents': 'Tool-calling models via API keys',
+  'acp-protocol': 'Billing per agent',
+};
 
 function harnesses(): HTMLElement[] {
-  const labels = ['ACP status', 'Subscriptions', 'Integration', 'Terms boundary'];
-  const { region, head, body } = tableFrame('harness-matrix', 'Harnesses and protocols', 'harness-table');
-  head.append(...['Harness', ...labels].map((label) => el('th', { scope: 'col', role: 'columnheader' }, label)));
+  const labels = ['License', 'ACP', 'Subscriptions', 'Integration & terms'];
+  const { region, head, body } = tableFrame('harness-matrix', 'Harnesses and Agent Client Protocol (ACP)', 'harness-matrix');
+  head.append(...['Harness', ...labels].map(columnHeading));
   for (const harness of HARNESSES) {
     body.append(cellRow(el('div', { class: 'harness-name' },
       link(harness.name, `https://github.com/${harness.repo}`),
-      el('small', {}, `${harness.license} · ${harness.starsLabel} stars`),
-      el('small', {}, harness.latestRelease)), labels, [
-      el('div', { class: 'route-cell' }, support(harness.acpSupport), el('p', {}, harness.acpNote)),
-      harness.subscriptions,
-      harness.wrapsOrImportedBy,
-      el('div', { class: 'route-cell' },
-        el('p', { class: 'policy-boundary', 'data-tone': harness.tosTone }, harness.tosNote),
-        link('Source', harness.sourceUrl)),
+      el('small', {}, `${harness.starsLabel} stars`)), labels, [
+      harness.license,
+      support(harness.acpSupport),
+      HARNESS_PLANS[harness.id] ?? harness.subscriptions,
+      disclosure('cell-disclosure', 'Details',
+        descriptionList([
+          ['Agent Client Protocol', harness.acpNote],
+          ['Subscriptions', harness.subscriptions],
+          ['Integration', harness.wrapsOrImportedBy],
+          ['Latest release', harness.latestRelease],
+          ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': harness.tosTone }, harness.tosNote)],
+        ]),
+        link('Primary source', harness.sourceUrl)),
     ]));
   }
-  return [
-    el('p', { class: 'panel-intro' },
-      'The Agent Client Protocol (ACP) connects editors to agents. Check which harnesses implement ACP and which require an adapter.'),
-    region,
-  ];
+  return [el('p', { class: 'panel-intro' }, `Verified ${DATA_VERIFIED_AT}.`), region];
 }
 
 function count(value: number | null | undefined): string {
@@ -266,40 +395,53 @@ export function demoList(tool: ToolRecord): HTMLElement {
     el('li', {}, link(demo.label, demo.url), badge(demo.kind))));
 }
 
-function vitality(open: OpenAudit): HTMLElement[] {
+function vitality(): HTMLElement[] {
+  const labels = ['Stars', 'Latest release', 'Last push', 'License', 'Official demo'];
+  const { region, head, body } = tableFrame('vitality-matrix', 'GitHub snapshots and official demos', 'vitality-matrix');
+  head.append(...['Tool', ...labels].map(columnHeading));
+  for (const tool of TOOLS) {
+    const snapshot = getGitHubSnapshot(tool.repo);
+    const demo = tool.demos[0];
+    let stars: Cell = 'Unverified';
+    if (snapshot) {
+      const source = link(count(snapshot.stars), snapshot.sourceUrl);
+      source.title = `GitHub snapshot from ${snapshot.fetchedAt.slice(0, 10)}`;
+      stars = source;
+    }
+    body.append(cellRow(toolLink(tool), labels, [
+      stars,
+      snapshot?.latestRelease ?? 'Unverified',
+      snapshot?.lastPush?.slice(0, 10) ?? 'Unverified',
+      tool.licenseLabel,
+      demo ? link(demo.label, demo.url) : 'Unverified',
+    ]));
+  }
   return [
-    el('p', { class: 'panel-intro' }, `Comparison data verified ${DATA_VERIFIED_AT}. GitHub statistics use the snapshot date shown for each tool.`),
-    el('div', { class: 'evidence-grid' }, ...TOOLS.map((tool) => {
-      const snapshot = getGitHubSnapshot(tool.repo);
-      return el('article', { class: 'evidence-card' },
-        el('h4', {}, auditButton(tool, open)),
-        snapshot ? snapshotDetails(snapshot) : el('p', { class: 'muted' }, 'No GitHub snapshot is available.'),
-        snapshot ? link('GitHub snapshot source', snapshot.sourceUrl) : null,
-        el('h5', {}, 'Demos and documentation'), demoList(tool));
-    })),
-    el('section', { class: 'method' },
-      el('h4', {}, 'How Bifrost scores fit'),
-      el('p', { class: 'formula' }, 'Fit = 68% × priority fit + 32% × subscription fit − terms penalties'),
-      el('p', {}, 'Each priority weights its axis. The axis score combines 72% target satisfaction and 28% tool capability.'),
-      el('p', {}, 'Satisfaction is capability divided by priority, capped at 100%. Zero priorities are skipped. If all priorities are zero, priority fit is 70.'),
-      el('p', {}, 'Subscription fit averages the selected routes. With no selected subscriptions, subscription fit is 100.'),
-      descriptionList([
-        ['Route values', 'Supported 100%. Caution 65%. Partial 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
-        ['Terms penalties', 'Subtract 8 points per violet route and 2 points per amber route.'],
-        ['Order', 'Round and clamp the final score to 0–100. Break ties by subscription fit, then tool name.'],
-      ]),
-      el('ul', { class: 'legend', 'aria-label': 'Scoring color key' },
-        el('li', { 'data-tone': 'cyan' }, 'Cyan: supported or aligned'),
-        el('li', { 'data-tone': 'sky' }, 'Sky: delegation'),
-        el('li', { 'data-tone': 'amber' }, 'Amber: terms caveat'),
-        el('li', { 'data-tone': 'violet' }, 'Violet: shortfall or conflict'),
-        el('li', { 'data-tone': 'dim' }, 'Gray: neutral or unverified'))),
+    el('p', { class: 'panel-intro' }, `Verified ${DATA_VERIFIED_AT}. Select a star count to open its GitHub source.`),
+    region,
+    disclosure('policy-disclosure', 'Scoring method & color key',
+      el('div', { class: 'method' },
+        el('p', { class: 'formula' }, 'Fit = 68% × priority fit + 32% × subscription fit − terms penalties'),
+        el('p', {}, 'Each priority weights its axis. The axis score combines 72% target satisfaction and 28% tool capability.'),
+        el('p', {}, 'Satisfaction is capability divided by priority, capped at 100%. Zero priorities are skipped. If all priorities are zero, priority fit is 70.'),
+        el('p', {}, 'Subscription fit averages the selected routes. With no selected subscriptions, subscription fit is 100.'),
+        descriptionList([
+          ['Route values', 'Supported 100%. Caution 65%. Partial 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
+          ['Terms penalties', 'Subtract 8 points per violet route and 2 points per amber route.'],
+          ['Order', 'Round and clamp the final score to 0–100. Break ties by subscription fit, then tool name.'],
+        ]),
+        el('ul', { class: 'legend', 'aria-label': 'Scoring color key' },
+          el('li', { 'data-tone': 'cyan' }, 'Cyan · supported or aligned'),
+          el('li', { 'data-tone': 'sky' }, 'Sky · delegation'),
+          el('li', { 'data-tone': 'amber' }, 'Amber · terms caveat'),
+          el('li', { 'data-tone': 'violet' }, 'Violet · shortfall or conflict'),
+          el('li', { 'data-tone': 'dim' }, 'Gray · neutral or unverified')))),
   ];
 }
 
-export function renderComparisonPanel(tab: ComparisonTab, open: OpenAudit): HTMLElement {
-  const builders = { subscriptions, privacy, capabilities, harnesses, vitality };
+export function renderComparisonPanel(tab: ComparisonTab): HTMLElement {
+  const builders = { subscriptions, capabilities, privacy, harnesses, vitality };
   const title = COMPARISON_TABS.find(([id]) => id === tab)?.[1];
   return el('div', { class: 'comparison-panel-inner' },
-    el('h3', {}, title), ...builders[tab](open));
+    el('h3', {}, title), ...builders[tab]());
 }

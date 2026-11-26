@@ -1,6 +1,7 @@
 node_modules/
 dist/
 publish/
+tools/
 nginx.generated.conf
 .DS_Store
 *.log

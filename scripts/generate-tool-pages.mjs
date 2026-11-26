@@ -1,0 +1,107 @@
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { themeScript } from './check-links.mjs';
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+function toolPage(tool, themeBlock) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(tool.name)} — Bifrost</title>
+<meta name="description" content="${escapeHtml(tool.tagline)}">
+<meta name="color-scheme" content="light dark">
+${themeBlock}
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../src/styles/main.css">
+</head>
+
+<body data-tool-id="${tool.id}">
+<a class="skip-link" href="#tool-page-root">Skip to content</a>
+<header class="masthead page-width">
+  <div class="masthead-brand masthead-nav">
+    <a class="brand-link" href="https://blinkneuron.eu" aria-label="BlinkNeuron home" title="blinkneuron.eu">
+      <div class="wordmark"><span>blink</span><b>neuron</b></div>
+    </a>
+    <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+      </svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+      </svg>
+    </button>
+  </div>
+  <nav class="masthead-nav" aria-label="Site links">
+    <a href="../../">Back to Bifrost</a>
+    <a href="https://kvasir.blinkneuron.eu">Kvasir — Model Picker</a>
+  </nav>
+</header>
+
+<main id="tool-page-root" class="page-width" tabindex="-1"></main>
+
+<footer class="site-footer page-width">
+  <div class="wordmark"><span>blink</span><b>neuron</b></div>
+  <p>Krzysztof Prawdzik · BlinkNeuron</p>
+  <nav aria-label="BlinkNeuron ecosystem">
+    <button class="text-button footer-changelog" id="changelog-link" type="button">Changelog</button>
+    <a href="https://kvasir.blinkneuron.eu">Kvasir — Model Picker</a>
+    <a href="https://blinkneuron.eu">blinkneuron.eu</a>
+  </nav>
+</footer>
+<dialog class="news-dialog" id="changelog-dialog" closedby="any" aria-labelledby="changelog-title">
+  <div class="news-head">
+    <div>
+      <p class="eyebrow" id="changelog-kicker">Bifrost</p>
+      <h2 id="changelog-title">What's new</h2>
+    </div>
+    <button class="icon-button" id="changelog-close" type="button" aria-label="Close changelog">×</button>
+  </div>
+  <div class="news-body" id="changelog-body"></div>
+  <div class="news-foot">
+    <button class="button primary-button" id="changelog-ok" type="button">Got it</button>
+  </div>
+</dialog>
+<script type="module" src="../../src/toolPage.ts"></script>
+</body>
+</html>
+`;
+}
+
+try {
+  const tools = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
+  const { block } = themeScript(readFileSync('index.html', 'utf8'), 'index.html');
+  const pages = new Map();
+
+  for (const tool of tools) {
+    if (typeof tool.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id) || pages.has(tool.id)) {
+      throw new Error('src/data/tools.json: Use a unique lowercase slug for each tool ID. Found ' + JSON.stringify(tool.id) + '.');
+    }
+    pages.set(tool.id, toolPage(tool, block));
+  }
+
+  mkdirSync('tools', { recursive: true });
+  for (const [id, html] of pages) {
+    const directory = join('tools', id);
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(join(directory, 'index.html'), html);
+  }
+  for (const entry of readdirSync('tools', { withFileTypes: true })) {
+    if (entry.isDirectory() && !pages.has(entry.name)) {
+      rmSync(join('tools', entry.name), { recursive: true });
+    }
+  }
+
+  console.log('Generated ' + pages.size + ' tool pages.');
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
