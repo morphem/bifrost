@@ -200,10 +200,105 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-art { z-index: -2; object-fit: cover; object-position: center; }
+.hero-art-light { display: none; }
 .hero::after {
   z-index: -1;
   content: "";
-  background: linear-gradient(90deg, #0b0e14ee, #0b0e14b8 28%, transparent 65%);
+  background: linear-gradient(90deg, #0b0e14 0%, #0b0e14eb 34%, #0b0e1488 49%, transparent 68%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero {
+    border-color: #d6dde9;
+    background: #fbfbfd;
+    color: #0b0e14;
+    color-scheme: light;
+  }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero-art-dark { display: none; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero-art-light { display: block; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero::after {
+    background: linear-gradient(90deg, #fbfbfd 0%, #fbfbfdf0 34%, #fbfbfd9e 50%, transparent 68%);
+  }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero-description { color: #364152; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .version-link {
+    border-color: #cbd4e1;
+    background: #ffffff;
+    color: #475467;
+  }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .version-link:hover { border-color: #5a6675; color: #0b0e14; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero-action {
+    background: #0b0e14;
+    border-color: #0b0e14;
+    color: #fbfbfd;
+  }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero-action:hover { background: #1f2737; border-color: #1f2737; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .hero :focus-visible { outline-color: #0b0e14; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .myth-trigger {
+    border-color: #98a4b7;
+    background: #ffffff;
+    color: #364152;
+  }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .myth-trigger:hover,
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .myth-trigger[aria-expanded="true"] { border-color: #0b0e14; color: #0b0e14; }
+  :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) .myth-card {
+    border-color: #d6dde9;
+    background: #ffffff;
+    color: #0b0e14;
+    box-shadow: 0 .7rem 2.2rem #0b0e141f;
+  }
+}
+
+:root[data-theme="light"] .hero,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero {
+  border-color: #d6dde9;
+  background: #fbfbfd;
+  color: #0b0e14;
+  color-scheme: light;
+}
+:root[data-theme="light"] .hero-art-dark,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-art-dark { display: none; }
+:root[data-theme="light"] .hero-art-light,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-art-light { display: block; }
+:root[data-theme="light"] .hero::after,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero::after {
+  background: linear-gradient(90deg, #fbfbfd 0%, #fbfbfdf0 34%, #fbfbfd9e 50%, transparent 68%);
+}
+:root[data-theme="light"] .hero-description,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-description { color: #364152; }
+:root[data-theme="light"] .version-link,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .version-link {
+  border-color: #cbd4e1;
+  background: #ffffff;
+  color: #475467;
+}
+:root[data-theme="light"] .version-link:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .version-link:hover { border-color: #5a6675; color: #0b0e14; }
+:root[data-theme="light"] .hero-action,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-action {
+  background: #0b0e14;
+  border-color: #0b0e14;
+  color: #fbfbfd;
+}
+:root[data-theme="light"] .hero-action:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-action:hover { background: #1f2737; border-color: #1f2737; }
+:root[data-theme="light"] .hero :focus-visible,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .hero :focus-visible { outline-color: #0b0e14; }
+:root[data-theme="light"] .myth-trigger,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .myth-trigger {
+  border-color: #98a4b7;
+  background: #ffffff;
+  color: #364152;
+}
+:root[data-theme="light"] .myth-trigger:hover,
+:root[data-theme="light"] .myth-trigger[aria-expanded="true"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) .myth-trigger:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .myth-trigger[aria-expanded="true"] { border-color: #0b0e14; color: #0b0e14; }
+:root[data-theme="light"] .myth-card,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .myth-card {
+  border-color: #d6dde9;
+  background: #ffffff;
+  color: #0b0e14;
+  box-shadow: 0 .7rem 2.2rem #0b0e141f;
 }
 
 .hero-content { position: relative; max-width: 30rem; }
@@ -1550,6 +1645,10 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 46rem) {
   .hero::after { background: linear-gradient(90deg, #0b0e14ea, #0b0e147c 75%, #0b0e144f); }
+  :root[data-theme="light"] .hero::after,
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .hero::after {
+    background: linear-gradient(90deg, #fbfbfdf0, #fbfbfda8 75%, #fbfbfd5e);
+  }
   .studio-block { gap: .75rem; padding: .9rem; }
   .criteria-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
   .criteria-hint { display: none; }

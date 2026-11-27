@@ -13,7 +13,7 @@ import {
 import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
 import { DATA_VERIFIED_AT, HARNESSES, TOOLS } from './data/index.ts';
-import { HERO_ART, toolArtFor } from './ui/art.ts';
+import { HERO_ART, HERO_ART_LIGHT, toolArtFor } from './ui/art.ts';
 import { createOpticalRouter } from './ui/bifrostCanvas.ts';
 import { badge, byId, CATEGORY_LABELS, el, svg } from './ui/dom.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
@@ -27,7 +27,8 @@ const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
 const ROUTER_TOOL_COUNT = 8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-byId<HTMLImageElement>('hero-art').src = HERO_ART;
+byId<HTMLImageElement>('hero-art-dark').src = HERO_ART;
+byId<HTMLImageElement>('hero-art-light').src = HERO_ART_LIGHT;
 byId('data-freshness').textContent = `Verified ${DATA_VERIFIED_AT}`;
 
 function profileFromLocation() {

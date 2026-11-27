@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.4.1';
+export const VERSION = '0.5.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.5.0',
+    date: '2026-11-27',
+    summary: 'Added matching dark and light hardware-macro heroes and expanded the modular card series.',
+    items: [
+      'Replaced the hero with matching dark titanium and daylight aluminum modular bridge renders that switch automatically with the theme toggle.',
+      'Added bespoke modular hardware renders for ColliePWA, Happy, NanoClaw, and OpenCode, bringing 12 of 14 tools onto dedicated artwork.',
+      'Published all Bifrost source renders into the lab Brokkr library under project bifrost.',
+    ],
+  },
   {
     version: '0.4.1',
     date: '2026-11-27',
