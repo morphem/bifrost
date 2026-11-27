@@ -1,49 +1,16 @@
 import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools } from './core/scoring.ts';
-import type { GitHubSnapshot, SubscriptionId, ToolRecord, UserProfile } from './core/types.ts';
+import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
-import { HARNESSES, TOOLS, getGitHubSnapshot } from './data/index.ts';
+import { HARNESSES, TOOLS, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
 import { toolArtFor } from './ui/art.ts';
-import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support, svg } from './ui/dom.ts';
+import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './ui/dom.ts';
+import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
-import { demoList, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
+import { scoreRing } from './ui/scoreRing.ts';
+import { demoList, harnessUrl, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage } from './ui/theme.ts';
 
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
-
-type Workflow = readonly [string, string, string];
-
-const WORKFLOWS: Readonly<Partial<Record<string, Workflow>>> = {
-  paseo: ['Start an agent session on your host.', 'Connect from your phone over LAN or Tailscale.', 'Review the changes in the desktop workspace.'],
-  't3-code': ['Start a task in a desktop workspace.', 'Pair your phone with the workspace.', 'Delegate a follow-up task from the thread.'],
-  orca: ['Create a worktree in the desktop workspace.', 'Inspect the app with the worktree browser.', 'Pair your phone to follow the session.'],
-  herdr: ['Run agents in persistent herdr-core panes across local or SSH hosts.', 'Let agents spawn helpers via hc run --bg and watch blocked states in the sidebar.', 'Open Herdr Mobile over SSH/Tailscale to answer or dictate from your phone.'],
-  hapi: ['Start a coding session in the terminal.', 'Open the same session on your phone.', 'Review the project files in the hub.'],
-  happy: ['Start a coding session on the host.', 'Connect a phone or web client to encrypted sync.', 'Share the session with your team.'],
-  'collie-pwa': ['Start an agent in a Herdr pane.', 'Open the phone app over Tailscale.', 'Send a prompt to the same pane.'],
-  conduit: ['Open an OpenCode session on the host.', 'Open Conduit in your phone browser over Tailscale.', 'Select the existing session and send a follow-up.'],
-  'hermes-agent': ['Connect a chat channel to the gateway.', 'Send a task in chat.', 'Use the scheduler for a recurring task.'],
-  openclaw: ['Connect a chat channel to the Gateway.', 'Send a task from the paired phone.', 'Review the result in the chat channel.'],
-  nanoclaw: ['Connect a supported chat channel.', 'Send a task to an agent in its container.', 'Read the result in the chat channel.'],
-  'openhands-canvas': ['Choose local or managed execution.', 'Start a coding task from a webhook or schedule.', 'Review the run in Agent Canvas.'],
-  zed: ['Open a repository in the desktop editor.', 'Start an external agent in the Threads Sidebar.', 'Use a separate Git worktree for a parallel thread.'],
-  opencode: ['Start the agent server.', 'Open the paired web interface.', 'Delegate a follow-up with a configured subagent.'],
-  'claude-remote-control': ['Start Remote Control from Claude Code on the host.', 'Open the session in the Claude app or on the web.', 'Send a follow-up to the same local session.'],
-};
-
-function scoreRing(score: number): HTMLElement {
-  const ring = svg('svg', { viewBox: '0 0 48 48', 'aria-hidden': 'true' });
-  ring.append(
-    svg('circle', { cx: 24, cy: 24, r: 20, fill: 'none', stroke: 'var(--track)', 'stroke-width': 3 }),
-    svg('circle', {
-      cx: 24, cy: 24, r: 20, fill: 'none', stroke: 'var(--cyan)', 'stroke-width': 3,
-      pathLength: 100, 'stroke-dasharray': `${score} 100`, 'stroke-linecap': 'round',
-      transform: 'rotate(-90 24 24)',
-    }),
-  );
-  return el('div', { class: 'score-ring' }, ring,
-    el('strong', { 'aria-hidden': 'true' }, score),
-    el('span', { class: 'visually-hidden' }, `Fit score ${score} of 100 against your profile`));
-}
 
 function actionLink(label: string, url: string, primary = false): HTMLAnchorElement {
   const anchor = link(label, url);
@@ -60,7 +27,7 @@ function toolHero(tool: ToolRecord, score: number): HTMLElement {
     el('div', { class: 'tool-hero-copy studio-block' },
       el('h1', {}, tool.name),
       el('p', { class: 'tool-tagline' }, tool.tagline),
-      el('div', { class: 'tool-fit section-actions' }, scoreRing(score),
+      el('div', { class: 'tool-fit section-actions' }, scoreRing(score, `Fit score ${score} of 100 against your profile`),
         el('div', { 'aria-hidden': 'true' },
           el('strong', {}, 'Fit score'), el('p', { class: 'muted' }, 'Against your profile'))),
       el('div', { class: 'tool-hero-actions section-actions' },
@@ -78,7 +45,7 @@ function atAGlance(tool: ToolRecord, snapshot: GitHubSnapshot | null): HTMLEleme
       el('article', { class: 'kpi-card evidence-card verdict-best' },
         el('h3', {}, 'Best fit'), el('p', {}, tool.bestFor)),
       el('article', { class: 'kpi-card evidence-card verdict-gap' },
-        el('h3', {}, el('strong', {}, 'Main trade-off')), el('p', {}, tool.keyGap)),
+        el('h3', {}, 'Main trade-off'), el('p', {}, tool.keyGap)),
       el('article', { class: 'kpi-card evidence-card' },
         el('h3', {}, 'Privacy posture'), telemetryBadge(tool), el('p', {}, tool.privacy.summary)),
       el('article', { class: 'kpi-card evidence-card' },
@@ -89,12 +56,43 @@ function atAGlance(tool: ToolRecord, snapshot: GitHubSnapshot | null): HTMLEleme
           snapshotDetails(snapshot), link('GitHub source', snapshot.sourceUrl)) : null)));
 }
 
+function useCaseDetail(useCase: UseCase): HTMLElement {
+  return el('div', { class: 'usecase-detail' },
+    el('p', {}, useCase.summary),
+    el('div', { class: 'usecase-detail-meta' },
+      el('span', {}, `Plans: ${useCase.plans.map((id) => SUBSCRIPTION_META[id].shortLabel).join(' · ')}`),
+      ...useCase.evidence.map(({ label, url }) => link(label, url))));
+}
+
 function workflowCard(tool: ToolRecord): HTMLElement {
-  const steps = WORKFLOWS[tool.id];
+  const useCases = getUseCasesForTool(tool.id);
+  const steps = el('ol', { class: 'usecase-steps criteria-grid' });
+  const detail = el('div', { hidden: true });
+  const options: ReadonlyArray<{ label: string; steps: readonly string[]; useCase?: UseCase }> = [
+    { label: 'Typical workflow', steps: tool.workflow },
+    ...useCases.map((useCase) => ({ label: useCase.title, steps: useCase.steps, useCase })),
+  ];
+
+  function show(index: number) {
+    const option = options[index];
+    steps.replaceChildren(...option.steps.map((step) => el('li', {}, step)));
+    detail.replaceChildren(...(option.useCase ? [useCaseDetail(option.useCase)] : []));
+    detail.hidden = !option.useCase;
+    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  const chips = useCases.length ? options.map(({ label }, index) => {
+    const chip = el('button', { type: 'button', class: 'usecase-chip', 'aria-pressed': 'false' }, label);
+    chip.addEventListener('click', () => show(index));
+    return chip;
+  }) : [];
+  show(0);
+
   return el('section', { class: 'usecase-card studio-block' },
     el('h2', {}, 'Typical workflow & demo'),
-    steps ? el('ol', { class: 'usecase-steps criteria-grid' },
-      ...steps.map((step) => el('li', {}, step))) : null,
+    chips.length ? el('div', { class: 'usecase-chips', role: 'group', 'aria-label': 'Workflow examples' }, ...chips) : null,
+    steps,
+    detail,
     demoList(tool),
     tool.labPilot ? el('aside', { class: 'lab-pilot-note evidence-card' },
       el('h3', {}, 'Lab pilot evidence'),
@@ -105,7 +103,7 @@ function routeCard(tool: ToolRecord, profile: UserProfile): HTMLElement {
   const harnesses = tool.harnesses.map((id) => {
     const harness = HARNESSES.find((entry) => entry.id === id);
     if (!harness) return badge(id);
-    const anchor = link(harness.name, `https://github.com/${harness.repo}`);
+    const anchor = link(harness.name, harnessUrl(harness));
     anchor.className = 'harness-pill badge';
     return anchor;
   });
@@ -179,9 +177,10 @@ function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): voi
     el('nav', { class: 'tool-breadcrumb section-actions', 'aria-label': 'Breadcrumb' },
       el('a', { href: '../../' }, '← Back to comparison'),
       el('span', { class: 'muted' }, CATEGORY_LABELS[tool.category]),
-      tool.labPilot ? badge('Lab pilot', 'cyan') : null),
+      tool.labPilot ? badge('Lab pilot') : null),
     toolHero(tool, verdict.score),
     atAGlance(tool, snapshot),
+    fieldNotesSection(getFieldNotesForTool(tool.id), verdict.axisBreakdown),
     el('div', { class: 'tool-sections studio-controls page-section' },
       el('div', { class: 'studio-layout' },
         workflowCard(tool),

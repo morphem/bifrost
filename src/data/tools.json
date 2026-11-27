@@ -8,7 +8,7 @@
     "licenseLabel": "Apache-2.0 with third-party terms",
     "homepage": "https://paseo.sh/",
     "repo": "getpaseo/paseo",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-11-27",
     "labPilot": true,
     "labNote": "Lab runs 0.17.4 over the tailnet with relay and usage polling disabled. A human-driven Antigravity lead delegated four read-only tasks to Codex, Claude, and OpenCode Go; all four returned the expected facts. The Huginn bridge transcribed and rewrote 56.5 s of audio in 7.96 s.",
     "axes": {
@@ -34,18 +34,20 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Interactive ACP with the official `agy`. Lab verified plan models.",
+        "summary": "Interactive ACP with the official `agy` (CLI 1.5.1 or later since v0.18.0). Lab verified plan models.",
         "tosNote": "Human-driven sessions only. Do not route Paseo subagents or schedules to `agy` on consumer OAuth."
       },
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Native GitHub Copilot provider built into the Paseo daemon via ACP."
+        "summary": "Native GitHub Copilot provider built into the Paseo daemon via ACP.",
+        "sourceUrl": "https://paseo.sh/docs/supported-providers/github-copilot"
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Documented in the Paseo ACP catalog using the local Cursor CLI."
+        "summary": "Documented in the Paseo ACP catalog using the local Cursor CLI.",
+        "sourceUrl": "https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/providers.md"
       },
       "opencode-go": {
         "level": "yes",
@@ -66,20 +68,22 @@
       "pi",
       "oh-my-pi",
       "hermes",
-      "acp-protocol"
+      "acp-protocol",
+      "copilot-cli",
+      "cursor-agent"
     ],
     "surfaces": {
       "web": "yes",
       "desktop": "yes",
       "terminal": "yes",
       "mobile": "yes",
-      "transport": "Direct TCP over LAN or Tailscale; optional end-to-end encrypted WebSocket relay (off on new installs)",
+      "transport": "Direct TCP over LAN or Tailscale (host settings toggle since v0.17.5); optional end-to-end encrypted WebSocket relay (off on new installs)",
       "hosting": "self-hosted"
     },
     "privacy": {
       "telemetryDefault": "none",
       "optOutQuality": "No product telemetry found in v0.17.4 source review. Usage polling and relay each have their own switch.",
-      "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch.",
+      "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch. v0.17.6 removed the background Antigravity usage check (`agy -p /usage`).",
       "relayExposure": "Relay is off by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path.",
       "verdictTone": "cyan",
       "summary": "Cleanest reviewed source. Stock Android network traffic is unverified."
@@ -93,10 +97,16 @@
       "cicdSchedules": "partial",
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
-      "domainsSummary": "Desktop built-in browser for previews and browser tools. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified."
+      "domainsSummary": "Desktop built-in browser for previews and browser tools; since v0.18.0, browser tabs in remote workspaces route through the workspace daemon. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified."
     },
     "bestFor": "Privacy-first users who want one host to serve phone, web, and desktop and to delegate across several subscriptions.",
     "keyGap": "Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified.",
+    "workflow": [
+      "Start an agent session on your host.",
+      "Connect from your phone over LAN or Tailscale.",
+      "Review the changes in the desktop workspace."
+    ],
+    "privacySignal": "Optional credential polling · Relay off by default",
     "demos": [
       {
         "label": "App screenshot",
@@ -129,6 +139,22 @@
       {
         "label": "Release v0.17.4",
         "url": "https://github.com/getpaseo/paseo/releases/tag/v0.17.4"
+      },
+      {
+        "label": "Release v0.17.5 (Tailscale host settings)",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.17.5"
+      },
+      {
+        "label": "PR #10953: remove the Antigravity usage source",
+        "url": "https://github.com/getpaseo/paseo/pull/10953"
+      },
+      {
+        "label": "Release v0.18.0",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.0"
+      },
+      {
+        "label": "GitHub Copilot provider",
+        "url": "https://paseo.sh/docs/supported-providers/github-copilot"
       }
     ]
   },
@@ -141,7 +167,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-11-27",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
@@ -167,22 +193,23 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Official interactive ACP adapter. A separate Antigravity usage reader exists; the lab kept it disabled.",
-        "tosNote": "Human-driven sessions only. Google authorization for the usage probe is unverified."
+        "summary": "Official interactive ACP adapter. v0.1.13 removed Antigravity quota reads through internal Google APIs.",
+        "tosNote": "Human-driven sessions only. Do not route T3 schedules or webhook tasks to `agy` on consumer OAuth."
       },
       "github-copilot": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Reachable through the generic ACP catalog; dedicated Copilot behavior is unverified."
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Documented native Cursor provider in T3 Code alongside Codex and Claude."
+        "summary": "Documented Cursor provider. It runs the Cursor local agent with a paid Cursor plan or `CURSOR_API_KEY`.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/cursor.md"
       },
       "opencode-go": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "OpenCode adapter. Lab verified OpenCode through Vertex; a Go run in T3 is unverified."
       },
       "api-keys": {
@@ -210,11 +237,11 @@
     },
     "privacy": {
       "telemetryDefault": "on",
-      "optOutQuality": "Several independent switches: T3CODE_TELEMETRY_ENABLED=false or DO_NOT_TRACK=1 for server events, separate mobile crash and trace switches, a host switch for Connect activity. Hosted web tracing has no client switch.",
-      "authFileReads": "v0.1.12 identity uses its own random ID. v0.1.11 hashed IDs from ~/.codex/auth.json and ~/.claude.json. v0.1.12 still contains an Antigravity usage reader.",
+      "optOutQuality": "Several independent switches: T3CODE_TELEMETRY_ENABLED=false or DO_NOT_TRACK=1 for server events and relay traces, separate mobile crash and trace switches, a host switch for Connect activity. Hosted web tracing has no client switch.",
+      "authFileReads": "v0.1.12 and later identify the install with a random ID. v0.1.11 hashed IDs from ~/.codex/auth.json and ~/.claude.json. v0.1.13 removed Antigravity quota reads through internal Google APIs.",
       "relayExposure": "T3 Connect can publish project and thread titles, models, status, and identifiers. Lab capture saw Expo, Clerk, and Axiom handshakes at app launch.",
       "verdictTone": "amber",
-      "summary": "Server events go to PostHog by default outside CI. Full deletion behaviour on v0.1.12 is unverified."
+      "summary": "Server product events go to T3 ingest by default outside CI. v0.1.13 removed obsolete PostHog naming. Full deletion behaviour is unverified."
     },
     "capabilities": {
       "voiceDictation": "yes",
@@ -229,6 +256,12 @@
     },
     "bestFor": "Structured workflows and delegation across devices for users who accept several telemetry switches.",
     "keyGap": "Telemetry is on by default with several independent opt-out paths; custom STT endpoint is unverified.",
+    "workflow": [
+      "Start a task in a desktop workspace.",
+      "Pair your phone with the workspace.",
+      "Delegate a follow-up task from the thread."
+    ],
+    "privacySignal": "Telemetry on by default · Optional T3 Connect",
     "demos": [
       {
         "label": "Official site previews",
@@ -247,8 +280,8 @@
         "url": "https://github.com/pingdotgg/t3code/blob/v0.1.12/README.md"
       },
       {
-        "label": "Telemetry docs",
-        "url": "https://github.com/pingdotgg/t3code/blob/v0.1.12/docs/user/telemetry.md"
+        "label": "Telemetry docs (v0.1.13)",
+        "url": "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/telemetry.md"
       },
       {
         "label": "Remote access",
@@ -261,6 +294,18 @@
       {
         "label": "Release v0.1.12",
         "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.12"
+      },
+      {
+        "label": "Release v0.1.13",
+        "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13"
+      },
+      {
+        "label": "PR #43026: stop Antigravity quota reads",
+        "url": "https://github.com/pingdotgg/t3code/pull/43026"
+      },
+      {
+        "label": "Cursor provider (v0.1.13)",
+        "url": "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/cursor.md"
       }
     ]
   },
@@ -273,7 +318,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-11-27",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -298,17 +343,18 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "`agy` setup with a separate chat sign-in.",
+        "summary": "`agy` CLI and Orca chat with a separate chat sign-in. v1.4.280 removed `agy` from the quota meter, bot avatars, and source control text generation.",
         "tosNote": "Consumer use requires the interactive human-driven boundary. Do not route bots or automations to `agy` on consumer OAuth."
       },
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Documented in the Orca agent catalog with structured chat for eligible Copilot sessions."
+        "summary": "Documented in the Orca agent catalog with structured chat for eligible Copilot sessions.",
+        "sourceUrl": "https://github.com/stablyai/orca/blob/v1.4.278/docs/site/content/docs/agents/supported.mdx"
       },
       "cursor": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Terminal panes can run installed CLIs; a dedicated structured Cursor adapter is unverified."
       },
       "opencode-go": {
@@ -330,7 +376,8 @@
       "pi",
       "oh-my-pi",
       "hermes",
-      "deepseek-harness"
+      "deepseek-harness",
+      "copilot-cli"
     ],
     "surfaces": {
       "web": "partial",
@@ -361,6 +408,12 @@
     },
     "bestFor": "Desktop-first users who want browser control, native app control, and worktree views in one product.",
     "keyGap": "Desktop telemetry is on by default, and new CLI launch defaults include permission bypass flags. Not run in the lab.",
+    "workflow": [
+      "Create a worktree in the desktop workspace.",
+      "Inspect the app with the worktree browser.",
+      "Pair your phone to follow the session."
+    ],
+    "privacySignal": "Quota checks can read credentials · Optional relay",
     "demos": [
       {
         "label": "Orchestration animation",
@@ -393,6 +446,10 @@
       {
         "label": "Orca privacy",
         "url": "https://orca.dev/privacy"
+      },
+      {
+        "label": "Release v1.4.280",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.280"
       }
     ]
   },
@@ -409,11 +466,11 @@
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
-      "privacy": 92,
+      "privacy": 86,
       "tokenSink": 92,
-      "voice": 72,
-      "automation": 68,
-      "extensibility": 96
+      "voice": 55,
+      "automation": 45,
+      "extensibility": 90
     },
     "subscriptions": {
       "chatgpt-plus": {
@@ -435,12 +492,14 @@
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Native GitHub Copilot CLI integration (copilot) with working, blocked, and idle status tracking."
+        "summary": "Native GitHub Copilot CLI detection (`copilot`) with working, blocked, and idle status tracking.",
+        "sourceUrl": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/github-copilot.toml"
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Native Cursor Agent CLI integration (cursor) in persistent terminal panes."
+        "summary": "Native Cursor Agent CLI detection (`cursor`) in persistent terminal panes.",
+        "sourceUrl": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/cursor.toml"
       },
       "opencode-go": {
         "level": "yes",
@@ -460,7 +519,9 @@
       "opencode",
       "pi",
       "oh-my-pi",
-      "hermes"
+      "hermes",
+      "copilot-cli",
+      "cursor-agent"
     ],
     "surfaces": {
       "web": "no",
@@ -491,6 +552,12 @@
     },
     "bestFor": "Privacy-first engineers who want real terminal panes across multiple machines, native SSH mobile apps, and agent-editable layouts.",
     "keyGap": "No web browser client or custom STT endpoint (pair with ColliePWA if needed), and no built-in browser or computer-use automation. Not run in the lab.",
+    "workflow": [
+      "Run agents in persistent herdr-core panes across local or SSH hosts.",
+      "Let agents spawn helpers via hc run --bg and watch blocked states in the sidebar.",
+      "Open Herdr Mobile over SSH/Tailscale to answer or dictate from your phone."
+    ],
+    "privacySignal": "Agent-owned sign-in · Direct SSH, no vendor relay",
     "demos": [
       {
         "label": "Community layout & mod gallery",
@@ -523,6 +590,14 @@
       {
         "label": "Connecting remote machines",
         "url": "https://herdr.dev/tui/docs/connecting-machines/"
+      },
+      {
+        "label": "Copilot detection manifest (v0.9.5)",
+        "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/github-copilot.toml"
+      },
+      {
+        "label": "Cursor detection manifest (v0.9.5)",
+        "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/cursor.toml"
       }
     ]
   },
@@ -566,12 +641,14 @@
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Listed in the HAPI v0.36.7 agent matrix using ACP transport."
+        "summary": "Listed in the HAPI v0.36.7 agent matrix using ACP transport.",
+        "sourceUrl": "https://github.com/tiann/hapi/blob/v0.36.7/docs/guide/agents.md"
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Wraps Cursor Agent directly in the documented HAPI release matrix."
+        "summary": "Wraps Cursor Agent directly in the documented HAPI release matrix.",
+        "sourceUrl": "https://github.com/tiann/hapi/blob/v0.36.7/docs/guide/agents.md"
       },
       "opencode-go": {
         "level": "yes",
@@ -591,7 +668,9 @@
       "opencode",
       "pi",
       "deepseek-harness",
-      "acp-protocol"
+      "acp-protocol",
+      "copilot-cli",
+      "cursor-agent"
     ],
     "surfaces": {
       "web": "yes",
@@ -622,6 +701,12 @@
     },
     "bestFor": "Users who move between a terminal and a self-hosted phone interface and want no product analytics.",
     "keyGap": "No scheduler, CI, or agent browser found. Official native apps are paid. Not run in the lab.",
+    "workflow": [
+      "Start a coding session in the terminal.",
+      "Open the same session on your phone.",
+      "Review the project files in the hub."
+    ],
+    "privacySignal": "Agent-owned sign-in · Encrypted push payloads",
     "demos": [
       {
         "label": "Demo video",
@@ -664,7 +749,7 @@
       "privacy": 55,
       "tokenSink": 64,
       "voice": 72,
-      "automation": 62,
+      "automation": 58,
       "extensibility": 64
     },
     "subscriptions": {
@@ -697,7 +782,7 @@
       },
       "opencode-go": {
         "level": "unverified",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Happy Agent OpenCode adapter is beta. A Go run is unverified."
       },
       "api-keys": {
@@ -742,6 +827,12 @@
     },
     "bestFor": "Teams that want shared sessions with encrypted sync across phone, desktop, and web.",
     "keyGap": "Mixed release streams, beta adapters, and analytics on by default in current iOS settings. Not run in the lab.",
+    "workflow": [
+      "Start a coding session on the host.",
+      "Connect a phone or web client to encrypted sync.",
+      "Share the session with your team."
+    ],
+    "privacySignal": "Host credentials for inference · Encrypted sync",
     "demos": [
       {
         "label": "Project demo video",
@@ -869,6 +960,12 @@
     },
     "bestFor": "Users who keep a terminal multiplexer as the primary workspace and want phone access to the same panes.",
     "keyGap": "Terminal passthrough, not structured sessions for every harness. tmux and others are experimental. Not run in the lab.",
+    "workflow": [
+      "Start an agent in a Herdr pane.",
+      "Open the phone app over Tailscale.",
+      "Send a prompt to the same pane."
+    ],
+    "privacySignal": "Optional Codex speech sign-in · Optional Web Push",
     "demos": [
       {
         "label": "Interactive demo with mock data",
@@ -933,7 +1030,7 @@
         "tosNote": "Anthropic says Agent SDK developers should use API key authentication. Plan login through the SDK is a caution route."
       },
       "google-ai-pro": {
-        "level": "unverified",
+        "level": "no",
         "tone": "dim",
         "summary": "No Google provider in the four-agent catalog."
       },
@@ -945,7 +1042,8 @@
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "One of Conduit's four structured integrations via the Cursor SDK."
+        "summary": "One of Conduit's four structured integrations via the Cursor SDK.",
+        "sourceUrl": "https://github.com/dibstern/conduit/blob/f7653387e538b0a93c1f69584b8668b38f7ff27e/README.md"
       },
       "opencode-go": {
         "level": "yes",
@@ -992,6 +1090,12 @@
     },
     "bestFor": "Minimal private phone cockpit over Tailscale for OpenCode-centred work.",
     "keyGap": "Very small project; packaged release (v0.1.3, 2026-04-01) is OpenCode-only and far behind main. No automation.",
+    "workflow": [
+      "Open an OpenCode session on the host.",
+      "Open Conduit in your phone browser over Tailscale.",
+      "Select the existing session and send a follow-up."
+    ],
+    "privacySignal": "Agent-owned sign-in · No vendor relay",
     "demos": [
       {
         "label": "Desktop and phone screenshot",
@@ -1055,9 +1159,10 @@
         "summary": "No documented path. The gemini provider is API-key only; Vertex AI uses GCP billing."
       },
       "github-copilot": {
-        "level": "yes",
-        "tone": "cyan",
-        "summary": "Connects to GitHub Copilot through Hermes's built-in ACP client."
+        "level": "partial",
+        "tone": "dim",
+        "summary": "Copilot API and Copilot CLI over ACP now ship as the unsupported `github-copilot` labs plugin, not in core.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/v0.23.4/website/docs/integrations/providers.md"
       },
       "cursor": {
         "level": "no",
@@ -1066,7 +1171,7 @@
       },
       "opencode-go": {
         "level": "unverified",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Not a named provider. An OpenAI-compatible custom endpoint is possible."
       },
       "api-keys": {
@@ -1108,6 +1213,12 @@
     },
     "bestFor": "A 24/7 personal agent with strong voice, scheduling, and clear per-provider billing rules.",
     "keyGap": "No Claude Pro or Google AI Pro route; mobile is through chat apps or Termux only. Not run in the lab.",
+    "workflow": [
+      "Connect a chat channel to the gateway.",
+      "Send a task in chat.",
+      "Use the scheduler for a recurring task."
+    ],
+    "privacySignal": "CLI logins reused by default · Chat service routing",
     "demos": [
       {
         "label": "Hermes Agent documentation",
@@ -1135,6 +1246,10 @@
       {
         "label": "Computer use",
         "url": "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/computer-use.md"
+      },
+      {
+        "label": "Providers (v0.23.4)",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/v0.23.4/website/docs/integrations/providers.md"
       }
     ]
   },
@@ -1178,7 +1293,8 @@
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Supported via native GitHub Copilot provider plugin in OpenClaw."
+        "summary": "Built-in GitHub Copilot provider with device login. A Copilot SDK harness and Copilot Proxy are separate options.",
+        "sourceUrl": "https://github.com/openclaw/openclaw/blob/v2026.11.10/docs/providers/github-copilot.md"
       },
       "cursor": {
         "level": "unverified",
@@ -1231,6 +1347,12 @@
     },
     "bestFor": "Maximum automation and channel reach for users who can harden and sandbox a host.",
     "keyGap": "Security record and ToS conflicts on Claude and Google routes. Exposed-gateway counts are unverified.",
+    "workflow": [
+      "Connect a chat channel to the Gateway.",
+      "Send a task from the paired phone.",
+      "Review the result in the chat channel."
+    ],
+    "privacySignal": "Claude CLI sign-in · Host execution by default",
     "demos": [
       {
         "label": "OpenClaw documentation",
@@ -1258,6 +1380,10 @@
       {
         "label": "Dark Reading: malicious ClawHub skills",
         "url": "https://www.darkreading.com/cyber-risk/malicious-openclaw-skills-clawhub-threaten-ai-supply-chain"
+      },
+      {
+        "label": "GitHub Copilot provider (v2026.11.10)",
+        "url": "https://github.com/openclaw/openclaw/blob/v2026.11.10/docs/providers/github-copilot.md"
       }
     ]
   },
@@ -1305,11 +1431,12 @@
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Supported as a container runtime option through NanoClaw's `/add-*` skills."
+        "summary": "Cursor provider through the `/add-cursor` skill. It runs the Cursor SDK in the container with account sign-in or an API key.",
+        "sourceUrl": "https://github.com/nanocoai/nanoclaw/blob/v2026.11.0/.claude/skills/add-cursor/SKILL.md"
       },
       "opencode-go": {
         "level": "unverified",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "OpenCode through an /add-* skill. A Go run is unverified."
       },
       "api-keys": {
@@ -1352,6 +1479,12 @@
     },
     "bestFor": "Security-first always-on bots with per-agent container isolation.",
     "keyGap": "No own web, desktop, or mobile app; default Claude route uses the Agent SDK. Not run in the lab.",
+    "workflow": [
+      "Connect a supported chat channel.",
+      "Send a task to an agent in its container.",
+      "Read the result in the chat channel."
+    ],
+    "privacySignal": "Credential gateway · Messaging service routing",
     "demos": [
       {
         "label": "NanoClaw documentation",
@@ -1371,6 +1504,10 @@
       {
         "label": "Claude Code legal and compliance",
         "url": "https://code.claude.com/docs/en/legal-and-compliance"
+      },
+      {
+        "label": "Cursor provider skill (v2026.11.0)",
+        "url": "https://github.com/nanocoai/nanoclaw/blob/v2026.11.0/.claude/skills/add-cursor/SKILL.md"
       }
     ]
   },
@@ -1396,7 +1533,7 @@
     "subscriptions": {
       "chatgpt-plus": {
         "level": "partial",
-        "tone": "cyan",
+        "tone": "dim",
         "summary": "Through the Codex agent with its own login. Plan-level details are unverified."
       },
       "claude-pro": {
@@ -1413,17 +1550,17 @@
       },
       "github-copilot": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Can launch any ACP agent (including Copilot CLI); plan-level accounting is unverified."
       },
       "cursor": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Can launch any ACP agent (including Cursor CLI); plan-level accounting is unverified."
       },
       "opencode-go": {
         "level": "partial",
-        "tone": "amber",
+        "tone": "dim",
         "summary": "Through the OpenCode agent. A Go run is unverified."
       },
       "api-keys": {
@@ -1468,6 +1605,12 @@
     },
     "bestFor": "Teams who want open-source automations with an optional managed cloud backend.",
     "keyGap": "Voice, browser use, computer use, and mobile are unverified. Not run in the lab.",
+    "workflow": [
+      "Choose local or managed execution.",
+      "Start a coding task from a webhook or schedule.",
+      "Review the run in Agent Canvas."
+    ],
+    "privacySignal": "Agent-owned sign-in · Optional cloud execution",
     "demos": [
       {
         "label": "OpenHands documentation",
@@ -1526,12 +1669,14 @@
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "First-class External Agent in the Zed ACP Registry using the user's Copilot sign-in."
+        "summary": "First-class External Agent in the Zed ACP Registry using the user's Copilot sign-in.",
+        "sourceUrl": "https://github.com/zed-industries/zed/blob/main/docs/src/ai/external-agents.md"
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "First-class External Agent in the Zed ACP Registry (`agent acp`) using the user's Cursor sign-in."
+        "summary": "First-class External Agent in the Zed ACP Registry (`agent acp`) using the user's Cursor sign-in.",
+        "sourceUrl": "https://github.com/zed-industries/zed/blob/main/docs/src/ai/external-agents.md"
       },
       "opencode-go": {
         "level": "yes",
@@ -1551,7 +1696,9 @@
       "pi",
       "antigravity-cli",
       "oh-my-pi",
-      "acp-protocol"
+      "acp-protocol",
+      "copilot-cli",
+      "cursor-agent"
     ],
     "surfaces": {
       "web": "no",
@@ -1582,6 +1729,12 @@
     },
     "bestFor": "Desktop users who want one editor that hosts many ACP agents side by side.",
     "keyGap": "No mobile or web client (tracked in discussion #26195). Telemetry on by default.",
+    "workflow": [
+      "Open a repository in the desktop editor.",
+      "Start an external agent in the Threads Sidebar.",
+      "Use a separate Git worktree for a parallel thread."
+    ],
+    "privacySignal": "Agent-owned sign-in · Hosted AI requires telemetry",
     "demos": [
       {
         "label": "External agents docs",
@@ -1650,7 +1803,8 @@
       "github-copilot": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Supported as a documented provider login inside OpenCode 2."
+        "summary": "Documented GitHub Copilot device login in OpenCode 2. The account needs Copilot Chat access.",
+        "sourceUrl": "https://github.com/anomalyco/opencode/blob/v2.4.2/services/site/src/docs/content/providers.mdx"
       },
       "cursor": {
         "level": "no",
@@ -1702,6 +1856,12 @@
     },
     "bestFor": "A self-hosted agent server that mixes Go, ChatGPT, and Claude models behind one web UI.",
     "keyGap": "No native mobile app or verified voice; claude-agent ToS status is unverified.",
+    "workflow": [
+      "Start the agent server.",
+      "Open the paired web interface.",
+      "Delegate a follow-up with a configured subagent."
+    ],
+    "privacySignal": "Local Claude CLI sign-in · No vendor relay",
     "demos": [
       {
         "label": "Web UI and pairing docs",
@@ -1725,6 +1885,10 @@
       {
         "label": "OpenCode Go",
         "url": "https://opencode.ai/docs/console/go/"
+      },
+      {
+        "label": "Providers (v2.4.2)",
+        "url": "https://github.com/anomalyco/opencode/blob/v2.4.2/services/site/src/docs/content/providers.mdx"
       }
     ]
   },
@@ -1732,7 +1896,7 @@
     "id": "claude-remote-control",
     "name": "Claude Code Remote Control",
     "tagline": "First-party phone and web control of a local Claude Code session through Anthropic's service.",
-    "category": "acp-editor",
+    "category": "control-plane",
     "openSource": false,
     "licenseLabel": "Proprietary",
     "homepage": "https://code.claude.com/docs/en/remote-control",
@@ -1817,6 +1981,12 @@
     },
     "bestFor": "Claude-only users who want the lowest-setup phone access to a local session.",
     "keyGap": "Claude-only lock-in; no API keys, no other harnesses, and transcripts pass through Anthropic.",
+    "workflow": [
+      "Start Remote Control from Claude Code on the host.",
+      "Open the session in the Claude app or on the web.",
+      "Send a follow-up to the same local session."
+    ],
+    "privacySignal": "Local credentials · Anthropic relay and transcript storage",
     "demos": [
       {
         "label": "Anthropic Remote Control video",

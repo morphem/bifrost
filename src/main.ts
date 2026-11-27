@@ -12,11 +12,14 @@ import {
 } from './core/scoring.ts';
 import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
-import { DATA_VERIFIED_AT, HARNESSES, TOOLS } from './data/index.ts';
-import { HERO_ART, HERO_ART_LIGHT, toolArtFor } from './ui/art.ts';
+import { DATA_VERIFIED_AT, HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
+import { toolArtFor } from './ui/art.ts';
 import { createOpticalRouter } from './ui/bifrostCanvas.ts';
-import { badge, byId, CATEGORY_LABELS, el, svg } from './ui/dom.ts';
+import { renderCustomPresetsBar } from './ui/customPresets.ts';
+import { badge, byId, CATEGORY_LABELS, el } from './ui/dom.ts';
+import { cardFieldSummary } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
+import { scoreRing } from './ui/scoreRing.ts';
 import { COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
@@ -27,16 +30,20 @@ const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
 const ROUTER_TOOL_COUNT = 8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-byId<HTMLImageElement>('hero-art-dark').src = HERO_ART;
-byId<HTMLImageElement>('hero-art-light').src = HERO_ART_LIGHT;
 byId('data-freshness').textContent = `Verified ${DATA_VERIFIED_AT}`;
+
+/** Drop a use-case ID that is not in the dataset (for example from an old shared link). */
+function withKnownUseCase(next: UserProfile): UserProfile {
+  if (next.useCase && !USE_CASES.some(({ id }) => id === next.useCase)) delete next.useCase;
+  return next;
+}
 
 function profileFromLocation() {
   const hash = location.hash;
   const shared = hash.includes('=');
   const saved = decodeProfileFragment(shared ? hash : readStorage(PROFILE_KEY) ?? '');
   const panel = /^#panel-(.+)$/.exec(hash)?.[1];
-  return { profile: saved.profile, tab: panel ?? saved.tab };
+  return { profile: withKnownUseCase(saved.profile), tab: panel ?? saved.tab };
 }
 
 const initial = profileFromLocation();
@@ -165,8 +172,10 @@ const plans = PLAN_IDS.map((id) => {
   const meta = SUBSCRIPTION_META[id];
   const input = el('input', { type: 'checkbox', class: 'choice-input', name: 'subscription', value: id });
   const count = el('small', { class: 'plan-count' });
+  // The tier hint is in the accessible name too, so it does not depend on `title` alone.
   const label = el('label', { class: 'plan-chip', title: `${meta.label} (${meta.tierHint})` },
-    input, el('span', {}, meta.shortLabel), count);
+    input, el('span', {}, meta.shortLabel),
+    el('span', { class: 'visually-hidden' }, ` (${meta.tierHint})`), count);
   input.addEventListener('change', () => {
     const selected = new Set(profile.subscriptions);
     if (input.checked) selected.add(id);
@@ -225,10 +234,18 @@ const criteriaControls = AXIS_IDS.map((axis) => {
       el('span', { class: 'criteria-name' }, meta.shortLabel),
       valueLabel),
     el('p', { class: 'criteria-hint' }, meta.hint),
-    el('div', { class: 'level-group', role: 'radiogroup', 'aria-label': meta.label },
-      ...options.map(({ label }) => label)));
+    el('div', { class: 'level-group' }, ...options.map(({ label }) => label)));
 
   return { axis, valueLabel, options, field };
+});
+
+const customPresets = renderCustomPresetsBar({
+  getProfile: () => profile,
+  onLoad(saved) {
+    profile = withKnownUseCase(saved);
+    commitProfile();
+  },
+  announce: (message) => announce(message),
 });
 
 const planCount = el('span', { class: 'plan-heading-count' });
@@ -243,7 +260,8 @@ byId('profile-controls').append(
           el('span', { class: 'step-num' }, '01'), 'Starting focus'),
         el('div', { class: 'preset-meta' }, presetStatus, reapplyPresetButton)),
       el('div', { class: 'preset-list' }, ...presets.map(({ button }) => button)),
-      el('p', { class: 'control-note' }, 'Sets the 6 priority weights below. Your provider plans and agent style filter stay independent.')),
+      el('p', { class: 'control-note' }, 'Sets the 6 priority weights below. Your provider plans and agent style filter stay independent.'),
+      customPresets.element),
     el('fieldset', { class: 'control-group' },
       el('legend', { class: 'control-title' },
         el('span', { class: 'step-num' }, '02'), 'Provider plans you use ', planCount),
@@ -255,7 +273,7 @@ byId('profile-controls').append(
     el('fieldset', { class: 'control-group' },
       el('legend', { class: 'control-title' },
         el('span', { class: 'step-num' }, '03'), 'Agent style'),
-      el('div', { class: 'category-list', role: 'radiogroup', 'aria-label': 'Agent style' }, ...categories.map(({ label }) => label)),
+      el('div', { class: 'category-list' }, ...categories.map(({ label }) => label)),
       el('label', { class: 'switch-label' }, onlyOpenSource, 'Open source only'))),
   el('section', { class: 'studio-block studio-criteria', 'aria-labelledby': 'criteria-title' },
     el('header', { class: 'studio-block-head' },
@@ -282,6 +300,7 @@ function syncControls() {
   presets.forEach(({ preset, button }) => {
     button.setAttribute('aria-pressed', String(matched?.id === preset.id));
   });
+  customPresets.refresh();
 
   planCount.textContent = `${profile.subscriptions.length}/${PLAN_IDS.length} selected`;
   plans.forEach(({ id, input, count }) => {
@@ -314,26 +333,45 @@ const fullRankingSummary = byId('full-ranking-summary');
 const otherCards = byId('ranked-tools');
 const routerAccess = byId('router-access');
 
-function scoreRing(score: number): HTMLElement {
-  const ring = svg('svg', { viewBox: '0 0 48 48', 'aria-hidden': 'true' });
-  ring.append(
-    svg('circle', { cx: 24, cy: 24, r: 20, fill: 'none', stroke: 'var(--track)', 'stroke-width': 3 }),
-    svg('circle', {
-      cx: 24, cy: 24, r: 20, fill: 'none', stroke: 'var(--cyan)', 'stroke-width': 3,
-      pathLength: 100, 'stroke-dasharray': `${score} 100`, 'stroke-linecap': 'round',
-      transform: 'rotate(-90 24 24)',
-    }),
-  );
-  return el('div', { class: 'score-ring' }, ring,
-    el('strong', { 'aria-hidden': 'true' }, score),
-    el('span', { class: 'visually-hidden' }, `Fit score ${score} of 100`));
+// The use-case filter narrows the ranked list. It never changes a score.
+const useCaseChips = [{ id: undefined, title: 'All workflows', toolIds: [] as readonly string[] }, ...USE_CASES]
+  .map(({ id, title, toolIds }) => {
+    const count = id ? el('span', { class: 'usecase-chip-count' }) : null;
+    const button = el('button', { type: 'button', class: 'usecase-chip', 'aria-pressed': 'false' }, title, count);
+    button.addEventListener('click', () => {
+      if (profile.useCase === id) return;
+      if (id) profile.useCase = id;
+      else delete profile.useCase;
+      commitProfile();
+    });
+    return { id, toolIds, button, count };
+  });
+const useCaseSummary = el('p', { class: 'control-note usecase-summary', hidden: true });
+spotlight.before(
+  el('div', { class: 'usecase-filter', role: 'group', 'aria-label': 'Filter by use case' },
+    el('span', { class: 'usecase-filter-label', 'aria-hidden': 'true' }, 'Use case'),
+    ...useCaseChips.map(({ button }) => button)),
+  useCaseSummary);
+
+function syncUseCases(all: readonly RankedTool[]) {
+  const selected = USE_CASES.find(({ id }) => id === profile.useCase);
+  for (const { id, toolIds, button, count } of useCaseChips) {
+    button.setAttribute('aria-pressed', String(id === selected?.id));
+    if (count) {
+      const matches = all.filter(({ tool }) => toolIds.includes(tool.id)).length;
+      count.textContent = String(matches);
+      count.title = `${matches} of ${all.length} ranked tools`;
+    }
+  }
+  useCaseSummary.textContent = selected?.summary ?? '';
+  useCaseSummary.hidden = !selected;
 }
 
 function verdictCard(item: RankedTool, index: number): HTMLElement {
   const { tool } = item;
   return el('article', { class: 'verdict-card', 'data-view-name': `verdict-${tool.id}` },
     el('div', { class: 'verdict-art' },
-      el('img', { src: toolArtFor(tool), alt: '', loading: 'lazy', decoding: 'async', width: 1376, height: 768 }),
+      el('img', { src: toolArtFor(tool), alt: '', loading: index < 3 ? 'eager' : 'lazy', decoding: 'async', width: 1376, height: 768 }),
       el('div', { class: 'verdict-art-label' }, CATEGORY_LABELS[tool.category])),
     el('div', { class: 'verdict-content' },
       el('header', { class: 'verdict-heading' },
@@ -345,9 +383,12 @@ function verdictCard(item: RankedTool, index: number): HTMLElement {
         scoreRing(item.score)),
       el('p', { class: 'verdict-best' }, el('strong', {}, 'Best for'), tool.bestFor),
       el('p', { class: 'verdict-gap' }, el('strong', {}, 'Key gap'), tool.keyGap),
+      cardFieldSummary(getFieldNotesForTool(tool.id)),
       renderFitAxes(item.axisBreakdown),
       el('footer', { class: 'verdict-footer' },
-        el('span', {}, `${item.matchedSubscriptions.length}/${profile.subscriptions.length} plans supported`),
+        el('span', {}, profile.subscriptions.length
+          ? `${item.matchedSubscriptions.length}/${profile.subscriptions.length} plans supported`
+          : 'No plans selected'),
         el('span', { class: 'card-guide', 'aria-hidden': 'true' }, 'Guide & demo →'))),
   );
 }
@@ -358,7 +399,10 @@ let currentTransition: ViewTransition | undefined;
 
 function updateRanking(animate: boolean) {
   const revision = ++renderRevision;
-  ranked = rankTools(TOOLS, profile);
+  const all = rankTools(TOOLS, profile);
+  const useCase = USE_CASES.find(({ id }) => id === profile.useCase);
+  ranked = useCase ? all.filter(({ tool }) => useCase.toolIds.includes(tool.id)) : all;
+  syncUseCases(all);
   syncControls();
   const order = ranked.map(({ tool }) => tool.id).join(' ');
   const topRoutes = ranked.slice(0, ROUTER_TOOL_COUNT);
@@ -369,9 +413,16 @@ function updateRanking(animate: boolean) {
       el('a', { href: toolPageHref(tool.id) }, tool.name)));
   }
   updateRouter();
-  const summary = ranked.length
-    ? `${ranked.length} ${ranked.length === 1 ? 'tool' : 'tools'} ranked for this profile.`
-    : 'No tools match these filters. Change the category or turn off the open-source filter.';
+  let summary: string;
+  if (useCase) {
+    summary = ranked.length
+      ? `${ranked.length} of ${all.length} ranked ${all.length === 1 ? 'tool' : 'tools'} fit the use case “${useCase.title}”.`
+      : 'No tool for this use case matches these filters. Select All workflows, or change the category or open-source filter.';
+  } else {
+    summary = ranked.length
+      ? `${ranked.length} ${ranked.length === 1 ? 'tool' : 'tools'} ranked for this profile.`
+      : 'No tools match these filters. Change the category or turn off the open-source filter.';
+  }
   if (rankSummary.textContent !== summary) rankSummary.textContent = summary;
 
   function render() {
@@ -416,7 +467,7 @@ const tabs = COMPARISON_TABS.map(([id, label]) => {
   }, label);
   const panel = el('section', {
     id: `panel-${id}`, class: 'comparison-panel', role: 'tabpanel',
-    'aria-labelledby': tab.id, 'aria-hidden': 'true', hidden: 'until-found',
+    'aria-labelledby': tab.id, hidden: 'until-found',
   }, renderComparisonPanel(id));
   tabList.append(tab);
   tabPanels.append(panel);
@@ -439,10 +490,8 @@ function selectTab(requested: string | null, persist: boolean, reveal = false) {
     item.tab.tabIndex = active ? 0 : -1;
     if (active) {
       item.panel.removeAttribute('hidden');
-      item.panel.removeAttribute('aria-hidden');
     } else {
       item.panel.setAttribute('hidden', 'until-found');
-      item.panel.setAttribute('aria-hidden', 'true');
     }
   }
 

@@ -1,11 +1,20 @@
-import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, ToolRecord } from '../core/types';
+import type {
+  FieldNote,
+  GitHubSnapshot,
+  HarnessRecord,
+  ProviderPolicy,
+  ToolRecord,
+  UseCase,
+} from '../core/types';
+import fieldNotesJson from './field-notes.json';
 import githubSnapshotJson from './github-snapshot.json';
 import harnessesJson from './harnesses.json';
 import policiesJson from './policies.json';
 import toolsJson from './tools.json';
+import useCasesJson from './use-cases.json';
 
 // JSON imports widen string unions to `string`, so the records need a cast.
-// The dataset author checks enum values against src/core/types.ts.
+// scripts/validate-data.mjs checks enum values against src/core/types.ts.
 export const TOOLS: readonly ToolRecord[] = toolsJson as unknown as ToolRecord[];
 
 export const GITHUB_SNAPSHOTS: Readonly<Record<string, GitHubSnapshot>> =
@@ -16,9 +25,30 @@ export const HARNESSES: readonly HarnessRecord[] = harnessesJson as unknown as H
 export const PROVIDER_POLICIES: readonly ProviderPolicy[] =
   policiesJson as unknown as ProviderPolicy[];
 
-export const DATA_VERIFIED_AT = '2026-11-26';
+export const FIELD_NOTES: readonly FieldNote[] = fieldNotesJson as unknown as FieldNote[];
+
+export const USE_CASES: readonly UseCase[] = useCasesJson as unknown as UseCase[];
+
+/** Verification date range across all tools: one date, or "min – max". */
+export function verifiedRange(tools: readonly Pick<ToolRecord, 'verifiedAt'>[]): string {
+  const dates = tools.map((tool) => tool.verifiedAt.slice(0, 10)).sort();
+  if (dates.length === 0) return '';
+  const first = dates[0];
+  const last = dates[dates.length - 1];
+  return first === last ? first : `${first} – ${last}`;
+}
+
+export const DATA_VERIFIED_AT = verifiedRange(TOOLS);
 
 export function getGitHubSnapshot(repo: string | null): GitHubSnapshot | null {
   if (repo === null) return null;
   return GITHUB_SNAPSHOTS[repo] ?? null;
+}
+
+export function getFieldNotesForTool(toolId: string): FieldNote[] {
+  return FIELD_NOTES.filter((note) => note.toolId === toolId);
+}
+
+export function getUseCasesForTool(toolId: string): UseCase[] {
+  return USE_CASES.filter((useCase) => useCase.toolIds.includes(toolId));
 }

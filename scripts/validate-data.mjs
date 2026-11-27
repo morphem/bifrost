@@ -98,12 +98,26 @@ function record(required, optional = {}) {
   };
 }
 
+function maxLength(limit) {
+  return (value, path) => {
+    string(value, path);
+    check(value.length <= limit, path, 'Use ' + limit + ' characters or fewer (now ' + value.length + ').');
+  };
+}
+
+function tuple(length, validate) {
+  return (value, path) => {
+    check(Array.isArray(value) && value.length === length, path, 'Enter exactly ' + length + ' items.');
+    value.forEach((item, index) => validate(item, path + '[' + index + ']'));
+  };
+}
+
 function fields(keys, validate) {
   return record(Object.fromEntries(keys.map((key) => [key, validate])));
 }
 
 const sources = array(record({ label: string, url: https }));
-const route = record({ level: support, tone, summary: string }, { tosNote: string });
+const route = record({ level: support, tone, summary: string }, { tosNote: string, sourceUrl: https });
 const surfaces = record({
   web: support,
   desktop: support,
@@ -155,6 +169,8 @@ const tools = array(record({
   capabilities,
   bestFor: string,
   keyGap: string,
+  workflow: tuple(3, string),
+  privacySignal: string,
   demos,
   sources,
 }, { labNote: string }));
@@ -162,13 +178,14 @@ const tools = array(record({
 const harnesses = array(record({
   id,
   name: string,
-  repo: repository,
+  repo: nullable(repository),
   starsLabel: string,
   license: string,
   latestRelease: string,
   acpSupport: support,
   acpNote: string,
   subscriptions: string,
+  plansLabel: string,
   wrapsOrImportedBy: string,
   tosTone: tone,
   tosNote: string,
@@ -184,6 +201,29 @@ const policies = array(record({
   hardLine: string,
   tone,
   sources,
+}));
+
+const sourceRef = record({ label: string, url: https });
+const axisList = array(choice([...AXIS_IDS]));
+const fieldNotes = array(record({
+  id,
+  toolId: id,
+  kind: choice(['praise', 'friction', 'caveat']),
+  provenance: choice(['lab', 'practitioner', 'issue-tracker', 'vendor']),
+  claim: maxLength(120),
+  axes: axisList,
+  source: sourceRef,
+  observedAt: date,
+}, { context: maxLength(200), version: string }));
+const useCases = array(record({
+  id,
+  title: maxLength(48),
+  summary: maxLength(140),
+  persona: choice(['solo-dev', 'homelab', 'team', 'voice-first']),
+  steps: tuple(3, string),
+  toolIds: array(id),
+  plans: array(choice(subscriptionIds)),
+  evidence: array(sourceRef),
 }));
 
 const count = nullable(integer(0, Number.MAX_SAFE_INTEGER));
@@ -221,8 +261,53 @@ function validateFile(file, validate) {
   return data;
 }
 
+const SUPPORTED = ['yes', 'partial'];
+
+/**
+ * Evidence ceilings: an axis score above a limit needs matching capability evidence.
+ * This stops axis scores from drifting above what the cited sources show.
+ */
+export function evidenceCeilingErrors(tool) {
+  const errors = [];
+  const { axes, capabilities: c, privacy: p } = tool;
+  if (axes.automation > 60) {
+    const handsOn = SUPPORTED.includes(c.browserUse) || SUPPORTED.includes(c.computerUse);
+    const triggers = SUPPORTED.includes(c.cicdSchedules);
+    if (!triggers || !(handsOn || c.cicdSchedules === 'yes')) {
+      errors.push('axes.automation: Use 60 or less, or verify browser/computer use and schedules (yes or partial).');
+    }
+  }
+  if (axes.voice > 60 && (c.customStt === 'no' || !SUPPORTED.includes(c.voiceDictation))) {
+    errors.push('axes.voice: Use 60 or less, or verify dictation and a custom STT path that is not "no".');
+  }
+  if (axes.privacy > 85 && p.telemetryDefault !== 'none') {
+    errors.push('axes.privacy: Use 85 or less, or verify that telemetry is off by default.');
+  }
+  if (axes.privacy >= 90 && !tool.labPilot) {
+    errors.push('axes.privacy: Use less than 90, or add a lab source review (labPilot).');
+  }
+  return errors;
+}
+
 export function validateData() {
   const toolRecords = validateFile('tools.json', tools);
+  for (const [index, tool] of toolRecords.entries()) {
+    const path = 'src/data/tools.json[' + index + ']';
+    for (const [subId, item] of Object.entries(tool.subscriptions)) {
+      check(item.tone !== 'amber' || Boolean(item.tosNote), path + '.subscriptions.' + subId + '.tosNote',
+        'Add a ToS note for an amber route, or use tone "dim".');
+      if (item.sourceUrl !== undefined) {
+        check(tool.sources.some((source) => source.url === item.sourceUrl), path + '.subscriptions.' + subId + '.sourceUrl',
+          'Add the route source URL to the tool sources.');
+      }
+      if ((subId === 'github-copilot' || subId === 'cursor') && item.level === 'yes') {
+        check(item.sourceUrl !== undefined, path + '.subscriptions.' + subId + '.sourceUrl',
+          'Add a primary source URL for a supported Copilot or Cursor route.');
+      }
+    }
+    const ceiling = evidenceCeilingErrors(tool);
+    check(ceiling.length === 0, path + ' (' + tool.id + ')', ceiling.join(' '));
+  }
   const harnessRecords = validateFile('harnesses.json', harnesses);
   const policyRecords = validateFile('policies.json', policies);
   const harnessIds = new Set(harnessRecords.map((harness) => harness.id));
@@ -235,6 +320,30 @@ export function validateData() {
       ids.add(harnessId);
     }
   }
+  const toolById = new Map(toolRecords.map((tool) => [tool.id, tool]));
+  const noteRecords = validateFile('field-notes.json', fieldNotes);
+  const notesPerTool = new Map();
+  for (const [index, note] of noteRecords.entries()) {
+    const path = 'src/data/field-notes.json[' + index + ']';
+    const tool = toolById.get(note.toolId);
+    check(tool !== undefined, path + '.toolId', 'Use a tool ID from tools.json.');
+    check(note.provenance !== 'lab' || tool.labPilot, path + '.provenance',
+      'Use "lab" only for a tool with labPilot: true.');
+    check(!/(^|\s)@[\w-]/.test(note.claim), path + '.claim', 'Remove personal handles from the claim.');
+    const counts = notesPerTool.get(note.toolId) ?? { praise: 0, other: 0 };
+    counts[note.kind === 'praise' ? 'praise' : 'other'] += 1;
+    notesPerTool.set(note.toolId, counts);
+    check(counts.praise <= 3 && counts.other <= 3, path,
+      'Use at most 3 praise and 3 friction or caveat notes for "' + note.toolId + '".');
+  }
+  const useCaseRecords = validateFile('use-cases.json', useCases);
+  for (const [index, useCase] of useCaseRecords.entries()) {
+    const path = 'src/data/use-cases.json[' + index + ']';
+    for (const [toolIndex, toolId] of useCase.toolIds.entries()) {
+      check(toolById.has(toolId), path + '.toolIds[' + toolIndex + ']', 'Use a tool ID from tools.json.');
+    }
+  }
+
   const policyIds = new Set(policyRecords.map((policy) => policy.id));
   for (const id of subscriptionIds) {
     check(policyIds.has(id), 'src/data/policies.json', 'Add the policy for "' + id + '".');
@@ -256,13 +365,19 @@ export function validateData() {
       entryPath + '.latestReleaseDate', 'Set the release tag and date together.');
   }
 
-  return { tools: toolRecords.length, repositories: repositories.size };
+  return {
+    tools: toolRecords.length,
+    repositories: repositories.size,
+    fieldNotes: noteRecords.length,
+    useCases: useCaseRecords.length,
+  };
 }
 
 if (import.meta.main) {
   try {
     const result = validateData();
-    console.log('Validated ' + result.tools + ' tools and ' + result.repositories + ' GitHub snapshot entries.');
+    console.log('Validated ' + result.tools + ' tools, ' + result.repositories + ' GitHub snapshot entries, '
+      + result.fieldNotes + ' field notes, and ' + result.useCases + ' use cases.');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

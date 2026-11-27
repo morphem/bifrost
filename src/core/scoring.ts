@@ -133,18 +133,20 @@ export interface PresetDefinition {
   priorities: Record<AxisId, PriorityLevel>;
 }
 
+// Presets are peaked on purpose: focus axes at 75-100, other axes at 0-50, so each
+// preset surfaces its specialists. tests/core.test.ts locks the real-data top 3.
 export const PRESET_PROFILES: readonly PresetDefinition[] = [
   {
     id: 'phone-multi-sub',
     label: 'Phone & multi-sub',
     description: 'Drive several provider plans from phone and desktop with strict privacy and custom STT.',
     priorities: {
-      mobileRemote: 75,
-      privacy: 100,
+      mobileRemote: 100,
+      privacy: 75,
       tokenSink: 100,
       voice: 75,
-      automation: 50,
-      extensibility: 75,
+      automation: 25,
+      extensibility: 50,
     },
   },
   {
@@ -154,10 +156,10 @@ export const PRESET_PROFILES: readonly PresetDefinition[] = [
     priorities: {
       mobileRemote: 50,
       privacy: 100,
-      tokenSink: 75,
-      voice: 50,
-      automation: 50,
-      extensibility: 75,
+      tokenSink: 50,
+      voice: 25,
+      automation: 25,
+      extensibility: 50,
     },
   },
   {
@@ -165,12 +167,12 @@ export const PRESET_PROFILES: readonly PresetDefinition[] = [
     label: 'Hands-off automation',
     description: 'Always-on schedules, chat channels, browser and computer use, voice wake.',
     priorities: {
-      mobileRemote: 75,
-      privacy: 75,
-      tokenSink: 75,
+      mobileRemote: 25,
+      privacy: 25,
+      tokenSink: 25,
       voice: 75,
       automation: 100,
-      extensibility: 75,
+      extensibility: 50,
     },
   },
   {
@@ -181,8 +183,8 @@ export const PRESET_PROFILES: readonly PresetDefinition[] = [
       mobileRemote: 25,
       privacy: 50,
       tokenSink: 75,
-      voice: 25,
-      automation: 75,
+      voice: 0,
+      automation: 50,
       extensibility: 100,
     },
   },
@@ -283,14 +285,17 @@ export function rankTools(
       for (const subId of profile.subscriptions) {
         const route = tool.subscriptions[subId];
         totalSubScore += supportScore(route.level, route.tone);
+        // Penalize only real policy conflicts. A violet route without a ToS note is a
+        // lock-in or gap, and an unverified route is not a terms caveat.
+        const hasPolicyNote = Boolean(route.tosNote);
         if (route.tone === 'violet') {
           missingSubscriptions.push(subId);
-          tosPenalty += 8;
+          if (hasPolicyNote) tosPenalty += 8;
         } else if (route.level === 'yes' && route.tone !== 'amber') {
           matchedSubscriptions.push(subId);
         } else if (route.level === 'caution' || route.tone === 'amber' || route.level === 'partial') {
           cautionSubscriptions.push(subId);
-          if (route.tone === 'amber') {
+          if (route.tone === 'amber' && hasPolicyNote) {
             tosPenalty += 2;
           }
         } else {
@@ -333,11 +338,12 @@ export function rankTools(
     };
   });
 
-  return ranked.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    if (b.subscriptionScore !== a.subscriptionScore) {
-      return b.subscriptionScore - a.subscriptionScore;
-    }
-    return a.tool.name.localeCompare(b.tool.name);
-  });
+  // Tie-break: subscription fit, then lab-piloted evidence, then name.
+  return ranked.sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.subscriptionScore - a.subscriptionScore ||
+      Number(Boolean(b.tool.labPilot)) - Number(Boolean(a.tool.labPilot)) ||
+      a.tool.name.localeCompare(b.tool.name),
+  );
 }

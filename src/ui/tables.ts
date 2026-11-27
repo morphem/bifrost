@@ -1,5 +1,5 @@
 import { SUBSCRIPTION_META } from '../core/scoring.ts';
-import type { GitHubSnapshot, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
+import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
 import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot } from '../data/index.ts';
 import { badge, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
 
@@ -78,30 +78,66 @@ function disclosure(className: string, label: string, ...content: HTMLElement[])
   return el('details', { class: className }, el('summary', {}, label), ...content);
 }
 
+const HOVER_INTENT_MS = 100;
+
+type InspectorCell = {
+  tool: ToolRecord;
+  column: string;
+  status: string;
+  tone: SemanticTone;
+  summaries: readonly string[];
+  content: readonly Cell[];
+  kind?: 'glyph' | 'text';
+  level?: string;
+};
+
+/*
+ * The detail panel is not a live region. Hover only previews a cell after a short intent delay.
+ * A click (or Enter/Space) pins the cell, so the pointer can move to the guide link without
+ * changing the panel. The status region announces only pin changes; focus already announces
+ * the cell through its accessible name.
+ */
 function matrixInspector(id: string) {
-  const detail = el('div', { id, class: 'matrix-detail', 'aria-live': 'polite', 'aria-atomic': 'true' },
+  const detail = el('div', { id, class: 'matrix-detail', 'data-tone': 'dim' },
     el('p', { class: 'muted' }, 'Select a cell to view its verified details.'));
+  const status = el('p', { class: 'visually-hidden', role: 'status' });
   let active: HTMLButtonElement | undefined;
+  let pinned: HTMLButtonElement | undefined;
+  let hoverTimer: number | undefined;
   let firstInspect: (() => void) | undefined;
 
-  function cell(tool: ToolRecord, column: string, label: string, status: string, tone: SemanticTone,
-    summaries: readonly string[]): HTMLButtonElement {
+  function setPinned(button: HTMLButtonElement | undefined) {
+    pinned?.removeAttribute('data-pinned');
+    pinned = button;
+    if (button) {
+      button.setAttribute('data-pinned', '');
+      detail.setAttribute('data-pinned', '');
+    } else {
+      detail.removeAttribute('data-pinned');
+    }
+  }
+
+  function cell({ tool, column, status: cellStatus, tone, summaries, content, kind = 'text', level }: InspectorCell):
+    HTMLButtonElement {
     const button = el('button', {
-      class: 'matrix-cell-btn badge', type: 'button', 'data-tone': tone,
-      'aria-label': `${tool.name}, ${column}, ${status}`, 'aria-controls': id,
-    }, label);
+      class: 'matrix-cell-btn', type: 'button', 'data-tone': tone, 'data-kind': kind, 'data-level': level ?? false,
+      'aria-label': `${tool.name}, ${column}, ${cellStatus}`, 'aria-controls': id,
+    }, ...content);
 
     function inspect() {
+      window.clearTimeout(hoverTimer);
       if (active === button) return;
       active?.removeAttribute('data-active');
       active = button;
       button.setAttribute('data-active', '');
+      detail.setAttribute('data-tone', tone);
       detail.replaceChildren(
-        el('div', { class: 'matrix-detail-heading route-label' },
-          el('strong', {}, tool.name), el('span', {}, `· ${column} ·`), badge(status, tone)),
+        el('div', { class: 'matrix-detail-heading' },
+          el('strong', {}, tool.name), el('span', { class: 'muted' }, column), badge(cellStatus, tone),
+          el('span', { class: 'matrix-pin', 'aria-hidden': 'true' }, 'Pinned')),
         el('div', { class: 'matrix-detail-copy route-cell' },
           ...summaries.map((summary, index) => el('p', { class: index === 0 ? 'matrix-summary' : 'route-note' }, summary))),
-        el('div', { class: 'matrix-detail-links route-label' },
+        el('div', { class: 'matrix-detail-links' },
           el('span', { class: 'muted' }, `Verified ${tool.verifiedAt}`),
           toolLink(tool, `Open ${tool.name} guide →`)),
       );
@@ -110,15 +146,29 @@ function matrixInspector(id: string) {
     if (!firstInspect) firstInspect = inspect;
 
     button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'touch') inspect();
+      if (event.pointerType === 'touch' || pinned) return;
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(inspect, HOVER_INTENT_MS);
     });
-    button.addEventListener('focus', inspect);
-    button.addEventListener('click', inspect);
+    button.addEventListener('pointerleave', () => window.clearTimeout(hoverTimer));
+    button.addEventListener('focus', () => {
+      if (pinned && pinned !== button) setPinned(undefined);
+      inspect();
+    });
+    button.addEventListener('click', () => {
+      inspect();
+      const pin = pinned !== button;
+      setPinned(pin ? button : undefined);
+      status.textContent = pin
+        ? `Pinned ${tool.name}, ${column}, ${cellStatus}.`
+        : 'Unpinned. Hover a cell to preview it.';
+    });
     return button;
   }
 
   return {
     detail,
+    status,
     cell,
     selectFirst() {
       firstInspect?.();
@@ -126,8 +176,12 @@ function matrixInspector(id: string) {
   };
 }
 
+function glyph(symbol: string): HTMLSpanElement {
+  return el('span', { class: 'matrix-glyph', 'aria-hidden': 'true' }, symbol);
+}
+
 function policyCard(policy: ProviderPolicy): HTMLElement {
-  return el('article', { class: 'evidence-card' },
+  return el('article', { class: 'evidence-card policy-card', 'data-tone': policy.tone },
     el('header', { class: 'evidence-card-heading' },
       el('h4', {}, policy.name), badge(policy.priceLabel)),
     descriptionList([
@@ -147,16 +201,21 @@ function subscriptions(): HTMLElement[] {
     body.append(cellRow(toolLink(tool), labels, PLAN_IDS.map((id) => {
       const route = tool.subscriptions[id];
       const { symbol, short } = SUPPORT_MATRIX[route.level];
-      const summaries = route.tosNote ? [route.summary, route.tosNote] : [route.summary];
-      return inspector.cell(tool, SUBSCRIPTION_META[id].label, `${symbol} ${short}`,
-        SUPPORT_LABELS[route.level], route.tone, summaries);
+      return inspector.cell({
+        tool, column: SUBSCRIPTION_META[id].label, status: SUPPORT_LABELS[route.level], tone: route.tone,
+        summaries: route.tosNote ? [route.summary, route.tosNote] : [route.summary],
+        content: [glyph(symbol), el('span', { class: 'matrix-label' }, short)], level: route.level,
+      });
     })));
   }
   inspector.selectFirst();
   return [
-    el('div', { class: 'matrix' }, inspector.detail, region),
+    el('div', { class: 'matrix' }, inspector.detail, inspector.status, region),
     disclosure('policy-disclosure', `Provider Terms of Service boundaries (${PROVIDER_POLICIES.length} plans)`,
-      el('div', { class: 'evidence-grid' }, ...PROVIDER_POLICIES.map(policyCard))),
+      el('p', { class: 'policy-intro' },
+        'What each plan permits outside its native harness. The left stripe marks the terms boundary: ',
+        'amber is a caveat, violet is a conflict.'),
+      el('div', { class: 'evidence-grid policy-grid' }, ...PROVIDER_POLICIES.map(policyCard))),
   ];
 }
 
@@ -164,7 +223,7 @@ type CapabilityColumn = {
   label: string;
   name: string;
   describe: (tool: ToolRecord) => readonly string[];
-  read: (tool: ToolRecord) => { text: string; status: string; tone: SemanticTone; rank: number };
+  read: (tool: ToolRecord) => { text: string; status: string; tone: SemanticTone; rank: number; level?: string };
 };
 
 function surfaceSummary(tool: ToolRecord): readonly string[] {
@@ -186,14 +245,14 @@ function capabilityColumn(label: string, name: string, read: (tool: ToolRecord) 
     read(tool) {
       const level = read(tool);
       const { symbol, tone, rank } = SUPPORT_MATRIX[level];
-      return { text: level === 'caution' ? '~' : symbol, status: SUPPORT_LABELS[level], tone, rank };
+      return { text: level === 'caution' ? '!' : symbol, status: SUPPORT_LABELS[level], tone, rank, level };
     },
   };
 }
 
 const HOSTING_MATRIX = {
   'self-hosted': { text: 'Local', tone: 'cyan', rank: 3 },
-  hybrid: { text: 'Hybrid', tone: 'sky', rank: 2 },
+  hybrid: { text: 'Hybrid', tone: 'dim', rank: 2 },
   cloud: { text: 'Cloud', tone: 'dim', rank: 1 },
 } as const;
 
@@ -210,7 +269,7 @@ const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
     },
   },
   capabilityColumn('Voice', 'Voice dictation', (tool) => tool.capabilities.voiceDictation, voiceSummary),
-  capabilityColumn('Custom STT', 'Custom speech-to-text', (tool) => tool.capabilities.customStt, voiceSummary),
+  capabilityColumn('Custom STT', 'Custom STT (speech-to-text)', (tool) => tool.capabilities.customStt, voiceSummary),
   capabilityColumn('Browser', 'Browser use', (tool) => tool.capabilities.browserUse, domainsSummary),
   capabilityColumn('Computer use', 'Computer use', (tool) => tool.capabilities.computerUse, domainsSummary),
   capabilityColumn('Schedules', 'CI and schedules', (tool) => tool.capabilities.cicdSchedules, domainsSummary),
@@ -225,8 +284,11 @@ function capabilities(): HTMLElement[] {
   const entries = TOOLS.map((tool) => ({
     tool,
     row: cellRow(toolLink(tool), labels, CAPABILITY_COLUMNS.map((column) => {
-      const { text, status, tone } = column.read(tool);
-      return inspector.cell(tool, column.name, text, status, tone, column.describe(tool));
+      const { text, status, tone, level } = column.read(tool);
+      return inspector.cell({
+        tool, column: column.name, status, tone, summaries: column.describe(tool), level,
+        content: level ? [glyph(text)] : [el('span', { class: 'matrix-label' }, text)], kind: level ? 'glyph' : 'text',
+      });
     })),
   }));
 
@@ -240,7 +302,8 @@ function capabilities(): HTMLElement[] {
   let direction: 'ascending' | 'descending' = 'ascending';
 
   const headings = fields.map(({ label, name }, index) => {
-    const button = el('button', { type: 'button', class: 'sort-button', 'aria-label': name }, label);
+    // WCAG 2.5.3: the accessible name starts with the visible label.
+    const button = el('button', { type: 'button', class: 'sort-button', 'aria-label': name === label ? false : name }, label);
     button.addEventListener('click', () => {
       const descending = active === index ? direction === 'ascending' : index > 0;
       sortBy(index, descending ? 'descending' : 'ascending');
@@ -284,7 +347,7 @@ function capabilities(): HTMLElement[] {
       el('div', {}, el('label', { for: sortSelect.id }, 'Sort by'), sortSelect),
       el('div', {}, el('label', { for: directionSelect.id }, 'Order'), directionSelect)),
     sortStatus,
-    el('div', { class: 'matrix' }, inspector.detail, region),
+    el('div', { class: 'matrix' }, inspector.detail, inspector.status, region),
   ];
 }
 
@@ -292,7 +355,7 @@ export function telemetryBadge(tool: ToolRecord): HTMLElement {
   const { telemetryDefault } = tool.privacy;
   const tone = telemetryDefault === 'none' ? 'cyan'
     : telemetryDefault === 'unverified' ? 'dim'
-      : telemetryDefault === 'minimal' ? 'sky' : 'amber';
+      : telemetryDefault === 'minimal' ? 'dim' : 'amber';
   return badge(TELEMETRY_LABELS[telemetryDefault], tone);
 }
 
@@ -308,24 +371,6 @@ export function privacyDetails(tool: ToolRecord): HTMLElement {
   ]);
 }
 
-const PRIVACY_SIGNALS: Readonly<Partial<Record<string, string>>> = {
-  paseo: 'Optional credential polling · Relay off by default',
-  't3-code': 'Antigravity usage reader · Optional T3 Connect',
-  orca: 'Quota checks can read credentials · Optional relay',
-  herdr: 'Agent-owned sign-in · Direct SSH, no vendor relay',
-  hapi: 'Agent-owned sign-in · Encrypted push payloads',
-  happy: 'Host credentials for inference · Encrypted sync',
-  'collie-pwa': 'Optional Codex speech sign-in · Optional Web Push',
-  conduit: 'Agent-owned sign-in · No vendor relay',
-  'hermes-agent': 'CLI logins reused by default · Chat service routing',
-  openclaw: 'Claude CLI sign-in · Host execution by default',
-  nanoclaw: 'Credential gateway · Messaging service routing',
-  'openhands-canvas': 'Agent-owned sign-in · Optional cloud execution',
-  zed: 'Agent-owned sign-in · Hosted AI requires telemetry',
-  opencode: 'Local Claude CLI sign-in · No vendor relay',
-  'claude-remote-control': 'Local credentials · Anthropic relay and transcript storage',
-};
-
 function privacy(): HTMLElement[] {
   const labels = ['Telemetry default', 'Verdict', 'Hosting', 'Auth / relay'];
   const { region, head, body } = tableFrame('privacy-matrix', 'Privacy defaults by tool', 'privacy-matrix');
@@ -334,10 +379,11 @@ function privacy(): HTMLElement[] {
     const { summary, verdictTone } = tool.privacy;
     body.append(cellRow(toolLink(tool), labels, [
       telemetryBadge(tool),
-      badge(PRIVACY_LABELS[verdictTone], verdictTone),
+      // Sky is reserved for delegation, so a context-dependent verdict shows as neutral.
+      badge(PRIVACY_LABELS[verdictTone], verdictTone === 'sky' ? 'dim' : verdictTone),
       HOSTING_LABELS[tool.surfaces.hosting],
       el('div', { class: 'route-cell' },
-        el('span', {}, PRIVACY_SIGNALS[tool.id] ?? 'See the verified notes for this tool.'),
+        el('span', {}, tool.privacySignal),
         disclosure('cell-disclosure', 'Notes',
           el('p', {}, summary), privacyDetails(tool),
           el('p', { class: 'muted' }, `Verified ${tool.verifiedAt}`))),
@@ -346,18 +392,15 @@ function privacy(): HTMLElement[] {
   return [region];
 }
 
-const HARNESS_PLANS: Readonly<Partial<Record<string, string>>> = {
-  'claude-code': 'Claude plans · API keys',
-  'codex-cli': 'ChatGPT plans · API key',
-  'antigravity-cli': 'Google AI plans · Gemini API · Google Cloud',
-  opencode: 'Go · Zen · Claude via adapter · ChatGPT',
-  pi: 'Claude · ChatGPT · Codex · Copilot · Other OAuth',
-  'oh-my-pi': '60+ providers · Antigravity adapter',
-  hermes: 'ChatGPT · Claude Max extra usage · Nous Portal · API keys',
-  'deepseek-harness': 'DeepSeek API · Pi adapter',
-  'deep-agents': 'Tool-calling models via API keys',
-  'acp-protocol': 'Billing per agent',
-};
+/** Link target for a harness: its GitHub repository, or its primary source when no public repository exists. */
+export function harnessUrl(harness: HarnessRecord): string {
+  return harness.repo ? `https://github.com/${harness.repo}` : harness.sourceUrl;
+}
+
+function harnessStars(harness: HarnessRecord): string {
+  if (harness.starsLabel !== 'Unverified') return `${harness.starsLabel} stars`;
+  return harness.repo ? 'Stars unverified' : 'Docs only';
+}
 
 function harnesses(): HTMLElement[] {
   const labels = ['License', 'ACP', 'Subscriptions', 'Integration & terms'];
@@ -365,11 +408,11 @@ function harnesses(): HTMLElement[] {
   head.append(...['Harness', ...labels].map(columnHeading));
   for (const harness of HARNESSES) {
     body.append(cellRow(el('div', { class: 'harness-name' },
-      link(harness.name, `https://github.com/${harness.repo}`),
-      el('small', {}, `${harness.starsLabel} stars`)), labels, [
+      link(harness.name, harnessUrl(harness)),
+      el('small', {}, harnessStars(harness))), labels, [
       harness.license,
       support(harness.acpSupport),
-      HARNESS_PLANS[harness.id] ?? harness.subscriptions,
+      harness.plansLabel,
       disclosure('cell-disclosure', 'Details',
         descriptionList([
           ['Agent Client Protocol', harness.acpNote],
@@ -433,13 +476,13 @@ function vitality(): HTMLElement[] {
     region,
     disclosure('policy-disclosure', 'Scoring method & color key',
       el('div', { class: 'method' },
-        el('p', { class: 'formula' }, 'Fit = 68% × priority fit + 32% × subscription fit − terms penalties'),
+        el('p', { class: 'formula' }, 'Fit = 68% × priority fit + 32% × subscription fit − policy penalties'),
         el('p', {}, 'Each priority weights its axis. The axis score combines 72% target satisfaction and 28% tool capability.'),
         el('p', {}, 'Satisfaction is capability divided by priority, capped at 100%. Zero priorities are skipped. If all priorities are zero, priority fit is 70.'),
         el('p', {}, 'Subscription fit averages the selected routes. With no selected subscriptions, subscription fit is 100.'),
         descriptionList([
           ['Route values', 'Supported 100%. Caution 65%. Conditional 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
-          ['Terms penalties', 'Subtract 8 points per violet route and 2 points per amber route.'],
+          ['Policy penalties', 'Subtract 8 points per violet route and 2 points per amber route. A penalty applies only to a selected route that has an explicit policy note. A violet route without a policy note is a gap, not a terms conflict, and gets no penalty.'],
           ['Order', 'Round and clamp the final score to 0–100. Break ties by subscription fit, then tool name.'],
         ]),
         el('ul', { class: 'legend', 'aria-label': 'Scoring color key' },

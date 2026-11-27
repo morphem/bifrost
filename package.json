@@ -1,6 +1,6 @@
 {
   "name": "bifrost",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Interactive comparison of AI agent control planes, autonomous bots, and ACP-capable harnesses.",

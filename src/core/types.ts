@@ -32,7 +32,10 @@ export interface SubscriptionRoute {
   level: SupportLevel;
   tone: SemanticTone;
   summary: string;
+  /** Policy caveat. Amber and violet routes cost ranking points only when this is set. */
   tosNote?: string;
+  /** Primary HTTPS source for this route. The same URL is also in the tool's `sources[]`. */
+  sourceUrl?: string;
 }
 
 export interface GitHubSnapshot {
@@ -104,6 +107,8 @@ export interface ToolRecord {
   capabilities: DomainCapabilities;
   bestFor: string;
   keyGap: string;
+  workflow: [string, string, string];
+  privacySignal: string;
   demos: DemoLink[];
   sources: SourceRef[];
 }
@@ -111,13 +116,15 @@ export interface ToolRecord {
 export interface HarnessRecord {
   id: string;
   name: string;
-  repo: string;
+  /** GitHub `owner/repo`, or `null` when no public source repository exists (use `sourceUrl`). */
+  repo: string | null;
   starsLabel: string;
   license: string;
   latestRelease: string;
   acpSupport: SupportLevel;
   acpNote: string;
   subscriptions: string;
+  plansLabel: string;
   wrapsOrImportedBy: string;
   tosTone: SemanticTone;
   tosNote: string;
@@ -140,6 +147,8 @@ export interface UserProfile {
   subscriptions: SubscriptionId[];
   priorities: Record<AxisId, number>;
   onlyOpenSource: boolean;
+  /** Optional use-case filter (`UseCase.id`). It filters the list and never changes scores. */
+  useCase?: string;
 }
 
 export interface AxisBreakdown {
@@ -162,4 +171,39 @@ export interface RankedTool {
   axisBreakdown: AxisBreakdown[];
   topStrength: AxisId;
   biggestGap: AxisBreakdown | null;
+}
+
+export type FieldNoteKind = 'praise' | 'friction' | 'caveat';
+
+export type FieldNoteProvenance = 'lab' | 'practitioner' | 'issue-tracker' | 'vendor';
+
+export interface FieldNote {
+  id: string;
+  toolId: string;
+  kind: FieldNoteKind;
+  /** `lab` is allowed only for tools with `labPilot: true`. */
+  provenance: FieldNoteProvenance;
+  /** One sentence, 120 characters or fewer. No personal handles. */
+  claim: string;
+  /** 200 characters or fewer. */
+  context?: string;
+  axes: AxisId[];
+  source: SourceRef;
+  observedAt: string;
+  version?: string;
+}
+
+export type UseCasePersona = 'solo-dev' | 'homelab' | 'team' | 'voice-first';
+
+export interface UseCase {
+  id: string;
+  /** 48 characters or fewer. */
+  title: string;
+  /** 140 characters or fewer. */
+  summary: string;
+  persona: UseCasePersona;
+  steps: [string, string, string];
+  toolIds: string[];
+  plans: SubscriptionId[];
+  evidence: SourceRef[];
 }

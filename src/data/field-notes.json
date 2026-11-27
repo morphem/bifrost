@@ -1,0 +1,850 @@
+[
+  {
+    "id": "paseo-cross-device-sessions",
+    "toolId": "paseo",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "The same sessions open from a laptop and a phone, with a different model and harness for each task.",
+    "axes": [
+      "mobileRemote",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Hacker News home-lab report",
+      "url": "https://news.ycombinator.com/item?id=49234056"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "paseo-old-tablet-client",
+    "toolId": "paseo",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "The mobile client runs well even on an old Nexus 7 tablet.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Hacker News launch thread",
+      "url": "https://news.ycombinator.com/item?id=48377250"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "paseo-resident-agent-cost",
+    "toolId": "paseo",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "Each resident agent holds a provider process, which limits how many clients one workstation keeps active.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Paseo discussion #2685",
+      "url": "https://github.com/getpaseo/paseo/discussions/2685"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "paseo-windows-timeouts",
+    "toolId": "paseo",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "Daemon and provider timeouts occurred with many Git workspaces on Windows.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Paseo discussion #2671",
+      "url": "https://github.com/getpaseo/paseo/discussions/2671"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "t3-code-server-over-tailscale",
+    "toolId": "t3-code",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Long Claude Code jobs run on a server over Tailscale; the native iOS app replaced the phone browser.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Server setup report",
+      "url": "https://ma.ttias.be/remote-coding-environment-vps/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "t3-code-one-interface",
+    "toolId": "t3-code",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Claude Code, Codex, and OpenCode with local models run in one interface on existing plans.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Reddit Pi workflow discussion",
+      "url": "https://www.reddit.com/r/PiCodingAgent/comments/1xce0a2/anyone_tried_t3code_with_pi/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "t3-code-shared-test-db",
+    "toolId": "t3-code",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "A shared test database caused failures across parallel worktrees. One database per worktree fixed it.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Server setup report",
+      "url": "https://ma.ttias.be/remote-coding-environment-vps/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "t3-code-worktree-cancel-fix",
+    "toolId": "t3-code",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "v0.1.13 fixed lost shared-checkout edits when a user cancelled worktree setup.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "T3 Code v0.1.13 release notes",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v0.1.13"
+  },
+  {
+    "id": "orca-two-machine-view",
+    "toolId": "orca",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "One view follows Claude Code sessions on two computers and replaces manual switching.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Two-machine practitioner report",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1vwjgyv/orca_ade_is_incredible/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "orca-status-indicators",
+    "toolId": "orca",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Per-session status indicators help even when Orca only organizes Claude Code sessions.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Two-machine practitioner report",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1vwjgyv/orca_ade_is_incredible/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "orca-reviewer-gates",
+    "toolId": "orca",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Reviewer gates enforce code standards on an open-source Scala codebase, at the cost of extra review time.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Scala practitioner report",
+      "url": "https://www.reddit.com/r/scala/comments/1xmpwlc/reviewergates_for_a_scala_codebase_trading_speed/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "orca-dense-sidebar",
+    "toolId": "orca",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "With many repositories, the dense worktree sidebar makes active sessions hard to find.",
+    "context": "The v1.4.280 release notes still list a sidebar overhaul as planned.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Orca discussion #25461",
+      "url": "https://github.com/stablyai/orca/discussions/25461"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "herdr-no-tmux-glitches",
+    "toolId": "herdr",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Neovim rendered without the visual glitches that one user saw in tmux.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Reddit Herdr and tmux discussion",
+      "url": "https://www.reddit.com/r/tmux/comments/1xon51r/still_running_coding_agents_in_tmux_or_did_you/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "herdr-several-projects",
+    "toolId": "herdr",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "One terminal manages two or three product projects at the same time.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Reddit Pi workflow discussion",
+      "url": "https://www.reddit.com/r/PiCodingAgent/comments/1xce0a2/anyone_tried_t3code_with_pi/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "herdr-terminal-review",
+    "toolId": "herdr",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "Code review is difficult in the terminal interface.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Reddit terminal review discussion",
+      "url": "https://www.reddit.com/r/herdr/comments/1xs1oy6/new_to_herdr/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "herdr-mobile-pane-stuck",
+    "toolId": "herdr",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Mobile listed workspaces on a v0.9.5 host, but the terminal pane stayed on the connection screen.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Herdr issue #6168",
+      "url": "https://github.com/herdrdev/herdr/issues/6168"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v0.9.5"
+  },
+  {
+    "id": "hapi-approve-from-phone",
+    "toolId": "hapi",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "The creator answers agent questions and approves edits from a phone while the desktop session runs.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Creator field report",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1qg4c0w/using_claude_code_anytime_anywhere/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hapi-cloudflare-tunnel",
+    "toolId": "hapi",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "A macOS deployment through Cloudflare Tunnel gave a stable browser connection.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "HAPI discussion #98",
+      "url": "https://github.com/tiann/hapi/discussions/98"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hapi-multi-agent-hub",
+    "toolId": "hapi",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "A hub on a Tailscale host monitors connected Cursor, Claude, and Codex sessions.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "HAPI discussion #779",
+      "url": "https://github.com/tiann/hapi/discussions/779"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hapi-runner-confusion",
+    "toolId": "hapi",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "The runner is easy to mistake for the service that keeps the hub active.",
+    "context": "This report predates v0.36.7.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "HAPI discussion #98",
+      "url": "https://github.com/tiann/hapi/discussions/98"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "happy-readable-output",
+    "toolId": "happy",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Claude output is easier to read on a small phone screen.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Happy practitioner discussion",
+      "url": "https://github.com/slopus/happy/discussions/75#discussioncomment-14685695"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "happy-codex-resume",
+    "toolId": "happy",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "Resuming Codex locally after a phone session was difficult.",
+    "context": "The CLI 1.2.5 release notes describe fixes for resumable sessions.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Happy practitioner discussion",
+      "url": "https://github.com/slopus/happy/discussions/75#discussioncomment-14685695"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "happy-closed-session-offline",
+    "toolId": "happy",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "A closed session stayed offline on mobile.",
+    "context": "The CLI 1.2.5 release notes explicitly preserve closed state.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Happy discussion #218",
+      "url": "https://github.com/slopus/happy/discussions/218"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "collie-pwa-phone-journal",
+    "toolId": "collie-pwa",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Collapsed tool calls and session journal detail read well on a phone.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "ColliePWA chat feedback",
+      "url": "https://github.com/AltanS/collie/discussions/326#discussioncomment-18704281"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "collie-pwa-parakeet-stt",
+    "toolId": "collie-pwa",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Dictation works with a self-hosted Parakeet transcription service.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "ColliePWA transcription discussion",
+      "url": "https://github.com/AltanS/collie/discussions/198"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "collie-pwa-audio-format",
+    "toolId": "collie-pwa",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "The Parakeet endpoint rejected WebM and MP4 audio, so a small proxy converts recordings to WAV.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "ColliePWA transcription discussion",
+      "url": "https://github.com/AltanS/collie/discussions/198"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "collie-pwa-hidden-question",
+    "toolId": "collie-pwa",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "v1.15.0 hid agent question text and choices. The maintainer fixed it in v1.15.1.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Maintainer chat fix",
+      "url": "https://github.com/AltanS/collie/discussions/326#discussioncomment-18706190"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v1.15.0"
+  },
+  {
+    "id": "conduit-desk-to-phone-draft",
+    "toolId": "conduit",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Maintainer demo: start a draft on a desktop browser and finish it on a phone with the same transcript.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Conduit continuity demo",
+      "url": "https://github.com/dibstern/conduit/blob/f7653387e538b0a93c1f69584b8668b38f7ff27e/README.md"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "conduit-https-required",
+    "toolId": "conduit",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The home-screen app and push notifications need HTTPS on the phone.",
+    "context": "A change of address needs a new home-screen install and push subscription.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Conduit phone setup",
+      "url": "https://github.com/dibstern/conduit/blob/f7653387e538b0a93c1f69584b8668b38f7ff27e/README.md#phone-setup"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hermes-agent-pi-notion-cron",
+    "toolId": "hermes-agent",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Scheduled jobs on a Raspberry Pi 5 move reviewed Notion entries to a subscriber database.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Raspberry Pi and Notion field report",
+      "url": "https://www.reddit.com/r/hermesagent/comments/1uz77ew/my_hermes_setup_w_notion_knowledge_base_crons_and/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hermes-agent-telegram-errands",
+    "toolId": "hermes-agent",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Routine tasks such as a flight check-in run through Telegram.",
+    "axes": [
+      "automation",
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Traveler field report",
+      "url": "https://skerritt.blog/what-my-ai-agent-did-for-me-this-week-that-wasnt-coding/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hermes-agent-silent-cron-failure",
+    "toolId": "hermes-agent",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "A scheduled job failed for about five hours after an update, and the scheduler sent no failure alert.",
+    "context": "The update left the gateway on mixed code versions. GitHub marks the report closed.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Hermes issue #88655",
+      "url": "https://github.com/NousResearch/hermes-agent/issues/88655"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v0.20.2"
+  },
+  {
+    "id": "openclaw-telegram-research",
+    "toolId": "openclaw",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Telegram delivers scheduled research summaries and starts follow-up workflows on a Raspberry Pi.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Three-month operator report",
+      "url": "https://www.reddit.com/r/openclaw/comments/1ta6cca/roughly_3_month_running_openclaw_as_my_daily/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openclaw-morning-call",
+    "toolId": "openclaw",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "A scheduled voice call gives a morning briefing and escalates persistent project failures.",
+    "axes": [
+      "voice",
+      "automation"
+    ],
+    "source": {
+      "label": "Morning briefing and monitoring report",
+      "url": "https://www.reddit.com/r/openclaw/comments/1rj00va/my_openclaw_agent_calls_me_every_morning_now_and/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openclaw-child-result-hidden",
+    "toolId": "openclaw",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "A parent job could not read a child task result while agent-to-agent history was off.",
+    "context": "The operator changed the child task to write its output directly.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Three-month operator report",
+      "url": "https://www.reddit.com/r/openclaw/comments/1ta6cca/roughly_3_month_running_openclaw_as_my_daily/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "nanoclaw-async-bridge",
+    "toolId": "nanoclaw",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Agents exchange requests asynchronously through a bridge to a separate Claude Code session.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "NanoClaw discussion #330",
+      "url": "https://github.com/nanocoai/nanoclaw/discussions/330"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "nanoclaw-worker-idle",
+    "toolId": "nanoclaw",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "After a network outage, messages reached SQLite but the container worker stayed idle until a restart.",
+    "context": "GitHub marks the issue closed.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "NanoClaw issue #553",
+      "url": "https://github.com/nanocoai/nanoclaw/issues/553"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "nanoclaw-onecli-migration",
+    "toolId": "nanoclaw",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The current stable release documents manual migration steps for some OneCLI users.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "NanoClaw v2026.11.0 release notes",
+      "url": "https://github.com/nanocoai/nanoclaw/releases/tag/v2026.11.0"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v2026.11.0"
+  },
+  {
+    "id": "openhands-canvas-automation-layer",
+    "toolId": "openhands-canvas",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Canvas served as the automation layer after a custom Python controller hit repeated errors.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Local Pi and Agent Canvas field report",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1wnyon0/local_ai_dev_workflow_openhands_piqwen_what_would/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openhands-canvas-one-interface",
+    "toolId": "openhands-canvas",
+    "kind": "praise",
+    "provenance": "issue-tracker",
+    "claim": "One self-hosted interface runs Claude Code, Codex, and Gemini.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenHands community feedback",
+      "url": "https://github.com/OpenHands/OpenHands/issues/19847"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openhands-canvas-lost-settings",
+    "toolId": "openhands-canvas",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Unsaved automation settings were lost when the user switched conversations.",
+    "context": "GitHub marks the report closed.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "OpenHands issue #19871",
+      "url": "https://github.com/OpenHands/OpenHands/issues/19871"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v1.42.0"
+  },
+  {
+    "id": "openhands-canvas-slow-history",
+    "toolId": "openhands-canvas",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Run history took about 30 seconds to load with 21 automations.",
+    "context": "GitHub marks the report closed.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "OpenHands issue #16559",
+      "url": "https://github.com/OpenHands/OpenHands/issues/16559"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "zed-parallel-agents",
+    "toolId": "zed",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Parallel agents with Cursor worked well for an early user.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Zed parallel-agent feedback",
+      "url": "https://github.com/zed-industries/zed/discussions/53142#discussioncomment-16675068"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "zed-harness-choice",
+    "toolId": "zed",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Users value the harness choice and can switch between ACP threads and Terminal Threads.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Zed harness discussion",
+      "url": "https://www.reddit.com/r/ZedEditor/comments/1tpyfln/which_harness_do_you_use_most_with_zed/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "zed-lost-context",
+    "toolId": "zed",
+    "kind": "friction",
+    "provenance": "practitioner",
+    "claim": "A reviewer lost conversation context with external agents.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Zed code review discussion",
+      "url": "https://www.reddit.com/r/ZedEditor/comments/1que2ez/i_love_zed_and_im_using_it_for_reviewing_code_but/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "zed-stale-acp-connection",
+    "toolId": "zed",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "New threads reused a failed ACP connection until the user restarted Zed.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Zed issue #62667",
+      "url": "https://github.com/zed-industries/zed/issues/62667"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-model-per-role",
+    "toolId": "opencode",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "The main agent and its review subagent use different models.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenCode setup discussion",
+      "url": "https://www.reddit.com/r/opencodeCLI/comments/1xi17tg/how_do_you_use_opencode/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-web-from-phone",
+    "toolId": "opencode",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "The OpenCode web server on a desktop works well from a phone.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Hacker News phone workflow",
+      "url": "https://news.ycombinator.com/item?id=47148454"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-background-subagents",
+    "toolId": "opencode",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Background subagents help when several tickets and their reviews run in parallel.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenCode subagent discussion",
+      "url": "https://www.reddit.com/r/opencodeCLI/comments/1y49g5n/is_the_change_background_subagents_by_default/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-repeated-parent-turns",
+    "toolId": "opencode",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "The parent agent repeated turns while it waited for four background workers.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenCode issue #64073",
+      "url": "https://github.com/anomalyco/opencode/issues/64073"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-go-cache-misses",
+    "toolId": "opencode",
+    "kind": "caveat",
+    "provenance": "practitioner",
+    "claim": "Intermittent cache misses occurred with concurrent subagents on OpenCode Go.",
+    "context": "The post reports a symptom and a suspected cause.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenCode Go cache report",
+      "url": "https://www.reddit.com/r/opencodeCLI/comments/1xm00sa/session_cache_concurrency_issues_with_opencodego/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "claude-remote-control-commute",
+    "toolId": "claude-remote-control",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Local Claude Code work continues by phone during an intercity bus commute.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Bus commute field report",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1w2iojh/bug_or_missing_feature_no_interoperability/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "claude-remote-control-away-from-desk",
+    "toolId": "claude-remote-control",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Frequent phone use away from the desk gave a positive experience.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Reddit Remote Control experience",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1t3pa15/experience_with_remote_control/"
+    },
+    "observedAt": "2026-11-27"
+  },
+  {
+    "id": "claude-remote-control-reply-no-turn",
+    "toolId": "claude-remote-control",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Some phone replies appeared in the session but never started a turn.",
+    "context": "The sessions ran in tmux on a Windows Subsystem for Linux host.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Claude Code issue #85187",
+      "url": "https://github.com/anthropics/claude-code/issues/85187"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v2.1.226"
+  },
+  {
+    "id": "claude-remote-control-disconnects",
+    "toolId": "claude-remote-control",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Intermittent disconnections occurred.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Claude Code issue #33041",
+      "url": "https://github.com/anthropics/claude-code/issues/33041"
+    },
+    "observedAt": "2026-11-27"
+  }
+]

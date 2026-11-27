@@ -18,7 +18,8 @@ try {
 }
 </script>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero.webp">
+<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero.webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero-light.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 
@@ -48,8 +49,10 @@ try {
 
 <main id="main" class="page-width" tabindex="-1">
   <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-art hero-art-dark" id="hero-art-dark" alt="" width="1376" height="768" fetchpriority="high">
-    <img class="hero-art hero-art-light" id="hero-art-light" alt="" width="1376" height="768" fetchpriority="high">
+    <!-- Both images are lazy: the browser fetches only the visible one (CSS hides the other with display: none).
+         The media-matched preload above starts the system-theme hero early. -->
+    <img class="hero-art hero-art-dark" id="hero-art-dark" src="./src/assets/bifrost-bridge-hero.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
+    <img class="hero-art hero-art-light" id="hero-art-light" src="./src/assets/bifrost-bridge-hero-light.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
     <div class="hero-content">
       <div class="hero-title">
         <h1 id="hero-title">Bifrost</h1>

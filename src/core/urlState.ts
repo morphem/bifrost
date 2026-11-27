@@ -18,6 +18,8 @@ const VALID_SUBS = new Set<SubscriptionId>([
   'api-keys',
 ]);
 
+const USE_CASE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 const AXIS_KEYS: Record<AxisId, string> = {
   mobileRemote: 'm',
   privacy: 'p',
@@ -41,6 +43,9 @@ export function encodeProfileFragment(profile: UserProfile, activeTab?: string):
   params.set('subs', profile.subscriptions.join(','));
   for (const axis of AXIS_IDS) {
     params.set(AXIS_KEYS[axis], String(snapPriority(profile.priorities[axis])));
+  }
+  if (profile.useCase) {
+    params.set('u', profile.useCase);
   }
   if (activeTab && activeTab !== 'subscriptions') {
     params.set('tab', activeTab);
@@ -86,6 +91,12 @@ export function decodeProfileFragment(
         profile.priorities[axis] = snapPriority(n);
       }
     }
+  }
+
+  // Keep only a well-formed use-case ID. The caller checks that the ID exists.
+  const useCase = params.get('u');
+  if (useCase && USE_CASE_ID.test(useCase)) {
+    profile.useCase = useCase;
   }
 
   const tab = params.get('tab');

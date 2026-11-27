@@ -74,6 +74,8 @@ function tool(id: string, overrides: Partial<ToolRecord> = {}): ToolRecord {
     },
     bestFor: 'Local use.',
     keyGap: 'No voice input.',
+    workflow: ['Start the host.', 'Connect a client.', 'Review the result.'],
+    privacySignal: 'Local state only',
     demos: [{ ...source, kind: 'docs' }],
     sources: [source],
     ...overrides,
@@ -139,8 +141,9 @@ test('rankTools applies category and open-source filters together', () => {
 
 test('rankTools applies violet and amber ToS penalties and groups subscription routes', () => {
   const candidate = tool('candidate');
-  candidate.subscriptions['google-ai-pro'] = { ...supported, tone: 'violet' };
-  candidate.subscriptions['claude-pro'] = { ...supported, level: 'caution', tone: 'amber' };
+  const tosNote = 'Policy caveat.';
+  candidate.subscriptions['google-ai-pro'] = { ...supported, tone: 'violet', tosNote };
+  candidate.subscriptions['claude-pro'] = { ...supported, level: 'caution', tone: 'amber', tosNote };
   candidate.subscriptions['opencode-go'] = { ...supported, level: 'partial', tone: 'sky' };
   candidate.subscriptions['api-keys'] = { ...supported, level: 'no', tone: 'dim' };
   const profile: UserProfile = { ...neutral, subscriptions: [
@@ -161,6 +164,35 @@ test('rankTools applies violet and amber ToS penalties and groups subscription r
   assert.equal(violet.subscriptionScore, 15);
   assert.equal(amber.tosPenalty, 2);
   assert.equal(amber.subscriptionScore, 65);
+});
+
+test('rankTools applies ToS penalties only to routes with a ToS note', () => {
+  const candidate = tool('candidate');
+  candidate.subscriptions['google-ai-pro'] = { level: 'no', tone: 'violet', summary: 'Locked to another vendor.' };
+  candidate.subscriptions['claude-pro'] = { level: 'unverified', tone: 'amber', summary: 'Unverified.' };
+  const profile: UserProfile = { ...neutral, subscriptions: ['claude-pro', 'google-ai-pro'] };
+
+  const [withoutNotes] = rankTools([candidate], profile);
+  assert.equal(withoutNotes.tosPenalty, 0);
+  assert.deepEqual(withoutNotes.missingSubscriptions, ['google-ai-pro']);
+  assert.deepEqual(withoutNotes.cautionSubscriptions, ['claude-pro']);
+
+  candidate.subscriptions['google-ai-pro'] = { ...candidate.subscriptions['google-ai-pro'], tosNote: 'Terms forbid it.' };
+  candidate.subscriptions['claude-pro'] = { ...candidate.subscriptions['claude-pro'], tosNote: 'Human-driven only.' };
+  const [withNotes] = rankTools([candidate], profile);
+  assert.equal(withNotes.tosPenalty, 10);
+  assert.equal(withNotes.score, withoutNotes.score - 10);
+});
+
+test('rankTools sorts score and subscription ties by lab pilot before tool name', () => {
+  const profile: UserProfile = { ...neutral, subscriptions: ['chatgpt-plus'] };
+  const alpha = tool('alpha', { name: 'Alpha' });
+  const zulu = tool('zulu', { name: 'Zulu', labPilot: true });
+  for (const candidates of [[alpha, zulu], [zulu, alpha]]) {
+    const ranked = rankTools(candidates, profile);
+    assert.equal(ranked[0].score, ranked[1].score);
+    assert.deepEqual(ranked.map(({ tool }) => tool.id), ['zulu', 'alpha']);
+  }
 });
 
 test('rankTools sorts score ties by subscription score and then by tool name', () => {
@@ -211,6 +243,18 @@ test('profile fragments round-trip custom choices and a selected tab', () => {
     profile: neutral,
     tab: null,
   });
+});
+
+test('profile fragments round-trip an optional use case and stay backward compatible', () => {
+  const profile: UserProfile = { ...structuredClone(neutral), useCase: 'phone-commute' };
+  const fragment = encodeProfileFragment(profile);
+  assert.ok(fragment.includes('u=phone-commute'));
+  assert.deepEqual(decodeProfileFragment(fragment), { profile, tab: null });
+
+  const legacy = decodeProfileFragment(encodeProfileFragment(neutral));
+  assert.equal(legacy.profile.useCase, undefined);
+  assert.equal('useCase' in legacy.profile, false);
+  assert.equal(decodeProfileFragment('#u=Bad%20ID').profile.useCase, undefined);
 });
 
 test('decodeProfileFragment clamps and snaps numeric priorities to 5 levels', () => {
@@ -283,4 +327,29 @@ test('tool data covers the comparison categories and includes HTTPS sources', {
       assert.ok(/^https:\/\//i.test(source.url) && URL.canParse(source.url), item.id + ': Use HTTPS source URLs.');
     }
   }
+});
+
+test('real data: each preset with the default plans surfaces its specialists', {
+  skip: !existsSync(toolsFile) && 'The tool data file is absent.',
+}, () => {
+  const data = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
+  const top3 = (presetId: string, subscriptions = DEFAULT_PROFILE.subscriptions) => {
+    const preset = PRESET_PROFILES.find(({ id }) => id === presetId)!;
+    return rankTools(data, { ...DEFAULT_PROFILE, subscriptions, priorities: { ...preset.priorities } })
+      .slice(0, 3)
+      .map(({ tool }) => tool.id);
+  };
+
+  // A data or weight change that moves these verdicts must update this snapshot on purpose.
+  assert.deepEqual(top3('phone-multi-sub'), ['paseo', 'hapi', 'herdr']);
+  assert.deepEqual(top3('privacy-first'), ['paseo', 'herdr', 'hapi']);
+  assert.deepEqual(top3('hands-off-automation'), ['orca', 'paseo', 't3-code']);
+  assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'orca']);
+
+  // With only an OpenAI plan, the plan routes no longer hide the autonomous bots.
+  assert.deepEqual(top3('hands-off-automation', ['chatgpt-plus']), ['hermes-agent', 'openclaw', 'orca']);
+
+  // The presets must not all agree on the top 3.
+  const verdicts = new Set(PRESET_PROFILES.map(({ id }) => top3(id).join(',')));
+  assert.ok(verdicts.size >= 3, 'Presets must give at least 3 different top-3 lists.');
 });

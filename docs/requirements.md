@@ -67,6 +67,7 @@ Bifrost also serves as a public showcase of modern web engineering under the **B
 
 ## Backlog (v0.2+)
 
-- **Save custom user presets:** Allow saving, naming, and deleting custom workflow presets locally in `localStorage` (with optional export/import) while keeping zero server-side user tracking.
+- **Save custom user presets — shipped in v0.7.0:** The Studio saves, names, loads, and deletes custom presets in `localStorage` (`bifrost.customPresets.v1`, maximum 12). Export and import use JSON text. No preset goes to a server (`src/ui/customPresets.ts`).
+- **Tool guide pages — shipped in v0.2.0, extended in v0.7.0:** `scripts/generate-tool-pages.mjs` writes one static page per tool at `/tools/<id>/`, and `src/toolPage.ts` renders it. v0.7.0 adds the "From the field" notes (`src/data/field-notes.json`) and use-case workflow chips (`src/data/use-cases.json`).
 - **Polish UI language toggle:** Optional PL/EN switch matching `blinkneuron.eu`.
 

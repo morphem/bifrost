@@ -5,9 +5,23 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.6.0';
+export const VERSION = '0.7.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.7.0',
+    date: '2026-11-27',
+    summary: 'Added sourced field notes, use-case filters, and saved presets. Calibrated the ranking against fresh releases.',
+    items: [
+      'Updated the data to the 2026-11-27 releases (Paseo v0.18.0, T3 Code v0.1.13, Orca v1.4.280) and corrected their privacy notes.',
+      'Calibrated the ranking. Policy penalties now apply only to routes with an explicit policy note. Added sourced GitHub Copilot and Cursor routes.',
+      'Added "From the field" notes on each tool guide, with provenance, month, and source link. Verdict cards show a praise and friction count.',
+      'Added a use-case filter above the ranked verdicts. The filter narrows the list, does not change scores, and is kept in the share link.',
+      'Added custom saved presets. They stay in browser storage, and you can export or import them as JSON.',
+      'Made the Deep comparison fit a desktop screen without scrolling. Pills have one uniform style, and the Provider Terms layout is clearer.',
+      'Increased light-mode text contrast and fixed accessibility issues: duplicate group names, tab panel attributes, and plan tier hints.',
+    ],
+  },
   {
     version: '0.6.0',
     date: '2026-11-27',

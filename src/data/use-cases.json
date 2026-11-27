@@ -1,0 +1,195 @@
+[
+  {
+    "id": "phone-commute",
+    "title": "Keep a local agent moving from your phone",
+    "summary": "Continue a desk session during travel. Answer questions and approve edits from a phone.",
+    "persona": "solo-dev",
+    "steps": [
+      "Start the agent session on your own machine.",
+      "Open the same session on your phone.",
+      "Answer, approve, and send follow-ups while away."
+    ],
+    "toolIds": [
+      "claude-remote-control",
+      "happy",
+      "paseo",
+      "hapi"
+    ],
+    "plans": [
+      "claude-pro",
+      "chatgpt-plus"
+    ],
+    "evidence": [
+      {
+        "label": "Bus commute field report",
+        "url": "https://www.reddit.com/r/ClaudeCode/comments/1w2iojh/bug_or_missing_feature_no_interoperability/"
+      },
+      {
+        "label": "Happy practitioner discussion",
+        "url": "https://github.com/slopus/happy/discussions/75#discussioncomment-14685695"
+      },
+      {
+        "label": "Hacker News home-lab report",
+        "url": "https://news.ycombinator.com/item?id=49234056"
+      }
+    ]
+  },
+  {
+    "id": "parallel-worktrees",
+    "title": "Run a queue of branches in parallel worktrees",
+    "summary": "Give each task its own worktree on a desk or server. Gate merges with a review step.",
+    "persona": "solo-dev",
+    "steps": [
+      "Create one worktree for each task.",
+      "Run an agent in each worktree in parallel.",
+      "Review each branch before you merge it."
+    ],
+    "toolIds": [
+      "t3-code",
+      "orca"
+    ],
+    "plans": [
+      "claude-pro",
+      "chatgpt-plus",
+      "cursor"
+    ],
+    "evidence": [
+      {
+        "label": "Server setup report",
+        "url": "https://ma.ttias.be/remote-coding-environment-vps/"
+      },
+      {
+        "label": "Orca Scala workflow",
+        "url": "https://www.reddit.com/r/scala/comments/1xmpwlc/reviewergates_for_a_scala_codebase_trading_speed/"
+      },
+      {
+        "label": "Two-machine practitioner report",
+        "url": "https://www.reddit.com/r/ClaudeCode/comments/1vwjgyv/orca_ade_is_incredible/"
+      }
+    ]
+  },
+  {
+    "id": "multi-host-terminal",
+    "title": "Watch agents on several hosts from one terminal",
+    "summary": "Connect to hosts over SSH or a hub. See which agent is blocked and answer it from one place.",
+    "persona": "homelab",
+    "steps": [
+      "Start agents on each host.",
+      "Connect the hosts over SSH or a self-hosted hub.",
+      "Answer blocked agents from one view or a phone."
+    ],
+    "toolIds": [
+      "herdr",
+      "hapi"
+    ],
+    "plans": [
+      "claude-pro",
+      "chatgpt-plus",
+      "github-copilot",
+      "cursor"
+    ],
+    "evidence": [
+      {
+        "label": "Herdr machine guide",
+        "url": "https://herdr.dev/tui/docs/connecting-machines/"
+      },
+      {
+        "label": "HAPI hub report",
+        "url": "https://github.com/tiann/hapi/discussions/779"
+      }
+    ]
+  },
+  {
+    "id": "always-on-homelab",
+    "title": "Run an always-on home-lab assistant",
+    "summary": "A small home server runs scheduled jobs and sends briefings and alerts through a chat channel.",
+    "persona": "homelab",
+    "steps": [
+      "Install the bot on a small always-on host.",
+      "Connect a chat channel such as Telegram.",
+      "Add scheduled jobs for briefings and checks."
+    ],
+    "toolIds": [
+      "hermes-agent",
+      "openclaw"
+    ],
+    "plans": [
+      "chatgpt-plus",
+      "api-keys"
+    ],
+    "evidence": [
+      {
+        "label": "Raspberry Pi and Notion field report",
+        "url": "https://www.reddit.com/r/hermesagent/comments/1uz77ew/my_hermes_setup_w_notion_knowledge_base_crons_and/"
+      },
+      {
+        "label": "OpenClaw monitoring report",
+        "url": "https://www.reddit.com/r/openclaw/comments/1rj00va/my_openclaw_agent_calls_me_every_morning_now_and/"
+      }
+    ]
+  },
+  {
+    "id": "split-build-review",
+    "title": "Split implementation and review",
+    "summary": "One model writes the change and a second model or an automation reviews it before merge.",
+    "persona": "team",
+    "steps": [
+      "Assign a worker model to implement the change.",
+      "Assign a different model or automation to review it.",
+      "Inspect the diff in the editor before you merge."
+    ],
+    "toolIds": [
+      "zed",
+      "opencode",
+      "openhands-canvas"
+    ],
+    "plans": [
+      "chatgpt-plus",
+      "claude-pro",
+      "opencode-go"
+    ],
+    "evidence": [
+      {
+        "label": "Zed code review discussion",
+        "url": "https://www.reddit.com/r/ZedEditor/comments/1que2ez/i_love_zed_and_im_using_it_for_reviewing_code_but/"
+      },
+      {
+        "label": "OpenCode role split",
+        "url": "https://www.reddit.com/r/opencodeCLI/comments/1xi17tg/how_do_you_use_opencode/"
+      },
+      {
+        "label": "Agent Canvas review automation",
+        "url": "https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/prebuilt-automations.mdx"
+      }
+    ]
+  },
+  {
+    "id": "voice-first-lab",
+    "title": "Drive agents by voice with your own STT",
+    "summary": "Dictate prompts on a phone and send the audio to a self-hosted speech-to-text service.",
+    "persona": "voice-first",
+    "steps": [
+      "Run a self-hosted OpenAI-compatible STT service.",
+      "Point the control plane dictation at that endpoint.",
+      "Dictate prompts and review the text before you send."
+    ],
+    "toolIds": [
+      "paseo",
+      "collie-pwa"
+    ],
+    "plans": [
+      "claude-pro",
+      "chatgpt-plus"
+    ],
+    "evidence": [
+      {
+        "label": "Paseo voice guide",
+        "url": "https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/voice.md"
+      },
+      {
+        "label": "ColliePWA transcription discussion",
+        "url": "https://github.com/AltanS/collie/discussions/198"
+      }
+    ]
+  }
+]
