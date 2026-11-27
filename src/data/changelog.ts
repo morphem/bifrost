@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.5.0';
+export const VERSION = '0.5.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.5.1',
+    date: '2026-11-27',
+    summary: 'Completed the unified 14/14 hardware-macro card series and synced all renders to Brokkr.',
+    items: [
+      'Added bespoke modular titanium-and-glass renders for Hermes Agent, OpenClaw, OpenHands Agent Canvas, and Claude Code Remote Control.',
+      'Removed legacy fallback thumbnails so every tool page and verdict card uses unique artwork from the same visual series.',
+      'Uploaded the four final full-resolution renders into the lab Brokkr library under project bifrost.',
+    ],
+  },
   {
     version: '0.5.0',
     date: '2026-11-27',

@@ -52,7 +52,7 @@ npm run refresh:github     # refresh src/data/github-snapshot.json from GitHub R
 |---|---|
 | `src/core/` | Pure TypeScript types (`types.ts`), weighted fit + ToS scoring (`scoring.ts`), fragment state codec (`urlState.ts`). |
 | `src/data/` | Curated verified dataset (`tools.json`, `github-snapshot.json`, `harnesses.json`, `policies.json`, typed exports in `index.ts`). |
-| `src/assets/` | Four Nano Banana WebP editorial visuals (`bifrost-bridge-hero.webp`, `cat-*.webp`), content-hashed by Vite. |
+| `src/assets/` | Sixteen Nano Banana WebP hardware-macro visuals (`bifrost-bridge-hero.webp`, `bifrost-bridge-hero-light.webp`, and 14 unique `tool-*.webp` renders), content-hashed by Vite and mirrored in Brokkr (`project=bifrost`). |
 | `src/ui/` | Safe DOM builder (`dom.ts`, no `innerHTML`), animated Canvas optical Token Sink router (`bifrostCanvas.ts`), SVG fit-axis tracks (`fitAxis.ts`), `<dialog>` deep audit drawer (`modal.ts`), 5 comparison tab panels (`tables.ts`). |
 | `src/main.ts` · `src/styles/main.css` | App controller (theme toggle, presets, sliders, View Transitions, tabs with `hidden="until-found"` + `beforematch`, mythology popover) and BlinkNeuron stylesheet. |
 | `scripts/` · `tests/` | Offline data validator, dist link/CSP checker, nginx CSP hash renderer, GitHub metadata refresher, `node:test` unit suite. |
