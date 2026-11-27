@@ -397,6 +397,136 @@
     ]
   },
   {
+    "id": "herdr",
+    "name": "Herdr",
+    "tagline": "Terminal-native Rust runtime with customizable desktop and SSH mobile apps for multi-agent fleets.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "Apache-2.0",
+    "homepage": "https://herdr.dev/",
+    "repo": "herdrdev/herdr",
+    "verifiedAt": "2026-11-27",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 88,
+      "privacy": 92,
+      "tokenSink": 92,
+      "voice": 72,
+      "automation": 68,
+      "extensibility": 96
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native Codex CLI integration (codex) with live state detection and session restore in persistent panes."
+      },
+      "claude-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native Claude Code integration (claude) running the local CLI binary in real panes with status tracking."
+      },
+      "google-ai-pro": {
+        "level": "partial",
+        "tone": "amber",
+        "summary": "Native Antigravity CLI integration (antigravity-cli) in interactive panes.",
+        "tosNote": "Human-driven interactive panes only. Do not trigger agy inside autonomous hc run --bg helper loops on consumer OAuth."
+      },
+      "github-copilot": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native GitHub Copilot CLI integration (copilot) with working, blocked, and idle status tracking."
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native Cursor Agent CLI integration (cursor) in persistent terminal panes."
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native OpenCode integration (opencode) with direct state reporting."
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Any terminal agent or CLI configured with provider API keys runs natively inside Herdr panes."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "opencode",
+      "pi",
+      "oh-my-pi",
+      "hermes"
+    ],
+    "surfaces": {
+      "web": "no",
+      "desktop": "yes",
+      "terminal": "yes",
+      "mobile": "yes",
+      "transport": "Direct SSH (including Tailscale) from desktop or iOS/Android app to herdr-core; no vendor account or relay",
+      "hosting": "self-hosted"
+    },
+    "privacy": {
+      "telemetryDefault": "none",
+      "optOutQuality": "No product telemetry or cloud account required in the Apache-2.0 stack (herdr, herdr-core, herdr-app).",
+      "authFileReads": "Agents run natively with their own CLI sign-in; Herdr reads pane output and status signals instead of provider auth files.",
+      "relayExposure": "No vendor relay server. Desktop and mobile clients connect straight to herdr-core over SSH or Tailscale.",
+      "verdictTone": "cyan",
+      "summary": "Local-first Apache-2.0 stack with direct SSH/Tailscale transport and no vendor relay. Stock mobile binary network capture is unverified."
+    },
+    "capabilities": {
+      "voiceDictation": "yes",
+      "customStt": "no",
+      "voiceSummary": "Herdr Mobile compose includes on-device downloadable speech dictation or Apple/Google speech engines. No custom OpenAI-compatible STT endpoint is documented (pair with ColliePWA if needed).",
+      "browserUse": "unverified",
+      "computerUse": "no",
+      "cicdSchedules": "partial",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "Agents spawn helper agents via CLI/socket API (hc run --bg, hc send) and receive structured reports back. Supports Git worktree spaces, 576 community mods, and notification hooks (such as ntfy). No built-in agent browser or desktop computer use."
+    },
+    "bestFor": "Privacy-first engineers who want real terminal panes across multiple machines, native SSH mobile apps, and agent-editable layouts.",
+    "keyGap": "No web browser client or custom STT endpoint (pair with ColliePWA if needed), and no built-in browser or computer-use automation. Not run in the lab.",
+    "demos": [
+      {
+        "label": "Community layout & mod gallery",
+        "url": "https://herdr.dev/gallery/",
+        "kind": "interactive"
+      },
+      {
+        "label": "Herdr mobile overview",
+        "url": "https://herdr.dev/mobile/",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Herdr TUI README (v0.9.5)",
+        "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/README.md"
+      },
+      {
+        "label": "Herdr Desktop App README",
+        "url": "https://github.com/herdrdev/herdr-app/blob/main/README.md"
+      },
+      {
+        "label": "Supported agents",
+        "url": "https://herdr.dev/tui/docs/agents/"
+      },
+      {
+        "label": "Herdr Mobile (iOS & Android)",
+        "url": "https://herdr.dev/mobile/"
+      },
+      {
+        "label": "Connecting remote machines",
+        "url": "https://herdr.dev/tui/docs/connecting-machines/"
+      }
+    ]
+  },
+  {
     "id": "hapi",
     "name": "HAPI",
     "tagline": "Self-hosted hub with terminal handoff, mobile clients, live Codex attachment, and peer sessions.",

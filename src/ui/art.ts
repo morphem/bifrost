@@ -5,6 +5,7 @@ import toolColliePwa from '../assets/tool-collie-pwa.webp';
 import toolConduit from '../assets/tool-conduit.webp';
 import toolHapi from '../assets/tool-hapi.webp';
 import toolHappy from '../assets/tool-happy.webp';
+import toolHerdr from '../assets/tool-herdr.webp';
 import toolHermes from '../assets/tool-hermes.webp';
 import toolNanoclaw from '../assets/tool-nanoclaw.webp';
 import toolOpenclaw from '../assets/tool-openclaw.webp';
@@ -23,6 +24,7 @@ const TOOL_SPECIFIC_ART: Record<string, string> = {
   paseo: toolPaseo,
   hapi: toolHapi,
   orca: toolOrca,
+  herdr: toolHerdr,
   't3-code': toolT3Code,
   'collie-pwa': toolColliePwa,
   happy: toolHappy,

@@ -35,6 +35,18 @@
     "fetchedAt": "2026-11-26T12:20:00Z",
     "sourceUrl": "https://api.github.com/repos/stablyai/orca"
   },
+  "herdrdev/herdr": {
+    "repo": "herdrdev/herdr",
+    "stars": 53181,
+    "forks": 4295,
+    "license": "Apache-2.0",
+    "latestRelease": "v0.9.5",
+    "latestReleaseDate": "2026-10-14",
+    "lastPush": "2026-11-19T22:15:19Z",
+    "openIssuesAndPrs": 559,
+    "fetchedAt": "2026-11-27T13:31:00Z",
+    "sourceUrl": "https://api.github.com/repos/herdrdev/herdr"
+  },
   "tiann/hapi": {
     "repo": "tiann/hapi",
     "stars": 5462,

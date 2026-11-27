@@ -18,7 +18,7 @@ Stack: Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas (zero frontend framework, ze
 
 ## Domain notes
 
-- **Categories:** `control-plane` (7 tools), `autonomous-bot` (4 tools), `acp-editor` (3 tools) = 14 curated tools in `src/data/tools.json`, plus 10 harnesses/ACP entries in `src/data/harnesses.json` and 5 provider ToS policies in `src/data/policies.json`.
+- **Categories:** `control-plane` (8 tools), `autonomous-bot` (4 tools), `acp-editor` (3 tools) = 15 curated tools in `src/data/tools.json`, plus 10 harnesses/ACP entries in `src/data/harnesses.json` and 7 provider ToS policies in `src/data/policies.json`.
 - **Lab pilot honesty:** `labPilot: true` is reserved strictly for tools piloted or run in the owner's lab (Paseo, T3 Code, Conduit, OpenCode, Claude Code Remote Control), backed by `../lab/docs/handoff-paseo-2026-11-25.md`, `../lab/docs/handoff-t3-pilot.md`, and `../xreal/infra/phone-cockpit.md`.
 - **Provider ToS boundaries:** ChatGPT Plus ("Sign in with ChatGPT") is open for eligible tools; Claude Pro/Max permits the unmodified `claude` binary; Google AI Pro (`agy`) permits human-driven interactive `agy acp` sessions only and forbids automated agent/queue dispatch on consumer OAuth (`google-antigravity/antigravity-cli#1493`).
 - **Deploy exception to §5 single-domain rule:** Lives on `blinkneuron.eu` (`deploy/bifrost.blinkneuron.eu.conf` in SWAG `site-confs/` + `EXTRA_DOMAINS`), public without Authelia, stateless container (no `/data` mount), host port `8692` → container `8080`.
@@ -52,7 +52,7 @@ npm run refresh:github     # refresh src/data/github-snapshot.json from GitHub R
 |---|---|
 | `src/core/` | Pure TypeScript types (`types.ts`), weighted fit + ToS scoring (`scoring.ts`), fragment state codec (`urlState.ts`). |
 | `src/data/` | Curated verified dataset (`tools.json`, `github-snapshot.json`, `harnesses.json`, `policies.json`, typed exports in `index.ts`). |
-| `src/assets/` | Sixteen Nano Banana WebP hardware-macro visuals (`bifrost-bridge-hero.webp`, `bifrost-bridge-hero-light.webp`, and 14 unique `tool-*.webp` renders), content-hashed by Vite and mirrored in Brokkr (`project=bifrost`). |
+| `src/assets/` | Seventeen Nano Banana WebP hardware-macro visuals (`bifrost-bridge-hero.webp`, `bifrost-bridge-hero-light.webp`, and 15 unique `tool-*.webp` renders), content-hashed by Vite and mirrored in Brokkr (`project=bifrost`). |
 | `src/ui/` | Safe DOM builder (`dom.ts`, no `innerHTML`), animated Canvas optical Token Sink router (`bifrostCanvas.ts`), SVG fit-axis tracks (`fitAxis.ts`), `<dialog>` deep audit drawer (`modal.ts`), 5 comparison tab panels (`tables.ts`). |
 | `src/main.ts` · `src/styles/main.css` | App controller (theme toggle, presets, sliders, View Transitions, tabs with `hidden="until-found"` + `beforematch`, mythology popover) and BlinkNeuron stylesheet. |
 | `scripts/` · `tests/` | Offline data validator, dist link/CSP checker, nginx CSP hash renderer, GitHub metadata refresher, `node:test` unit suite. |

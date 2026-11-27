@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.5.1';
+export const VERSION = '0.6.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.6.0',
+    date: '2026-11-27',
+    summary: 'Added Herdr (herdrdev/herdr) with primary-source verification, dedicated guide page, and hardware-macro artwork.',
+    items: [
+      'Added Herdr (53k+ stars, Apache-2.0) across all comparison matrices, the Optical Router, and /tools/herdr/, covering herdr TUI, herdr-core, herdr-app, and SSH mobile apps.',
+      'Kept ColliePWA alongside Herdr as the open-source web PWA and custom-STT companion option for Herdr panes.',
+      'Added bespoke brushed-titanium blade-rack artwork for Herdr and uploaded the full-resolution render to Brokkr.',
+    ],
+  },
   {
     version: '0.5.1',
     date: '2026-11-27',

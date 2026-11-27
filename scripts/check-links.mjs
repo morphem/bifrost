@@ -78,8 +78,8 @@ function* cssLinks(css) {
 
 function checkLinks() {
   const toolPages = globSync('tools/*/index.html', { cwd: 'dist' });
-  if (toolPages.length < 14) {
-    throw new Error('dist/tools/: Expected at least 14 tool pages. Found ' + toolPages.length + '.');
+  if (toolPages.length < 15) {
+    throw new Error('dist/tools/: Expected at least 15 tool pages. Found ' + toolPages.length + '.');
   }
 
   const fragments = new Map();

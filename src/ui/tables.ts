@@ -312,6 +312,7 @@ const PRIVACY_SIGNALS: Readonly<Partial<Record<string, string>>> = {
   paseo: 'Optional credential polling · Relay off by default',
   't3-code': 'Antigravity usage reader · Optional T3 Connect',
   orca: 'Quota checks can read credentials · Optional relay',
+  herdr: 'Agent-owned sign-in · Direct SSH, no vendor relay',
   hapi: 'Agent-owned sign-in · Encrypted push payloads',
   happy: 'Host credentials for inference · Encrypted sync',
   'collie-pwa': 'Optional Codex speech sign-in · Optional Web Push',

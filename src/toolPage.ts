@@ -16,6 +16,7 @@ const WORKFLOWS: Readonly<Partial<Record<string, Workflow>>> = {
   paseo: ['Start an agent session on your host.', 'Connect from your phone over LAN or Tailscale.', 'Review the changes in the desktop workspace.'],
   't3-code': ['Start a task in a desktop workspace.', 'Pair your phone with the workspace.', 'Delegate a follow-up task from the thread.'],
   orca: ['Create a worktree in the desktop workspace.', 'Inspect the app with the worktree browser.', 'Pair your phone to follow the session.'],
+  herdr: ['Run agents in persistent herdr-core panes across local or SSH hosts.', 'Let agents spawn helpers via hc run --bg and watch blocked states in the sidebar.', 'Open Herdr Mobile over SSH/Tailscale to answer or dictate from your phone.'],
   hapi: ['Start a coding session in the terminal.', 'Open the same session on your phone.', 'Review the project files in the hub.'],
   happy: ['Start a coding session on the host.', 'Connect a phone or web client to encrypted sync.', 'Share the session with your team.'],
   'collie-pwa': ['Start an agent in a Herdr pane.', 'Open the phone app over Tailscale.', 'Send a prompt to the same pane.'],
