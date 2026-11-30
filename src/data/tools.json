@@ -1007,8 +1007,8 @@
     "homepage": "https://github.com/dibstern/conduit#readme",
     "repo": "dibstern/conduit",
     "verifiedAt": "2026-11-26",
-    "labPilot": true,
-    "labNote": "A lab fork runs on X1-255 with OpenCode, Tailscale HTTPS, and a Huginn microphone (batch capture). The lab fixed OpenCode 1.18 endpoint changes, existing-session visibility, and startup ordering. Current main and the npm package are unverified on Node304.",
+    "labPilot": false,
+    "labNote": "Retired in the lab on 2026-11-29 in favor of Paseo / OpenCode mobile. Previously ran as a lab fork on X1-255 with OpenCode, Tailscale HTTPS, and a Huginn microphone (batch capture). Current main and the npm package are unverified on Node304.",
     "axes": {
       "mobileRemote": 72,
       "privacy": 82,
@@ -1080,7 +1080,7 @@
     "capabilities": {
       "voiceDictation": "partial",
       "customStt": "unverified",
-      "voiceSummary": "Upstream accepts OS or keyboard dictation only. The lab fork adds a Huginn microphone with batch capture; this is a fork feature.",
+      "voiceSummary": "Upstream accepts OS or keyboard dictation only. The former lab fork added a Huginn microphone with batch capture; this is a fork feature.",
       "browserUse": "unverified",
       "computerUse": "unverified",
       "cicdSchedules": "unverified",

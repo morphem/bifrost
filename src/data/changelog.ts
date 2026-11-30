@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.7.0';
+export const VERSION = '0.8.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.8.0',
+    date: '2026-12-01',
+    summary: 'Added the Layers section. It shows how an inbox bot and a control plane work together.',
+    items: [
+      'Added an animated two-layer view between the workflow story and the Studio. Layer 01 is the inbox bot (Hermes Agent, OpenClaw, NanoClaw). Layer 02 is the coding control plane (Paseo, Herdr, Orca, T3 Code).',
+      'Added focus pills: Side by side, Inbox bot, Control plane, and Handoff. Handoff shows how a screenshot goes from Telegram to the project inbox and then to a coding session.',
+      'Added a Layer 03 strip for deep editors (Zed, OpenCode). Each layer has a button that sets the Studio agent style filter.',
+      'The animation has a Pause button, stops when the section is off screen, and stays still when your system asks for reduced motion.',
+    ],
+  },
   {
     version: '0.7.0',
     date: '2026-11-27',

@@ -22,6 +22,7 @@ import { renderFitAxes } from './ui/fitAxis.ts';
 import { scoreRing } from './ui/scoreRing.ts';
 import { COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
+import { mountLayersShowcase } from './ui/layersShowcase.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
 import { mountWorkflowStory } from './ui/workflowStory.ts';
 
@@ -565,6 +566,12 @@ byId('share-profile').addEventListener('click', async () => {
 
 initTheme(() => router.refreshTheme());
 mountWorkflowStory(byId('workflow-story'));
+mountLayersShowcase(byId('layers'), (category) => {
+  profile = { ...profile, category };
+  commitProfile();
+  announce(`Agent style set to ${CATEGORY_LABELS[category]}.`);
+  byId('studio').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+});
 initMyth();
 initChangelog();
 selectTab(initial.tab, false, true);
