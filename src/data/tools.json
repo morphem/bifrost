@@ -8,7 +8,7 @@
     "licenseLabel": "Apache-2.0 with third-party terms",
     "homepage": "https://paseo.sh/",
     "repo": "getpaseo/paseo",
-    "verifiedAt": "2026-11-27",
+    "verifiedAt": "2026-12-01",
     "labPilot": true,
     "labNote": "Lab runs 0.17.4 over the tailnet with relay and usage polling disabled. A human-driven Antigravity lead delegated four read-only tasks to Codex, Claude, and OpenCode Go; all four returned the expected facts. The Huginn bridge transcribed and rewrote 56.5 s of audio in 7.96 s.",
     "axes": {
@@ -34,7 +34,7 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Interactive ACP with the official `agy` (CLI 1.5.1 or later since v0.18.0). Lab verified plan models.",
+        "summary": "Interactive ACP with the official `agy` (CLI 1.5.1 or later since v0.18.0). Since v0.18.2, Antigravity form questions show as native question cards. Lab verified plan models.",
         "tosNote": "Human-driven sessions only. Do not route Paseo subagents or schedules to `agy` on consumer OAuth."
       },
       "github-copilot": {
@@ -84,7 +84,7 @@
       "telemetryDefault": "none",
       "optOutQuality": "No product telemetry found in v0.17.4 source review. Usage polling and relay each have their own switch.",
       "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch. v0.17.6 removed the background Antigravity usage check (`agy -p /usage`).",
-      "relayExposure": "Relay is off by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path.",
+      "relayExposure": "Relay is off by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path. Since v0.18.2, plugins can open public HTTPS tunnels (cloudflared or Tailscale Funnel) to local HTTP services; no tunnel opens unless a plugin requests it.",
       "verdictTone": "cyan",
       "summary": "Cleanest reviewed source. Stock Android network traffic is unverified."
     },
@@ -155,6 +155,14 @@
       {
         "label": "GitHub Copilot provider",
         "url": "https://paseo.sh/docs/supported-providers/github-copilot"
+      },
+      {
+        "label": "Release v0.18.2",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.2"
+      },
+      {
+        "label": "PR #11036: plugin HTTP tunnels",
+        "url": "https://github.com/getpaseo/paseo/pull/11036"
       }
     ]
   },
@@ -167,7 +175,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-11-27",
+    "verifiedAt": "2026-12-01",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
@@ -318,7 +326,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-11-27",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -343,7 +351,7 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "`agy` CLI and Orca chat with a separate chat sign-in. v1.4.280 removed `agy` from the quota meter, bot avatars, and source control text generation.",
+        "summary": "`agy` CLI and Orca chat with a separate chat sign-in. Since v1.4.282, Orca does not install `agy` and lists `agy` accounts without a keychain read. v1.4.283 removed Antigravity usage checks.",
         "tosNote": "Consumer use requires the interactive human-driven boundary. Do not route bots or automations to `agy` on consumer OAuth."
       },
       "github-copilot": {
@@ -450,6 +458,14 @@
       {
         "label": "Release v1.4.280",
         "url": "https://github.com/stablyai/orca/releases/tag/v1.4.280"
+      },
+      {
+        "label": "Release v1.4.282",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.282"
+      },
+      {
+        "label": "Release v1.4.283 (Antigravity usage checks removed)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.283"
       }
     ]
   },
@@ -462,11 +478,11 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://herdr.dev/",
     "repo": "herdrdev/herdr",
-    "verifiedAt": "2026-11-27",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
-      "privacy": 86,
+      "privacy": 74,
       "tokenSink": 92,
       "voice": 55,
       "automation": 45,
@@ -532,12 +548,12 @@
       "hosting": "self-hosted"
     },
     "privacy": {
-      "telemetryDefault": "none",
-      "optOutQuality": "No product telemetry or cloud account required in the Apache-2.0 stack (herdr, herdr-core, herdr-app).",
+      "telemetryDefault": "on",
+      "optOutQuality": "Herdr desktop app releases send a daily usage report with a random install ID by default. Turn it off in Settings → Privacy, or set DO_NOT_TRACK=1 or HERDR_TELEMETRY=0. CI turns it off. No telemetry found in the herdr terminal app.",
       "authFileReads": "Agents run natively with their own CLI sign-in; Herdr reads pane output and status signals instead of provider auth files.",
       "relayExposure": "No vendor relay server. Desktop and mobile clients connect straight to herdr-core over SSH or Tailscale.",
-      "verdictTone": "cyan",
-      "summary": "Local-first Apache-2.0 stack with direct SSH/Tailscale transport and no vendor relay. Stock mobile binary network capture is unverified."
+      "verdictTone": "amber",
+      "summary": "Local-first Apache-2.0 stack with direct SSH/Tailscale transport and no vendor relay. The desktop app sends a daily usage report by default; it excludes terminal text, prompts, and paths. Stock mobile binary network capture is unverified."
     },
     "capabilities": {
       "voiceDictation": "yes",
@@ -551,13 +567,13 @@
       "domainsSummary": "Agents spawn helper agents via CLI/socket API (hc run --bg, hc send) and receive structured reports back. Supports Git worktree spaces, 576 community mods, and notification hooks (such as ntfy). No built-in agent browser or desktop computer use."
     },
     "bestFor": "Privacy-first engineers who want real terminal panes across multiple machines, native SSH mobile apps, and agent-editable layouts.",
-    "keyGap": "No web browser client or custom STT endpoint (pair with ColliePWA if needed), and no built-in browser or computer-use automation. Not run in the lab.",
+    "keyGap": "Desktop app usage telemetry is on by default. No web browser client or custom STT endpoint (pair with ColliePWA if needed), and no built-in browser or computer-use automation. Not run in the lab.",
     "workflow": [
       "Run agents in persistent herdr-core panes across local or SSH hosts.",
       "Let agents spawn helpers via hc run --bg and watch blocked states in the sidebar.",
       "Open Herdr Mobile over SSH/Tailscale to answer or dictate from your phone."
     ],
-    "privacySignal": "Agent-owned sign-in · Direct SSH, no vendor relay",
+    "privacySignal": "Desktop usage report on by default · Direct SSH, no vendor relay",
     "demos": [
       {
         "label": "Community layout & mod gallery",
@@ -577,7 +593,7 @@
       },
       {
         "label": "Herdr Desktop App README",
-        "url": "https://github.com/herdrdev/herdr-app/blob/main/README.md"
+        "url": "https://github.com/herdrdev/herdr-app/blob/master/README.md"
       },
       {
         "label": "Supported agents",
@@ -598,6 +614,10 @@
       {
         "label": "Cursor detection manifest (v0.9.5)",
         "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/cursor.toml"
+      },
+      {
+        "label": "Herdr desktop app security and telemetry",
+        "url": "https://github.com/herdrdev/herdr-app/blob/master/docs/security.md"
       }
     ]
   },
@@ -610,7 +630,7 @@
     "licenseLabel": "AGPL-3.0",
     "homepage": "https://hapi.run/",
     "repo": "tiann/hapi",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
@@ -742,7 +762,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://happy.engineering/",
     "repo": "slopus/happy",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 85,
@@ -872,7 +892,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://colliepwa.dev/",
     "repo": "AltanS/collie",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 78,
@@ -1006,7 +1026,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://github.com/dibstern/conduit#readme",
     "repo": "dibstern/conduit",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "labNote": "Retired in the lab on 2026-11-29 in favor of Paseo / OpenCode mobile. Previously ran as a lab fork on X1-255 with OpenCode, Tailscale HTTPS, and a Huginn microphone (batch capture). Current main and the npm package are unverified on Node304.",
     "axes": {
@@ -1131,7 +1151,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://hermes-agent.nousresearch.com/docs/",
     "repo": "NousResearch/hermes-agent",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 60,
@@ -1262,7 +1282,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1328,7 +1348,7 @@
     },
     "privacy": {
       "telemetryDefault": "minimal",
-      "optOutQuality": "Daily update check and update outcome reports on by default; anonymous feature stats opt-in. update.checkOnStart: false stops all automatic requests. `openclaw telemetry show` prints the payload.",
+      "optOutQuality": "Daily update check and update outcome reports on by default; its analytics record includes approximate location. Identifier-free install counts go when the receiver supports them. Anonymous feature stats are opt-in. update.checkOnStart: false stops all automatic requests. `openclaw telemetry show` prints the payload.",
       "authFileReads": "Reuses the Claude CLI login for the Claude route.",
       "relayExposure": "Tools run on the host unless sandboxing is configured. CVE-2026-25253 (1-click RCE via gatewayUrl token exfiltration). ClawHavoc: 341 malicious skills of 2,857 on ClawHub.",
       "verdictTone": "violet",
@@ -1396,7 +1416,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://nanoclaw.dev",
     "repo": "nanocoai/nanoclaw",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 55,
@@ -1520,7 +1540,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://docs.openhands.dev",
     "repo": "OpenHands/OpenHands",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 25,
@@ -1638,7 +1658,7 @@
     "licenseLabel": "GPL-3.0-or-later (Apache-2.0 parts)",
     "homepage": "https://zed.dev",
     "repo": "zed-industries/zed",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 10,
@@ -1770,15 +1790,15 @@
     "licenseLabel": "MIT",
     "homepage": "https://opencode.ai",
     "repo": "anomalyco/opencode",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": true,
     "labNote": "Lab runs `opencode serve --service` on :8447 with claude-agent connected (12 Claude Pro models) and subagent profiles for GPT-6.2 Sol, GPT-6.1 Terra, Opus, Sonnet, and GLM 5.3 via OpenCode Go.",
     "axes": {
       "mobileRemote": 60,
       "privacy": 62,
       "tokenSink": 84,
-      "voice": 10,
-      "automation": 45,
+      "voice": 25,
+      "automation": 55,
       "extensibility": 84
     },
     "subscriptions": {
@@ -1804,7 +1824,7 @@
         "level": "yes",
         "tone": "cyan",
         "summary": "Documented GitHub Copilot device login in OpenCode 2. The account needs Copilot Chat access.",
-        "sourceUrl": "https://github.com/anomalyco/opencode/blob/v2.4.2/services/site/src/docs/content/providers.mdx"
+        "sourceUrl": "https://github.com/anomalyco/opencode/blob/v2.4.3/services/site/src/docs/content/providers.mdx"
       },
       "cursor": {
         "level": "no",
@@ -1814,7 +1834,8 @@
       "opencode-go": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Native Go API key. Lab uses GLM 5.3 through Go."
+        "summary": "Connect Go through OpenCode account sign-in (`/connect`, then OpenCode). A saved Go API key still works. Lab uses GLM 5.3 through Go.",
+        "sourceUrl": "https://github.com/anomalyco/opencode/pull/65466"
       },
       "api-keys": {
         "level": "yes",
@@ -1844,18 +1865,18 @@
       "summary": "Local server with password-protected web UI. Telemetry default is unverified."
     },
     "capabilities": {
-      "voiceDictation": "unverified",
+      "voiceDictation": "no",
       "customStt": "unverified",
-      "voiceSummary": "No voice feature verified.",
+      "voiceSummary": "Realtime speech models power voice sessions in the app. Hosted voice uses OpenCode Console settings; a provider connection can supply other realtime models. Dictation is not built yet.",
       "browserUse": "unverified",
       "computerUse": "unverified",
-      "cicdSchedules": "unverified",
+      "cicdSchedules": "partial",
       "worktreesDelegation": "partial",
       "sessionImport": "unverified",
-      "domainsSummary": "Subagents and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace."
+      "domainsSummary": "Subagents and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace. Scheduled and event-driven automations wake sessions; v2.4.3 adds an Automations view in Desktop. No CI runner verified."
     },
     "bestFor": "A self-hosted agent server that mixes Go, ChatGPT, and Claude models behind one web UI.",
-    "keyGap": "No native mobile app or verified voice; claude-agent ToS status is unverified.",
+    "keyGap": "No native mobile app or dictation; voice needs a realtime speech model. claude-agent ToS status is unverified.",
     "workflow": [
       "Start the agent server.",
       "Open the paired web interface.",
@@ -1887,8 +1908,24 @@
         "url": "https://opencode.ai/docs/console/go/"
       },
       {
-        "label": "Providers (v2.4.2)",
-        "url": "https://github.com/anomalyco/opencode/blob/v2.4.2/services/site/src/docs/content/providers.mdx"
+        "label": "Providers (v2.4.3)",
+        "url": "https://github.com/anomalyco/opencode/blob/v2.4.3/services/site/src/docs/content/providers.mdx"
+      },
+      {
+        "label": "Release v2.4.3",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3"
+      },
+      {
+        "label": "PR #66627: voice models from config",
+        "url": "https://github.com/anomalyco/opencode/pull/66627"
+      },
+      {
+        "label": "PR #65466: connect Go through the OpenCode connection",
+        "url": "https://github.com/anomalyco/opencode/pull/65466"
+      },
+      {
+        "label": "PR #67127: Go docs use account sign-in",
+        "url": "https://github.com/anomalyco/opencode/pull/67127"
       }
     ]
   },
@@ -1901,7 +1938,7 @@
     "licenseLabel": "Proprietary",
     "homepage": "https://code.claude.com/docs/en/remote-control",
     "repo": "anthropics/claude-code",
-    "verifiedAt": "2026-11-26",
+    "verifiedAt": "2026-12-01",
     "labPilot": true,
     "labNote": "Lab uses Remote Control sessions for its per-project workspace workflow, with a separate user subscription and outbound-only connectivity. The lab did not measure mobile network traffic or push content.",
     "axes": {

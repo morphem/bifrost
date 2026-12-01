@@ -3,6 +3,9 @@ import { posix } from 'node:path';
 
 const bundleOrigin = 'https://bifrost.invalid';
 const basePaths = ['/', '/dev/bifrost/'];
+// Link previews (canonical, Open Graph, Twitter card) must use absolute URLs on the production origin.
+const productionOrigin = 'https://bifrost.blinkneuron.eu';
+const previewMetaKeys = new Set(['og:url', 'og:image', 'twitter:image']);
 const rawTextTags = new Set(['script', 'style', 'title', 'textarea', 'iframe', 'xmp', 'noembed', 'noframes']);
 const htmlEntities = { amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', sol: '/', colon: ':' };
 const cssString = /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'/.source;
@@ -84,6 +87,7 @@ function checkLinks() {
 
   const fragments = new Map();
   const references = [];
+  const previews = [];
   const issues = new Set();
   const htmlFiles = ['index.html', ...globSync('**/*.html', { cwd: 'dist' }).filter((file) => file !== 'index.html').sort()];
   for (const file of htmlFiles) {
@@ -100,6 +104,12 @@ function checkLinks() {
           references.push({ file, value, checkFragment: key === 'href' && name === 'a' });
         }
         if (key === 'id' || (name === 'a' && key === 'name')) anchors.add(value);
+      }
+      if (name === 'link' && attributes.get('rel') === 'canonical') {
+        previews.push({ file, value: attributes.get('href') ?? '' });
+      }
+      if (name === 'meta' && previewMetaKeys.has(attributes.get('property') ?? attributes.get('name'))) {
+        previews.push({ file, value: attributes.get('content') ?? '' });
       }
       if (name === 'style' && content !== null) {
         for (const value of cssLinks(content)) references.push({ file, value });
@@ -145,9 +155,28 @@ function checkLinks() {
       }
     }
   }
+  for (const { file, value } of previews) {
+    const label = 'dist/' + file + ': Preview URL ' + JSON.stringify(value);
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      issues.add(label + ' is not an absolute URL.');
+      continue;
+    }
+    if (url.origin !== productionOrigin) {
+      issues.add(label + ' must start with ' + productionOrigin + '/.');
+      continue;
+    }
+    const path = decodeURIComponent(url.pathname).slice(1);
+    const target = posix.normalize(path.endsWith('/') || path === '' ? path + 'index.html' : path);
+    if (target.startsWith('../') || !statSync('dist/' + target, { throwIfNoEntry: false })?.isFile()) {
+      issues.add(label + ' does not resolve to a file in dist/.');
+    }
+  }
   if (issues.size > 0) throw new Error([...issues].join('\n'));
 
-  console.log('Checked ' + htmlFiles.length + ' HTML files and ' + references.length + ' references at / and /dev/bifrost/.');
+  console.log('Checked ' + htmlFiles.length + ' HTML files and ' + references.length + ' references at / and /dev/bifrost/, and ' + previews.length + ' preview URLs.');
 }
 
 if (import.meta.main) {

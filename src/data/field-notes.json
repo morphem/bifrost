@@ -244,6 +244,22 @@
     "version": "v0.9.5"
   },
   {
+    "id": "herdr-desktop-telemetry-default",
+    "toolId": "herdr",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Desktop app releases send a daily usage report by default. Settings → Privacy turns it off.",
+    "context": "The report has a random install ID, versions, OS, usage counts, agent names, and command names. It excludes terminal text, prompts, file contents, and folder paths.",
+    "axes": [
+      "privacy"
+    ],
+    "source": {
+      "label": "Herdr desktop app security and telemetry",
+      "url": "https://github.com/herdrdev/herdr-app/blob/master/docs/security.md"
+    },
+    "observedAt": "2026-12-01"
+  },
+  {
     "id": "hapi-approve-from-phone",
     "toolId": "hapi",
     "kind": "praise",

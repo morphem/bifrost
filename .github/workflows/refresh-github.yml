@@ -1,0 +1,65 @@
+name: Refresh GitHub data
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Permit one refresh at a time.
+concurrency:
+  group: bifrost-refresh-github
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: automation/refresh-github-snapshot
+      SNAPSHOT: src/data/github-snapshot.json
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Refresh GitHub metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run refresh:github
+      - run: npm run validate:data
+      - run: npm test
+      - name: Open a pull request when the snapshot data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          # Each refresh sets a new fetchedAt. Ignore fetchedAt when you compare the data.
+          strip='map_values(del(.fetchedAt))'
+          if cmp -s <(git show "HEAD:$SNAPSHOT" | jq -S "$strip") <(jq -S "$strip" "$SNAPSHOT"); then
+            echo "The data in $SNAPSHOT did not change. Skip the pull request."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -- "$SNAPSHOT"
+          git commit -m "Refresh GitHub snapshot data ($(date -u +%F))"
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "The pull request for $BRANCH is open. The push updated it."
+            exit 0
+          fi
+          gh pr create --base "$BASE" --head "$BRANCH" \
+            --title "Refresh GitHub snapshot data" \
+            --body "The weekly workflow ran \`npm run refresh:github\`, \`npm run validate:data\`, and \`npm test\`. Review the changes in \`$SNAPSHOT\` before you merge."

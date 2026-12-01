@@ -8,7 +8,7 @@ const api = 'https://api.github.com';
 const headers = { Accept: 'application/vnd.github+json' };
 if (process.env.GH_TOKEN) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN;
 
-async function request(path, allowMissingRelease = false) {
+async function request(path, allowMissingRelease = false, expectList = false) {
   const response = await fetch(api + path, {
     headers,
     redirect: 'error',
@@ -18,7 +18,7 @@ async function request(path, allowMissingRelease = false) {
   if (!response.ok) throw new Error('GitHub returned HTTP ' + response.status + '.');
   try {
     const body = await response.json();
-    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error();
+    if (!body || typeof body !== 'object' || Array.isArray(body) !== expectList) throw new Error();
     return body;
   } catch (error) {
     if (error.name === 'TimeoutError' || error.name === 'AbortError') throw error;
@@ -47,7 +47,12 @@ async function refreshRepository(repo) {
     throw new Error('GitHub returned invalid repository metadata.');
   }
 
-  const release = await request(path + '/releases/latest', true);
+  // Do not use /releases/latest: GitHub can mark an old release as "latest" (OpenCode marks
+  // v1.19.6). Use the newest published release that is not a draft or a prerelease.
+  const releases = await request(path + '/releases?per_page=30', true, true);
+  const release = (releases ?? [])
+    .filter((item) => item && !item.draft && !item.prerelease && isText(item.published_at))
+    .sort((a, b) => b.published_at.localeCompare(a.published_at))[0] ?? null;
   if (release && (!isText(release.tag_name) || !isIsoDate(release.published_at))) {
     throw new Error('GitHub returned invalid release metadata.');
   }

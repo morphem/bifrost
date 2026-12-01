@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.8.0';
+export const VERSION = '0.9.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.9.0',
+    date: '2026-12-01',
+    summary: 'Fresh data for all 15 tools, light card art, and link previews.',
+    items: [
+      'Checked all 15 tools again on 2026-12-01. Herdr desktop telemetry is on by default, so its privacy score went down. OpenCode v2.4.3 adds schedules. Paseo, Orca, and OpenClaw notes are updated.',
+      'Tool cards and guide pages show light lab-aluminum art in the light theme. The art changes when you change the theme.',
+      'Shared links to the home page and to each tool guide show a preview image, title, and summary.',
+      'A weekly job checks GitHub stars and releases and opens a pull request when they change.',
+    ],
+  },
   {
     version: '0.8.0',
     date: '2026-12-01',

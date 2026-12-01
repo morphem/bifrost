@@ -2,7 +2,7 @@ import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools } from './core/scoring.ts
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
 import { HARNESSES, TOOLS, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
-import { toolArtFor } from './ui/art.ts';
+import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './ui/dom.ts';
 import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
@@ -23,7 +23,7 @@ function toolHero(tool: ToolRecord, score: number): HTMLElement {
   const demo = tool.demos[0];
   return el('header', { class: 'tool-hero' },
     el('div', { class: 'tool-hero-art verdict-card' },
-      el('img', { src: toolArtFor(tool), alt: '', decoding: 'async', fetchpriority: 'high', width: 1376, height: 768 })),
+      toolArtImage(tool, { decoding: 'async', fetchpriority: 'high', width: 1376, height: 768 })),
     el('div', { class: 'tool-hero-copy studio-block' },
       el('h1', {}, tool.name),
       el('p', { class: 'tool-tagline' }, tool.tagline),
@@ -192,7 +192,7 @@ function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): voi
   );
 }
 
-initTheme();
+initTheme(() => refreshToolArt());
 initChangelog();
 
 const root = byId('tool-page-root');

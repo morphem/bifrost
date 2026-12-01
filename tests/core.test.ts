@@ -342,7 +342,7 @@ test('real data: each preset with the default plans surfaces its specialists', {
 
   // A data or weight change that moves these verdicts must update this snapshot on purpose.
   assert.deepEqual(top3('phone-multi-sub'), ['paseo', 'hapi', 'herdr']);
-  assert.deepEqual(top3('privacy-first'), ['paseo', 'herdr', 'hapi']);
+  assert.deepEqual(top3('privacy-first'), ['paseo', 'hapi', 'herdr']);
   assert.deepEqual(top3('hands-off-automation'), ['orca', 'paseo', 't3-code']);
   assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'orca']);
 

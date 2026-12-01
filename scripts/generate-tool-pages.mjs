@@ -1,12 +1,40 @@
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { themeScript } from './check-links.mjs';
 
+// Link previews need absolute URLs. Vite copies public/ to the dist root without content hashes.
+const ORIGIN = 'https://bifrost.blinkneuron.eu';
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+function previewMeta(tool) {
+  const url = ORIGIN + '/tools/' + tool.id + '/';
+  // Use the site image when a tool has no preview image in public/og/tools/.
+  const imagePath = existsSync(join('public/og/tools', tool.id + '.jpg')) ? '/og/tools/' + tool.id + '.jpg' : '/og/bifrost.jpg';
+  const image = ORIGIN + imagePath;
+  const title = escapeHtml(tool.name + ' — Bifrost');
+  const description = escapeHtml(tool.tagline);
+  const alt = escapeHtml(tool.name + ' hardware-macro card art');
+  return `<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bifrost · BlinkNeuron">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${alt}">`;
 }
 
 function toolPage(tool, themeBlock) {
@@ -18,6 +46,7 @@ function toolPage(tool, themeBlock) {
 <title>${escapeHtml(tool.name)} — Bifrost</title>
 <meta name="description" content="${escapeHtml(tool.tagline)}">
 <meta name="color-scheme" content="light dark">
+${previewMeta(tool)}
 ${themeBlock}
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../src/styles/main.css">

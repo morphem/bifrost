@@ -13,7 +13,7 @@ import {
 import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
 import { DATA_VERIFIED_AT, HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
-import { toolArtFor } from './ui/art.ts';
+import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { createOpticalRouter } from './ui/bifrostCanvas.ts';
 import { renderCustomPresetsBar } from './ui/customPresets.ts';
 import { badge, byId, CATEGORY_LABELS, el } from './ui/dom.ts';
@@ -372,7 +372,7 @@ function verdictCard(item: RankedTool, index: number): HTMLElement {
   const { tool } = item;
   return el('article', { class: 'verdict-card', 'data-view-name': `verdict-${tool.id}` },
     el('div', { class: 'verdict-art' },
-      el('img', { src: toolArtFor(tool), alt: '', loading: index < 3 ? 'eager' : 'lazy', decoding: 'async', width: 1376, height: 768 }),
+      toolArtImage(tool, { loading: index < 3 ? 'eager' : 'lazy', decoding: 'async', width: 1376, height: 768 }),
       el('div', { class: 'verdict-art-label' }, CATEGORY_LABELS[tool.category])),
     el('div', { class: 'verdict-content' },
       el('header', { class: 'verdict-heading' },
@@ -564,7 +564,10 @@ byId('share-profile').addEventListener('click', async () => {
   }
 });
 
-initTheme(() => router.refreshTheme());
+initTheme(() => {
+  router.refreshTheme();
+  refreshToolArt();
+});
 mountWorkflowStory(byId('workflow-story'));
 mountLayersShowcase(byId('layers'), (category) => {
   profile = { ...profile, category };
