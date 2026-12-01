@@ -5,9 +5,21 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.9.0';
+export const VERSION = '0.9.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.9.1',
+    date: '2026-12-01',
+    summary: 'Google changed the Antigravity terms. We re-checked every tool.',
+    items: [
+      'The Antigravity terms now permit the unmodified agy CLI through ACP, in headless mode (agy -p), and as a tool or subagent from another harness.',
+      'Still forbidden: Antigravity OAuth tokens inside third-party software, a modified runtime, agy as a raw model proxy for another agent loop, and shared accounts.',
+      'Updated the Google plan policy and the Google route of every tool. Happy (agy -p) is now allowed. Hermes Agent and OpenCode plugins that proxy agy or reuse its tokens are not.',
+      'Caveat: on 2026-11-30 a Google maintainer still called automated worker dispatch a breach. Google has not said if the new terms replace that answer.',
+      'Added a terms notice below the hero.',
+    ],
+  },
   {
     version: '0.9.0',
     date: '2026-12-01',

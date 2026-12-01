@@ -183,6 +183,22 @@
     "observedAt": "2026-11-27"
   },
   {
+    "id": "orca-agy-google-guidance",
+    "toolId": "orca",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "v1.4.280 stopped using `agy` for quota checks, avatars, and commit text to follow Google guidance.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Orca v1.4.280 release notes",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.280"
+    },
+    "observedAt": "2026-11-27",
+    "version": "v1.4.280"
+  },
+  {
     "id": "herdr-no-tmux-glitches",
     "toolId": "herdr",
     "kind": "praise",

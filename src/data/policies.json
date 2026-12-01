@@ -33,12 +33,14 @@
     "name": "Google / Antigravity subscription",
     "priceLabel": "AI Pro · Ultra plans",
     "nativeHarness": "Antigravity app, `agy` CLI, official IDE extensions",
-    "thirdPartyPosture": "Human-driven only. Any interactive ACP v1 client may launch the unmodified `agy acp` when a human directs the session. The user's own deterministic scripts, Git hooks, or CI with `agy -p` on one account are allowed.",
-    "hardLine": "Another agent, an autonomous loop, or a background queue must not drive `agy acp` or `agy -p` on consumer OAuth. No personal or single-account exception. No system-identity override and no account rotation. Additional Terms §6 name OpenClaw with Antigravity OAuth as a breach. Use a Gemini API key or Google Cloud for agent-driven work.",
-    "tone": "violet",
+    "thirdPartyPosture": "Since 2026-12-01, the unmodified Antigravity harness may run through its supported interfaces: a third-party UI over ACP (`agy acp`), a tool or subagent called from another harness, headless `agy -p`, and supported customization (custom agents, MCP servers, skills, rules, hooks, plugins). Caveat: on 2026-11-30 a Google maintainer still called automated worker dispatch to `agy acp` a boundary breach (antigravity-cli#1993). Google has not said if that answer is superseded.",
+    "hardLine": "Do not use Antigravity OAuth tokens or credentials inside third-party software. Do not modify or bypass the runtime, or use the harness as a raw model proxy for an external agent loop. Do not share, pool, or resell plan access across users. Penalty: Antigravity access suspension with an appeal path. The wider Google account is not affected.",
+    "tone": "amber",
     "sources": [
       { "label": "Antigravity terms", "url": "https://antigravity.google/terms" },
-      { "label": "Maintainer clarification, antigravity-cli#1493", "url": "https://github.com/google-antigravity/antigravity-cli/issues/1493#issuecomment-6814901159" },
+      { "label": "Antigravity FAQ: third-party software", "url": "https://antigravity.google/docs/faq#can-i-use-third-party-software-such-as-claude-code-openclaw-or-opencode-with-my-antigravity-account" },
+      { "label": "Antigravity FAQ: headless mode from another harness", "url": "https://antigravity.google/docs/faq#can-i-use-antigravity-cli-headless-mode-from-another-harness-or-share-accounts" },
+      { "label": "Maintainer reply before the change, antigravity-cli#1993", "url": "https://github.com/google-antigravity/antigravity-cli/issues/1993#issuecomment-7276502929" },
       { "label": "Antigravity headless mode", "url": "https://antigravity.google/docs/cli/headless" },
       { "label": "Antigravity ACP docs", "url": "https://antigravity.google/docs/ide/extensions/acp" }
     ]

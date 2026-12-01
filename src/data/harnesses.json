@@ -43,9 +43,9 @@
     "subscriptions": "Google AI Free, Plus, Pro, Ultra (consumer OAuth); Gemini API key; Google Cloud",
     "plansLabel": "Google AI plans · Gemini API · Google Cloud",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), Zed; Oh My Pi drives it through its `antigravity-cli` provider",
-    "tosTone": "violet",
-    "tosNote": "Consumer OAuth is allowed only when a human drives the session. An agent, loop, or queue that drives `agy acp` or `agy -p` breaches §6 of the Additional Terms.",
-    "sourceUrl": "https://github.com/google-antigravity/antigravity-cli/issues/1493#issuecomment-6814901159"
+    "tosTone": "amber",
+    "tosNote": "Since 2026-12-01, the unmodified `agy` may run through ACP, in headless mode, and as a tool or subagent from another harness. OAuth tokens in third-party software, a modified runtime, a raw model proxy, and shared accounts are forbidden. Google has not said if its 2026-11-30 answer on automated worker dispatch (#1993) still applies.",
+    "sourceUrl": "https://antigravity.google/docs/faq"
   },
   {
     "id": "opencode",
@@ -92,7 +92,7 @@
     "plansLabel": "60+ providers · Antigravity adapter",
     "wrapsOrImportedBy": "Fork of Pi. Supported by Paseo, Orca, ColliePWA (integration code).",
     "tosTone": "violet",
-    "tosNote": "The `antigravity-cli` provider drives `agy` from an agent on consumer OAuth. This crosses Google's human-driven line.",
+    "tosNote": "The `antigravity-cli` provider uses `agy` as a model inside the Oh My Pi agent loop on consumer OAuth. This is close to the raw model proxy ban in the 2026-12-01 terms.",
     "sourceUrl": "https://github.com/can1357/oh-my-pi"
   },
   {

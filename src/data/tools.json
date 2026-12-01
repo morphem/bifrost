@@ -32,10 +32,10 @@
         "tosNote": "Clean for the user's own human-driven sessions. Confirm Anthropic commercial terms before offering access to others."
       },
       "google-ai-pro": {
-        "level": "partial",
-        "tone": "amber",
-        "summary": "Interactive ACP with the official `agy` (CLI 1.5.1 or later since v0.18.0). Since v0.18.2, Antigravity form questions show as native question cards. Lab verified plan models.",
-        "tosNote": "Human-driven sessions only. Do not route Paseo subagents or schedules to `agy` on consumer OAuth."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the unmodified `agy acp` with the sign-in of the local CLI (1.5.1 or later since v0.18.0). Since v0.18.2, Antigravity form questions show as native question cards. Lab verified plan models.",
+        "sourceUrl": "https://paseo.sh/docs/supported-providers/antigravity"
       },
       "github-copilot": {
         "level": "yes",
@@ -163,6 +163,10 @@
       {
         "label": "PR #11036: plugin HTTP tunnels",
         "url": "https://github.com/getpaseo/paseo/pull/11036"
+      },
+      {
+        "label": "Paseo Antigravity provider docs",
+        "url": "https://paseo.sh/docs/supported-providers/antigravity"
       }
     ]
   },
@@ -199,10 +203,10 @@
         "tosNote": "Clean for the user's own sessions with the unmodified binary. Confirm Anthropic commercial terms before offering access to others."
       },
       "google-ai-pro": {
-        "level": "partial",
-        "tone": "amber",
-        "summary": "Official interactive ACP adapter. v0.1.13 removed Antigravity quota reads through internal Google APIs.",
-        "tosNote": "Human-driven sessions only. Do not route T3 schedules or webhook tasks to `agy` on consumer OAuth."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the unmodified `agy acp` and identifies as T3 Code. v0.1.13 removed quota reads through internal Google APIs and the OAuth token refresh.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/pull/43026"
       },
       "github-copilot": {
         "level": "partial",
@@ -349,10 +353,11 @@
         "tosNote": "Claude quota polling reads the Claude login token. Confirm Anthropic commercial terms before offering access to others."
       },
       "google-ai-pro": {
-        "level": "partial",
+        "level": "yes",
         "tone": "amber",
-        "summary": "`agy` CLI and Orca chat with a separate chat sign-in. Since v1.4.282, Orca does not install `agy` and lists `agy` accounts without a keychain read. v1.4.283 removed Antigravity usage checks.",
-        "tosNote": "Consumer use requires the interactive human-driven boundary. Do not route bots or automations to `agy` on consumer OAuth."
+        "summary": "Runs the unmodified `agy acp` in Orca chat and the `agy` CLI in terminals. Since v1.4.282, Orca does not install `agy`. v1.4.283 removed Antigravity usage checks.",
+        "tosNote": "Saved-account switching swaps the `agy` login file and can move a chat to another account at a usage limit. Google has not said if this is allowed.",
+        "sourceUrl": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       },
       "github-copilot": {
         "level": "yes",
@@ -466,6 +471,10 @@
       {
         "label": "Release v1.4.283 (Antigravity usage checks removed)",
         "url": "https://github.com/stablyai/orca/releases/tag/v1.4.283"
+      },
+      {
+        "label": "Orca agy account selection source",
+        "url": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       }
     ]
   },
@@ -500,10 +509,10 @@
         "summary": "Native Claude Code integration (claude) running the local CLI binary in real panes with status tracking."
       },
       "google-ai-pro": {
-        "level": "partial",
-        "tone": "amber",
-        "summary": "Native Antigravity CLI integration (antigravity-cli) in interactive panes.",
-        "tosNote": "Human-driven interactive panes only. Do not trigger agy inside autonomous hc run --bg helper loops on consumer OAuth."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the interactive `agy` CLI in panes, with state hooks through supported Antigravity hooks.",
+        "sourceUrl": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/antigravity.toml"
       },
       "github-copilot": {
         "level": "yes",
@@ -618,6 +627,10 @@
       {
         "label": "Herdr desktop app security and telemetry",
         "url": "https://github.com/herdrdev/herdr-app/blob/master/docs/security.md"
+      },
+      {
+        "label": "herdr Antigravity agent detection",
+        "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/antigravity.toml"
       }
     ]
   },
@@ -653,10 +666,10 @@
         "tosNote": "Clean for the user's own sessions with the unmodified binary. Peer spawn maps to auto-approval where supported."
       },
       "google-ai-pro": {
-        "level": "partial",
-        "tone": "amber",
-        "summary": "Official `agy acp` on supported versions.",
-        "tosNote": "Consumer OAuth use in a peer session or job is outside the human-driven boundary."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the unmodified `agy acp`. Reads plan quota with headless `agy -p /usage` and `agy -p /credits`.",
+        "sourceUrl": "https://github.com/tiann/hapi/blob/main/cli/src/agy/utils/agyAcpBackend.ts"
       },
       "github-copilot": {
         "level": "yes",
@@ -750,6 +763,14 @@
       {
         "label": "Voice assistant",
         "url": "https://github.com/tiann/hapi/blob/v0.36.7/docs/guide/voice-assistant.md"
+      },
+      {
+        "label": "HAPI agy ACP backend source",
+        "url": "https://github.com/tiann/hapi/blob/main/cli/src/agy/utils/agyAcpBackend.ts"
+      },
+      {
+        "label": "HAPI agent quota probe source",
+        "url": "https://github.com/tiann/hapi/blob/main/cli/src/agent/agentQuotas.ts"
       }
     ]
   },
@@ -786,9 +807,9 @@
       },
       "google-ai-pro": {
         "level": "partial",
-        "tone": "amber",
-        "summary": "Happy Agent beta uses Antigravity sign-in.",
-        "tosNote": "Human-driven ACP boundary applies. Do not route bots or scheduled messages to `agy` on consumer OAuth."
+        "tone": "cyan",
+        "summary": "The repository CLI runs headless `agy --print` once per turn, which the 2026-12-01 terms allow. The stable npm release (1.1.9) is older than this backend.",
+        "sourceUrl": "https://github.com/slopus/happy/blob/main/packages/happy-cli/src/agy/runAgy.ts"
       },
       "github-copilot": {
         "level": "unverified",
@@ -880,6 +901,10 @@
       {
         "label": "Bots",
         "url": "https://happy.engineering/bots/"
+      },
+      {
+        "label": "Happy agy session runner source",
+        "url": "https://github.com/slopus/happy/blob/main/packages/happy-cli/src/agy/runAgy.ts"
       }
     ]
   },
@@ -916,9 +941,9 @@
       },
       "google-ai-pro": {
         "level": "partial",
-        "tone": "amber",
-        "summary": "Can display an existing Antigravity terminal pane. A structured ACP adapter is unverified.",
-        "tosNote": "Human-driven use only."
+        "tone": "cyan",
+        "summary": "Starts the interactive `agy` CLI in a terminal pane, sends typed input, and reads its session journal. No ACP adapter.",
+        "sourceUrl": "https://github.com/AltanS/collie/blob/main/bridge/harness-launch.ts"
       },
       "github-copilot": {
         "level": "unverified",
@@ -1014,6 +1039,10 @@
       {
         "label": "Release v1.30.1",
         "url": "https://github.com/AltanS/collie/releases/tag/v1.30.1"
+      },
+      {
+        "label": "Collie harness launch source",
+        "url": "https://github.com/AltanS/collie/blob/main/bridge/harness-launch.ts"
       }
     ]
   },
@@ -1174,9 +1203,11 @@
         "summary": "Pro subscribers cannot use the OAuth path. Use an API key. Max works only with purchased extra usage."
       },
       "google-ai-pro": {
-        "level": "no",
-        "tone": "dim",
-        "summary": "No documented path. The gemini provider is API-key only; Vertex AI uses GCP billing."
+        "level": "partial",
+        "tone": "amber",
+        "summary": "The optional antigravity-cli skill calls the official `agy` as a tool. Community catalog plugins run Hermes on `agy` as its model.",
+        "tosNote": "Catalog plugins that remove the `agy` tools to use it as a model, or link its OAuth token file, breach the 2026-12-01 terms. Use the skill or a Gemini API key.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md"
       },
       "github-copilot": {
         "level": "partial",
@@ -1270,6 +1301,18 @@
       {
         "label": "Providers (v0.23.4)",
         "url": "https://github.com/NousResearch/hermes-agent/blob/v0.23.4/website/docs/integrations/providers.md"
+      },
+      {
+        "label": "Hermes antigravity-cli optional skill",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md"
+      },
+      {
+        "label": "Hermes catalog: antigravity-agy plugin",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/antigravity-agy.yaml"
+      },
+      {
+        "label": "Hermes catalog: antigravity-oauth plugin",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/antigravity-oauth.yaml"
       }
     ]
   },
@@ -1305,10 +1348,11 @@
         "tosNote": "OpenClaw cites Anthropic staff approval, but Anthropic's current legal page forbids routing plan credentials for users. OpenClaw itself recommends API keys in production."
       },
       "google-ai-pro": {
-        "level": "caution",
-        "tone": "violet",
-        "summary": "Ships a gemini-cli provider with Google OAuth.",
-        "tosNote": "Antigravity Additional Terms §6 name \"OpenClaw with Antigravity OAuth\" as a breach. Use a Gemini API key."
+        "level": "no",
+        "tone": "dim",
+        "summary": "No Antigravity route in core. OpenClaw does not offer Antigravity OAuth setup and points to a Gemini API key.",
+        "tosNote": "A third-party plugin runs headless `agy` as the OpenClaw runtime with OpenClaw prompts and tools. This is close to the raw model proxy ban.",
+        "sourceUrl": "https://github.com/openclaw/openclaw/blob/main/docs/providers/google.md"
       },
       "github-copilot": {
         "level": "yes",
@@ -1404,6 +1448,14 @@
       {
         "label": "GitHub Copilot provider (v2026.11.10)",
         "url": "https://github.com/openclaw/openclaw/blob/v2026.11.10/docs/providers/github-copilot.md"
+      },
+      {
+        "label": "OpenClaw Google provider docs",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/providers/google.md"
+      },
+      {
+        "label": "Third-party OpenClaw Antigravity plugin",
+        "url": "https://github.com/jason-allen-oneal/openclaw-google-antigravity-provider"
       }
     ]
   },
@@ -1441,7 +1493,8 @@
       "google-ai-pro": {
         "level": "no",
         "tone": "dim",
-        "summary": "No documented Google route."
+        "summary": "No Antigravity route in core. An open pull request adds an `agy` skill with a Gemini API key only.",
+        "sourceUrl": "https://github.com/nanocoai/nanoclaw/pull/4442"
       },
       "github-copilot": {
         "level": "no",
@@ -1528,6 +1581,10 @@
       {
         "label": "Cursor provider skill (v2026.11.0)",
         "url": "https://github.com/nanocoai/nanoclaw/blob/v2026.11.0/.claude/skills/add-cursor/SKILL.md"
+      },
+      {
+        "label": "NanoClaw /add-antigravity pull request",
+        "url": "https://github.com/nanocoai/nanoclaw/pull/4442"
       }
     ]
   },
@@ -1564,9 +1621,9 @@
       },
       "google-ai-pro": {
         "level": "unverified",
-        "tone": "amber",
-        "summary": "Can run Gemini CLI or another ACP agent. Plan route is unverified.",
-        "tosNote": "Schedule or webhook automations must not drive `agy` on consumer OAuth."
+        "tone": "dim",
+        "summary": "Agent SDK v1.64.0 adds an opt-in `agy acp` provider with a Gemini API key. Canvas has no Antigravity preset. Plan sign-in is unverified.",
+        "sourceUrl": "https://github.com/OpenHands/software-agent-sdk/pull/6633"
       },
       "github-copilot": {
         "level": "partial",
@@ -1646,6 +1703,14 @@
       {
         "label": "OpenHands documentation",
         "url": "https://docs.openhands.dev"
+      },
+      {
+        "label": "OpenHands SDK Antigravity ACP provider",
+        "url": "https://github.com/OpenHands/software-agent-sdk/pull/6633"
+      },
+      {
+        "label": "Canvas Antigravity preset request",
+        "url": "https://github.com/OpenHands/OpenHands/issues/20025"
       }
     ]
   },
@@ -1681,10 +1746,10 @@
         "tosNote": "Claude Code in a Terminal Thread is the unmodified binary. Zed links its own note on Anthropic billing changes."
       },
       "google-ai-pro": {
-        "level": "partial",
-        "tone": "amber",
-        "summary": "Gemini CLI as external agent; `agy acp` is explicitly allowed when a human drives it.",
-        "tosNote": "Human-driven sessions only."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "The Antigravity external agent from the ACP registry runs `agy acp` with Google sign-in on Free, Pro, and Ultra plans.",
+        "sourceUrl": "https://antigravity.google/docs/ide/extensions/zed"
       },
       "github-copilot": {
         "level": "yes",
@@ -1778,6 +1843,10 @@
       {
         "label": "Telemetry",
         "url": "https://github.com/zed-industries/zed/blob/main/docs/src/telemetry.md"
+      },
+      {
+        "label": "Antigravity docs: Zed",
+        "url": "https://antigravity.google/docs/ide/extensions/zed"
       }
     ]
   },
@@ -1817,8 +1886,9 @@
       "google-ai-pro": {
         "level": "no",
         "tone": "dim",
-        "summary": "No Antigravity provider in OpenCode 2 docs.",
-        "tosNote": "Consumer Google OAuth in OpenCode would breach Antigravity §6."
+        "summary": "No built-in Antigravity provider. A built-in `agy acp` provider is an open pull request.",
+        "tosNote": "Community plugins that reuse Google OAuth tokens breach the terms. OpenCode removed them from its V1 ecosystem docs on 2026-12-01.",
+        "sourceUrl": "https://github.com/anomalyco/opencode/pull/67463"
       },
       "github-copilot": {
         "level": "yes",
@@ -1926,6 +1996,14 @@
       {
         "label": "PR #67127: Go docs use account sign-in",
         "url": "https://github.com/anomalyco/opencode/pull/67127"
+      },
+      {
+        "label": "OpenCode PR removing Google sign-in plugins",
+        "url": "https://github.com/anomalyco/opencode/pull/67463"
+      },
+      {
+        "label": "OpenCode built-in Antigravity provider PR",
+        "url": "https://github.com/anomalyco/opencode/pull/65489"
       }
     ]
   },
