@@ -31,6 +31,10 @@ Stack: Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas (zero frontend framework, ze
 3. **Surgical changes** — touch only what the task needs; match existing style.
 4. **Goal-driven execution** — run `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, and `npm run render:nginx` before calling work done.
 
+## Heavy checks run on X1-255
+
+Follow `../xreal/CONSTITUTION.md` ("Heavy work runs on X1-255"). Run tests, builds, and browser screen checks with `scripts/x1-run` (copied from `../xreal/tools/x1-run`; it lives in `scripts/` because the root `tools/` holds generated pages). `scripts/check-screens.mjs` applies the production CSP from `nginx.generated.conf` and saves screenshots of `/`, `/tools/paseo/`, and `/tools/orca/` in dark, light, and 390 px views. GitHub CI stays on `ubuntu-latest`: the repository is public, and X1-255 runners take only trusted code from private repositories.
+
 ## Repo commands
 
 ```bash
@@ -43,6 +47,7 @@ npm run check:links        # verify relative assets at / and /dev/bifrost/ + no 
 npm run render:nginx       # compute SHA-256 CSP hash of #theme-init -> nginx.generated.conf
 npm run build:preview      # build dist/ and mirror cleanly into publish/ for lab /dev/bifrost/
 npm run refresh:github     # refresh src/data/github-snapshot.json from GitHub REST API
+scripts/x1-run all         # run test, data, build, and screen suites on X1-255 (working tree as is)
 ./deploy/install-unraid.sh --template  # copy Unraid template + SWAG site-conf and update container
 ```
 
