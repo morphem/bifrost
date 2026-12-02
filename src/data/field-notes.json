@@ -61,6 +61,22 @@
     "observedAt": "2026-11-27"
   },
   {
+    "id": "paseo-antigravity-usage-manual-refresh",
+    "toolId": "paseo",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Coming after v0.18.2: an Antigravity quota card that runs `agy -p \"/usage\"` only when the user selects Refresh.",
+    "context": "Merged on 2026-12-01 and shipped in the v0.19.0-beta.1 prerelease only. Each check refreshes quota on the Google backend, so Paseo never runs it on its own.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Paseo PR #11585",
+      "url": "https://github.com/getpaseo/paseo/pull/11585"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
     "id": "t3-code-server-over-tailscale",
     "toolId": "t3-code",
     "kind": "praise",
@@ -197,6 +213,24 @@
     },
     "observedAt": "2026-11-27",
     "version": "v1.4.280"
+  },
+  {
+    "id": "orca-acp-client-identity",
+    "toolId": "orca",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Before v1.4.287, Orca sent the ACP client name `zed` to `agy acp`. Since v1.4.287, it sends its own name, `orca`.",
+    "context": "The same release restored the Antigravity usage meter as an opt-in switch, off by default, with a notice that outside usage checks are not officially supported.",
+    "axes": [
+      "tokenSink",
+      "privacy"
+    ],
+    "source": {
+      "label": "Orca PR #54404",
+      "url": "https://github.com/stablyai/orca/pull/54404"
+    },
+    "observedAt": "2026-12-03",
+    "version": "v1.4.287"
   },
   {
     "id": "herdr-no-tmux-glitches",
@@ -443,6 +477,24 @@
     },
     "observedAt": "2026-11-27",
     "version": "v1.15.0"
+  },
+  {
+    "id": "collie-pwa-no-login-reads",
+    "toolId": "collie-pwa",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "v1.31.0 stopped reading the Claude login file for usage limits and removed speech through a Codex sign-in.",
+    "context": "The changelog says Anthropic terms do not let another program use the Claude login. A host set up with Codex speech has speech off until the user picks Whistle or another provider.",
+    "axes": [
+      "privacy",
+      "voice"
+    ],
+    "source": {
+      "label": "ColliePWA release v1.31.0",
+      "url": "https://github.com/AltanS/collie/releases/tag/v1.31.0"
+    },
+    "observedAt": "2026-12-03",
+    "version": "v1.31.0"
   },
   {
     "id": "conduit-desk-to-phone-draft",

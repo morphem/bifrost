@@ -5,9 +5,21 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.9.1';
+export const VERSION = '0.9.2';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.9.2',
+    date: '2026-12-03',
+    summary: 'Google confirmed the new Antigravity terms. Fresh data for all 15 tools.',
+    items: [
+      'On 2026-12-02 Google confirmed that the 2026-12-01 terms replace its earlier guidance. One person may run parallel unmodified agy workers from a coordinating agent, on one personal quota.',
+      'Orca v1.4.287 adds an optional Antigravity usage meter (off by default) and now identifies itself to agy as Orca.',
+      'HAPI v0.37.0 gives agy its MCP tools through an agy extension, imports local Cursor sessions, and shows account quotas in its phone apps.',
+      'ColliePWA v1.31.0 no longer reads agent login tokens and makes its local speech engine the default. Its privacy score went up.',
+      'Coming soon: Paseo shows Antigravity usage again in v0.19, refreshed only when you ask.',
+    ],
+  },
   {
     version: '0.9.1',
     date: '2026-12-01',

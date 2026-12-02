@@ -8,7 +8,7 @@
     "licenseLabel": "Apache-2.0 with third-party terms",
     "homepage": "https://paseo.sh/",
     "repo": "getpaseo/paseo",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": true,
     "labNote": "Lab runs 0.17.4 over the tailnet with relay and usage polling disabled. A human-driven Antigravity lead delegated four read-only tasks to Codex, Claude, and OpenCode Go; all four returned the expected facts. The Huginn bridge transcribed and rewrote 56.5 s of audio in 7.96 s.",
     "axes": {
@@ -179,7 +179,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
@@ -330,7 +330,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -355,7 +355,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "amber",
-        "summary": "Runs the unmodified `agy acp` in Orca chat and the `agy` CLI in terminals. Since v1.4.282, Orca does not install `agy`. v1.4.283 removed Antigravity usage checks.",
+        "summary": "Runs the unmodified `agy acp` in Orca chat and the `agy` CLI in terminals. Since v1.4.282, Orca does not install `agy`. Since v1.4.287, an opt-in usage meter (off by default) runs headless `agy -p /usage`, and Orca names itself `orca` to `agy acp`.",
         "tosNote": "Saved-account switching swaps the `agy` login file and can move a chat to another account at a usage limit. Google has not said if this is allowed.",
         "sourceUrl": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       },
@@ -473,6 +473,14 @@
         "url": "https://github.com/stablyai/orca/releases/tag/v1.4.283"
       },
       {
+        "label": "Release v1.4.287 (opt-in Antigravity usage meter)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.287"
+      },
+      {
+        "label": "PR #54404: Orca ACP client identity for Antigravity",
+        "url": "https://github.com/stablyai/orca/pull/54404"
+      },
+      {
         "label": "Orca agy account selection source",
         "url": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       }
@@ -487,7 +495,7 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://herdr.dev/",
     "repo": "herdrdev/herdr",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -643,7 +651,7 @@
     "licenseLabel": "AGPL-3.0",
     "homepage": "https://hapi.run/",
     "repo": "tiann/hapi",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
@@ -668,7 +676,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified `agy acp`. Reads plan quota with headless `agy -p /usage` and `agy -p /credits`.",
+        "summary": "Runs the unmodified `agy acp`. Reads plan quota with headless `agy -p /usage` and `agy -p /credits`. Since v0.36.8, `agy` gets the HAPI MCP tools and a system prompt addition through the ACP extension that `agy` advertises.",
         "sourceUrl": "https://github.com/tiann/hapi/blob/main/cli/src/agy/utils/agyAcpBackend.ts"
       },
       "github-copilot": {
@@ -680,7 +688,7 @@
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Wraps Cursor Agent directly in the documented HAPI release matrix.",
+        "summary": "Wraps Cursor Agent directly in the documented HAPI release matrix. Since v0.36.8, HAPI imports local Cursor sessions.",
         "sourceUrl": "https://github.com/tiann/hapi/blob/v0.36.7/docs/guide/agents.md"
       },
       "opencode-go": {
@@ -730,7 +738,7 @@
       "cicdSchedules": "unverified",
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
-      "domainsSummary": "File browser and remote terminal on the execution host; session-attached jobs; Telegram integration. Agent browser, computer use, CI, webhooks, and recurring scheduler are unverified."
+      "domainsSummary": "File browser and remote terminal on the execution host; session-attached jobs; Telegram integration. Since v0.37.0, spawned sessions group under their leader session. The iOS and Android apps show CLI account quotas (v0.36.8). Agent browser, computer use, CI, webhooks, and recurring scheduler are unverified."
     },
     "bestFor": "Users who move between a terminal and a self-hosted phone interface and want no product analytics.",
     "keyGap": "No scheduler, CI, or agent browser found. Official native apps are paid. Not run in the lab.",
@@ -769,6 +777,14 @@
         "url": "https://github.com/tiann/hapi/blob/main/cli/src/agy/utils/agyAcpBackend.ts"
       },
       {
+        "label": "Release v0.36.8 (agy MCP bridge, Cursor import, native quotas)",
+        "url": "https://github.com/tiann/hapi/releases/tag/v0.36.8"
+      },
+      {
+        "label": "Release v0.37.0 (session groups)",
+        "url": "https://github.com/tiann/hapi/releases/tag/v0.37.0"
+      },
+      {
         "label": "HAPI agent quota probe source",
         "url": "https://github.com/tiann/hapi/blob/main/cli/src/agent/agentQuotas.ts"
       }
@@ -783,7 +799,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://happy.engineering/",
     "repo": "slopus/happy",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 85,
@@ -917,11 +933,11 @@
     "licenseLabel": "MIT",
     "homepage": "https://colliepwa.dev/",
     "repo": "AltanS/collie",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 78,
-      "privacy": 74,
+      "privacy": 78,
       "tokenSink": 70,
       "voice": 70,
       "automation": 28,
@@ -987,21 +1003,21 @@
     "privacy": {
       "telemetryDefault": "minimal",
       "optOutQuality": "Default install-count ping (install ID, build, platform, coarse harness or multiplexer use). telemetry = false or DO_NOT_TRACK=1 stops it.",
-      "authFileReads": "Can use Codex credentials for explicitly configured speech. OAuth-derived product attribution is unverified.",
-      "relayExposure": "No vendor session relay documented. Optional Web Push can deliver pane or agent text through the browser push service.",
+      "authFileReads": "Since v1.31.0, Collie reads no agent login token. Usage limits come only from the Claude Code status line and Codex session files. OpenCode Go and Grok limits are no longer shown.",
+      "relayExposure": "No vendor session relay documented. Optional Web Push can deliver pane or agent text through the browser push service. Since v1.31.0, a push shows what the agent waits on by default, with keys and passwords masked.",
       "verdictTone": "cyan",
-      "summary": "One small default ping with a simple opt-out. Receiver does not store IP addresses in its count table."
+      "summary": "One small default ping with a simple opt-out. Receiver does not store IP addresses in its count table. Reads no agent login token since v1.31.0."
     },
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "Optional Whistle speech on phone or host; custom OpenAI-compatible transcription URL or user command; transcription through a Codex login. Streaming partials and TTS are unverified.",
+      "voiceSummary": "Whistle speech is the default since v1.31.0 and keeps audio on the phone or host; custom OpenAI-compatible transcription URL or user command. v1.31.0 removed transcription through a Codex login. Streaming partials and TTS are unverified.",
       "browserUse": "unverified",
       "computerUse": "unverified",
       "cicdSchedules": "unverified",
       "worktreesDelegation": "partial",
       "sessionImport": "partial",
-      "domainsSummary": "Starts agents and optional worktrees; WalkyTalky messages across sessions and machines; Tricks for custom views. Agent browser, computer control, CI, webhooks, and scheduler are unverified."
+      "domainsSummary": "Starts agents and optional worktrees; WalkyTalky messages across sessions and machines; Tricks for custom views. Experimental Collie API and MCP server with scoped tokens (v1.31.0). Agent browser, computer control, CI, webhooks, and scheduler are unverified."
     },
     "bestFor": "Users who keep a terminal multiplexer as the primary workspace and want phone access to the same panes.",
     "keyGap": "Terminal passthrough, not structured sessions for every harness. tmux and others are experimental. Not run in the lab.",
@@ -1010,7 +1026,7 @@
       "Open the phone app over Tailscale.",
       "Send a prompt to the same pane."
     ],
-    "privacySignal": "Optional Codex speech sign-in · Optional Web Push",
+    "privacySignal": "No agent login reads · Optional Web Push",
     "demos": [
       {
         "label": "Interactive demo with mock data",
@@ -1029,8 +1045,12 @@
         "url": "https://github.com/AltanS/collie/blob/v1.30.1/README.md"
       },
       {
-        "label": "Voice and push",
-        "url": "https://github.com/AltanS/collie/blob/v1.30.1/docs/voice-and-push.md"
+        "label": "Voice and push (v1.31.0)",
+        "url": "https://github.com/AltanS/collie/blob/v1.31.0/docs/voice-and-push.md"
+      },
+      {
+        "label": "Release v1.31.0 (no agent login reads, Codex speech removed)",
+        "url": "https://github.com/AltanS/collie/releases/tag/v1.31.0"
       },
       {
         "label": "Telemetry contract",
@@ -1055,7 +1075,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://github.com/dibstern/conduit#readme",
     "repo": "dibstern/conduit",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "labNote": "Retired in the lab on 2026-11-29 in favor of Paseo / OpenCode mobile. Previously ran as a lab fork on X1-255 with OpenCode, Tailscale HTTPS, and a Huginn microphone (batch capture). Current main and the npm package are unverified on Node304.",
     "axes": {
@@ -1180,7 +1200,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://hermes-agent.nousresearch.com/docs/",
     "repo": "NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 60,
@@ -1325,7 +1345,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1468,7 +1488,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://nanoclaw.dev",
     "repo": "nanocoai/nanoclaw",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 55,
@@ -1597,7 +1617,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://docs.openhands.dev",
     "repo": "OpenHands/OpenHands",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 25,
@@ -1723,7 +1743,7 @@
     "licenseLabel": "GPL-3.0-or-later (Apache-2.0 parts)",
     "homepage": "https://zed.dev",
     "repo": "zed-industries/zed",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": false,
     "axes": {
       "mobileRemote": 10,
@@ -1859,7 +1879,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://opencode.ai",
     "repo": "anomalyco/opencode",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": true,
     "labNote": "Lab runs `opencode serve --service` on :8447 with claude-agent connected (12 Claude Pro models) and subagent profiles for GPT-6.2 Sol, GPT-6.1 Terra, Opus, Sonnet, and GLM 5.3 via OpenCode Go.",
     "axes": {
@@ -2016,7 +2036,7 @@
     "licenseLabel": "Proprietary",
     "homepage": "https://code.claude.com/docs/en/remote-control",
     "repo": "anthropics/claude-code",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-03",
     "labPilot": true,
     "labNote": "Lab uses Remote Control sessions for its per-project workspace workflow, with a separate user subscription and outbound-only connectivity. The lab did not measure mobile network traffic or push content.",
     "axes": {
