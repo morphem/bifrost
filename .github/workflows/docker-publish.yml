@@ -2,6 +2,11 @@ name: Publish Docker image
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        description: x1-255 (default) or github.
+        type: string
+        default: x1-255
 
 env:
   IMAGE_NAME: ghcr.io/morphem/bifrost
@@ -9,7 +14,7 @@ env:
 jobs:
   publish-image:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(inputs.runner == 'github' && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
     defaults:
       run:
         shell: bash

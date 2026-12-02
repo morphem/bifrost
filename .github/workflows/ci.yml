@@ -5,13 +5,22 @@ on:
     branches: [main, master, "claude/**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Where to run. github = ubuntu-latest, for when X1-255 is off.
+        type: choice
+        options: [x1-255, github]
+        default: x1-255
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # X1-255 builds the owner's pushes and releases. A pull request from a fork never runs
+    # there (Docker on X1-255 is host access): it uses ubuntu-latest. Set the variable
+    # BIFROST_CI_RUNNER=github, or pick runner=github, when X1-255 is off.
+    runs-on: ${{ fromJSON(((inputs.runner || vars.BIFROST_CI_RUNNER || 'x1-255') == 'github' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -35,3 +44,5 @@ jobs:
       contents: read
       packages: write
     uses: ./.github/workflows/docker-publish.yml
+    with:
+      runner: ${{ inputs.runner || vars.BIFROST_CI_RUNNER || 'x1-255' }}

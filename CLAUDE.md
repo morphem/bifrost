@@ -33,7 +33,7 @@ Stack: Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas (zero frontend framework, ze
 
 ## Heavy checks run on X1-255
 
-Follow `../xreal/CONSTITUTION.md` ("Heavy work runs on X1-255"). Run tests, builds, and browser screen checks with `scripts/x1-run` (copied from `../xreal/tools/x1-run`; it lives in `scripts/` because the root `tools/` holds generated pages). `scripts/check-screens.mjs` applies the production CSP from `nginx.generated.conf` and saves screenshots of `/`, `/tools/paseo/`, and `/tools/orca/` in dark, light, and 390 px views. GitHub CI stays on `ubuntu-latest`: the repository is public, and X1-255 runners take only trusted code from private repositories.
+Follow `../xreal/CONSTITUTION.md` ("Heavy work runs on X1-255"). Run tests, builds, and browser screen checks with `scripts/x1-run` (copied from `../xreal/tools/x1-run`; it lives in `scripts/` because the root `tools/` holds generated pages). `scripts/check-screens.mjs` applies the production CSP from `nginx.generated.conf` and saves screenshots of `/`, `/tools/paseo/`, and `/tools/orca/` in dark, light, and 390 px views. GitHub CI (`ci.yml` validate and the `docker-publish.yml` image build) runs on the self-hosted runner `[self-hosted, x1-255]` (`ci-runner@bifrost.service`). A pull request from a fork runs on `ubuntu-latest`, and external contributors need approval. When X1-255 is off, set the repository variable `BIFROST_CI_RUNNER=github` or start the workflow with `runner=github`.
 
 ## Repo commands
 
