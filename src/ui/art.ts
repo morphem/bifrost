@@ -28,6 +28,14 @@ import toolHappyLight from '../assets/tool-happy-light.webp';
 import toolColliePwaLight from '../assets/tool-collie-pwa-light.webp';
 import toolConduitLight from '../assets/tool-conduit-light.webp';
 import toolClaudeRemoteLight from '../assets/tool-claude-remote-light.webp';
+import toolAgentOrchestrator from '../assets/tool-agent-orchestrator.webp';
+import toolCodeg from '../assets/tool-codeg.webp';
+import toolAgentOfEmpires from '../assets/tool-agent-of-empires.webp';
+import toolHappier from '../assets/tool-happier.webp';
+import toolAgentOrchestratorLight from '../assets/tool-agent-orchestrator-light.webp';
+import toolCodegLight from '../assets/tool-codeg-light.webp';
+import toolAgentOfEmpiresLight from '../assets/tool-agent-of-empires-light.webp';
+import toolHappierLight from '../assets/tool-happier-light.webp';
 import type { ToolCategory, ToolRecord } from '../core/types.ts';
 import { el } from './dom.ts';
 
@@ -47,6 +55,10 @@ const TOOL_SPECIFIC_ART: Record<string, string> = {
   zed: toolZed,
   'openhands-canvas': toolOpenhands,
   'claude-remote-control': toolClaudeRemote,
+  'agent-orchestrator': toolAgentOrchestrator,
+  codeg: toolCodeg,
+  'agent-of-empires': toolAgentOfEmpires,
+  happier: toolHappier,
 };
 
 const CATEGORY_ART: Record<ToolCategory, string> = {
@@ -55,7 +67,7 @@ const CATEGORY_ART: Record<ToolCategory, string> = {
   'acp-editor': toolOpencode,
 };
 
-// Light lab-aluminum renders for all 15 tools. A tool without an entry uses its dark art in both themes.
+// Light lab-aluminum renders for all 19 tools. A tool without an entry uses its dark art in both themes.
 const TOOL_LIGHT_ART: Record<string, string> = {
   paseo: toolPaseoLight,
   hapi: toolHapiLight,
@@ -72,6 +84,10 @@ const TOOL_LIGHT_ART: Record<string, string> = {
   'collie-pwa': toolColliePwaLight,
   conduit: toolConduitLight,
   'claude-remote-control': toolClaudeRemoteLight,
+  'agent-orchestrator': toolAgentOrchestratorLight,
+  codeg: toolCodegLight,
+  'agent-of-empires': toolAgentOfEmpiresLight,
+  happier: toolHappierLight,
 };
 
 type ArtTool = Pick<ToolRecord, 'id' | 'category'>;

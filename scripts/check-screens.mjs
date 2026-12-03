@@ -4,7 +4,7 @@
 //   node scripts/check-screens.mjs [output-directory]
 //
 // The script serves dist/ with `vite preview`, applies the production Content-Security-Policy
-// from nginx.generated.conf to every document, and opens the home page and two tool pages in
+// from nginx.generated.conf to every document, and opens the home page and three tool pages in
 // the dark theme, the light theme, and a 390 px phone viewport. It saves one screenshot per
 // view. It fails when a page logs a console error, throws, violates the CSP, or scrolls
 // sideways.
@@ -52,6 +52,7 @@ const PAGES = [
   { name: 'home', path: '/' },
   { name: 'paseo', path: '/tools/paseo/' },
   { name: 'orca', path: '/tools/orca/' },
+  { name: 'happier', path: '/tools/happier/' },
 ];
 
 const failures = [];

@@ -2152,5 +2152,656 @@
         "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
       }
     ]
+  },
+  {
+    "id": "agent-orchestrator",
+    "name": "Agent Orchestrator",
+    "tagline": "Desktop fleet manager: a lead agent plans the work, workers run in git worktrees, and CI and review feedback return to the owner.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "Apache-2.0",
+    "homepage": "https://orchestrator.inc/",
+    "repo": "OrchestratorInc/agent-orchestrator",
+    "verifiedAt": "2026-12-03",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 84,
+      "privacy": 40,
+      "tokenSink": 88,
+      "voice": 35,
+      "automation": 84,
+      "extensibility": 88
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Native Codex app-server driver. Each Codex account is a `CODEX_HOME` folder that Codex signs in to itself.",
+        "sourceUrl": "https://docs.orchestrator.inc/plugins/agents"
+      },
+      "claude-pro": {
+        "level": "yes",
+        "tone": "amber",
+        "summary": "Terminal UI runs the local `claude` binary. Chat runs `claude-agent-acp` on the same binary and sign-in. Saved Claude accounts are `CLAUDE_CONFIG_DIR` folders.",
+        "tosNote": "Chat mode uses the Claude Agent SDK adapter, and Anthropic says Agent SDK developers should use API keys. A usage-limited Chat can move to another saved account and retry. Terminal UI with one plan is the clean path.",
+        "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/claudeacp/driver.go"
+      },
+      "google-ai-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Chat runs the unmodified `agy acp` (since v0.15.3); terminals run the interactive `agy` with its own sign-in. Nightly builds on `main` add saved `agy` accounts in separate folders; v0.15.9 does not ship them.",
+        "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/agyacp/driver.go"
+      },
+      "github-copilot": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "GitHub Copilot CLI runs as a worker and reviewer in Terminal UI. The agent matrix lists no Copilot Chat mode.",
+        "sourceUrl": "https://docs.orchestrator.inc/plugins/agents"
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Cursor Agent runs in Chat through native ACP and in Terminal UI, also as a reviewer.",
+        "sourceUrl": "https://docs.orchestrator.inc/plugins/agents"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "OpenCode runs through native ACP with its own configured provider, so an OpenCode Go plan works as a worker."
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Each agent CLI uses its own provider keys. AO does not bundle provider credentials."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "opencode",
+      "pi",
+      "oh-my-pi",
+      "hermes",
+      "deepseek-harness",
+      "copilot-cli",
+      "cursor-agent",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "no",
+      "desktop": "yes",
+      "terminal": "yes",
+      "mobile": "yes",
+      "transport": "Phone pairs with the desktop daemon by QR code and tries LAN (plain HTTP), then Tailscale, then a managed Cloudflare quick tunnel; optional AO Cloud for hosted workers and remote hosts",
+      "hosting": "hybrid"
+    },
+    "privacy": {
+      "telemetryDefault": "on",
+      "optOutQuality": "Usage analytics (PostHog) and error events (Sentry) are on by default in release builds. One switch in Settings > General > Privacy turns them off for the desktop, the daemon, and a paired phone.",
+      "authFileReads": "Account folders keep each CLI login; the project says AO never reads a Claude or Codex token. AO can save a `claude setup-token` token in an account folder and pass it to that folder's CLI.",
+      "relayExposure": "Analytics events carry an installation ID and the GitHub username, plus the AO Cloud email when signed in. The Cloudflare quick tunnel ends TLS at Cloudflare, so prompts, terminal output, and the bearer password pass through it as plaintext. LAN transport is plain HTTP.",
+      "verdictTone": "amber",
+      "summary": "Code stays on the machine, but telemetry is on by default and is not anonymous. Remote phone access off the LAN goes through Cloudflare without end-to-end encryption."
+    },
+    "capabilities": {
+      "voiceDictation": "partial",
+      "customStt": "no",
+      "voiceSummary": "Native Chat has dictation through an Apple speech helper (on-device recognition when the Mac supports it). No custom OpenAI-compatible STT endpoint and no spoken replies.",
+      "browserUse": "yes",
+      "computerUse": "no",
+      "cicdSchedules": "yes",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "A lead agent splits work into workers, one worktree and branch each. Failed CI, review comments, and merge conflicts return to the owning worker; a reviewer agent can read each PR first. Each worker has a browser panel that agents drive with `ao browser`. Recurring automations take cron or RRULE schedules. GitHub and GitLab issue intake is opt-in. Compatible providers replay native history into Chat."
+    },
+    "bestFor": "Developers who give one feature to a lead agent and want parallel workers carried through CI, review, and merge, with phone alerts and replies.",
+    "keyGap": "Telemetry is on by default and identifies the GitHub account. Remote phone access without Tailscale goes through Cloudflare in plaintext. Chat mode for Claude uses the Agent SDK adapter. Not run in the lab.",
+    "workflow": [
+      "Tell the project lead agent what to build.",
+      "Let it start one worker per task, each in its own worktree with a chosen agent.",
+      "Answer questions and review pull requests from the desktop board or the phone app."
+    ],
+    "privacySignal": "Telemetry on by default · Cloudflare tunnel is not end-to-end",
+    "demos": [
+      {
+        "label": "Kanban board screenshot",
+        "url": "https://raw.githubusercontent.com/OrchestratorInc/agent-orchestrator/v0.15.9/docs/assets/readme/hero.png",
+        "kind": "screenshot"
+      },
+      {
+        "label": "Agent Orchestrator documentation",
+        "url": "https://docs.orchestrator.inc/",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Agent Orchestrator README (v0.15.9)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
+      },
+      {
+        "label": "Supported agents matrix",
+        "url": "https://docs.orchestrator.inc/plugins/agents"
+      },
+      {
+        "label": "Product telemetry (v0.15.9)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/docs/telemetry.md"
+      },
+      {
+        "label": "ADR 0004: Cloudflare tunnel for remote mobile access",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/docs/adr/0004-cloudflare-tunnel-for-remote-mobile-access.md"
+      },
+      {
+        "label": "Shipped feature status (v0.15.9)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/docs/STATUS.md"
+      },
+      {
+        "label": "Claude ACP chat driver source",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/claudeacp/driver.go"
+      },
+      {
+        "label": "Antigravity ACP chat driver source",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/agyacp/driver.go"
+      },
+      {
+        "label": "Dictation helper source",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/frontend/native/dictation-helper/main.swift"
+      },
+      {
+        "label": "Release v0.15.9",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.9"
+      }
+    ]
+  },
+  {
+    "id": "codeg",
+    "name": "Codeg",
+    "tagline": "ACP-native multi-agent workspace on desktop, server, or Docker, with phone apps, chat bots, and cron automations.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "Apache-2.0",
+    "homepage": "https://docs.codeg.app/",
+    "repo": "spacering-net/codeg",
+    "verifiedAt": "2026-12-03",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 78,
+      "privacy": 72,
+      "tokenSink": 84,
+      "voice": 10,
+      "automation": 82,
+      "extensibility": 90
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Codex runs through `codex-acp` and continues the `~/.codex` sign-in from the terminal.",
+        "sourceUrl": "https://docs.codeg.app/guide/supported-agents"
+      },
+      "claude-pro": {
+        "level": "partial",
+        "tone": "amber",
+        "summary": "Claude Code runs only through `claude-agent-acp` with the `~/.claude` sign-in. There is no plain terminal mode for the Claude agent.",
+        "tosNote": "The adapter uses the Claude Agent SDK, and Anthropic says Agent SDK developers should use API keys. Plan sign-in through it is a caution route.",
+        "sourceUrl": "https://docs.codeg.app/guide/supported-agents"
+      },
+      "google-ai-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the user's own `agy acp`. Sign-in drives the CLI's own `agy acp --login` paste-code flow, and the CLI keeps the credential. Optional binding to a separate model provider through the CLI gateway settings.",
+        "sourceUrl": "https://github.com/spacering-net/codeg/blob/v0.50.2/src-tauri/src/acp/antigravity_login.rs"
+      },
+      "github-copilot": {
+        "level": "unverified",
+        "tone": "dim",
+        "summary": "Not one of the 20 built-in agents. Codeg can add any agent from the public ACP registry; a Copilot setup in Codeg is unverified."
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in Cursor agent from a bundled native binary over ACP.",
+        "sourceUrl": "https://docs.codeg.app/guide/supported-agents"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in OpenCode agent (bundled binary) with its own configured provider."
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Shared model providers by API format (OpenAI Chat, Gemini, and others) serve several agents; DeepSeek and ZCode take keys directly."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "opencode",
+      "pi",
+      "hermes",
+      "deepseek-harness",
+      "cursor-agent",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "yes",
+      "desktop": "yes",
+      "terminal": "partial",
+      "mobile": "yes",
+      "transport": "Browser or iOS/Android app to the desktop Web Service or `codeg-server` (port 3080) with an access token; no built-in TLS, so use HTTPS, a VPN, or a tunnel. Telegram and Lark connect directly; WeChat uses the iLink relay",
+      "hosting": "self-hosted"
+    },
+    "privacy": {
+      "telemetryDefault": "none",
+      "optOutQuality": "Documented as no analytics, telemetry, or tracking. Update checks, a daily models.dev price list, and an optional SpaceRing catalog check (`CODEG_HARNESS=off`) remain. Codeg turns on the Claude Code switch that disables its telemetry.",
+      "authFileReads": "Agents keep their own sign-ins (`~/.claude`, `~/.codex`, the `agy` store). Token statistics come from transcripts on disk. No reads of provider auth files found in the docs.",
+      "relayExposure": "No Codeg relay. The Web Service binds to all interfaces by default and keeps its access token unencrypted in SQLite. WeChat bots pass through the iLink service.",
+      "verdictTone": "cyan",
+      "summary": "Local-first with no product telemetry. Remote access is only as safe as the HTTPS, VPN, or tunnel the user adds in front of it."
+    },
+    "capabilities": {
+      "voiceDictation": "no",
+      "customStt": "no",
+      "voiceSummary": "No built-in dictation, speech-to-text, or spoken replies found in the docs or the source. Use the phone keyboard dictation in the mobile app.",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "cicdSchedules": "yes",
+      "worktreesDelegation": "yes",
+      "sessionImport": "yes",
+      "domainsSummary": "Delegate to another agent with an `@` mention; to-dos run unattended in their own worktrees. Automations run a saved composer on a cron schedule. `codeg-cli` runs prompts from scripts or CI. Computer Use (preview, cua-driver) lets agents read or act on shared windows. The desktop browser shares pages and errors with agents. Imports and resumes history from agent session stores."
+    },
+    "bestFor": "Users who want every ACP agent in one structured chat, with cross-agent delegation, scheduled to-dos, and access from a phone or a chat app.",
+    "keyGap": "No voice input. Claude Code runs only through the Agent SDK adapter. The Web Service needs a user-added HTTPS layer. GitHub Copilot is not built in. Not run in the lab.",
+    "workflow": [
+      "Run Codeg on the desktop or as `codeg-server` in Docker.",
+      "Pick an agent per chat and delegate subtasks to other agents with `@`.",
+      "Follow and approve turns from the phone app or a Telegram bot."
+    ],
+    "privacySignal": "No telemetry · Token auth without built-in TLS",
+    "demos": [
+      {
+        "label": "Workspace screenshot",
+        "url": "https://raw.githubusercontent.com/spacering-net/codeg/v0.50.2/docs/images/workspace-dark.png",
+        "kind": "screenshot"
+      },
+      {
+        "label": "Codeg documentation",
+        "url": "https://docs.codeg.app/",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Codeg README (v0.50.2)",
+        "url": "https://github.com/spacering-net/codeg/blob/v0.50.2/README.md"
+      },
+      {
+        "label": "Supported agents",
+        "url": "https://docs.codeg.app/guide/supported-agents"
+      },
+      {
+        "label": "Privacy and security",
+        "url": "https://docs.codeg.app/reference/privacy"
+      },
+      {
+        "label": "Chat channels",
+        "url": "https://docs.codeg.app/guide/chat-channels"
+      },
+      {
+        "label": "Computer Use (preview)",
+        "url": "https://docs.codeg.app/guide/computer-use"
+      },
+      {
+        "label": "Automations",
+        "url": "https://docs.codeg.app/guide/automations"
+      },
+      {
+        "label": "Antigravity sign-in source (v0.50.2)",
+        "url": "https://github.com/spacering-net/codeg/blob/v0.50.2/src-tauri/src/acp/antigravity_login.rs"
+      },
+      {
+        "label": "Release v0.50.2",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/v0.50.2"
+      }
+    ]
+  },
+  {
+    "id": "agent-of-empires",
+    "name": "Agent of Empires",
+    "tagline": "tmux session manager for coding agents, with worktrees, Docker sandboxes, and a phone-ready web dashboard.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "MIT (one Apache-2.0 file from Herdr)",
+    "homepage": "https://www.agent-of-empires.com/",
+    "repo": "agent-of-empires/agent-of-empires",
+    "verifiedAt": "2026-12-03",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 76,
+      "privacy": 80,
+      "tokenSink": 78,
+      "voice": 25,
+      "automation": 45,
+      "extensibility": 82
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Codex runs in a tmux terminal or in the structured view through `codex-acp` with the `codex login` sign-in.",
+        "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/structured-view.md"
+      },
+      "claude-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Terminal view runs the unmodified `claude` binary in tmux. The structured view uses `claude-agent-acp` with the `claude auth login` sign-in.",
+        "tosNote": "Terminal view is the clean path for a plan. The structured view uses the Claude Agent SDK adapter, and Anthropic says Agent SDK developers should use API keys.",
+        "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/structured-view.md"
+      },
+      "google-ai-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the interactive `agy` CLI with its own sign-in in a tmux terminal view, with status detection. No structured view for Antigravity.",
+        "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/antigravity.toml"
+      },
+      "github-copilot": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Copilot CLI runs in a tmux terminal view with status detection.",
+        "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/copilot.toml"
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Cursor Agent CLI runs in a tmux terminal view with status detection.",
+        "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/cursor.toml"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "OpenCode runs in a terminal or through native `opencode acp` with its configured provider."
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Adapters receive allowlisted provider keys (Anthropic, OpenAI, Gemini, OpenRouter, and others), also inside Docker sandboxes."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "opencode",
+      "pi",
+      "oh-my-pi",
+      "hermes",
+      "copilot-cli",
+      "cursor-agent",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "yes",
+      "desktop": "no",
+      "terminal": "yes",
+      "mobile": "partial",
+      "transport": "Localhost by default; tailnet HTTPS, Tailscale Funnel, or a Cloudflare tunnel with a token that rotates every four hours; a LAN bind refuses plain HTTP unless forced",
+      "hosting": "self-hosted"
+    },
+    "privacy": {
+      "telemetryDefault": "none",
+      "optOutQuality": "Usage telemetry is opt-in and off by default, carries aggregate counts only, and honors `DO_NOT_TRACK`.",
+      "authFileReads": "Agents keep their own CLI sign-ins. Structured adapters receive only allowlisted provider variables from the daemon environment.",
+      "relayExposure": "No vendor account or relay. Remote mode publishes the dashboard through Tailscale Funnel or Cloudflare, so the internet can reach it behind the token. Web Push payloads are end-to-end encrypted.",
+      "verdictTone": "cyan",
+      "summary": "Local MIT tool with opt-in telemetry and no account. The `--remote` tunnels expose the dashboard publicly; `--tailnet` keeps it inside the tailnet."
+    },
+    "capabilities": {
+      "voiceDictation": "partial",
+      "customStt": "no",
+      "voiceSummary": "No built-in speech. The web composer handles iOS Safari keyboard dictation. No custom STT endpoint and no spoken replies.",
+      "browserUse": "no",
+      "computerUse": "no",
+      "cicdSchedules": "partial",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "Each session is a plain tmux session, optionally on its own worktree and in a Docker sandbox. A featured cron plugin and a plugin API start structured sessions on a schedule. An opt-in MCP server lets another agent drive AoE sessions. Session resume restores agent session IDs after restarts. No agent browser or computer use."
+    },
+    "bestFor": "Terminal users who want many agents in persistent tmux sessions, optional Docker sandboxes, and a phone dashboard without an account.",
+    "keyGap": "No native mobile app, no voice input, and no browser or computer use. Linux and macOS only (Windows through WSL2). Not run in the lab.",
+    "workflow": [
+      "Add one session per task with `aoe add`, each on its own worktree.",
+      "Run `aoe serve --tailnet` to reach the dashboard from the phone.",
+      "Approve, reply, and review diffs in the structured or terminal view."
+    ],
+    "privacySignal": "Telemetry opt-in · No account or vendor relay",
+    "demos": [
+      {
+        "label": "Getting started video",
+        "url": "https://www.youtube.com/watch?v=Kk8dX_F-P4E",
+        "kind": "video"
+      },
+      {
+        "label": "Agent of Empires quick start",
+        "url": "https://www.agent-of-empires.com/docs/quick-start/",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Agent of Empires README (v1.26.0)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/README.md"
+      },
+      {
+        "label": "Structured view and agent adapters",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/structured-view.md"
+      },
+      {
+        "label": "Web dashboard and remote access",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/guides/web-dashboard.md"
+      },
+      {
+        "label": "Telemetry",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/telemetry.md"
+      },
+      {
+        "label": "Push notifications",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/push-notifications.md"
+      },
+      {
+        "label": "Plugin API (cron settings, session RPCs)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/plugin-api.md"
+      },
+      {
+        "label": "Featured plugins (cron plugin)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/plugin/featured.rs"
+      },
+      {
+        "label": "Antigravity detection manifest",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/antigravity.toml"
+      },
+      {
+        "label": "Copilot detection manifest",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/copilot.toml"
+      },
+      {
+        "label": "Cursor detection manifest",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/src/tmux/detect/manifests/cursor.toml"
+      },
+      {
+        "label": "iOS dictation guard source",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/web/src/components/acp/useDictationBurstGuard.ts"
+      },
+      {
+        "label": "Release v1.26.0",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/releases/tag/v1.26.0"
+      }
+    ]
+  },
+  {
+    "id": "happier",
+    "name": "Happier",
+    "tagline": "End-to-end encrypted phone, desktop, and web client for many coding agents, with voice, account pools, and usage-limit recovery.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "MIT",
+    "homepage": "https://happier.dev/",
+    "repo": "happier-dev/happier",
+    "verifiedAt": "2026-12-03",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 86,
+      "privacy": 58,
+      "tokenSink": 86,
+      "voice": 82,
+      "automation": 62,
+      "extensibility": 82
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Codex runs on the machine with its own login, or with a connected Codex subscription that Happier stores encrypted.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/accounts/connected-services.mdx"
+      },
+      "claude-pro": {
+        "level": "caution",
+        "tone": "amber",
+        "summary": "Default remote mode runs the official Claude Agent SDK; an opt-in unified terminal drives the Claude Code TUI. Connected Claude subscriptions and account pools are available.",
+        "tosNote": "Anthropic says Agent SDK developers should use API keys and forbids routing plan credentials for users. Stored Claude subscription credentials and pools that switch accounts go further. Use local mode or the unified terminal with one plan.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/claude.mdx"
+      },
+      "google-ai-pro": {
+        "level": "caution",
+        "tone": "amber",
+        "summary": "Experimental. Runs the unmodified `agy acp` with the CLI's own login. Development builds add connected Antigravity accounts and pools.",
+        "tosNote": "Connected accounts sign in with Antigravity's OAuth client inside Happier, store the token, and pools rotate accounts. This conflicts with the ban on Antigravity OAuth tokens in third-party software; Happier says it has no Google approval. Use the native `agy` login only.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/accounts/connected-services.mdx"
+      },
+      "github-copilot": {
+        "level": "partial",
+        "tone": "cyan",
+        "summary": "Experimental integration with the local `copilot` binary and its own `copilot login`.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/copilot.mdx"
+      },
+      "cursor": {
+        "level": "partial",
+        "tone": "cyan",
+        "summary": "Experimental integration with the local `cursor-agent` over ACP, using its own login or `CURSOR_API_KEY`.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/cursor.mdx"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "OpenCode is a core agent (`happier opencode`) with its configured provider."
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Connected OpenAI and Anthropic API-key services, or each CLI's own keys.",
+        "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/accounts/connected-services.mdx"
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "opencode",
+      "pi",
+      "copilot-cli",
+      "cursor-agent",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "yes",
+      "desktop": "yes",
+      "terminal": "yes",
+      "mobile": "yes",
+      "transport": "End-to-end encrypted sync through a Happier relay (Happier Cloud or self-hosted); agents talk to their model providers directly",
+      "hosting": "hybrid"
+    },
+    "privacy": {
+      "telemetryDefault": "on",
+      "optOutQuality": "Published apps send PostHog analytics after sign-in and Sentry crash reports by default, also with a self-hosted relay. Account-wide switches in Settings > Account > Privacy turn both off. Self-hosted relays send a daily anonymous heartbeat by default.",
+      "authFileReads": "Reads Claude and Codex usage by default for quota meters. Development builds can import native Claude, Codex, and `agy` logins into Happier storage.",
+      "relayExposure": "The relay stores encrypted content and sees session IDs, timestamps, turn status, usage metadata, and push tokens. Connected credentials sync through Happier Cloud in encrypted form.",
+      "verdictTone": "amber",
+      "summary": "Strong end-to-end encryption and a self-hostable relay, but analytics and crash reports are on by default, and stored provider credentials widen the risk."
+    },
+    "capabilities": {
+      "voiceDictation": "yes",
+      "customStt": "yes",
+      "voiceSummary": "Realtime ElevenLabs voice (Happier-managed or own key) or experimental Local voice: device STT, an OpenAI-compatible `/v1/audio/transcriptions` endpoint, Gemini audio, or on-device Sherpa STT, with device, Kokoro, or OpenAI-compatible TTS.",
+      "browserUse": "no",
+      "computerUse": "no",
+      "cicdSchedules": "yes",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "Scheduled sessions and recurring session messages with interval or cron schedules (on by default). Subagents across agents, switching agents mid-session, worktrees, session handoff between machines, and Happier as an MCP server. Usage meters and a usage-limit card resume work after a reset. No agent browser or computer use found."
+    },
+    "bestFor": "Phone-first users who want an end-to-end encrypted client for many agents with strong voice and a self-hostable relay.",
+    "keyGap": "Analytics and crash reports are on by default. Claude defaults to the Agent SDK, and account pools and stored Antigravity tokens conflict with provider terms. Not run in the lab.",
+    "workflow": [
+      "Install the desktop app or CLI and start a session with `happier`.",
+      "Open the same session on the phone and talk to it with Local voice.",
+      "Approve, steer, and review diffs from any device."
+    ],
+    "privacySignal": "End-to-end encrypted relay · Analytics on by default",
+    "demos": [
+      {
+        "label": "Happier documentation",
+        "url": "https://docs.happier.dev/",
+        "kind": "docs"
+      },
+      {
+        "label": "Happier web app",
+        "url": "https://cloud.happier.dev/",
+        "kind": "interactive"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Happier README",
+        "url": "https://github.com/happier-dev/happier/blob/dev/README.md"
+      },
+      {
+        "label": "Claude integration",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/claude.mdx"
+      },
+      {
+        "label": "Antigravity CLI integration",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/agy.mdx"
+      },
+      {
+        "label": "Connected services, pools, and usage limits",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/accounts/connected-services.mdx"
+      },
+      {
+        "label": "GitHub Copilot integration",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/copilot.mdx"
+      },
+      {
+        "label": "Cursor integration",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/cursor.mdx"
+      },
+      {
+        "label": "Voice modes",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/index.mdx"
+      },
+      {
+        "label": "Local voice providers",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/local-providers.mdx"
+      },
+      {
+        "label": "Automations",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/extras/automations.mdx"
+      },
+      {
+        "label": "Privacy policy",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/legal/privacy.mdx"
+      }
+    ]
   }
 ]

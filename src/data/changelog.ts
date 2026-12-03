@@ -5,9 +5,21 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.9.2';
+export const VERSION = '0.10.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.10.0',
+    date: '2026-12-03',
+    summary: 'Four new control planes: Agent Orchestrator, Codeg, Agent of Empires, and Happier.',
+    items: [
+      'Agent Orchestrator: a lead agent runs parallel workers in worktrees through CI, review, and merge. Native phone apps. Telemetry is on by default.',
+      'Codeg: every ACP agent in one structured chat, with delegation, scheduled tasks, and phone or Telegram access. No telemetry and no voice input.',
+      'Agent of Empires: persistent tmux sessions, Docker sandboxes, and a phone web dashboard without an account. Telemetry is opt-in.',
+      'Happier: an end-to-end encrypted phone, desktop, and web client with strong voice and a relay you can host. Its Claude and Antigravity account pools conflict with provider terms.',
+      'Each new tool has a guide page, dark and light card art, field notes, and use-case links.',
+    ],
+  },
   {
     version: '0.9.2',
     date: '2026-12-03',

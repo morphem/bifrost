@@ -930,5 +930,265 @@
       "url": "https://github.com/anthropics/claude-code/issues/33041"
     },
     "observedAt": "2026-11-27"
+  },
+  {
+    "id": "agent-orchestrator-ci-feedback-loop",
+    "toolId": "agent-orchestrator",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Failed checks, review comments, and merge conflicts go back to the worker that owns the branch.",
+    "context": "A reviewer agent can read every pull request before a person does.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Agent Orchestrator README (v0.15.9)",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
+    },
+    "observedAt": "2026-12-03",
+    "version": "v0.15.9"
+  },
+  {
+    "id": "agent-orchestrator-tunnel-plaintext",
+    "toolId": "agent-orchestrator",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The remote phone tunnel ends TLS at Cloudflare, so prompts and terminal output are not end-to-end encrypted.",
+    "context": "The phone prefers LAN, then Tailscale, and uses the tunnel only when nothing else answers.",
+    "axes": [
+      "privacy",
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "ADR 0004: Cloudflare tunnel",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/docs/adr/0004-cloudflare-tunnel-for-remote-mobile-access.md"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-orchestrator-windows-resume",
+    "toolId": "agent-orchestrator",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "On Windows, sessions could not resume after a daemon restart; only a fresh spawn recovered them.",
+    "context": "Open issue. The report also shows worker reports retrying many times against a stopped orchestrator.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Agent Orchestrator issue #6639",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/6639"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-orchestrator-agy-stuck-status",
+    "toolId": "agent-orchestrator",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "An `agy` worker can stay marked as working after an Escape interrupt, because no Stop hook fires.",
+    "context": "Open issue for the terminal `agy` adapter.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Agent Orchestrator issue #5050",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/5050"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "codeg-official-agy-install",
+    "toolId": "codeg",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Codeg installs and verifies the official `agy` release and shows Antigravity plans and subagents as cards.",
+    "context": "An `agy` that the user installed still works.",
+    "axes": [
+      "tokenSink",
+      "extensibility"
+    ],
+    "source": {
+      "label": "Codeg v0.50.2 release notes",
+      "url": "https://github.com/spacering-net/codeg/releases/tag/v0.50.2"
+    },
+    "observedAt": "2026-12-03",
+    "version": "v0.50.2"
+  },
+  {
+    "id": "codeg-assistant-reset-upgrade",
+    "toolId": "codeg",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The v0.51.0 upgrade clears personal-assistant conversations, handed-out work, and routine run history.",
+    "context": "Assistants, settings, and routines stay. Routines that board events trigger are paused until the user turns them on again.",
+    "axes": [
+      "automation"
+    ],
+    "source": {
+      "label": "Codeg v0.51.0 release notes",
+      "url": "https://github.com/spacering-net/codeg/releases/tag/v0.51.0"
+    },
+    "observedAt": "2026-12-03",
+    "version": "v0.51.0"
+  },
+  {
+    "id": "codeg-pi-no-reply",
+    "toolId": "codeg",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "The Pi agent sometimes starts a subprocess and then does not reply.",
+    "context": "Open issue with screenshots.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Codeg issue #515",
+      "url": "https://github.com/spacering-net/codeg/issues/515"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "codeg-agy-wrong-account",
+    "toolId": "codeg",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "After a sign-in to the wrong Antigravity account, a user could not sign in again, even after a reinstall.",
+    "context": "Closed on 2026-09-07. Codeg later moved Antigravity to the CLI's own `agy acp --login` flow.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Codeg issue #666",
+      "url": "https://github.com/spacering-net/codeg/issues/666"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-of-empires-sessions-survive",
+    "toolId": "agent-of-empires",
+    "kind": "praise",
+    "provenance": "practitioner",
+    "claim": "Closing the dashboard or the parent terminal does not stop the agents, so long tasks continue over SSH.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Better Stack guide",
+      "url": "https://betterstack.com/community/guides/ai/agent-of-empires/"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-of-empires-single-agent-overhead",
+    "toolId": "agent-of-empires",
+    "kind": "caveat",
+    "provenance": "practitioner",
+    "claim": "For one agent, a plain terminal is enough; the tool pays off with several concurrent sessions.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Better Stack guide",
+      "url": "https://betterstack.com/community/guides/ai/agent-of-empires/"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-of-empires-web-shift-enter",
+    "toolId": "agent-of-empires",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Shift+Enter in the web terminal reached Claude Code as Enter and sent the prompt too early.",
+    "context": "Closed on 2026-05-28.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Agent of Empires issue #1559",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/issues/1559"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-of-empires-sandbox-clipboard",
+    "toolId": "agent-of-empires",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Clipboard copies inside a Docker sandbox did not reach the host clipboard in live-send.",
+    "context": "Closed on 2026-07-16.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Agent of Empires issue #2420",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/issues/2420"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "happier-custom-stt",
+    "toolId": "happier",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Local voice accepts a self-hosted OpenAI-compatible transcription endpoint or on-device neural STT.",
+    "context": "Local voice is an experimental feature that the user turns on in Settings.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "Happier local voice providers",
+      "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/local-providers.mdx"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "happier-agy-pools-unapproved",
+    "toolId": "happier",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Happier says its Antigravity connected accounts and pools have no Google approval.",
+    "context": "The docs cite the Antigravity FAQ: third-party access can lead to suspension, and consumer-plan account rotation is not supported.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Happier connected services",
+      "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/accounts/connected-services.mdx"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "happier-limit-restart-error",
+    "toolId": "happier",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "After a Claude quota limit, \"Restart when limit resets\" opened an error page for that chat on Android.",
+    "context": "Closed on 2026-10-11.",
+    "axes": [
+      "tokenSink",
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Happier issue #336",
+      "url": "https://github.com/happier-dev/happier/issues/336"
+    },
+    "observedAt": "2026-12-03"
+  },
+  {
+    "id": "happier-pi-stranded-prompt",
+    "toolId": "happier",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "A prompt sent to a stopped Pi session stayed in the queue and was never delivered.",
+    "context": "Open issue.",
+    "axes": [
+      "extensibility"
+    ],
+    "source": {
+      "label": "Happier issue #346",
+      "url": "https://github.com/happier-dev/happier/issues/346"
+    },
+    "observedAt": "2026-12-03"
   }
 ]

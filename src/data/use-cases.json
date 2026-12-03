@@ -13,7 +13,9 @@
       "claude-remote-control",
       "happy",
       "paseo",
-      "hapi"
+      "hapi",
+      "happier",
+      "agent-orchestrator"
     ],
     "plans": [
       "claude-pro",
@@ -31,6 +33,14 @@
       {
         "label": "Hacker News home-lab report",
         "url": "https://news.ycombinator.com/item?id=49234056"
+      },
+      {
+        "label": "Happier README",
+        "url": "https://github.com/happier-dev/happier/blob/dev/README.md"
+      },
+      {
+        "label": "Agent Orchestrator README",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
       }
     ]
   },
@@ -46,7 +56,10 @@
     ],
     "toolIds": [
       "t3-code",
-      "orca"
+      "orca",
+      "agent-orchestrator",
+      "codeg",
+      "agent-of-empires"
     ],
     "plans": [
       "claude-pro",
@@ -65,6 +78,18 @@
       {
         "label": "Two-machine practitioner report",
         "url": "https://www.reddit.com/r/ClaudeCode/comments/1vwjgyv/orca_ade_is_incredible/"
+      },
+      {
+        "label": "Agent Orchestrator README",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
+      },
+      {
+        "label": "Codeg README",
+        "url": "https://github.com/spacering-net/codeg/blob/v0.50.2/README.md"
+      },
+      {
+        "label": "Agent of Empires worktrees guide",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/guides/worktrees.md"
       }
     ]
   },
@@ -80,7 +105,8 @@
     ],
     "toolIds": [
       "herdr",
-      "hapi"
+      "hapi",
+      "happier"
     ],
     "plans": [
       "claude-pro",
@@ -96,6 +122,10 @@
       {
         "label": "HAPI hub report",
         "url": "https://github.com/tiann/hapi/discussions/779"
+      },
+      {
+        "label": "Happier machines and the daemon",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/apps/daemon.mdx"
       }
     ]
   },
@@ -111,7 +141,8 @@
     ],
     "toolIds": [
       "hermes-agent",
-      "openclaw"
+      "openclaw",
+      "codeg"
     ],
     "plans": [
       "chatgpt-plus",
@@ -125,6 +156,10 @@
       {
         "label": "OpenClaw monitoring report",
         "url": "https://www.reddit.com/r/openclaw/comments/1rj00va/my_openclaw_agent_calls_me_every_morning_now_and/"
+      },
+      {
+        "label": "Codeg chat channels",
+        "url": "https://docs.codeg.app/guide/chat-channels"
       }
     ]
   },
@@ -141,7 +176,9 @@
     "toolIds": [
       "zed",
       "opencode",
-      "openhands-canvas"
+      "openhands-canvas",
+      "agent-orchestrator",
+      "codeg"
     ],
     "plans": [
       "chatgpt-plus",
@@ -160,6 +197,14 @@
       {
         "label": "Agent Canvas review automation",
         "url": "https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/prebuilt-automations.mdx"
+      },
+      {
+        "label": "Agent Orchestrator README",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
+      },
+      {
+        "label": "Codeg multi-agent collaboration",
+        "url": "https://docs.codeg.app/guide/multi-agent"
       }
     ]
   },
@@ -175,7 +220,8 @@
     ],
     "toolIds": [
       "paseo",
-      "collie-pwa"
+      "collie-pwa",
+      "happier"
     ],
     "plans": [
       "claude-pro",
@@ -189,6 +235,10 @@
       {
         "label": "ColliePWA transcription discussion",
         "url": "https://github.com/AltanS/collie/discussions/198"
+      },
+      {
+        "label": "Happier local voice providers",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/local-providers.mdx"
       }
     ]
   }
