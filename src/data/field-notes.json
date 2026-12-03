@@ -63,18 +63,19 @@
   {
     "id": "paseo-antigravity-usage-manual-refresh",
     "toolId": "paseo",
-    "kind": "caveat",
+    "kind": "praise",
     "provenance": "vendor",
-    "claim": "Coming after v0.18.2: an Antigravity quota card that runs `agy -p \"/usage\"` only when the user selects Refresh.",
-    "context": "Merged on 2026-12-01 and shipped in the v0.19.0-beta.1 prerelease only. Each check refreshes quota on the Google backend, so Paseo never runs it on its own.",
+    "claim": "v0.19.0 shows Antigravity quota on the Usage card. It runs `agy -p \"/usage\"` only when you select Refresh.",
+    "context": "Released on 2026-12-03. Each check refreshes quota on the Google backend, so Paseo never runs it on its own.",
     "axes": [
       "tokenSink"
     ],
     "source": {
-      "label": "Paseo PR #11585",
-      "url": "https://github.com/getpaseo/paseo/pull/11585"
+      "label": "Release v0.19.0",
+      "url": "https://github.com/getpaseo/paseo/releases/tag/v0.19.0"
     },
-    "observedAt": "2026-12-03"
+    "observedAt": "2026-12-03",
+    "version": "v0.19.0"
   },
   {
     "id": "t3-code-server-over-tailscale",

@@ -34,8 +34,8 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified `agy acp` with the sign-in of the local CLI (1.5.1 or later since v0.18.0). Since v0.18.2, Antigravity form questions show as native question cards. Lab verified plan models.",
-        "sourceUrl": "https://paseo.sh/docs/supported-providers/antigravity"
+        "summary": "Runs the unmodified `agy acp` with the sign-in of the local CLI (1.5.1 or later). Since v0.18.2, Antigravity form questions show as native question cards. Since v0.19.0, the Usage card shows Antigravity quota from headless `agy -p /usage` when you select Refresh. Lab verified plan models.",
+        "sourceUrl": "https://github.com/getpaseo/paseo/releases/tag/v0.19.0"
       },
       "github-copilot": {
         "level": "yes",
@@ -83,8 +83,8 @@
     "privacy": {
       "telemetryDefault": "none",
       "optOutQuality": "No product telemetry found in v0.17.4 source review. Usage polling and relay each have their own switch.",
-      "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch. v0.17.6 removed the background Antigravity usage check (`agy -p /usage`).",
-      "relayExposure": "Relay is off by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path. Since v0.18.2, plugins can open public HTTPS tunnels (cloudflared or Tailscale Funnel) to local HTTP services; no tunnel opens unless a plugin requests it.",
+      "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch. Since v0.19.0, Antigravity quota runs headless `agy -p /usage` only when you select Refresh; it reads no `agy` login file.",
+      "relayExposure": "Relay is off by default. Since v0.19.0, relay connections require end-to-end encryption by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path. Since v0.18.2, plugins can open public HTTPS tunnels (cloudflared or Tailscale Funnel) to local HTTP services; no tunnel opens unless a plugin requests it.",
       "verdictTone": "cyan",
       "summary": "Cleanest reviewed source. Stock Android network traffic is unverified."
     },
@@ -167,6 +167,10 @@
       {
         "label": "Paseo Antigravity provider docs",
         "url": "https://paseo.sh/docs/supported-providers/antigravity"
+      },
+      {
+        "label": "Release v0.19.0 (Antigravity quota, relay encryption)",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.19.0"
       }
     ]
   },
@@ -2189,7 +2193,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Chat runs the unmodified `agy acp` (since v0.15.3); terminals run the interactive `agy` with its own sign-in. Nightly builds on `main` add saved `agy` accounts in separate folders; v0.15.9 does not ship them.",
+        "summary": "Chat runs the unmodified `agy acp` (since v0.15.3); terminals run the interactive `agy` with its own sign-in. Nightly builds on `main` add saved `agy` accounts in separate folders; v0.15.9 does not ship them. Nightly builds also show `agy` 5-hour and weekly quota under Usage > Limits, read with headless `agy --print /usage`.",
         "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/agyacp/driver.go"
       },
       "github-copilot": {
@@ -2311,6 +2315,10 @@
       {
         "label": "Release v0.15.9",
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.9"
+      },
+      {
+        "label": "PR #9394: agy usage limits (nightly)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9394"
       }
     ]
   },

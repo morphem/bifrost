@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.10.0';
+export const VERSION = '0.10.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.10.1',
+    date: '2026-12-03',
+    summary: 'Antigravity quota is back in Paseo. Agent Orchestrator nightly builds show it too.',
+    items: [
+      'Paseo v0.19.0 shows Antigravity quota on the Usage card. It checks only when you select Refresh.',
+      'Paseo v0.19.0 relay connections require end-to-end encryption by default.',
+      'Agent Orchestrator nightly builds show agy 5-hour and weekly quota under Usage > Limits. The stable v0.15.9 does not have it yet.',
+    ],
+  },
   {
     version: '0.10.0',
     date: '2026-12-03',
