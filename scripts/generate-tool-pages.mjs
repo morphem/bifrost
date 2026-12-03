@@ -55,10 +55,16 @@ ${themeBlock}
 <body data-tool-id="${tool.id}">
 <a class="skip-link" href="#tool-page-root">Skip to content</a>
 <header class="masthead page-width">
-  <div class="masthead-brand masthead-nav">
-    <a class="brand-link" href="https://blinkneuron.eu" aria-label="BlinkNeuron home" title="blinkneuron.eu">
-      <div class="wordmark"><span>blink</span><b>neuron</b></div>
-    </a>
+  <div class="wordmark-row">
+    <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
+         tests/siblings.test.ts compares the two. Never fetch this list at run time. -->
+    <nav class="siblings" aria-label="BlinkNeuron services">
+      <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared" aria-current="page">Bifrost</a>
+    </nav>
     <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
       <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
@@ -71,7 +77,6 @@ ${themeBlock}
   </div>
   <nav class="masthead-nav" aria-label="Site links">
     <a href="../../">Back to Bifrost</a>
-    <a href="https://kvasir.blinkneuron.eu">Kvasir — Model Picker</a>
   </nav>
 </header>
 
@@ -82,7 +87,7 @@ ${themeBlock}
   <p>Krzysztof Prawdzik · BlinkNeuron</p>
   <nav aria-label="BlinkNeuron ecosystem">
     <button class="text-button footer-changelog" id="changelog-link" type="button">Changelog</button>
-    <a href="https://kvasir.blinkneuron.eu">Kvasir — Model Picker</a>
+    <a href="https://kvasir.blinkneuron.eu">Kvasir</a>
     <a href="https://blinkneuron.eu">blinkneuron.eu</a>
   </nav>
 </footer>

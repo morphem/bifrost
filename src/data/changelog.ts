@@ -5,9 +5,17 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.10.1';
+export const VERSION = '0.10.2';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.10.2',
+    date: '2026-12-03',
+    summary: 'Added the shared BlinkNeuron services bar at the top of every page.',
+    items: [
+      'Replaced the separate Kvasir header link with the shared BlinkNeuron services bar (blinkneuron · Kvasir · Bifrost), matching Kvasir and blinkneuron.eu.',
+    ],
+  },
   {
     version: '0.10.1',
     date: '2026-12-03',

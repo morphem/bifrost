@@ -122,16 +122,34 @@ img { display: block; max-width: 100%; }
 .masthead {
   min-height: 4.4rem;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
   align-items: center;
   justify-content: space-between;
+  padding-block: .6rem;
 }
 
 .brand-link { text-decoration: none; }
-.wordmark-row, .masthead-brand { display: flex; align-items: center; gap: .7rem; }
-.wordmark { font-size: .95rem; line-height: 1; letter-spacing: -.03em; }
+.wordmark-row, .masthead-brand { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.wordmark { font-size: .95rem; line-height: 1; letter-spacing: -.03em; text-decoration: none; }
 .wordmark span { font-weight: 300; color: var(--dim); }
 .wordmark b { font-weight: 700; color: var(--text); }
+
+/* Sibling bar (xreal/brand-blinkneuron.md, "Sibling bar"): wordmark home link and services
+   separated by thin dots, sharing one display voice with no underlines at rest or on hover. */
+.siblings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .5rem;
+  font-size: .95rem;
+  letter-spacing: -.03em;
+}
+.siblings a { color: var(--dim); font-weight: 500; text-decoration: none; border-radius: 3px; }
+.siblings a:hover { color: var(--text); text-decoration: none; }
+.siblings a.wordmark:hover span { color: var(--text); }
+.siblings a[aria-current="page"] { color: var(--text); font-weight: 700; }
+.siblings .sep { color: var(--dim); font-weight: 300; user-select: none; }
 
 .masthead-nav, .site-footer nav {
   display: flex;
@@ -2067,10 +2085,10 @@ img { display: block; max-width: 100%; }
   .tool-hero-copy { gap: .55rem; }
 }
 @media (max-width: 36rem) {
-  .masthead-nav { gap: .15rem .65rem; font-size: .8rem; }
-  .masthead > nav { justify-content: flex-end; text-align: end; }
-  .masthead > nav a { white-space: nowrap; }
-  .masthead { gap: .6rem; padding-block: .65rem; }
+  .masthead-nav { gap: .2rem .85rem; font-size: .82rem; }
+  .masthead > .masthead-nav { justify-content: flex-start; text-align: start; }
+  .masthead > .masthead-nav a { white-space: nowrap; }
+  .masthead { gap: .55rem 1rem; padding-block: .75rem; }
   .evidence-grid { grid-template-columns: minmax(0, 1fr); }
   .kpi-strip, .usecase-steps { grid-template-columns: minmax(0, 1fr); }
   .tool-pager { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -2087,6 +2105,7 @@ img { display: block; max-width: 100%; }
   .switch-label input::before { display: none; }
   .level-option:has(:checked) { border-color: Highlight; background: Highlight; color: HighlightText; }
   .tab[aria-selected="true"]::after { border-color: Highlight; }
+  .siblings a[aria-current="page"] { text-decoration: underline; }
   .score-ring svg, .fit-axes svg { forced-color-adjust: none; }
 }
 
