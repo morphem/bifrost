@@ -200,20 +200,21 @@
     "observedAt": "2026-11-27"
   },
   {
-    "id": "orca-agy-google-guidance",
+    "id": "orca-agy-usage-default-on",
     "toolId": "orca",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "v1.4.280 stopped using `agy` for quota checks, avatars, and commit text to follow Google guidance.",
+    "claim": "v1.4.288 turned the Antigravity usage meter on by default and brought `agy` back for commit text and avatars.",
     "axes": [
       "tokenSink"
     ],
     "source": {
-      "label": "Orca v1.4.280 release notes",
-      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.280"
+      "label": "Orca PR #54408",
+      "url": "https://github.com/stablyai/orca/pull/54408"
     },
-    "observedAt": "2026-11-27",
-    "version": "v1.4.280"
+    "observedAt": "2026-12-04",
+    "version": "v1.4.288",
+    "context": "The meter polls `agy -p /usage` while `agy` is signed in and its status bar item shows. Hide the item to stop the polling. Paseo checks only when asked."
   },
   {
     "id": "orca-acp-client-identity",
@@ -622,6 +623,23 @@
       "url": "https://www.reddit.com/r/openclaw/comments/1ta6cca/roughly_3_month_running_openclaw_as_my_daily/"
     },
     "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openclaw-native-antigravity",
+    "toolId": "openclaw",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "v2026.12.2 runs the unmodified `agy acp` in native chat and stores no Antigravity credential.",
+    "context": "Install `agy` 1.5 or later on the Gateway host and sign in as the account that runs the Gateway.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenClaw Antigravity setup guide",
+      "url": "https://docs.openclaw.ai/tools/acp-agents-setup#google-antigravity-in-native-chat"
+    },
+    "observedAt": "2026-12-04",
+    "version": "v2026.12.2"
   },
   {
     "id": "nanoclaw-async-bridge",

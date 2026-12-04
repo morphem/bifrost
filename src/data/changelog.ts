@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.10.2';
+export const VERSION = '0.10.3';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.10.3',
+    date: '2026-12-04',
+    summary: 'OpenClaw runs Antigravity in native chat. Orca checks Antigravity usage by default.',
+    items: [
+      'OpenClaw v2026.12.2 runs the unmodified agy acp in native chat and stores no Antigravity credential. Do not share the Antigravity model with group-chat members: the terms forbid shared entitlements.',
+      'Orca v1.4.288 turns the Antigravity usage meter on by default. It polls agy -p /usage while its status bar item shows. Hide the item to stop it.',
+      'Orca v1.4.290 runs concurrent Antigravity chats on one shared agy acp server.',
+    ],
+  },
   {
     version: '0.10.2',
     date: '2026-12-03',

@@ -334,7 +334,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -359,7 +359,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "amber",
-        "summary": "Runs the unmodified `agy acp` in Orca chat and the `agy` CLI in terminals. Since v1.4.282, Orca does not install `agy`. Since v1.4.287, an opt-in usage meter (off by default) runs headless `agy -p /usage`, and Orca names itself `orca` to `agy acp`.",
+        "summary": "Runs the unmodified `agy acp` in Orca chat (since v1.4.290, concurrent chats share one `agy acp` server) and the `agy` CLI in terminals. Since v1.4.288, the usage meter is on by default and polls headless `agy -p /usage` while signed in and its status bar item shows. Headless `agy` writes commit text again.",
         "tosNote": "Saved-account switching swaps the `agy` login file and can move a chat to another account at a usage limit. Google has not said if this is allowed.",
         "sourceUrl": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       },
@@ -487,6 +487,18 @@
       {
         "label": "Orca agy account selection source",
         "url": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
+      },
+      {
+        "label": "Release v1.4.288 (Antigravity usage on by default)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.288"
+      },
+      {
+        "label": "Release v1.4.290 (shared agy ACP server)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.290"
+      },
+      {
+        "label": "PR #54408: Antigravity usage on by default",
+        "url": "https://github.com/stablyai/orca/pull/54408"
       }
     ]
   },
@@ -1349,7 +1361,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1372,11 +1384,11 @@
         "tosNote": "OpenClaw cites Anthropic staff approval, but Anthropic's current legal page forbids routing plan credentials for users. OpenClaw itself recommends API keys in production."
       },
       "google-ai-pro": {
-        "level": "no",
-        "tone": "dim",
-        "summary": "No Antigravity route in core. OpenClaw does not offer Antigravity OAuth setup and points to a Gemini API key.",
-        "tosNote": "A third-party plugin runs headless `agy` as the OpenClaw runtime with OpenClaw prompts and tools. This is close to the raw model proxy ban.",
-        "sourceUrl": "https://github.com/openclaw/openclaw/blob/main/docs/providers/google.md"
+        "level": "partial",
+        "tone": "amber",
+        "summary": "Since v2026.12.2, native chat runs the unmodified `agy acp` with the CLI's own sign-in; OpenClaw stores no Antigravity credential. Fixed-choice Antigravity questions need an interactive client.",
+        "tosNote": "The terms forbid sharing one entitlement, so do not give group-chat members the Antigravity model. A third-party plugin that runs `agy` as the OpenClaw runtime is still close to the raw model proxy ban.",
+        "sourceUrl": "https://docs.openclaw.ai/tools/acp-agents-setup#google-antigravity-in-native-chat"
       },
       "github-copilot": {
         "level": "yes",
@@ -1404,6 +1416,7 @@
       "pi",
       "codex-cli",
       "claude-code",
+      "antigravity-cli",
       "acp-protocol"
     ],
     "surfaces": {
@@ -1480,6 +1493,14 @@
       {
         "label": "Third-party OpenClaw Antigravity plugin",
         "url": "https://github.com/jason-allen-oneal/openclaw-google-antigravity-provider"
+      },
+      {
+        "label": "Release v2026.12.2 (Antigravity in native chat)",
+        "url": "https://docs.openclaw.ai/releases/2026.12.2"
+      },
+      {
+        "label": "Antigravity setup guide",
+        "url": "https://docs.openclaw.ai/tools/acp-agents-setup#google-antigravity-in-native-chat"
       }
     ]
   },

@@ -42,7 +42,7 @@
     "acpNote": "Native `agy acp` (ACP registry `antigravity-acp`).",
     "subscriptions": "Google AI Free, Plus, Pro, Ultra (consumer OAuth); Gemini API key; Google Cloud",
     "plansLabel": "Google AI plans · Gemini API · Google Cloud",
-    "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), Zed; Oh My Pi drives it through its `antigravity-cli` provider",
+    "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), Zed, OpenClaw (native chat since v2026.12.2); Oh My Pi drives it through its `antigravity-cli` provider",
     "tosTone": "amber",
     "tosNote": "Since 2026-12-01, the unmodified `agy` may run through ACP, in headless mode, and as a tool or subagent from another harness. OAuth tokens in third-party software, a modified runtime, a raw model proxy, and shared accounts are forbidden. On 2026-12-02 Google wrote (#2065) that the update supersedes earlier guidance: one user may delegate to parallel unmodified `agy acp` workers.",
     "sourceUrl": "https://antigravity.google/docs/faq"
