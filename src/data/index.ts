@@ -1,6 +1,7 @@
 import type {
   FieldNote,
   GitHubSnapshot,
+  HarnessComparisonRecord,
   HarnessRecord,
   ProviderPolicy,
   ToolRecord,
@@ -8,6 +9,7 @@ import type {
 } from '../core/types';
 import fieldNotesJson from './field-notes.json';
 import githubSnapshotJson from './github-snapshot.json';
+import harnessCompareJson from './harness-compare.json';
 import harnessesJson from './harnesses.json';
 import policiesJson from './policies.json';
 import toolsJson from './tools.json';
@@ -21,6 +23,9 @@ export const GITHUB_SNAPSHOTS: Readonly<Record<string, GitHubSnapshot>> =
   githubSnapshotJson as unknown as Record<string, GitHubSnapshot>;
 
 export const HARNESSES: readonly HarnessRecord[] = harnessesJson as unknown as HarnessRecord[];
+
+export const HARNESS_COMPARE: readonly HarnessComparisonRecord[] =
+  harnessCompareJson as unknown as HarnessComparisonRecord[];
 
 export const PROVIDER_POLICIES: readonly ProviderPolicy[] =
   policiesJson as unknown as ProviderPolicy[];
@@ -39,6 +44,7 @@ export function verifiedRange(tools: readonly Pick<ToolRecord, 'verifiedAt'>[]):
 }
 
 export const DATA_VERIFIED_AT = verifiedRange(TOOLS);
+export const HARNESS_VERIFIED_AT = verifiedRange(HARNESS_COMPARE);
 
 export function getGitHubSnapshot(repo: string | null): GitHubSnapshot | null {
   if (repo === null) return null;

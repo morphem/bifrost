@@ -1,11 +1,16 @@
 import { readFileSync } from 'node:fs';
 
 import { AXIS_IDS, SUBSCRIPTION_META } from '../src/core/scoring.ts';
+import { HARNESS_PROVIDER_IDS } from '../src/core/harnessFilter.ts';
 
 const categories = ['control-plane', 'autonomous-bot', 'acp-editor'];
 const subscriptionIds = Object.keys(SUBSCRIPTION_META);
 const support = choice(['yes', 'partial', 'caution', 'no', 'unverified']);
 const tone = choice(['cyan', 'sky', 'amber', 'violet', 'dim']);
+const harnessAuthStatus = choice(['native', 'official', 'cloud-api', 'unofficial', 'impersonation', 'no', 'unverified']);
+const copilotPosture = choice(['official', 'partner', 'editor-api', 'impersonation', 'none', 'unverified']);
+const windowsSupport = choice(['native', 'partial', 'wsl', 'unverified']);
+const harnessTelemetry = choice(['none', 'opt-in', 'minimal', 'on', 'unverified']);
 
 export function isRepository(value) {
   return typeof value === 'string'
@@ -63,6 +68,11 @@ function integer(minimum, maximum) {
     path, maximum === Number.MAX_SAFE_INTEGER
       ? 'Enter a non-negative safe integer.'
       : 'Enter an integer from ' + minimum + ' to ' + maximum + '.');
+}
+
+function finiteNumber(minimum, maximum) {
+  return (value, path) => check(typeof value === 'number' && Number.isFinite(value) && value >= minimum && value <= maximum,
+    path, 'Enter a number from ' + minimum + ' to ' + maximum + '.');
 }
 
 function nullable(validate) {
@@ -192,6 +202,73 @@ const harnesses = array(record({
   sourceUrl: https,
 }));
 
+const harnessAuthRoute = record({
+  status: harnessAuthStatus,
+  tone,
+  summary: string,
+}, {
+  enterpriseNote: string,
+  sourceUrl: https,
+});
+
+const harnessCompare = array(record({
+  id,
+  name: string,
+  tagline: string,
+  openSource: boolean,
+  license: string,
+  repo: nullable(repository),
+  homepage: https,
+  verifiedAt: date,
+  starsLabel: string,
+  latestRelease: string,
+  providers: fields(HARNESS_PROVIDER_IDS, harnessAuthRoute),
+  enterprise: record({
+    copilotPosture,
+    gheSso: support,
+    windowsSupport,
+    windowsNote: string,
+    summary: string,
+  }),
+  agentic: record({
+    subagents: support,
+    parallel: support,
+    worktreeIsolation: support,
+    crossHarness: support,
+    planMode: support,
+    schedules: support,
+    osSandbox: support,
+    mcpClient: support,
+    summary: string,
+    sandboxNote: string,
+  }),
+  surfaces: record({
+    terminal: support,
+    desktop: support,
+    web: support,
+    ide: support,
+    headless: support,
+    sdk: support,
+    acpServer: support,
+    acpClient: support,
+    summary: string,
+  }),
+  privacy: record({
+    telemetryDefault: harnessTelemetry,
+    optOut: string,
+    tone,
+    summary: string,
+  }),
+  benchmark: record({
+    aaLunaScore: nullable(finiteNumber(0, 100)),
+    aaLunaCostUsd: nullable(finiteNumber(0, 500)),
+    aaNote: string,
+  }),
+  bestFor: string,
+  keyGap: string,
+  sources,
+}));
+
 const policies = array(record({
   id: choice(subscriptionIds),
   name: string,
@@ -309,8 +386,20 @@ export function validateData() {
     check(ceiling.length === 0, path + ' (' + tool.id + ')', ceiling.join(' '));
   }
   const harnessRecords = validateFile('harnesses.json', harnesses);
+  const harnessCompareRecords = validateFile('harness-compare.json', harnessCompare);
   const policyRecords = validateFile('policies.json', policies);
   const harnessIds = new Set(harnessRecords.map((harness) => harness.id));
+  for (const [index, entry] of harnessCompareRecords.entries()) {
+    const entryPath = 'src/data/harness-compare.json[' + index + ']';
+    check(harnessIds.has(entry.id), entryPath + '.id', 'Use a harness ID from harnesses.json.');
+    for (const [providerId, route] of Object.entries(entry.providers)) {
+      if (route.sourceUrl !== undefined) {
+        check(entry.sources.some((source) => source.url === route.sourceUrl),
+          entryPath + '.providers.' + providerId + '.sourceUrl',
+          'Add the route source URL to the harness sources.');
+      }
+    }
+  }
   for (const [index, tool] of toolRecords.entries()) {
     const ids = new Set();
     for (const [harnessIndex, harnessId] of tool.harnesses.entries()) {
@@ -367,6 +456,7 @@ export function validateData() {
 
   return {
     tools: toolRecords.length,
+    harnesses: harnessCompareRecords.length,
     repositories: repositories.size,
     fieldNotes: noteRecords.length,
     useCases: useCaseRecords.length,
@@ -376,7 +466,7 @@ export function validateData() {
 if (import.meta.main) {
   try {
     const result = validateData();
-    console.log('Validated ' + result.tools + ' tools, ' + result.repositories + ' GitHub snapshot entries, '
+    console.log('Validated ' + result.tools + ' tools, ' + result.harnesses + ' harnesses, ' + result.repositories + ' GitHub snapshot entries, '
       + result.fieldNotes + ' field notes, and ' + result.useCases + ' use cases.');
   } catch (error) {
     console.error(error.message);

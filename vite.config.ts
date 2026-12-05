@@ -12,7 +12,7 @@ export default defineConfig({
     assetsDir: 'assets',
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: ['index.html', ...toolPages].map((file) => resolve(root, file)),
+      input: ['index.html', 'harnesses/index.html', ...toolPages].map((file) => resolve(root, file)),
     },
     target: 'es2022',
     sourcemap: false,

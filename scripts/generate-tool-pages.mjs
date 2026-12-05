@@ -75,6 +75,10 @@ ${themeBlock}
       </svg>
     </button>
   </div>
+  <nav class="layer-switch" aria-label="Bifrost layers">
+    <a href="../../" aria-current="page">Control Planes</a>
+    <a href="../../harnesses/">Harnesses</a>
+  </nav>
   <nav class="masthead-nav" aria-label="Site links">
     <a href="../../">Back to Bifrost</a>
   </nav>
@@ -87,6 +91,7 @@ ${themeBlock}
   <p>Krzysztof Prawdzik · BlinkNeuron</p>
   <nav aria-label="BlinkNeuron ecosystem">
     <button class="text-button footer-changelog" id="changelog-link" type="button">Changelog</button>
+    <a href="../../harnesses/">Harnesses</a>
     <a href="https://kvasir.blinkneuron.eu">Kvasir</a>
     <a href="https://blinkneuron.eu">blinkneuron.eu</a>
   </nav>

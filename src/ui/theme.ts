@@ -109,3 +109,73 @@ export function initChangelog() {
     openChangelog();
   }
 }
+
+export function initMyth() {
+  const triggerNode = document.getElementById('myth-trigger') as HTMLButtonElement | null;
+  const tipNode = document.getElementById('bifrost-myth');
+  if (!triggerNode || !tipNode) return;
+  const trigger = triggerNode;
+  const tip = tipNode;
+  const native = typeof tip.showPopover === 'function' && CSS.supports('position-area: block-end');
+  let pinned = false;
+  let hoverTimer = 0;
+
+  if (native) {
+    tip.hidden = false;
+    if (tip.popover !== 'hint') tip.popover = 'auto';
+    tip.addEventListener('toggle', () => {
+      const open = tip.matches(':popover-open');
+      if (!open) pinned = false;
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+  } else {
+    tip.removeAttribute('popover');
+  }
+
+  function show(open: boolean) {
+    if (native) {
+      if (open && !tip.matches(':popover-open')) tip.showPopover();
+      else if (!open && tip.matches(':popover-open')) tip.hidePopover();
+    } else {
+      tip.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+  }
+
+  function cancelClose() { window.clearTimeout(hoverTimer); }
+  function closeIfIdle() {
+    cancelClose();
+    hoverTimer = window.setTimeout(() => {
+      if (!pinned && !trigger.matches(':hover, :focus-visible') && !tip.matches(':hover')) show(false);
+    }, 160);
+  }
+
+  trigger.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    cancelClose();
+    show(true);
+  });
+  trigger.addEventListener('pointerleave', closeIfIdle);
+  tip.addEventListener('pointerenter', cancelClose);
+  tip.addEventListener('pointerleave', closeIfIdle);
+  trigger.addEventListener('focus', () => {
+    if (trigger.matches(':focus-visible')) show(true);
+  });
+  trigger.addEventListener('blur', closeIfIdle);
+  trigger.addEventListener('click', () => {
+    pinned = !pinned;
+    show(pinned);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target instanceof Node && !trigger.contains(event.target) && !tip.contains(event.target)) {
+      pinned = false;
+      show(false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && (native ? tip.matches(':popover-open') : !tip.hidden)) {
+      pinned = false;
+      show(false);
+    }
+  });
+}

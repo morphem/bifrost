@@ -50,26 +50,29 @@
     "id": "github-copilot",
     "name": "GitHub Copilot subscription",
     "priceLabel": "Pro · Business · Enterprise",
-    "nativeHarness": "GitHub Copilot CLI (`copilot --acp`), IDE extensions",
-    "thirdPartyPosture": "ACP-friendly. GitHub Copilot CLI exposes native ACP v1 (`copilot --acp`) and is listed in the official ACP Registry, so control planes and editors can run it with the user's Copilot plan or organization AI-credit tier.",
-    "hardLine": "Organization policies can disable specific models or CLI agents. Unofficial token proxies that convert a Copilot seat into a raw OpenAI API violate provider terms; use the official Copilot CLI or ACP runtime.",
+    "nativeHarness": "GitHub Copilot CLI (`copilot --acp`, Copilot Fusion), Copilot SDK, IDE extensions",
+    "thirdPartyPosture": "Official routes are Copilot CLI (`copilot --acp`), Copilot SDK (GA 2026-06-02), IDE extensions, VS Code Language Model API (Cline), and OpenCode (formal GitHub partnership announced 2026-01-16 for Pro, Pro+, Business, and Enterprise). Monthly plans moved to GitHub AI Credits on 2026-06-01 (Business 1,900; Enterprise 3,900 credits/user/month).",
+    "hardLine": "Enterprise policy controls cover IDEs, Copilot CLI, cloud, and code review—not third-party clients, and local BYOK keys in Copilot CLI bypass Enterprise model policies. Harnesses that impersonate another OAuth client ID (Pi, Oh My Pi, Crush) or copy IDE tokens hide the real client in OAuth audits and fail corporate compliance.",
     "tone": "cyan",
     "sources": [
-      { "label": "ACP Registry: github-copilot", "url": "https://github.com/agentclientprotocol/registry/blob/main/github-copilot/agent.json" },
-      { "label": "GitHub Copilot documentation", "url": "https://docs.github.com/en/copilot" }
+      { "label": "GitHub Changelog: Copilot supports OpenCode (2026-01-16)", "url": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/" },
+      { "label": "Administer Copilot CLI for your enterprise", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise" },
+      { "label": "GitHub Copilot Fusion docs", "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion" },
+      { "label": "ACP Registry: github-copilot", "url": "https://github.com/agentclientprotocol/registry/blob/main/github-copilot/agent.json" }
     ]
   },
   {
     "id": "cursor",
-    "name": "Cursor subscription",
+    "name": "Grok Build (formerly Cursor) subscription",
     "priceLabel": "Pro · Ultra · Teams plans",
-    "nativeHarness": "Cursor IDE and Cursor CLI (`agent acp`)",
-    "thirdPartyPosture": "Supported via CLI and ACP. Cursor ships its own agent CLI and ACP registry entry, allowing compatible control planes (Paseo, T3 Code, HAPI, Conduit, Zed, NanoClaw) to invoke Cursor using the user's existing subscription.",
-    "hardLine": "Model access and usage caps depend on the active Cursor tier and plan terms. Third-party tools must invoke the official Cursor CLI or SDK rather than extracting session tokens.",
-    "tone": "cyan",
+    "nativeHarness": "Grok Build desktop and CLI (`grok agent stdio`; legacy `cursor-agent acp`)",
+    "thirdPartyPosture": "Cursor was acquired by SpaceX in August 2026 and rebranded to Grok Build (`docs.grok.com/build`). Both `grok-build` and `cursor` remain in the ACP registry, allowing compatible control planes to invoke the official binary.",
+    "hardLine": "Third-party tools must invoke the official CLI or SDK rather than extracting session tokens. Continuity of legacy Cursor plan logins inside `grok` requires re-verification.",
+    "tone": "amber",
     "sources": [
-      { "label": "ACP Registry: cursor", "url": "https://github.com/agentclientprotocol/registry/blob/main/cursor/agent.json" },
-      { "label": "Cursor documentation", "url": "https://docs.cursor.com/" }
+      { "label": "Cursor joining SpaceX announcement", "url": "https://cursor.com/blog/joining-spacex" },
+      { "label": "Grok Build overview", "url": "https://docs.grok.com/build/overview" },
+      { "label": "ACP Registry: grok-build", "url": "https://github.com/agentclientprotocol/registry/tree/main/grok-build" }
     ]
   },
   {

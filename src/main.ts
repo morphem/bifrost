@@ -23,7 +23,7 @@ import { scoreRing } from './ui/scoreRing.ts';
 import { COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
 import { mountLayersShowcase } from './ui/layersShowcase.ts';
-import { initChangelog, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
+import { initChangelog, initMyth, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
 import { mountWorkflowStory } from './ui/workflowStory.ts';
 
 const CATEGORIES = ['all', ...Object.keys(CATEGORY_LABELS)] as UserProfile['category'][];
@@ -66,73 +66,6 @@ function updateRouter() {
 }
 
 showBlocked.addEventListener('change', updateRouter);
-
-function initMyth() {
-  const trigger = byId<HTMLButtonElement>('myth-trigger');
-  const tip = byId('bifrost-myth');
-  const native = typeof tip.showPopover === 'function' && CSS.supports('position-area: block-end');
-  let pinned = false;
-  let hoverTimer = 0;
-
-  if (native) {
-    tip.hidden = false;
-    if (tip.popover !== 'hint') tip.popover = 'auto';
-    tip.addEventListener('toggle', () => {
-      const open = tip.matches(':popover-open');
-      if (!open) pinned = false;
-      trigger.setAttribute('aria-expanded', String(open));
-    });
-  } else {
-    tip.removeAttribute('popover');
-  }
-
-  function show(open: boolean) {
-    if (native) {
-      if (open && !tip.matches(':popover-open')) tip.showPopover();
-      else if (!open && tip.matches(':popover-open')) tip.hidePopover();
-    } else {
-      tip.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
-    }
-  }
-
-  function cancelClose() { window.clearTimeout(hoverTimer); }
-  function closeIfIdle() {
-    cancelClose();
-    hoverTimer = window.setTimeout(() => {
-      if (!pinned && !trigger.matches(':hover, :focus-visible') && !tip.matches(':hover')) show(false);
-    }, 160);
-  }
-
-  trigger.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    cancelClose();
-    show(true);
-  });
-  trigger.addEventListener('pointerleave', closeIfIdle);
-  tip.addEventListener('pointerenter', cancelClose);
-  tip.addEventListener('pointerleave', closeIfIdle);
-  trigger.addEventListener('focus', () => {
-    if (trigger.matches(':focus-visible')) show(true);
-  });
-  trigger.addEventListener('blur', closeIfIdle);
-  trigger.addEventListener('click', () => {
-    pinned = !pinned;
-    show(pinned);
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && !trigger.contains(event.target) && !tip.contains(event.target)) {
-      pinned = false;
-      show(false);
-    }
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && (native ? tip.matches(':popover-open') : !tip.hidden)) {
-      pinned = false;
-      show(false);
-    }
-  });
-}
 
 const CATEGORY_CHOICE_LABELS: Record<UserProfile['category'], string> = {
   all: 'Any style',

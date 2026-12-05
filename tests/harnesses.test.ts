@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import {
+  DEFAULT_HARNESS_STATES,
+  HARNESS_PRESETS,
+  decodeHarnessFragment,
+  encodeHarnessFragment,
+  evaluateHarnesses,
+  matchHarnessPreset,
+} from '../src/core/harnessFilter.ts';
+import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord } from '../src/core/types.ts';
+
+const HARNESS_COMPARE: readonly HarnessComparisonRecord[] = JSON.parse(
+  readFileSync('src/data/harness-compare.json', 'utf8'),
+);
+const HARNESSES: readonly HarnessRecord[] = JSON.parse(
+  readFileSync('src/data/harnesses.json', 'utf8'),
+);
+
+test('organization mode with GitHub Copilot and sanctioned auth excludes impersonating harnesses with reasons', () => {
+  const result = evaluateHarnesses(HARNESS_COMPARE, DEFAULT_HARNESS_STATES.organization);
+  const matchedIds = result.matched.map(({ harness }) => harness.id);
+  const excludedById = new Map(result.excluded.map((item) => [item.harness.id, item.reasons]));
+
+  assert.equal(matchedIds[0], 'copilot-cli', 'GitHub Copilot CLI should rank first for sanctioned Copilot Enterprise');
+  assert.ok(matchedIds.includes('opencode'), 'OpenCode is an official GitHub Copilot partner');
+  assert.ok(matchedIds.includes('cline'), 'Cline uses the official VS Code Language Model API');
+
+  assert.ok(excludedById.has('pi'), 'Pi must be excluded under sanctioned auth');
+  assert.match(excludedById.get('pi')![0], /impersonates/i);
+  assert.ok(excludedById.has('oh-my-pi'), 'Oh My Pi must be excluded under sanctioned auth');
+  assert.match(excludedById.get('oh-my-pi')![0], /impersonates/i);
+  assert.ok(excludedById.has('claude-code'), 'Claude Code has no native GitHub Copilot route');
+});
+
+test('turning off sanctionedOnly in individual mode lets impersonating Copilot routes appear with caution', () => {
+  const state: HarnessFilterState = {
+    mode: 'individual',
+    providers: ['github-copilot'],
+    sanctionedOnly: false,
+    requirements: [],
+  };
+  const result = evaluateHarnesses(HARNESS_COMPARE, state);
+  const omp = result.matched.find(({ harness }) => harness.id === 'oh-my-pi');
+  const pi = result.matched.find(({ harness }) => harness.id === 'pi');
+
+  assert.ok(omp, 'Oh My Pi should match when sanctionedOnly is off');
+  assert.equal(omp.fitTone, 'violet');
+  assert.ok(pi, 'Pi should match when sanctionedOnly is off');
+  assert.equal(pi.fitTone, 'violet');
+});
+
+test('hard requirements remove harnesses that fail them and record clear reasons', () => {
+  const state: HarnessFilterState = {
+    mode: 'individual',
+    providers: [],
+    sanctionedOnly: false,
+    requirements: ['cross-harness', 'os-sandbox'],
+  };
+  const result = evaluateHarnesses(HARNESS_COMPARE, state);
+  assert.ok(result.matched.length > 0);
+  for (const { harness } of result.matched) {
+    assert.ok(harness.surfaces.acpClient === 'yes' || harness.surfaces.acpClient === 'partial');
+    assert.equal(harness.agentic.osSandbox, 'yes');
+  }
+  const opencode = result.excluded.find(({ harness }) => harness.id === 'opencode');
+  assert.ok(opencode);
+  assert.ok(opencode.reasons.length >= 1);
+});
+
+test('harness filter fragment encodes, decodes, and matches presets cleanly', () => {
+  for (const preset of HARNESS_PRESETS) {
+    assert.equal(matchHarnessPreset(preset.state)?.id, preset.id);
+    const encoded = encodeHarnessFragment(preset.state, 'surfaces');
+    const decoded = decodeHarnessFragment(encoded);
+    assert.deepEqual(decoded.state, preset.state);
+    assert.equal(decoded.tab, 'surfaces');
+  }
+
+  const invalid = decodeHarnessFragment('#mode=bogus&providers=unknown,github-copilot&sanctioned=0&req=nope,os-sandbox');
+  assert.equal(invalid.state.mode, 'organization');
+  assert.deepEqual(invalid.state.providers, ['github-copilot']);
+  assert.equal(invalid.state.sanctionedOnly, false);
+  assert.deepEqual(invalid.state.requirements, ['os-sandbox']);
+});
+
+test('every harness-compare entry links to harnesses.json and has 17 curated harnesses', () => {
+  const ids = new Set(HARNESSES.map(({ id }) => id));
+  assert.equal(HARNESS_COMPARE.length, 17);
+  for (const entry of HARNESS_COMPARE) {
+    assert.ok(ids.has(entry.id), `Missing ${entry.id} in harnesses.json`);
+    assert.ok(entry.sources.length > 0, `${entry.id} must have at least one primary source`);
+  }
+});

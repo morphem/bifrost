@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.10.3';
+export const VERSION = '0.11.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.11.0',
+    date: '2026-12-05',
+    summary: 'Added the Harnesses layer alongside Control Planes, with Organization and Individual profiles for 17 coding harnesses.',
+    items: [
+      'New top-level Harnesses view (/harnesses/) with two operating profiles: Organization (corporate seats such as GitHub Copilot Enterprise, Bedrock, Vertex, and Foundry with sanctioned OAuth filtering) and Individual (personal subscriptions, API keys, and local models).',
+      'Added 6 harnesses (Goose, Cline, Qwen Code, Kilo CLI, Mistral Vibe, Kiro CLI) and updated the 11 existing entries—including Cursor rebranding to Grok Build CLI after the SpaceX acquisition.',
+      'Verified GitHub Copilot auth mechanics in public source code: official Copilot CLI (+ Copilot Fusion router), OpenCode official partnership, Cline via VS Code LM API, vs OAuth client ID impersonation in Pi and Oh My Pi.',
+      'Added native Windows vs WSL support, OS sandbox posture, source-verified telemetry defaults, cross-layer Control Plane links, and Artificial Analysis Coding Agent Index v2.1 context with a link to Kvasir.',
+    ],
+  },
   {
     version: '0.10.3',
     date: '2026-12-04',

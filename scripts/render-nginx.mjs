@@ -11,7 +11,7 @@ try {
   const index = 'dist/index.html';
   const { content } = themeScript(readFileSync(index, 'utf8'), index);
   const digest = sha256(content);
-  for (const file of globSync('dist/tools/*/index.html').sort()) {
+  for (const file of ['dist/harnesses/index.html', ...globSync('dist/tools/*/index.html').sort()]) {
     const toolScript = themeScript(readFileSync(file, 'utf8'), file);
     if (sha256(toolScript.content) !== digest) {
       throw new Error(file + ': The theme-init script must match ' + index + '.');

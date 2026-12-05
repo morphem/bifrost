@@ -38,8 +38,8 @@ function parseSiblingBar(html: string): { navCount: number; links: BarLink[] } {
   return { navCount: navMatches.length, links };
 }
 
-test('index.html, the tool-page generator, and any generated tool pages carry the exact BlinkNeuron sibling bar', () => {
-  const pages = ['index.html', 'scripts/generate-tool-pages.mjs', ...globSync('tools/*/index.html').sort()];
+test('index.html, harnesses/index.html, the tool-page generator, and any generated tool pages carry the exact BlinkNeuron sibling bar', () => {
+  const pages = ['index.html', 'harnesses/index.html', 'scripts/generate-tool-pages.mjs', ...globSync('tools/*/index.html').sort()];
   for (const file of pages) {
     const bar = parseSiblingBar(readFileSync(file, 'utf8'));
     assert.equal(bar.navCount, 1, `${file}: expected one BlinkNeuron services nav`);

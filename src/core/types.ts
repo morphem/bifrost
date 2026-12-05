@@ -207,3 +207,122 @@ export interface UseCase {
   plans: SubscriptionId[];
   evidence: SourceRef[];
 }
+
+export type HarnessProviderId =
+  | 'github-copilot'
+  | 'claude-plan'
+  | 'chatgpt-plan'
+  | 'google-ai-plan'
+  | 'opencode-go'
+  | 'aws-bedrock'
+  | 'google-vertex'
+  | 'azure-foundry'
+  | 'custom-gateway'
+  | 'local-models';
+
+export type HarnessAuthStatus =
+  | 'native'
+  | 'official'
+  | 'cloud-api'
+  | 'unofficial'
+  | 'impersonation'
+  | 'no'
+  | 'unverified';
+
+export interface HarnessAuthRoute {
+  status: HarnessAuthStatus;
+  tone: SemanticTone;
+  summary: string;
+  enterpriseNote?: string;
+  sourceUrl?: string;
+}
+
+export type HarnessCopilotPosture =
+  | 'official'
+  | 'partner'
+  | 'editor-api'
+  | 'impersonation'
+  | 'none'
+  | 'unverified';
+
+export type HarnessWindowsSupport = 'native' | 'partial' | 'wsl' | 'unverified';
+
+export type HarnessTelemetryDefault = 'none' | 'opt-in' | 'minimal' | 'on' | 'unverified';
+
+export interface HarnessComparisonRecord {
+  id: string;
+  name: string;
+  tagline: string;
+  openSource: boolean;
+  license: string;
+  repo: string | null;
+  homepage: string;
+  verifiedAt: string;
+  starsLabel: string;
+  latestRelease: string;
+  providers: Record<HarnessProviderId, HarnessAuthRoute>;
+  enterprise: {
+    copilotPosture: HarnessCopilotPosture;
+    gheSso: SupportLevel;
+    windowsSupport: HarnessWindowsSupport;
+    windowsNote: string;
+    summary: string;
+  };
+  agentic: {
+    subagents: SupportLevel;
+    parallel: SupportLevel;
+    worktreeIsolation: SupportLevel;
+    crossHarness: SupportLevel;
+    planMode: SupportLevel;
+    schedules: SupportLevel;
+    osSandbox: SupportLevel;
+    mcpClient: SupportLevel;
+    summary: string;
+    sandboxNote: string;
+  };
+  surfaces: {
+    terminal: SupportLevel;
+    desktop: SupportLevel;
+    web: SupportLevel;
+    ide: SupportLevel;
+    headless: SupportLevel;
+    sdk: SupportLevel;
+    acpServer: SupportLevel;
+    acpClient: SupportLevel;
+    summary: string;
+  };
+  privacy: {
+    telemetryDefault: HarnessTelemetryDefault;
+    optOut: string;
+    tone: SemanticTone;
+    summary: string;
+  };
+  benchmark: {
+    aaLunaScore: number | null;
+    aaLunaCostUsd: number | null;
+    aaNote: string;
+  };
+  bestFor: string;
+  keyGap: string;
+  sources: SourceRef[];
+}
+
+export type HarnessProfileMode = 'organization' | 'individual';
+
+export type HarnessRequirementId =
+  | 'windows-native'
+  | 'os-sandbox'
+  | 'parallel-subagents'
+  | 'worktree-isolation'
+  | 'cross-harness'
+  | 'acp-server'
+  | 'ide-bridge'
+  | 'telemetry-off'
+  | 'open-source';
+
+export interface HarnessFilterState {
+  mode: HarnessProfileMode;
+  providers: HarnessProviderId[];
+  sanctionedOnly: boolean;
+  requirements: HarnessRequirementId[];
+}

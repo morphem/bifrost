@@ -424,7 +424,12 @@ function harnesses(): HTMLElement[] {
         link('Primary source', harness.sourceUrl)),
     ]));
   }
-  return [el('p', { class: 'panel-intro' }, `Verified ${DATA_VERIFIED_AT}.`), region];
+  return [
+    el('div', { class: 'harness-layer-callout' },
+      el('p', {}, `Verified ${DATA_VERIFIED_AT}. Need to compare coding harnesses directly across GitHub Copilot Enterprise, subscription logins, subagent delegation, OS sandboxes, and Windows/WSL?`),
+      el('a', { class: 'button', href: './harnesses/' }, 'Open full Harnesses comparison →')),
+    region,
+  ];
 }
 
 function count(value: number | null | undefined): string {

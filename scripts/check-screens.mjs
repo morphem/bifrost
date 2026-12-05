@@ -50,6 +50,7 @@ const VIEWS = [
 ];
 const PAGES = [
   { name: 'home', path: '/' },
+  { name: 'harnesses', path: '/harnesses/' },
   { name: 'paseo', path: '/tools/paseo/' },
   { name: 'orca', path: '/tools/orca/' },
   { name: 'happier', path: '/tools/happier/' },
