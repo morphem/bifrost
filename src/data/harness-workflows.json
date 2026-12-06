@@ -1,0 +1,138 @@
+[
+  {
+    "id": "org-copilot-wsl-migration",
+    "mode": "organization",
+    "shortLabel": "Copilot Enterprise · Windows + WSL2",
+    "eyebrow": "Organization · Migration path",
+    "title": "Replacing OpenCode on a corporate Copilot Enterprise laptop (Windows + WSL2)",
+    "summary": "Your repositories and Linux toolchain live in WSL2, your Windows laptop is IT-managed, and your only approved model access is a GitHub Copilot Enterprise seat. Pick the sanctioned path that matches your security policy.",
+    "presetId": "org-copilot",
+    "paths": [
+      {
+        "label": "Closest 1:1 replacement",
+        "badge": "Recommended",
+        "tone": "cyan",
+        "stack": "GitHub Copilot app (Windows) + WSL2 + Copilot CLI",
+        "summary": "GitHub's official standalone desktop app runs parallel agent sessions directly inside your WSL2 distribution, groups sessions by repository, isolates branches with Git worktrees, and supports Copilot Fusion without terminal TUI glitches across monitors.",
+        "caveat": "Requires the GitHub Copilot app enterprise policy (enabled by default, separate from CLI policy). Run gh auth login inside WSL separately from the Windows sign-in.",
+        "harnessIds": ["copilot-cli"]
+      },
+      {
+        "label": "Zero new desktop apps",
+        "badge": "IDE-only IT policy",
+        "tone": "sky",
+        "stack": "VS Code (Windows) + Remote-WSL + Copilot CLI (/ide)",
+        "summary": "Uses already-approved VS Code with Remote-WSL and GitHub Copilot Agent mode or Copilot CLI connected via /ide for side-by-side visual diffs and live diagnostics. Cline also works inside VS Code through the official VS Code Language Model API if extensions are permitted.",
+        "caveat": "VS Code's newer Agents window still shows occasional Windows vs WSL path friction compared to the dedicated GitHub Copilot app.",
+        "harnessIds": ["copilot-cli", "cline"]
+      },
+      {
+        "label": "Browser UI, no Windows binary",
+        "badge": "If WSL open source is allowed",
+        "tone": "amber",
+        "stack": "Official copilot --acp in WSL2 + localhost web control plane",
+        "summary": "Runs the official Copilot CLI ACP server inside WSL2 behind a local web cockpit (Paseo or T3 Code) opened in corporate Edge/Chrome—zero Windows desktop binary to install.",
+        "caveat": "The copilot --acp route is official, but the control plane daemon in WSL2 is still third-party software and requires IT security sign-off.",
+        "harnessIds": ["copilot-cli", "hermes"]
+      }
+    ],
+    "auditNote": "Why unofficial shortcuts fail corporate audits: Pi and Oh My Pi borrow OAuth client IDs from VS Code, OpenCode, or Copilot CLI (hiding the real client in GitHub Authorized OAuth Apps), LiteLLM token bridges route seats through unsanctioned proxies, and rebranding a blocked binary violates corporate software controls and triggers EDR.",
+    "sources": [
+      { "label": "GitHub Copilot app overview", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" },
+      { "label": "Copilot app sessions, worktrees & WSL2", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" },
+      { "label": "Copilot app multi-repo Projects", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects" },
+      { "label": "VS Code Agents overview", "url": "https://code.visualstudio.com/docs/agents/overview" },
+      { "label": "Supported surfaces for Copilot policies", "url": "https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies" }
+    ]
+  },
+  {
+    "id": "org-cloud-tenants",
+    "mode": "organization",
+    "shortLabel": "Corporate cloud tenants",
+    "eyebrow": "Organization · Cloud tenant",
+    "title": "Running coding harnesses inside AWS Bedrock, Vertex AI, or Azure Foundry",
+    "summary": "When prompts must stay inside your organization's cloud contract with IAM, ADC, or Entra ID authentication and OS-level execution sandboxing.",
+    "presetId": "org-cloud",
+    "paths": [
+      {
+        "label": "Anthropic cloud standard",
+        "badge": "Telemetry auto-off",
+        "tone": "cyan",
+        "stack": "Claude Code on Bedrock · Vertex AI · Microsoft Foundry",
+        "summary": "First-party IAM/SSO, Google ADC, and Entra ID auth with automatic telemetry disable on cloud tenants, worktree-isolated subagents, 34 hooks, and Seatbelt/bubblewrap sandboxing.",
+        "caveat": "Claude models only; does not route to non-Anthropic models.",
+        "harnessIds": ["claude-code"]
+      },
+      {
+        "label": "Open-source Rust & Windows sandbox",
+        "badge": "Apache-2.0",
+        "tone": "cyan",
+        "stack": "Codex CLI on AWS Bedrock · Azure · custom gateway",
+        "summary": "Apache-2.0 binary with built-in native Windows sandboxing (no WSL required), highest same-model AA v2.1 score on GPT-6 Luna (25.9), and custom Responses API endpoints.",
+        "caveat": "Disable OpenAI analytics in config.toml ([analytics] enabled = false); Google Vertex AI docs remain unverified.",
+        "harnessIds": ["codex-cli"]
+      },
+      {
+        "label": "Multi-cloud & LiteLLM gateways",
+        "badge": "Linux Foundation / MIT",
+        "tone": "sky",
+        "stack": "Goose (AAIF) · OpenCode · Kilo CLI",
+        "summary": "Vendor-neutral open-source harnesses with first-class Bedrock, Vertex, Azure Entra ID, and LiteLLM gateway routing plus desktop and IDE parity.",
+        "caveat": "OpenCode lacks a built-in OS sandbox; Kilo's OS sandbox is macOS/Linux only; Goose relies on Docker for extension isolation.",
+        "harnessIds": ["goose", "opencode", "kilo-cli"]
+      }
+    ],
+    "auditNote": "Cloud tenant routes inherit your employer's AWS, GCP, or Azure data-processing agreement and zero-retention terms—making them the cleanest alternative when consumer subscriptions are disallowed.",
+    "sources": [
+      { "label": "Claude Code on Bedrock", "url": "https://code.claude.com/docs/en/amazon-bedrock" },
+      { "label": "Claude Code on Vertex AI", "url": "https://code.claude.com/docs/en/google-vertex-ai" },
+      { "label": "Codex advanced config", "url": "https://learn.chatgpt.com/docs/config-file/config-advanced" },
+      { "label": "Goose providers", "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md" }
+    ]
+  },
+  {
+    "id": "ind-multi-sub",
+    "mode": "individual",
+    "shortLabel": "Personal multi-sub coding",
+    "eyebrow": "Individual · Open choice",
+    "title": "Personal coding machine across multiple subscriptions and local models",
+    "summary": "Mix native vendor harnesses for maximum single-model quality with open-source multi-provider harnesses and local Ollama on your own hardware.",
+    "presetId": "ind-multisub",
+    "paths": [
+      {
+        "label": "Native vendor harnesses",
+        "badge": "Zero ToS friction",
+        "tone": "cyan",
+        "stack": "Claude Code · Codex CLI · Antigravity CLI (agy)",
+        "summary": "Each vendor's own binary delivers top AA Coding Agent Index v2.1 scores (agy + Gemini 4 Neon Extra High 58.6, Claude Code + Opus 5.5 Max 58.2, Codex #1 on same-model spread 25.9) with full OS sandboxing.",
+        "caveat": "Running three separate CLIs means coordinating them manually—or pairing them under a Control Plane like Paseo, T3 Code, or Orca.",
+        "harnessIds": ["antigravity-cli", "claude-code", "codex-cli"]
+      },
+      {
+        "label": "One multi-provider open-source driver",
+        "badge": "MIT · Apache-2.0",
+        "tone": "sky",
+        "stack": "OpenCode · Hermes Agent · Oh My Pi (omp)",
+        "summary": "Switch between ChatGPT OAuth, GitHub Copilot, OpenCode Go, API keys, and local Ollama inside one interface with zero vendor telemetry.",
+        "caveat": "Watch provider terms: avoid Oh My Pi's antigravity-cli proxy or Anthropic OAuth spoofing if you want zero account-suspension risk.",
+        "harnessIds": ["opencode", "hermes", "oh-my-pi"]
+      },
+      {
+        "label": "Cross-harness ACP delegation",
+        "badge": "ACP client + server",
+        "tone": "sky",
+        "stack": "DeepSeek Harness · Qwen Code · Goose",
+        "summary": "Rare harnesses that act as ACP clients—spawning Claude Code, Codex CLI, or any ACP child harness from a single session with OS sandboxing.",
+        "caveat": "DeepSeek Harness is still an alpha preview; Qwen Code scored lowest (17.2) in the 13-harness GPT-6 Luna spread.",
+        "harnessIds": ["deepseek-harness", "qwen-code", "goose"]
+      }
+    ],
+    "auditNote": "On personal hardware, native vendor harnesses plus unmodified ACP delegation keep every subscription inside provider terms—and you can always layer a Bifrost Control Plane on top for mobile or multi-host access.",
+    "sources": [
+      { "label": "Artificial Analysis Coding Agent Index", "url": "https://artificialanalysis.ai/agents/coding-agents" },
+      { "label": "Antigravity FAQ", "url": "https://antigravity.google/docs/faq" },
+      { "label": "OpenCode providers", "url": "https://opencode.ai/docs/providers/" },
+      { "label": "DeepSeek subagent ACP client", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md" }
+    ]
+  }
+]

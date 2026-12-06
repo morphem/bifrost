@@ -5,9 +5,18 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.11.1';
+export const VERSION = '0.12.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.12.0',
+    date: '2026-12-06',
+    summary: 'Added verified GitHub Copilot app (WSL2 + Git worktrees) data and featured migration workflows on /harnesses/.',
+    items: [
+      'Upgraded GitHub Copilot CLI & Copilot app data with verified GitHub Docs facts: standalone desktop app (Windows, macOS, Linux), native WSL2 session targeting on Windows, isolated Git worktrees, multi-repo Projects, Copilot Fusion, and its separate Enterprise policy (enabled by default).',
+      'Added Featured migration paths & setups on /harnesses/: replacing OpenCode on a corporate Windows + WSL2 laptop under GitHub Copilot Enterprise, running inside AWS Bedrock / Vertex AI / Azure Foundry cloud tenants, and personal multi-subscription setups.',
+    ],
+  },
   {
     version: '0.11.1',
     date: '2026-12-06',

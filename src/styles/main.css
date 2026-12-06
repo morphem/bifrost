@@ -2748,9 +2748,69 @@ html { scrollbar-gutter: stable; }
 }
 .bridge-chip:hover { border-color: var(--cyan); color: var(--text); }
 
+/* Featured migration workflows on Harnesses layer */
+.harness-workflows-section { padding-block-start: clamp(1.8rem, 3.6vw, 2.8rem); }
+.workflow-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .8rem;
+}
+.workflow-stage { display: grid; gap: .9rem; }
+.workflow-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+}
+.workflow-stage-head > div { flex: 1 1 28rem; display: grid; gap: .25rem; }
+.workflow-stage-head h3 { font-size: clamp(1.15rem, 2vw, 1.38rem); }
+.workflow-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.workflow-path-card {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--edge);
+  border-inline-start: 3px solid var(--edge);
+  border-radius: .75rem;
+  background: var(--ink);
+}
+.workflow-path-card[data-tone="cyan"] { border-inline-start-color: var(--cyan); }
+.workflow-path-card[data-tone="sky"] { border-inline-start-color: var(--sky); }
+.workflow-path-card[data-tone="amber"] { border-inline-start-color: var(--amber); }
+.workflow-path-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+.workflow-path-card h4 { font-size: .98rem; line-height: 1.3; }
+.workflow-path-summary { font-size: .87rem; color: var(--text); line-height: 1.48; }
+.workflow-path-caveat { font-size: .82rem; color: var(--dim); line-height: 1.45; }
+.workflow-path-caveat strong { color: color-mix(in srgb, var(--amber) 65%, var(--text)); }
+.workflow-audit-note {
+  padding: .75rem .95rem;
+  border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--edge));
+  border-inline-start: 4px solid var(--violet);
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--violet) 7%, var(--ink));
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.workflow-sources { margin-top: -.15rem; }
+
 @media (width < 68rem) {
   .harness-verdict-grid,
-  .excluded-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .excluded-grid,
+  .workflow-paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .harness-filter-row { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -2758,7 +2818,8 @@ html { scrollbar-gutter: stable; }
   .mode-radio-grid,
   .harness-verdict-grid,
   .excluded-grid,
-  .bridge-list { grid-template-columns: minmax(0, 1fr); }
+  .bridge-list,
+  .workflow-paths-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (forced-colors: active) {

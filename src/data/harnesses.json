@@ -145,19 +145,19 @@
   },
   {
     "id": "copilot-cli",
-    "name": "GitHub Copilot CLI",
+    "name": "GitHub Copilot CLI & Copilot app",
     "repo": "github/copilot-cli",
     "starsLabel": "11.5k",
     "license": "GitHub Copilot CLI License (proprietary)",
     "latestRelease": "v1.0.121 (2026-12-04)",
     "acpSupport": "yes",
-    "acpNote": "Native ACP server (`copilot --acp --stdio`, public preview). SDK moved to `microsoft/copilot-sdk` (MIT).",
+    "acpNote": "Native ACP server (`copilot --acp --stdio`, public preview), paired with the standalone GitHub Copilot desktop app (WSL2 + Git worktrees). SDK moved to `microsoft/copilot-sdk` (MIT).",
     "subscriptions": "GitHub Copilot (Free, Pro, Pro+, Business, Enterprise, GHE.com `--host`, Entra ID preview for EMU); Copilot Fusion router; BYOK custom endpoints",
-    "plansLabel": "GitHub Copilot · Copilot Fusion · BYOK",
-    "wrapsOrImportedBy": "Paseo, Orca, Herdr, HAPI, Zed, T3 Code; Hermes (`copilot-acp`); automatic `/ide` bridge to VS Code",
+    "plansLabel": "GitHub Copilot · Copilot app · Fusion",
+    "wrapsOrImportedBy": "Paseo, Orca, Herdr, HAPI, Zed, T3 Code; Hermes (`copilot-acp`); standalone GitHub Copilot app (`copilot app`) with WSL2 sessions; automatic `/ide` bridge to VS Code",
     "tosTone": "cyan",
-    "tosNote": "Official GitHub binary with Enterprise CLI policy controls, model allowlists, and content exclusion. Warning: local user BYOK keys bypass Enterprise model policies.",
-    "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise"
+    "tosNote": "Official GitHub binary and desktop app with Enterprise policy controls (the Copilot app policy is enabled by default and separate from CLI policy), model allowlists, and content exclusion. Local user BYOK keys bypass Enterprise model policies.",
+    "sourceUrl": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app"
   },
   {
     "id": "cursor-agent",

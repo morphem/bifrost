@@ -269,6 +269,28 @@ const harnessCompare = array(record({
   sources,
 }));
 
+const harnessWorkflowPath = record({
+  label: string,
+  badge: string,
+  tone,
+  stack: string,
+  summary: string,
+  caveat: string,
+  harnessIds: array(id),
+});
+
+const harnessWorkflows = array(record({
+  id,
+  mode: choice(['organization', 'individual']),
+  shortLabel: string,
+  eyebrow: string,
+  title: string,
+  summary: string,
+  presetId: id,
+  paths: tuple(3, harnessWorkflowPath),
+  auditNote: string,
+  sources,
+}));
 const policies = array(record({
   id: choice(subscriptionIds),
   name: string,
@@ -387,8 +409,19 @@ export function validateData() {
   }
   const harnessRecords = validateFile('harnesses.json', harnesses);
   const harnessCompareRecords = validateFile('harness-compare.json', harnessCompare);
+  const harnessWorkflowRecords = validateFile('harness-workflows.json', harnessWorkflows);
   const policyRecords = validateFile('policies.json', policies);
   const harnessIds = new Set(harnessRecords.map((harness) => harness.id));
+  const compareIds = new Set(harnessCompareRecords.map((entry) => entry.id));
+  for (const [index, wf] of harnessWorkflowRecords.entries()) {
+    const wfPath = 'src/data/harness-workflows.json[' + index + ']';
+    for (const [pIdx, routePath] of wf.paths.entries()) {
+      for (const [hIdx, hId] of routePath.harnessIds.entries()) {
+        check(compareIds.has(hId), wfPath + '.paths[' + pIdx + '].harnessIds[' + hIdx + ']',
+          'Use a harness ID from harness-compare.json.');
+      }
+    }
+  }
   for (const [index, entry] of harnessCompareRecords.entries()) {
     const entryPath = 'src/data/harness-compare.json[' + index + ']';
     check(harnessIds.has(entry.id), entryPath + '.id', 'Use a harness ID from harnesses.json.');

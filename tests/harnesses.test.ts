@@ -94,3 +94,18 @@ test('every harness-compare entry links to harnesses.json and has 17 curated har
     assert.ok(entry.sources.length > 0, `${entry.id} must have at least one primary source`);
   }
 });
+
+test('featured harness workflows link to valid presets and harness IDs', () => {
+  const workflows = JSON.parse(readFileSync('src/data/harness-workflows.json', 'utf8'));
+  const presetIds = new Set(HARNESS_PRESETS.map(({ id }) => id));
+  const compareIds = new Set(HARNESS_COMPARE.map(({ id }) => id));
+  assert.ok(workflows.length >= 3);
+  for (const wf of workflows) {
+    assert.ok(presetIds.has(wf.presetId), `Unknown presetId ${wf.presetId}`);
+    for (const path of wf.paths) {
+      for (const hId of path.harnessIds) {
+        assert.ok(compareIds.has(hId), `Unknown harnessId ${hId}`);
+      }
+    }
+  }
+});

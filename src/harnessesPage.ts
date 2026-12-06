@@ -23,8 +23,8 @@ import type {
   HarnessProviderId,
   HarnessRequirementId,
 } from './core/types.ts';
-import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, TOOLS } from './data/index.ts';
-import { badge, byId, el, link } from './ui/dom.ts';
+import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, TOOLS } from './data/index.ts';
+import { badge, byId, el, link, sourceList } from './ui/dom.ts';
 import { HARNESS_TABS, renderHarnessPanel } from './ui/harnessesTables.ts';
 import type { HarnessTab } from './ui/harnessesTables.ts';
 import { initChangelog, initMyth, initTheme, readStorage, writeStorage } from './ui/theme.ts';
@@ -46,7 +46,71 @@ function stateFromLocation(): { state: HarnessFilterState; tab: HarnessTab } {
 const initial = stateFromLocation();
 let state: HarnessFilterState = initial.state;
 let activeTab: HarnessTab = initial.tab;
+let activeWorkflowId: string = HARNESS_WORKFLOWS[0]?.id ?? '';
 let matrixMatchedOnly = false;
+
+function renderWorkflows() {
+  const root = byId('harness-workflows-root');
+  const current = HARNESS_WORKFLOWS.find(({ id }) => id === activeWorkflowId) ?? HARNESS_WORKFLOWS[0];
+  if (!current) return;
+
+  const selector = el('div', { class: 'workflow-selector', role: 'radiogroup', 'aria-label': 'Featured harness workflows' },
+    ...HARNESS_WORKFLOWS.map((wf) => {
+      const input = el('input', {
+        type: 'radio',
+        class: 'choice-input',
+        name: 'featured-workflow',
+        value: wf.id,
+        checked: wf.id === current.id,
+      });
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        activeWorkflowId = wf.id;
+        renderWorkflows();
+      });
+      return el('label', { class: 'plan-chip workflow-pill' },
+        input,
+        el('span', {}, wf.shortLabel));
+    }));
+
+  const applyButton = el('button', { type: 'button', class: 'button primary-button' }, 'Load this profile in Finder ↓');
+  applyButton.addEventListener('click', () => {
+    const preset = HARNESS_PRESETS.find(({ id }) => id === current.presetId);
+    if (preset) {
+      state = structuredClone(preset.state);
+      commitState();
+    }
+    byId('harness-verdicts').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    announce(`Loaded ${current.shortLabel} filter.`);
+  });
+
+  const pathsGrid = el('div', { class: 'workflow-paths-grid' },
+    ...current.paths.map((item) =>
+      el('article', { class: 'workflow-path-card', 'data-tone': item.tone },
+        el('header', { class: 'workflow-path-head' },
+          el('span', { class: 'eyebrow' }, item.label),
+          badge(item.badge, item.tone)),
+        el('h4', {}, item.stack),
+        el('p', { class: 'workflow-path-summary' }, item.summary),
+        el('p', { class: 'workflow-path-caveat' }, el('strong', {}, 'Caveat: '), item.caveat))));
+
+  const card = el('div', { class: 'studio-block workflow-stage' },
+    el('header', { class: 'workflow-stage-head' },
+      el('div', {},
+        el('p', { class: 'eyebrow' }, current.eyebrow),
+        el('h3', {}, current.title),
+        el('p', { class: 'muted' }, current.summary)),
+      applyButton),
+    pathsGrid,
+    el('aside', { class: 'workflow-audit-note' },
+      el('strong', {}, 'Compliance & audit note: '),
+      current.auditNote),
+    el('details', { class: 'cell-disclosure workflow-sources' },
+      el('summary', {}, `Verified primary sources (${current.sources.length})`),
+      sourceList(current.sources)));
+
+  root.replaceChildren(selector, card);
+}
 
 const statusEl = byId('status');
 const shareFallback = byId<HTMLInputElement>('share-fallback');
@@ -445,4 +509,5 @@ window.addEventListener('hashchange', () => {
 initTheme();
 initMyth();
 initChangelog();
+renderWorkflows();
 renderAll();

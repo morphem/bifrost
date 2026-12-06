@@ -1,22 +1,22 @@
 [
   {
     "id": "copilot-cli",
-    "name": "GitHub Copilot CLI",
-    "tagline": "GitHub's official terminal coding agent with Copilot Fusion routing, /fleet parallel subagents, VS Code /ide bridge, and native ACP.",
+    "name": "GitHub Copilot CLI & Copilot app",
+    "tagline": "GitHub's official terminal agent and standalone desktop app with WSL2 sessions, isolated Git worktrees, Copilot Fusion routing, and native ACP.",
     "openSource": false,
     "license": "GitHub Copilot CLI License (proprietary)",
     "repo": "github/copilot-cli",
-    "homepage": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli",
-    "verifiedAt": "2026-12-05",
+    "homepage": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app",
+    "verifiedAt": "2026-12-06",
     "starsLabel": "11.5k",
     "latestRelease": "v1.0.121 (2026-12-04)",
     "providers": {
       "github-copilot": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Official GitHub OAuth web/device flow, GHE.com (--host), Entra ID preview for EMU, and Copilot Fusion (--model fusion --fusion-tier standard|high|max; High/Max on Pro+, Business, Enterprise).",
-        "enterpriseNote": "Controlled by Enterprise/Org CLI policy toggle, model allowlist, content exclusion, and audit logs. Monthly plans bill GitHub AI Credits (Enterprise 3,900/user/mo).",
-        "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli"
+        "summary": "Official GitHub OAuth web/device flow, GHE.com (--host), Entra ID preview for EMU, and Copilot Fusion (--model fusion --fusion-tier standard|high|max; High/Max on Pro+, Business, Enterprise) in both Copilot CLI and the GitHub Copilot desktop app.",
+        "enterpriseNote": "Controlled by Enterprise/Org policy toggles (the GitHub Copilot app policy is enabled by default and separate from the Copilot CLI policy), model allowlists, content exclusion, and audit logs. Monthly plans bill GitHub AI Credits (Enterprise 3,900/user/mo).",
+        "sourceUrl": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app"
       },
       "claude-plan": {
         "status": "no",
@@ -74,31 +74,31 @@
       "copilotPosture": "official",
       "gheSso": "yes",
       "windowsSupport": "native",
-      "windowsNote": "Native Windows install via winget install GitHub.Copilot or npm. Requires PowerShell 6+ on Windows.",
-      "summary": "First-party GitHub binary with Enterprise CLI policy controls, GHE.com data residency, Entra ID preview (EMU), and Copilot Fusion."
+      "windowsNote": "Native Windows CLI via winget install GitHub.Copilot (PowerShell 6+) AND standalone GitHub Copilot desktop app on Windows that runs agent sessions natively inside WSL2 distributions (run gh auth login inside WSL).",
+      "summary": "First-party GitHub CLI and standalone desktop app with WSL2 backend targeting, separate Enterprise policy toggles (desktop app enabled by default), GHE.com data residency, Entra ID preview, and Copilot Fusion."
     },
     "agentic": {
       "subagents": "yes",
       "parallel": "yes",
-      "worktreeIsolation": "unverified",
+      "worktreeIsolation": "yes",
       "crossHarness": "partial",
       "planMode": "yes",
-      "schedules": "partial",
+      "schedules": "yes",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "Built-in and custom subagents, /fleet parallel runs, /delegate to Copilot cloud agent, Shift+Tab plan mode, /every and /after schedules, MCP, skills, hooks (7 events), and plugin marketplaces.",
-      "sandboxNote": "Built-in /sandbox plus --allow-tool / --deny-tool permissions."
+      "summary": "Parallel sessions in dedicated Git worktrees and multi-repo Projects in the GitHub Copilot app, CLI /fleet subagents, /delegate to cloud sandboxes, Shift+Tab plan mode, recurring automations (/every, /after, app automations), MCP, skills, hooks (7 events), and plugin marketplaces.",
+      "sandboxNote": "Local and cloud sandboxes in GitHub Copilot app plus CLI /sandbox and --allow-tool / --deny-tool permissions."
     },
     "surfaces": {
       "terminal": "yes",
-      "desktop": "partial",
+      "desktop": "yes",
       "web": "partial",
       "ide": "yes",
       "headless": "yes",
       "sdk": "yes",
       "acpServer": "yes",
       "acpClient": "unverified",
-      "summary": "Terminal TUI, automatic /ide bridge to VS Code (editor context, visual diffs, diagnostics), headless -p, copilot app, --cloud, microsoft/copilot-sdk (6 languages), and native copilot --acp (public preview)."
+      "summary": "Standalone GitHub Copilot desktop app (Windows with WSL2, macOS, Linux; multi-repo Sessions sidebar, Projects, integrated terminal/diffs/browser; deep-linked via copilot app), Terminal TUI, automatic VS Code /ide bridge, headless -p, GitHub Mobile cloud continuation, microsoft/copilot-sdk (6 languages), and native copilot --acp."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -109,11 +109,14 @@
     "benchmark": {
       "aaLunaScore": 21.1,
       "aaLunaCostUsd": 0.16,
-      "aaNote": "Rank 10/13 on GPT-6 Luna · Max ($0.16/task). Using Copilot Fusion Max inside Copilot CLI/VS Code scored 60 per GitHub's AA Coding Agent Index claim (2026-10-28)."
+      "aaNote": "Rank 10/13 on GPT-6 Luna · Max ($0.16/task). Using Copilot Fusion Max inside Copilot CLI, Copilot app, or VS Code scored 60 per GitHub's AA Coding Agent Index claim (2026-10-28)."
     },
-    "bestFor": "Sanctioned corporate replacement for OpenCode on a GitHub Copilot Enterprise seat, with native Windows support, VS Code diff bridge, and Copilot Fusion.",
-    "keyGap": "Proprietary binary; local BYOK bypasses enterprise policy, and client telemetry opt-out requires a CLI flag on each launch.",
+    "bestFor": "Sanctioned 1:1 replacement for OpenCode 2.x Desktop + WSL2 on a GitHub Copilot Enterprise laptop, with multi-repo sessions, Git worktrees, and Copilot Fusion.",
+    "keyGap": "Proprietary binary; local BYOK bypasses enterprise policy, and CLI client telemetry opt-out requires passing a flag on each launch.",
     "sources": [
+      { "label": "GitHub Copilot app overview", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" },
+      { "label": "Copilot app agent sessions, worktrees & WSL2", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" },
+      { "label": "Copilot app multi-repo Projects", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects" },
       { "label": "Authenticate Copilot CLI", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli" },
       { "label": "Administer Copilot CLI for your enterprise", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise" },
       { "label": "About GitHub Copilot Fusion", "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion" },

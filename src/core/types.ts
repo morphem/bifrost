@@ -326,3 +326,26 @@ export interface HarnessFilterState {
   sanctionedOnly: boolean;
   requirements: HarnessRequirementId[];
 }
+
+export interface HarnessWorkflowPath {
+  label: string;
+  badge: string;
+  tone: SemanticTone;
+  stack: string;
+  summary: string;
+  caveat: string;
+  harnessIds: string[];
+}
+
+export interface HarnessWorkflowGuide {
+  id: string;
+  mode: HarnessProfileMode;
+  shortLabel: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  presetId: string;
+  paths: [HarnessWorkflowPath, HarnessWorkflowPath, HarnessWorkflowPath];
+  auditNote: string;
+  sources: SourceRef[];
+}
