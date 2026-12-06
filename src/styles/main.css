@@ -145,6 +145,8 @@ img { display: block; max-width: 100%; }
   font-size: .95rem;
   letter-spacing: -.03em;
 }
+html { scrollbar-gutter: stable; }
+
 .siblings a { color: var(--dim); font-weight: 500; text-decoration: none; border-radius: 3px; }
 .siblings a:hover { color: var(--text); text-decoration: none; }
 .siblings a.wordmark:hover span { color: var(--text); }
@@ -2107,6 +2109,7 @@ img { display: block; max-width: 100%; }
   .switch-label input::before { display: none; }
   .level-option:has(:checked) { border-color: Highlight; background: Highlight; color: HighlightText; }
   .tab[aria-selected="true"]::after { border-color: Highlight; }
+  .siblings a { text-decoration: underline; }
   .siblings a[aria-current="page"] { text-decoration: underline; }
   .score-ring svg, .fit-axes svg { forced-color-adjust: none; }
 }

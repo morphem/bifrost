@@ -5,9 +5,18 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.11.0';
+export const VERSION = '0.11.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.11.1',
+    date: '2026-12-06',
+    summary: 'Edda is now in the BlinkNeuron services bar.',
+    items: [
+      'The services bar and the footer link to Edda, the archive of official AI Model Cards and System Cards.',
+      'The page keeps a stable scrollbar gutter, so the masthead does not shift between short and tall pages.',
+    ],
+  },
   {
     version: '0.11.0',
     date: '2026-12-05',

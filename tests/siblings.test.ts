@@ -11,6 +11,7 @@ const SIBLINGS: readonly [string, string, string][] = [
   ['blinkneuron', 'https://blinkneuron.eu', 'BlinkNeuron home'],
   ['Kvasir', 'https://kvasir.blinkneuron.eu', 'Which AI agent to start, from live benchmarks'],
   ['Bifrost', 'https://bifrost.blinkneuron.eu', 'AI agent control planes, compared'],
+  ['Edda', 'https://edda.blinkneuron.eu', 'Official AI Model Cards and System Cards'],
 ];
 
 interface BarLink {
