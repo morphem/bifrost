@@ -578,3 +578,22 @@ export function decodeHarnessFragment(
 
   return { state: base, tab: params.get('tab'), compareIds };
 }
+
+export type HarnessHashAction =
+  | { kind: 'state' }
+  | { kind: 'tab'; tab: string }
+  | { kind: 'anchor' };
+
+export function classifyHarnessHash(hash: string): HarnessHashAction {
+  if (hash.includes('=')) return { kind: 'state' };
+  const panelMatch = /^#panel-(.+)$/.exec(hash);
+  if (panelMatch) return { kind: 'tab', tab: panelMatch[1] };
+  return { kind: 'anchor' };
+}
+
+export function providerCompareKey(route: { status: HarnessAuthStatus; summary: string }): string {
+  if (route.status === 'no' || route.status === 'unverified') {
+    return route.status;
+  }
+  return `${route.status}:${route.summary.trim()}`;
+}

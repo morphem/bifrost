@@ -2784,13 +2784,16 @@ html { scrollbar-gutter: stable; }
   min-height: 2.35rem;
   max-width: 100%;
   padding: .3rem .65rem;
-  border: 1px solid var(--edge);
+  border: 1px solid color-mix(in srgb, var(--dim) 68%, var(--edge));
   border-radius: .5rem;
   background: var(--ink);
   color: var(--text);
   font-size: .86rem;
   font-weight: 600;
   text-overflow: ellipsis;
+}
+.sbs-share-fallback {
+  margin-top: 0;
 }
 .sbs-select {
   width: min(100%, 19rem);
@@ -2839,6 +2842,10 @@ html { scrollbar-gutter: stable; }
   inset-block-start: 0;
   z-index: 2;
   background: var(--raise);
+}
+.sbs-table thead th.sbs-feature-col {
+  inset-inline-start: 0;
+  z-index: 3;
 }
 .sbs-feature-col {
   width: 12.5rem;
@@ -2889,6 +2896,11 @@ html { scrollbar-gutter: stable; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.sbs-group-label {
+  position: sticky;
+  inset-inline-start: .8rem;
+  display: inline-block;
+}
 .sbs-cell {
   display: grid;
   justify-items: start;
@@ -2922,7 +2934,7 @@ html { scrollbar-gutter: stable; }
 .card-compare-btn[aria-pressed="true"] {
   border-color: var(--cyan);
   background: color-mix(in srgb, var(--cyan) 14%, var(--raise));
-  color: var(--cyan-text);
+  color: color-mix(in srgb, var(--cyan-text) 55%, var(--text));
 }
 .card-compare-btn:disabled { opacity: .45; cursor: not-allowed; }
 
@@ -2999,7 +3011,16 @@ html { scrollbar-gutter: stable; }
   .bridge-list,
   .workflow-paths-grid { grid-template-columns: minmax(0, 1fr); }
   .sbs-feature-col { width: 8rem; }
-  .sbs-table { min-width: 46rem; }
+  .sbs-table { min-width: 44rem; }
+  .sbs-table[data-cols="3"] { min-width: 50rem; }
+  .sbs-table[data-cols="4"] { min-width: 62rem; }
+  .sbs-table th,
+  .sbs-table td { padding: .6rem .65rem; }
+  .sbs-col-select {
+    padding: .25rem .45rem;
+    font-size: .82rem;
+  }
+  .sbs-group-label { inset-inline-start: .65rem; }
 }
 
 @media (forced-colors: active) {

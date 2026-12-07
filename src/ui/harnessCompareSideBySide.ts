@@ -1,6 +1,7 @@
 import {
   AUTH_STATUS_LABELS,
   HARNESS_COMPARE_PRESETS,
+  providerCompareKey,
 } from '../core/harnessFilter.ts';
 import type {
   HarnessAuthStatus,
@@ -58,7 +59,7 @@ function supportCell(level: SupportLevel, detail?: string): HTMLElement {
 function providerRow(label: string, providerId: HarnessProviderId, mode: HarnessProfileMode): CompareRowSpec {
   return {
     label,
-    keyValue: (h) => h.providers[providerId].status,
+    keyValue: (h) => providerCompareKey(h.providers[providerId]),
     render: (h) => {
       const route = h.providers[providerId];
       const tone = authTone(route.status, route.tone, mode);
@@ -275,7 +276,7 @@ export interface SideBySideProps {
   tools: readonly ToolRecord[];
   onChangeSelected: (nextIds: string[]) => void;
   onToggleDifferences: (next: boolean) => void;
-  onShare: () => void;
+  onShare: (fallbackInput: HTMLInputElement) => void;
 }
 
 export function renderSideBySideComparator({
@@ -302,6 +303,7 @@ export function renderSideBySideComparator({
         type: 'button',
         class: 'preset-button',
         'aria-pressed': String(active),
+        'data-focus-key': `preset-${preset.id}`,
         title: preset.description,
       }, preset.label);
       btn.addEventListener('click', () => onChangeSelected([...preset.ids]));
@@ -313,6 +315,7 @@ export function renderSideBySideComparator({
     id: 'sbs-add-select',
     class: 'sbs-select',
     'aria-label': 'Add harness to comparison',
+    'data-focus-key': 'add-select',
     disabled: selected.length >= MAX_COMPARE || unselected.length === 0,
   },
     el('option', { value: '' }, selected.length >= MAX_COMPARE ? `Maximum ${MAX_COMPARE} selected` : '+ Add harness to compare…'),
@@ -324,11 +327,29 @@ export function renderSideBySideComparator({
     onChangeSelected([...selected.map((h) => h.id), chosen]);
   });
 
-  const diffInput = el('input', { type: 'checkbox', role: 'switch', checked: onlyDifferences });
+  const diffInput = el('input', {
+    type: 'checkbox',
+    role: 'switch',
+    checked: onlyDifferences,
+    'data-focus-key': 'diff-toggle',
+  });
   diffInput.addEventListener('change', () => onToggleDifferences(diffInput.checked));
 
-  const shareBtn = el('button', { type: 'button', class: 'button' }, 'Copy compare link');
-  shareBtn.addEventListener('click', onShare);
+  const shareFallbackInput = el('input', {
+    id: 'sbs-share-fallback',
+    class: 'share-fallback sbs-share-fallback',
+    type: 'url',
+    'aria-label': 'Side-by-side comparison link',
+    readonly: true,
+    hidden: true,
+  });
+
+  const shareBtn = el('button', {
+    type: 'button',
+    class: 'button',
+    'data-focus-key': 'share-btn',
+  }, 'Copy compare link');
+  shareBtn.addEventListener('click', () => onShare(shareFallbackInput));
 
   const toolbar = el('div', { class: 'sbs-toolbar' },
     el('div', { class: 'sbs-toolbar-left' },
@@ -340,11 +361,13 @@ export function renderSideBySideComparator({
   const headRow = el('tr', { role: 'row' },
     el('th', { scope: 'col', role: 'columnheader', class: 'sbs-feature-col' }, 'Dimension'));
 
-  for (const harness of selected) {
+  for (let colIndex = 0; colIndex < selected.length; colIndex += 1) {
+    const harness = selected[colIndex];
     const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
     const swapSelect = el('select', {
       class: 'sbs-col-select',
       'aria-label': `Change column ${harness.name}`,
+      'data-focus-key': `col-select-${colIndex}`,
     }, ...allHarnesses.map((candidate) => {
       const takenElsewhere = selected.some((other) => other.id === candidate.id && other.id !== harness.id);
       return el('option', {
@@ -362,6 +385,7 @@ export function renderSideBySideComparator({
       type: 'button',
       class: 'sbs-remove',
       'aria-label': `Remove ${harness.name} from comparison`,
+      'data-focus-key': `col-remove-${colIndex}`,
       disabled: selected.length <= MIN_COMPARE,
       title: selected.length <= MIN_COMPARE ? `Keep at least ${MIN_COMPARE} harnesses` : `Remove ${harness.name}`,
     }, '×');
@@ -394,7 +418,8 @@ export function renderSideBySideComparator({
     if (matchingRows.length === 0) continue;
 
     tbody.append(el('tr', { class: 'sbs-group-row', role: 'row' },
-      el('th', { scope: 'colgroup', colSpan: selected.length + 1 }, group.title)));
+      el('th', { scope: 'colgroup', colSpan: selected.length + 1 },
+        el('span', { class: 'sbs-group-label' }, group.title))));
 
     for (const row of matchingRows) {
       visibleRowCount += 1;
@@ -409,7 +434,11 @@ export function renderSideBySideComparator({
       el('td', { colSpan: selected.length + 1, class: 'muted' }, 'All compared rows are identical across the selected harnesses.')));
   }
 
-  const table = el('table', { class: 'sbs-table', role: 'table' },
+  const table = el('table', {
+    class: 'sbs-table',
+    role: 'table',
+    'data-cols': String(selected.length),
+  },
     el('caption', { id: captionId, class: 'visually-hidden' },
       `Side-by-side comparison of ${selected.map((h) => h.name).join(', ')}`),
     el('thead', { role: 'rowgroup' }, headRow),
@@ -425,5 +454,6 @@ export function renderSideBySideComparator({
   return el('div', { class: 'studio-block sbs-stage' },
     presetBar,
     toolbar,
+    shareFallbackInput,
     region);
 }

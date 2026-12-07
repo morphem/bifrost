@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.13.0';
+export const VERSION = '0.13.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.13.1',
+    date: '2026-12-07',
+    summary: 'Fixed side-by-side comparator state preservation, difference filtering, focus/scroll stability, clipboard fallback, and light/mobile polish.',
+    items: [
+      'Clicking section anchor links (#harness-compare, #harness-finder, #harness-comparison) now preserves shared URL state and selected comparison columns.',
+      'Show only differences now compares visible authentication summaries alongside status badges, keeping distinct OAuth mechanisms visible when statuses match.',
+      'Swapping columns, toggling differences, or clicking + Compare preserves horizontal table scroll, keyboard focus, and pinned cells in the deep matrices; clipboard fallback opens inline below the comparator toolbar.',
+      'Raised light-theme contrast on active ✓ In compare buttons and select borders, pinned the Dimension corner header and group labels during horizontal scroll, and widened mobile 4-column tables so harness names stay readable.',
+    ],
+  },
   {
     version: '0.13.0',
     date: '2026-12-07',

@@ -10,6 +10,7 @@ import {
   HARNESS_PROVIDER_META,
   HARNESS_REQUIREMENTS,
   HARNESS_REQUIREMENT_IDS,
+  classifyHarnessHash,
   decodeHarnessFragment,
   encodeHarnessFragment,
   evaluateHarnesses,
@@ -61,8 +62,32 @@ let onlyDifferences = false;
 let activeWorkflowId: string = HARNESS_WORKFLOWS[0]?.id ?? '';
 let matrixMatchedOnly = false;
 
+function restoreSideBySideFocus(root: HTMLElement, focusKey: string | null) {
+  if (!focusKey) return;
+  const direct = root.querySelector<HTMLElement>(`[data-focus-key="${CSS.escape(focusKey)}"]`);
+  if (direct && !('disabled' in direct && (direct as HTMLButtonElement | HTMLSelectElement).disabled)) {
+    direct.focus({ preventScroll: true });
+    return;
+  }
+  const removeMatch = /^col-remove-(\d+)$/.exec(focusKey);
+  if (removeMatch) {
+    const idx = Math.min(Number(removeMatch[1]), compareIds.length - 1);
+    root.querySelector<HTMLElement>(`[data-focus-key="col-select-${idx}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  if (focusKey === 'add-select') {
+    root.querySelector<HTMLElement>(`[data-focus-key="col-select-${compareIds.length - 1}"]`)?.focus({ preventScroll: true });
+  }
+}
+
 function renderSideBySide() {
   const root = byId('harness-compare-root');
+  const prevScrollLeft = root.querySelector<HTMLElement>('.sbs-region')?.scrollLeft ?? 0;
+  const activeEl = document.activeElement instanceof HTMLElement && root.contains(document.activeElement)
+    ? document.activeElement
+    : null;
+  const focusKey = activeEl?.dataset.focusKey ?? null;
+
   root.replaceChildren(renderSideBySideComparator({
     allHarnesses: HARNESS_COMPARE,
     selectedIds: compareIds,
@@ -73,16 +98,22 @@ function renderSideBySide() {
       compareIds = sanitizeCompareIds(nextIds);
       persistHash();
       renderSideBySide();
-      renderAll();
+      syncCompareButtons();
     },
     onToggleDifferences(next) {
       onlyDifferences = next;
       renderSideBySide();
     },
-    onShare() {
-      void copyShareUrl('Side-by-side comparison link copied.');
+    onShare(fallbackInput) {
+      void copyShareUrl('Side-by-side comparison link copied.', fallbackInput);
     },
   }));
+
+  if (prevScrollLeft > 0) {
+    const nextRegion = root.querySelector<HTMLElement>('.sbs-region');
+    if (nextRegion) nextRegion.scrollLeft = prevScrollLeft;
+  }
+  restoreSideBySideFocus(root, focusKey);
 }
 
 function renderWorkflows() {
@@ -384,6 +415,8 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
   const compareBtn = el('button', {
     type: 'button',
     class: 'card-compare-btn',
+    'data-harness-id': harness.id,
+    'data-harness-name': harness.name,
     'aria-pressed': String(inCompare),
     disabled: !inCompare && compareIds.length >= 4,
     title: inCompare
@@ -393,7 +426,8 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
         : `Add ${harness.name} to side-by-side comparison`,
   }, inCompare ? '✓ In compare' : '+ Compare');
   compareBtn.addEventListener('click', () => {
-    if (inCompare) {
+    const currentlyIn = compareIds.includes(harness.id);
+    if (currentlyIn) {
       if (compareIds.length <= 2) {
         announce('Keep at least 2 harnesses in the side-by-side table.');
         return;
@@ -404,8 +438,8 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
     }
     persistHash();
     renderSideBySide();
-    renderAll();
-    announce(inCompare ? `Removed ${harness.name} from comparison.` : `Added ${harness.name} to side-by-side comparison.`);
+    syncCompareButtons();
+    announce(currentlyIn ? `Removed ${harness.name} from comparison.` : `Added ${harness.name} to side-by-side comparison.`);
   });
 
   return el('article', { class: 'verdict-card harness-card', 'data-tone': fitTone },
@@ -432,6 +466,23 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
           ? `${matchedProviders.length}/${state.providers.length} routes · ${controlPlanesCount} planes`
           : `${harness.license} · ${controlPlanesCount} planes`),
         link('Docs ↗', primaryUrl))));
+}
+
+function syncCompareButtons() {
+  const buttons = harnessCards.querySelectorAll<HTMLButtonElement>('.card-compare-btn[data-harness-id]');
+  for (const btn of buttons) {
+    const id = btn.dataset.harnessId ?? '';
+    const name = btn.dataset.harnessName ?? id;
+    const inCompare = compareIds.includes(id);
+    btn.setAttribute('aria-pressed', String(inCompare));
+    btn.disabled = !inCompare && compareIds.length >= 4;
+    btn.title = inCompare
+      ? `Remove ${name} from side-by-side comparison`
+      : compareIds.length >= 4
+        ? 'Side-by-side comparison holds up to 4 harnesses'
+        : `Add ${name} to side-by-side comparison`;
+    btn.textContent = inCompare ? '✓ In compare' : '+ Compare';
+  }
 }
 
 function syncControls() {
@@ -540,16 +591,19 @@ function commitState() {
   renderAll();
 }
 
-async function copyShareUrl(successMessage: string) {
+async function copyShareUrl(successMessage: string, fallbackEl: HTMLInputElement = shareFallback) {
   const url = `${location.origin}${location.pathname}${encodeHarnessFragment(state, activeTab, compareIds)}`;
+  shareFallback.hidden = true;
+  const sbsFallback = document.getElementById('sbs-share-fallback');
+  if (sbsFallback instanceof HTMLInputElement) sbsFallback.hidden = true;
   try {
     await navigator.clipboard.writeText(url);
-    shareFallback.hidden = true;
     announce(successMessage);
   } catch {
-    shareFallback.value = url;
-    shareFallback.hidden = false;
-    shareFallback.select();
+    fallbackEl.value = url;
+    fallbackEl.hidden = false;
+    fallbackEl.focus({ preventScroll: true });
+    fallbackEl.select();
     announce('Copy the link from the box below.');
   }
 }
@@ -566,10 +620,19 @@ byId('reset-harnesses').addEventListener('click', () => {
 });
 
 byId('share-harnesses').addEventListener('click', () => {
-  void copyShareUrl('Shareable filter link copied.');
+  void copyShareUrl('Shareable filter link copied.', shareFallback);
 });
 
 window.addEventListener('hashchange', () => {
+  const action = classifyHarnessHash(location.hash);
+  if (action.kind === 'anchor') return;
+  if (action.kind === 'tab') {
+    if (HARNESS_TABS.some(([id]) => id === action.tab)) {
+      activeTab = action.tab as HarnessTab;
+      syncTabVisuals();
+    }
+    return;
+  }
   const next = stateFromLocation();
   state = next.state;
   activeTab = next.tab;

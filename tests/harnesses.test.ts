@@ -5,10 +5,12 @@ import { test } from 'node:test';
 import {
   DEFAULT_HARNESS_STATES,
   HARNESS_PRESETS,
+  classifyHarnessHash,
   decodeHarnessFragment,
   encodeHarnessFragment,
   evaluateHarnesses,
   matchHarnessPreset,
+  providerCompareKey,
 } from '../src/core/harnessFilter.ts';
 import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord } from '../src/core/types.ts';
 
@@ -110,4 +112,38 @@ test('featured harness workflows link to valid presets and harness IDs', () => {
       }
     }
   }
+});
+
+test('classifyHarnessHash keeps section anchors separate from state fragments and tab panels', () => {
+  assert.deepEqual(classifyHarnessHash('#mode=ind&cmp=opencode,oh-my-pi,pi'), { kind: 'state' });
+  assert.deepEqual(classifyHarnessHash('#panel-surfaces'), { kind: 'tab', tab: 'surfaces' });
+  assert.deepEqual(classifyHarnessHash('#harness-compare'), { kind: 'anchor' });
+  assert.deepEqual(classifyHarnessHash('#harness-finder'), { kind: 'anchor' });
+  assert.deepEqual(classifyHarnessHash('#harness-comparison'), { kind: 'anchor' });
+  assert.deepEqual(classifyHarnessHash(''), { kind: 'anchor' });
+});
+
+test('providerCompareKey keeps distinct auth notes visible under Show only differences', () => {
+  const byId = new Map(HARNESS_COMPARE.map((h) => [h.id, h]));
+  const omp = byId.get('oh-my-pi')!;
+  const pi = byId.get('pi')!;
+
+  assert.equal(omp.providers['github-copilot'].status, 'impersonation');
+  assert.equal(pi.providers['github-copilot'].status, 'impersonation');
+  assert.notEqual(
+    providerCompareKey(omp.providers['github-copilot']),
+    providerCompareKey(pi.providers['github-copilot']),
+    'Oh My Pi and Pi spoof different OAuth client IDs and must stay visible under Show only differences',
+  );
+
+  assert.equal(
+    providerCompareKey({ status: 'no', summary: 'Not supported in harness A.' }),
+    providerCompareKey({ status: 'no', summary: 'Not supported in harness B.' }),
+    'Unavailable routes with no visible detail should collapse as equal',
+  );
+  assert.equal(
+    providerCompareKey({ status: 'unverified', summary: 'Unverified A.' }),
+    providerCompareKey({ status: 'unverified', summary: 'Unverified B.' }),
+    'Unverified routes with no visible detail should collapse as equal',
+  );
 });
