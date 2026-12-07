@@ -3,46 +3,46 @@
     "id": "org-copilot-wsl-migration",
     "mode": "organization",
     "shortLabel": "Copilot Enterprise · Windows + WSL2",
-    "eyebrow": "Organization · Migration path",
-    "title": "Replacing OpenCode on a corporate Copilot Enterprise laptop (Windows + WSL2)",
-    "summary": "Your repositories and Linux toolchain live in WSL2, your Windows laptop is IT-managed, and your only approved model access is a GitHub Copilot Enterprise seat. Pick the sanctioned path that matches your security policy.",
+    "eyebrow": "Organization · Enterprise approval & coexistence",
+    "title": "Sanctioned harnesses on a corporate Copilot Enterprise laptop (Windows + WSL2)",
+    "summary": "Your repositories and Linux toolchain live in WSL2, your Windows laptop is IT-managed, and model access runs through GitHub Copilot Enterprise. Compare the three cleanest paths for formal security approval and daily productivity.",
     "presetId": "org-copilot",
     "paths": [
       {
-        "label": "Closest 1:1 replacement",
-        "badge": "Recommended",
+        "label": "Transparent open-source partner",
+        "badge": "Formal GitHub partner",
+        "tone": "cyan",
+        "stack": "OpenCode Desktop (Windows) + opencode server in WSL2",
+        "summary": "The only third-party harness with a formal GitHub Copilot partnership (including Business, Enterprise, and GHE.com) using its own registered OAuth app. MIT-licensed, zero product telemetry by default, plugin-extensible, multi-session Desktop UI over a WSL2 backend, plus optional EU/US no-training OpenCode Go/Zen infrastructure.",
+        "caveat": "Needs formal employer software sign-off (GitHub Enterprise policy tables cover first-party clients only) and relies on allow/ask/deny permission rules rather than a kernel OS sandbox.",
+        "harnessIds": ["opencode"]
+      },
+      {
+        "label": "First-party GitHub desktop & CLI",
+        "badge": "Policy enabled by default",
         "tone": "cyan",
         "stack": "GitHub Copilot app (Windows) + WSL2 + Copilot CLI",
-        "summary": "GitHub's official standalone desktop app runs parallel agent sessions directly inside your WSL2 distribution, groups sessions by repository, isolates branches with Git worktrees, and supports Copilot Fusion without terminal TUI glitches across monitors.",
-        "caveat": "Requires the GitHub Copilot app enterprise policy (enabled by default, separate from CLI policy). Run gh auth login inside WSL separately from the Windows sign-in.",
+        "summary": "Signed first-party GitHub standalone desktop app and CLI running parallel sessions inside WSL2, grouping sessions by repository, isolating branches with Git worktrees, and routing models with Copilot Fusion.",
+        "caveat": "Proprietary binary; client telemetry defaults on in CLI (--disable-client-telemetry required per run). Run gh auth login inside WSL separately from the Windows sign-in.",
         "harnessIds": ["copilot-cli"]
       },
       {
-        "label": "Zero new desktop apps",
-        "badge": "IDE-only IT policy",
+        "label": "IDE-centric option",
+        "badge": "Already approved in most orgs",
         "tone": "sky",
-        "stack": "VS Code (Windows) + Remote-WSL + Copilot CLI (/ide)",
-        "summary": "Uses already-approved VS Code with Remote-WSL and GitHub Copilot Agent mode or Copilot CLI connected via /ide for side-by-side visual diffs and live diagnostics. Cline also works inside VS Code through the official VS Code Language Model API if extensions are permitted.",
-        "caveat": "VS Code's newer Agents window still shows occasional Windows vs WSL path friction compared to the dedicated GitHub Copilot app.",
+        "stack": "VS Code (Windows) + Remote-WSL + Copilot CLI (/ide) or Cline",
+        "summary": "Uses already-approved VS Code with Remote-WSL, Copilot CLI /ide visual diffs, or open-source Cline via the official VS Code Language Model API without OAuth spoofing.",
+        "caveat": "VS Code's newer Agents window still shows occasional Windows vs WSL path friction compared to OpenCode Desktop or the GitHub Copilot app.",
         "harnessIds": ["copilot-cli", "cline"]
-      },
-      {
-        "label": "Browser UI, no Windows binary",
-        "badge": "If WSL open source is allowed",
-        "tone": "amber",
-        "stack": "Official copilot --acp in WSL2 + localhost web control plane",
-        "summary": "Runs the official Copilot CLI ACP server inside WSL2 behind a local web cockpit (Paseo or T3 Code) opened in corporate Edge/Chrome—zero Windows desktop binary to install.",
-        "caveat": "The copilot --acp route is official, but the control plane daemon in WSL2 is still third-party software and requires IT security sign-off.",
-        "harnessIds": ["copilot-cli", "hermes"]
       }
     ],
-    "auditNote": "Why unofficial shortcuts fail corporate audits: Pi and Oh My Pi borrow OAuth client IDs from VS Code, OpenCode, or Copilot CLI (hiding the real client in GitHub Authorized OAuth Apps), LiteLLM token bridges route seats through unsanctioned proxies, and rebranding a blocked binary violates corporate software controls and triggers EDR.",
+    "auditNote": "Why OpenCode and GitHub Copilot app pass security reviews while shortcuts fail: OpenCode uses its own registered GitHub OAuth app under a formal GitHub partnership with auditable MIT source and zero default telemetry; by contrast, Pi and Oh My Pi borrow OAuth client IDs from VS Code, OpenCode, or Copilot CLI (hiding the real client in GitHub Authorized OAuth Apps), and LiteLLM token bridges route seats through unsanctioned proxies.",
     "sources": [
+      { "label": "GitHub Changelog: Copilot supports OpenCode", "url": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/" },
+      { "label": "OpenCode Go privacy & EU/US regions", "url": "https://opencode.ai/docs/console/go/" },
       { "label": "GitHub Copilot app overview", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" },
       { "label": "Copilot app sessions, worktrees & WSL2", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" },
-      { "label": "Copilot app multi-repo Projects", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects" },
-      { "label": "VS Code Agents overview", "url": "https://code.visualstudio.com/docs/agents/overview" },
-      { "label": "Supported surfaces for Copilot policies", "url": "https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies" }
+      { "label": "VS Code Agents overview", "url": "https://code.visualstudio.com/docs/agents/overview" }
     ]
   },
   {
@@ -74,19 +74,19 @@
       },
       {
         "label": "Multi-cloud & LiteLLM gateways",
-        "badge": "Linux Foundation / MIT",
+        "badge": "MIT · Linux Foundation",
         "tone": "sky",
-        "stack": "Goose (AAIF) · OpenCode · Kilo CLI",
+        "stack": "OpenCode · Goose (AAIF) · Kilo CLI",
         "summary": "Vendor-neutral open-source harnesses with first-class Bedrock, Vertex, Azure Entra ID, and LiteLLM gateway routing plus desktop and IDE parity.",
         "caveat": "OpenCode lacks a built-in OS sandbox; Kilo's OS sandbox is macOS/Linux only; Goose relies on Docker for extension isolation.",
-        "harnessIds": ["goose", "opencode", "kilo-cli"]
+        "harnessIds": ["opencode", "goose", "kilo-cli"]
       }
     ],
     "auditNote": "Cloud tenant routes inherit your employer's AWS, GCP, or Azure data-processing agreement and zero-retention terms—making them the cleanest alternative when consumer subscriptions are disallowed.",
     "sources": [
       { "label": "Claude Code on Bedrock", "url": "https://code.claude.com/docs/en/amazon-bedrock" },
       { "label": "Claude Code on Vertex AI", "url": "https://code.claude.com/docs/en/google-vertex-ai" },
-      { "label": "Codex advanced config", "url": "https://learn.chatgpt.com/docs/config-file/config-advanced" },
+      { "label": "OpenCode providers", "url": "https://opencode.ai/docs/providers/" },
       { "label": "Goose providers", "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md" }
     ]
   },

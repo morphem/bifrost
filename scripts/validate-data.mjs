@@ -253,6 +253,18 @@ const harnessCompare = array(record({
     acpClient: support,
     summary: string,
   }),
+  tools: record({
+    vision: support,
+    browserUse: support,
+    computerUse: support,
+    webSearch: support,
+    extensibilityNote: string,
+    summary: string,
+  }),
+  governance: record({
+    infrastructureNote: string,
+    wslNote: string,
+  }),
   privacy: record({
     telemetryDefault: harnessTelemetry,
     optOut: string,

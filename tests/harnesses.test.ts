@@ -73,17 +73,19 @@ test('hard requirements remove harnesses that fail them and record clear reasons
 test('harness filter fragment encodes, decodes, and matches presets cleanly', () => {
   for (const preset of HARNESS_PRESETS) {
     assert.equal(matchHarnessPreset(preset.state)?.id, preset.id);
-    const encoded = encodeHarnessFragment(preset.state, 'surfaces');
+    const encoded = encodeHarnessFragment(preset.state, 'surfaces', ['opencode', 'oh-my-pi', 'pi']);
     const decoded = decodeHarnessFragment(encoded);
     assert.deepEqual(decoded.state, preset.state);
     assert.equal(decoded.tab, 'surfaces');
+    assert.deepEqual(decoded.compareIds, ['opencode', 'oh-my-pi', 'pi']);
   }
 
-  const invalid = decodeHarnessFragment('#mode=bogus&providers=unknown,github-copilot&sanctioned=0&req=nope,os-sandbox');
+  const invalid = decodeHarnessFragment('#mode=bogus&providers=unknown,github-copilot&sanctioned=0&req=nope,os-sandbox&cmp=BAD!,opencode');
   assert.equal(invalid.state.mode, 'organization');
   assert.deepEqual(invalid.state.providers, ['github-copilot']);
   assert.equal(invalid.state.sanctionedOnly, false);
   assert.deepEqual(invalid.state.requirements, ['os-sandbox']);
+  assert.equal(invalid.compareIds, null);
 });
 
 test('every harness-compare entry links to harnesses.json and has 17 curated harnesses', () => {

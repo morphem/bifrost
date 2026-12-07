@@ -260,6 +260,42 @@ export const DEFAULT_HARNESS_STATES: Readonly<Record<HarnessProfileMode, Harness
   individual: structuredClone(HARNESS_PRESETS[3].state),
 };
 
+export const DEFAULT_COMPARE_IDS: readonly string[] = ['opencode', 'copilot-cli', 'claude-code'];
+
+export interface HarnessComparePreset {
+  id: string;
+  label: string;
+  description: string;
+  ids: readonly string[];
+}
+
+export const HARNESS_COMPARE_PRESETS: readonly HarnessComparePreset[] = [
+  {
+    id: 'opencode-copilot-claude',
+    label: 'OpenCode vs Copilot app vs Claude Code',
+    description: 'Corporate Copilot Enterprise & transparent open-source benchmark trio.',
+    ids: ['opencode', 'copilot-cli', 'claude-code'],
+  },
+  {
+    id: 'opencode-omp-pi',
+    label: 'OpenCode vs Oh My Pi vs Pi',
+    description: 'Compare formal GitHub Copilot partnership against OAuth client ID spoofing.',
+    ids: ['opencode', 'oh-my-pi', 'pi'],
+  },
+  {
+    id: 'frontier-native',
+    label: 'Claude Code vs Codex CLI vs Antigravity CLI',
+    description: 'The three native frontier vendor harnesses side by side.',
+    ids: ['claude-code', 'codex-cli', 'antigravity-cli'],
+  },
+  {
+    id: 'enterprise-multi',
+    label: 'OpenCode vs Copilot app vs Goose vs Cline',
+    description: 'Enterprise-ready desktop, IDE, and Linux Foundation open-source options.',
+    ids: ['opencode', 'copilot-cli', 'goose', 'cline'],
+  },
+];
+
 export const AUTH_STATUS_LABELS: Readonly<Record<HarnessAuthStatus, string>> = {
   native: 'Native',
   official: 'Official',
@@ -403,11 +439,11 @@ export function evaluateHarnesses(
         fitTone = 'cyan';
       } else if (status === 'official') {
         fitLabel = harness.enterprise.copilotPosture === 'partner' && bestRoute.provider === 'github-copilot'
-          ? 'Official partner (approval needed)'
+          ? 'Official GitHub partner'
           : harness.enterprise.copilotPosture === 'editor-api' && bestRoute.provider === 'github-copilot'
             ? 'Official VS Code LM API'
             : 'Official integration';
-        fitTone = harness.enterprise.copilotPosture === 'partner' && state.mode === 'organization' ? 'amber' : 'cyan';
+        fitTone = 'cyan';
       } else if (status === 'cloud-api') {
         fitLabel = 'Enterprise cloud / API';
         fitTone = 'cyan';
@@ -424,8 +460,8 @@ export function evaluateHarnesses(
     }
 
     const copilotBonus = state.providers.includes('github-copilot')
-      ? (harness.id === 'copilot-cli' ? 30
-        : harness.enterprise.copilotPosture === 'partner' ? 20
+      ? (harness.id === 'copilot-cli' ? 28
+        : harness.enterprise.copilotPosture === 'partner' ? 26
           : harness.enterprise.copilotPosture === 'editor-api' ? 14
             : 0)
       : 0;
@@ -465,8 +501,13 @@ export function matchHarnessPreset(state: HarnessFilterState): HarnessPreset | n
 
 const VALID_PROVIDER_SET = new Set<string>(HARNESS_PROVIDER_IDS);
 const VALID_REQ_SET = new Set<string>(HARNESS_REQUIREMENT_IDS);
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function encodeHarnessFragment(state: HarnessFilterState, activeTab?: string): string {
+export function encodeHarnessFragment(
+  state: HarnessFilterState,
+  activeTab?: string,
+  compareIds?: readonly string[],
+): string {
   const params = new URLSearchParams();
   params.set('mode', state.mode === 'organization' ? 'org' : 'ind');
   params.set('providers', state.providers.join(','));
@@ -477,13 +518,22 @@ export function encodeHarnessFragment(state: HarnessFilterState, activeTab?: str
   if (activeTab && activeTab !== 'auth') {
     params.set('tab', activeTab);
   }
+  if (compareIds && compareIds.length >= 2) {
+    const isDefault = compareIds.length === DEFAULT_COMPARE_IDS.length
+      && compareIds.every((id, index) => id === DEFAULT_COMPARE_IDS[index]);
+    if (!isDefault) {
+      params.set('cmp', compareIds.join(','));
+    }
+  }
   return `#${params.toString()}`;
 }
 
-export function decodeHarnessFragment(fragment: string): { state: HarnessFilterState; tab: string | null } {
+export function decodeHarnessFragment(
+  fragment: string,
+): { state: HarnessFilterState; tab: string | null; compareIds: string[] | null } {
   const raw = fragment.startsWith('#') ? fragment.slice(1) : fragment;
   if (!raw || !raw.includes('=')) {
-    return { state: structuredClone(DEFAULT_HARNESS_STATES.organization), tab: null };
+    return { state: structuredClone(DEFAULT_HARNESS_STATES.organization), tab: null, compareIds: null };
   }
 
   const params = new URLSearchParams(raw);
@@ -515,5 +565,16 @@ export function decodeHarnessFragment(fragment: string): { state: HarnessFilterS
     ));
   }
 
-  return { state: base, tab: params.get('tab') };
+  let compareIds: string[] | null = null;
+  if (params.has('cmp')) {
+    const parsed = Array.from(new Set(
+      (params.get('cmp') ?? '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter((item) => SLUG_RE.test(item)),
+    )).slice(0, 4);
+    if (parsed.length >= 2) compareIds = parsed;
+  }
+
+  return { state: base, tab: params.get('tab'), compareIds };
 }

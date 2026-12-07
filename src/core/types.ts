@@ -291,6 +291,18 @@ export interface HarnessComparisonRecord {
     acpClient: SupportLevel;
     summary: string;
   };
+  tools: {
+    vision: SupportLevel;
+    browserUse: SupportLevel;
+    computerUse: SupportLevel;
+    webSearch: SupportLevel;
+    extensibilityNote: string;
+    summary: string;
+  };
+  governance: {
+    infrastructureNote: string;
+    wslNote: string;
+  };
   privacy: {
     telemetryDefault: HarnessTelemetryDefault;
     optOut: string;

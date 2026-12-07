@@ -7,7 +7,7 @@
     "license": "GitHub Copilot CLI License (proprietary)",
     "repo": "github/copilot-cli",
     "homepage": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app",
-    "verifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "11.5k",
     "latestRelease": "v1.0.121 (2026-12-04)",
     "providers": {
@@ -114,26 +114,69 @@
     "bestFor": "Sanctioned 1:1 replacement for OpenCode 2.x Desktop + WSL2 on a GitHub Copilot Enterprise laptop, with multi-repo sessions, Git worktrees, and Copilot Fusion.",
     "keyGap": "Proprietary binary; local BYOK bypasses enterprise policy, and CLI client telemetry opt-out requires passing a flag on each launch.",
     "sources": [
-      { "label": "GitHub Copilot app overview", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" },
-      { "label": "Copilot app agent sessions, worktrees & WSL2", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" },
-      { "label": "Copilot app multi-repo Projects", "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects" },
-      { "label": "Authenticate Copilot CLI", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli" },
-      { "label": "Administer Copilot CLI for your enterprise", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise" },
-      { "label": "About GitHub Copilot Fusion", "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion" },
-      { "label": "Copilot Fusion GA changelog (2026-10-28)", "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/" },
-      { "label": "Copilot CLI command reference", "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference" },
-      { "label": "Copilot CLI ACP server", "url": "https://docs.github.com/en/copilot/reference/acp-server" }
-    ]
+      {
+        "label": "GitHub Copilot app overview",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app"
+      },
+      {
+        "label": "Copilot app agent sessions, worktrees & WSL2",
+        "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions"
+      },
+      {
+        "label": "Copilot app multi-repo Projects",
+        "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects"
+      },
+      {
+        "label": "Authenticate Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli"
+      },
+      {
+        "label": "Administer Copilot CLI for your enterprise",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise"
+      },
+      {
+        "label": "About GitHub Copilot Fusion",
+        "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion"
+      },
+      {
+        "label": "Copilot Fusion GA changelog (2026-10-28)",
+        "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
+      },
+      {
+        "label": "Copilot CLI command reference",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+      },
+      {
+        "label": "Copilot CLI ACP server",
+        "url": "https://docs.github.com/en/copilot/reference/acp-server"
+      },
+      {
+        "label": "Copilot Computer use (public preview)",
+        "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "webSearch": "partial",
+      "extensibilityNote": "MCP servers, SKILL.md, 7 lifecycle hooks, custom agents, plugin marketplaces.",
+      "summary": "CLI attaches/pastes images and PDFs (JPEG/PNG/GIF/WEBP/HEIC/HEIF); Browser use and Computer use (macOS/Windows, off by default, admin-controllable) are in public preview; Research agent web search."
+    },
+    "governance": {
+      "infrastructureNote": "First-party signed GitHub binary & standalone desktop app; separate Enterprise policy toggles (Copilot app enabled by default); GitHub AI Credits & Generative AI Services Terms (no training on Business/Enterprise).",
+      "wslNote": "GitHub Copilot desktop app on Windows runs agent sessions natively inside WSL2 distributions (Settings -> Environments; run gh auth login in WSL). CLI also runs directly in WSL2 or native Windows (PowerShell 6+)."
+    }
   },
   {
     "id": "opencode",
     "name": "OpenCode",
-    "tagline": "MIT-licensed multi-provider terminal, web, and ACP harness — the only third-party harness with a formal GitHub Copilot partnership.",
+    "tagline": "MIT-licensed, transparent multi-provider harness (Desktop, Web, TUI, ACP) — the only third-party harness with a formal GitHub Copilot partnership and EU/US no-training Go/Zen hosting.",
     "openSource": true,
     "license": "MIT",
     "repo": "anomalyco/opencode",
     "homepage": "https://opencode.ai/docs",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "231k",
     "latestRelease": "v2.4.5 (2026-12-04)",
     "providers": {
@@ -239,16 +282,62 @@
       "aaLunaCostUsd": 0.16,
       "aaNote": "Rank 5/13 on GPT-6 Luna · Max ($0.16/task, 20.4 min wall time) in AA Coding Agent Index v2.1."
     },
-    "bestFor": "Open-source multi-provider daily driver across Copilot (when IT approves it), ChatGPT, cloud tenants, and local Ollama.",
-    "keyGap": "No built-in OS sandbox, and corporate IT security teams may block third-party binaries even with GitHub's formal Copilot partnership.",
+    "bestFor": "Transparent, auditable open-source daily driver (MIT, zero default telemetry, formal GitHub Copilot partnership tracked in Copilot Usage Metrics API, optional EU/US no-training Go/Zen infra, Desktop-over-WSL2 workflow).",
+    "keyGap": "No built-in OS kernel sandbox (allow/ask/deny permission rules only); Desktop app is still marked beta and V2 Desktop-to-WSL2 server docs lag behind V1.",
     "sources": [
-      { "label": "GitHub Changelog: Copilot supports OpenCode", "url": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/" },
-      { "label": "OpenCode GitHub Copilot plugin source", "url": "https://github.com/anomalyco/opencode/blob/HEAD/packages/core/src/plugin/provider/github-copilot.ts" },
-      { "label": "OpenCode providers", "url": "https://opencode.ai/docs/providers/" },
-      { "label": "OpenCode docs", "url": "https://opencode.ai/docs" },
-      { "label": "OpenCode ACP docs", "url": "https://opencode.ai/docs/acp" },
-      { "label": "OpenCode telemetry note in source", "url": "https://github.com/anomalyco/opencode/blob/0535cca7/packages/cli-rs/parity/deviations/G11-telemetry.md" }
-    ]
+      {
+        "label": "GitHub Changelog: Copilot supports OpenCode",
+        "url": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/"
+      },
+      {
+        "label": "OpenCode GitHub Copilot plugin source",
+        "url": "https://github.com/anomalyco/opencode/blob/HEAD/packages/core/src/plugin/provider/github-copilot.ts"
+      },
+      {
+        "label": "OpenCode providers",
+        "url": "https://opencode.ai/docs/providers/"
+      },
+      {
+        "label": "OpenCode docs",
+        "url": "https://opencode.ai/docs"
+      },
+      {
+        "label": "OpenCode ACP docs",
+        "url": "https://opencode.ai/docs/acp"
+      },
+      {
+        "label": "OpenCode telemetry note in source",
+        "url": "https://github.com/anomalyco/opencode/blob/0535cca7/packages/cli-rs/parity/deviations/G11-telemetry.md"
+      },
+      {
+        "label": "GitHub Changelog: Usage metrics API tracks OpenCode (2026-10-23)",
+        "url": "https://github.blog/changelog/2026-10-23-usage-metrics-api-adds-usage-from-tools-like-opencode/"
+      },
+      {
+        "label": "OpenCode Go privacy & EU/US regions",
+        "url": "https://opencode.ai/docs/console/go"
+      },
+      {
+        "label": "OpenCode attachments (image input)",
+        "url": "https://opencode.ai/docs/attachments"
+      },
+      {
+        "label": "OpenCode tools & desktop browser",
+        "url": "https://opencode.ai/docs/tools"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "partial",
+      "computerUse": "unverified",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP servers, SKILL.md (.claude/skills, .agents/skills), plugin hooks, custom commands, @opencode/sdk.",
+      "summary": "Desktop and Web clients support attaching, pasting, or dragging image files; built-in browser namespace controls the browser attached by the OpenCode Desktop app (tabs, snapshots, clicks, forms, screenshots, Lighthouse); web search & fetch included."
+    },
+    "governance": {
+      "infrastructureNote": "MIT open source, zero vendor telemetry by default, own registered GitHub OAuth app (Ov23li8tweQw6odWQebz) under formal GitHub partnership (tracked as client opencode in GitHub Usage Metrics API since 2026-10-23), plus optional OpenCode Go/Zen managed hosting (EU & US regions, paid training endpoints blocked by default).",
+      "wslNote": "Run opencode serve in WSL2 and connect OpenCode Desktop on Windows (or open the password-protected Web UI via localhost/pair). CLI and Web server also run natively on Windows or inside WSL2."
+    }
   },
   {
     "id": "claude-code",
@@ -258,7 +347,7 @@
     "license": "Proprietary (no license file)",
     "repo": "anthropics/claude-code",
     "homepage": "https://code.claude.com/docs/en/overview",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "158k",
     "latestRelease": "v2.1.337 (2026-12-04)",
     "providers": {
@@ -364,15 +453,59 @@
     "bestFor": "Deep Anthropic engineering workflows on Claude plans or corporate Bedrock/Vertex/Foundry tenants with mature worktrees, hooks, and OS sandboxing.",
     "keyGap": "Locked to Claude models (no native GitHub Copilot or OpenAI/Google routing) and no native ACP without the claude-agent-acp adapter.",
     "sources": [
-      { "label": "Claude Code overview", "url": "https://code.claude.com/docs/en/overview" },
-      { "label": "Claude Code setup (native Windows & WSL)", "url": "https://code.claude.com/docs/en/setup" },
-      { "label": "Claude Code legal and compliance", "url": "https://code.claude.com/docs/en/legal-and-compliance" },
-      { "label": "Claude Code on Amazon Bedrock", "url": "https://code.claude.com/docs/en/amazon-bedrock" },
-      { "label": "Claude Code on Google Vertex AI", "url": "https://code.claude.com/docs/en/google-vertex-ai" },
-      { "label": "Claude Code on Microsoft Foundry", "url": "https://code.claude.com/docs/en/microsoft-foundry" },
-      { "label": "Claude Code LLM gateway", "url": "https://code.claude.com/docs/en/llm-gateway" },
-      { "label": "Claude Code sandboxing", "url": "https://code.claude.com/docs/en/sandboxing" }
-    ]
+      {
+        "label": "Claude Code overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      },
+      {
+        "label": "Claude Code setup (native Windows & WSL)",
+        "url": "https://code.claude.com/docs/en/setup"
+      },
+      {
+        "label": "Claude Code legal and compliance",
+        "url": "https://code.claude.com/docs/en/legal-and-compliance"
+      },
+      {
+        "label": "Claude Code on Amazon Bedrock",
+        "url": "https://code.claude.com/docs/en/amazon-bedrock"
+      },
+      {
+        "label": "Claude Code on Google Vertex AI",
+        "url": "https://code.claude.com/docs/en/google-vertex-ai"
+      },
+      {
+        "label": "Claude Code on Microsoft Foundry",
+        "url": "https://code.claude.com/docs/en/microsoft-foundry"
+      },
+      {
+        "label": "Claude Code LLM gateway",
+        "url": "https://code.claude.com/docs/en/llm-gateway"
+      },
+      {
+        "label": "Claude Code sandboxing",
+        "url": "https://code.claude.com/docs/en/sandboxing"
+      },
+      {
+        "label": "Claude Code Desktop WSL2 docs",
+        "url": "https://code.claude.com/docs/en/desktop-wsl"
+      },
+      {
+        "label": "Claude Code computer use",
+        "url": "https://code.claude.com/docs/en/computer-use"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "yes",
+      "computerUse": "yes",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, SKILL.md, 34 lifecycle hooks, CLAUDE.md/AGENTS.md, plugin marketplaces.",
+      "summary": "Image drag/drop & paste (Ctrl+V / Alt+V on Windows/WSL); Claude in Chrome extension (--chrome, direct Anthropic plan only, unsupported in WSL) plus Desktop browser pane; Computer use on macOS 14+ CLI and macOS/Windows Desktop (public beta for Team/Enterprise)."
+    },
+    "governance": {
+      "infrastructureNote": "Proprietary Anthropic binary with Claude Team/Enterprise SSO and first-party AWS Bedrock, Google Vertex AI, and Microsoft Foundry support (telemetry auto-disables on cloud tenants).",
+      "wslNote": "Claude Code Desktop Code tab natively launches sessions inside a WSL2 distribution (no plugins in WSL sessions); CLI installs natively on Windows or inside WSL2 (--chrome unsupported in WSL)."
+    }
   },
   {
     "id": "codex-cli",
@@ -382,7 +515,7 @@
     "license": "Apache-2.0",
     "repo": "openai/codex",
     "homepage": "https://github.com/openai/codex",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "137k",
     "latestRelease": "rust-v0.174.0 (2026-12-04)",
     "providers": {
@@ -486,13 +619,51 @@
     "bestFor": "ChatGPT subscribers, Apache-2.0 transparency, native Windows OS sandboxing, and highest same-model coding benchmark efficiency.",
     "keyGap": "Analytics defaults on without public documentation; no native GitHub Copilot route; ACP requires the codex-acp adapter.",
     "sources": [
-      { "label": "Codex repository", "url": "https://github.com/openai/codex" },
-      { "label": "Codex authentication", "url": "https://learn.chatgpt.com/docs/auth" },
-      { "label": "Codex advanced config", "url": "https://learn.chatgpt.com/docs/config-file/config-advanced" },
-      { "label": "Codex Windows sandbox", "url": "https://learn.chatgpt.com/codex/windows/windows-sandbox" },
-      { "label": "Codex analytics default in source", "url": "https://github.com/openai/codex/blob/dba4920/codex-rs/tui/src/startup_orchestration.rs#L781" },
-      { "label": "Codex sandboxing", "url": "https://learn.chatgpt.com/docs/sandboxing" }
-    ]
+      {
+        "label": "Codex repository",
+        "url": "https://github.com/openai/codex"
+      },
+      {
+        "label": "Codex authentication",
+        "url": "https://learn.chatgpt.com/docs/auth"
+      },
+      {
+        "label": "Codex advanced config",
+        "url": "https://learn.chatgpt.com/docs/config-file/config-advanced"
+      },
+      {
+        "label": "Codex Windows sandbox",
+        "url": "https://learn.chatgpt.com/codex/windows/windows-sandbox"
+      },
+      {
+        "label": "Codex analytics default in source",
+        "url": "https://github.com/openai/codex/blob/dba4920/codex-rs/tui/src/startup_orchestration.rs#L781"
+      },
+      {
+        "label": "Codex sandboxing",
+        "url": "https://learn.chatgpt.com/docs/sandboxing"
+      },
+      {
+        "label": "Codex image inputs",
+        "url": "https://learn.chatgpt.com/codex/image-inputs"
+      },
+      {
+        "label": "Codex browser & computer use",
+        "url": "https://learn.chatgpt.com/codex/computer-use"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, .agents/skills, 14 lifecycle hooks, AGENTS.md, plugins.",
+      "summary": "CLI accepts images (-i / --image / paste); built-in browser and Computer Use (macOS/Windows, region-limited) live in the ChatGPT desktop app and web, not in Codex CLI or the IDE extension."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 Rust harness backed by OpenAI ChatGPT Enterprise auth, AWS Bedrock, Azure custom Responses API, and local --oss mode; disable default TUI analytics via config.toml.",
+      "wslNote": "CLI runs cleanly inside WSL2 (and VS Code Remote-WSL) or natively on Windows with a built-in native Windows OS sandbox; Windows desktop app opens WSL paths via wsl$ share."
+    }
   },
   {
     "id": "antigravity-cli",
@@ -502,7 +673,7 @@
     "license": "Proprietary (no license file)",
     "repo": "google-antigravity/antigravity-cli",
     "homepage": "https://antigravity.google/docs/cli/acp",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "3.5k",
     "latestRelease": "1.5.25 (2026-12-05)",
     "providers": {
@@ -604,12 +775,43 @@
     "bestFor": "Google AI Pro/Ultra subscribers and Vertex AI teams seeking top Gemini 4 coding performance with native ACP, swarms, and cross-OS sandboxing.",
     "keyGap": "Closed-source Google-only runtime; no Copilot/Bedrock/local model support, and consumer OAuth cannot be shared across users.",
     "sources": [
-      { "label": "Antigravity CLI README", "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/README.md" },
-      { "label": "Antigravity FAQ & terms posture", "url": "https://antigravity.google/docs/faq" },
-      { "label": "Antigravity ACP docs", "url": "https://antigravity.google/docs/cli/acp" },
-      { "label": "Antigravity sandbox docs", "url": "https://antigravity.google/docs/sandbox" },
-      { "label": "Antigravity swarm docs", "url": "https://antigravity.google/docs/swarm" }
-    ]
+      {
+        "label": "Antigravity CLI README",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/README.md"
+      },
+      {
+        "label": "Antigravity FAQ & terms posture",
+        "url": "https://antigravity.google/docs/faq"
+      },
+      {
+        "label": "Antigravity ACP docs",
+        "url": "https://antigravity.google/docs/cli/acp"
+      },
+      {
+        "label": "Antigravity sandbox docs",
+        "url": "https://antigravity.google/docs/sandbox"
+      },
+      {
+        "label": "Antigravity swarm docs",
+        "url": "https://antigravity.google/docs/swarm"
+      },
+      {
+        "label": "Antigravity browser docs",
+        "url": "https://antigravity.google/docs/browser/"
+      }
+    ],
+    "tools": {
+      "vision": "partial",
+      "browserUse": "yes",
+      "computerUse": "unverified",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, .agents/skills, 6 hooks, GEMINI.md/AGENTS.md, Gemini extensions.",
+      "summary": "Browser subagent drives local Chrome 144+ over Chrome DevTools MCP (/browser); App built-in browser adds screenshots to conversation (personal accounts); OS desktop computer use is unverified."
+    },
+    "governance": {
+      "infrastructureNote": "Proprietary Google runtime under 2026-12-01 Antigravity terms (unmodified agy permitted via ACP, headless -p, and single-user parallel workers); supports Vertex AI / Google Cloud billing.",
+      "wslNote": "Official Windows PowerShell and CMD installs documented with Windows AppContainer sandboxing; WSL2 remote backend is unverified."
+    }
   },
   {
     "id": "cline",
@@ -619,7 +821,7 @@
     "license": "Apache-2.0",
     "repo": "cline/cline",
     "homepage": "https://docs.cline.bot/cli/cli-reference.md",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "72k",
     "latestRelease": "v4.1.28 (ext) · cli-v3.0.76 (2026-11-26)",
     "providers": {
@@ -724,14 +926,51 @@
     "bestFor": "VS Code/JetBrains developers who want an open-source multi-surface harness using their Copilot seat cleanly through the VS Code LM API.",
     "keyGap": "Copilot via VS Code LM API works inside VS Code (not standalone terminal CLI); Windows Desktop is still beta and telemetry defaults on.",
     "sources": [
-      { "label": "Cline repository", "url": "https://github.com/cline/cline" },
-      { "label": "Cline VS Code LM API provider", "url": "https://docs.cline.bot/provider-config/vscode-language-model-api" },
-      { "label": "Cline CLI installation", "url": "https://docs.cline.bot/cli/installation" },
-      { "label": "Cline ACP docs", "url": "https://docs.cline.bot/usage/acp.md" },
-      { "label": "Cline agent teams", "url": "https://docs.cline.bot/cli/agent-teams.md" },
-      { "label": "Cline telemetry docs", "url": "https://docs.cline.bot/enterprise-solutions/monitoring/telemetry.md" },
-      { "label": "Cline local models", "url": "https://docs.cline.bot/running-models-locally/overview.md" }
-    ]
+      {
+        "label": "Cline repository",
+        "url": "https://github.com/cline/cline"
+      },
+      {
+        "label": "Cline VS Code LM API provider",
+        "url": "https://docs.cline.bot/provider-config/vscode-language-model-api"
+      },
+      {
+        "label": "Cline CLI installation",
+        "url": "https://docs.cline.bot/cli/installation"
+      },
+      {
+        "label": "Cline ACP docs",
+        "url": "https://docs.cline.bot/usage/acp.md"
+      },
+      {
+        "label": "Cline agent teams",
+        "url": "https://docs.cline.bot/cli/agent-teams.md"
+      },
+      {
+        "label": "Cline telemetry docs",
+        "url": "https://docs.cline.bot/enterprise-solutions/monitoring/telemetry.md"
+      },
+      {
+        "label": "Cline local models",
+        "url": "https://docs.cline.bot/running-models-locally/overview.md"
+      },
+      {
+        "label": "Cline working with files & images",
+        "url": "https://docs.cline.bot/core-workflows/working-with-files"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "partial",
+      "computerUse": "unverified",
+      "webSearch": "partial",
+      "extensibilityNote": "MCP client, SKILL.md (.claude/skills), SDK plugin hooks, .clinerules & AGENTS.md.",
+      "summary": "IDE attaches images, PDFs, CSVs, and Excel files; VS Code extension includes browser automation (clicks, typing, scrolling — browser-only, not OS desktop control)."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 open source across IDE, CLI, Desktop, and SDK; uses VS Code official Language Model API for GitHub Copilot seats without spoofing OAuth IDs; opt-out telemetry via DO_NOT_TRACK=1.",
+      "wslNote": "VS Code extension runs on Windows (CLI has WSL rules-path fixes in changelog; Windows Desktop app is currently in beta)."
+    }
   },
   {
     "id": "hermes",
@@ -741,7 +980,7 @@
     "license": "MIT",
     "repo": "NousResearch/hermes-agent",
     "homepage": "https://github.com/NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "269k",
     "latestRelease": "v0.23.6 (2026-12-02)",
     "providers": {
@@ -847,13 +1086,51 @@
     "bestFor": "Privacy-conscious developers who want Docker/remote sandboxes, built-in cron, parallel worktree subagents, and strict opt-in telemetry.",
     "keyGap": "GitHub Copilot support sits in an unsupported labs plugin (copilot-acp), and bundled uv.exe can trigger corporate Windows antivirus alerts.",
     "sources": [
-      { "label": "Hermes Agent repository", "url": "https://github.com/NousResearch/hermes-agent" },
-      { "label": "Hermes providers", "url": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md" },
-      { "label": "Hermes Copilot labs plugin", "url": "https://github.com/NousResearch/hermes-agent/blob/HEAD/plugin-catalog/github-copilot.yaml" },
-      { "label": "Hermes local models", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/local-models" },
-      { "label": "Hermes shared metrics consent", "url": "https://hermes-agent.nousresearch.com/docs/developer-guide/relay-shared-metrics" },
-      { "label": "Hermes delegation docs", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation" }
-    ]
+      {
+        "label": "Hermes Agent repository",
+        "url": "https://github.com/NousResearch/hermes-agent"
+      },
+      {
+        "label": "Hermes providers",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+      },
+      {
+        "label": "Hermes Copilot labs plugin",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/HEAD/plugin-catalog/github-copilot.yaml"
+      },
+      {
+        "label": "Hermes local models",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/local-models"
+      },
+      {
+        "label": "Hermes shared metrics consent",
+        "url": "https://hermes-agent.nousresearch.com/docs/developer-guide/relay-shared-metrics"
+      },
+      {
+        "label": "Hermes delegation docs",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation"
+      },
+      {
+        "label": "Hermes vision docs",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/vision"
+      },
+      {
+        "label": "Hermes computer use docs",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/computer-use"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "yes",
+      "computerUse": "yes",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client & server (mcp-serve), agentskills.io, hooks, plugins, multi-format rules.",
+      "summary": "Clipboard image paste directly in CLI; browser_exec drives Chromium/Chrome CDP/cloud browsers; built-in background Computer Use across macOS, Windows, and Linux with any tool-capable model."
+    },
+    "governance": {
+      "infrastructureNote": "MIT open source (Nous Research) with strict opt-in telemetry consent on first run and Docker/SSH/Modal/Daytona sandboxes; Copilot support lives in a labs plugin (use copilot-acp, avoid editor OAuth).",
+      "wslNote": "Native Windows is fully supported and WSL2 is documented; dashboard embedded /chat terminal requires POSIX PTY (WSL2-only on Windows)."
+    }
   },
   {
     "id": "goose",
@@ -863,7 +1140,7 @@
     "license": "Apache-2.0",
     "repo": "aaif-goose/goose",
     "homepage": "https://github.com/aaif-goose/goose",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "57k",
     "latestRelease": "v1.62.0 (2026-12-04)",
     "providers": {
@@ -971,12 +1248,43 @@
     "bestFor": "Organizations standardizing on Linux Foundation open-source governance across Bedrock, Vertex, Azure Entra ID, LiteLLM, and desktop/CLI.",
     "keyGap": "GitHub Copilot device-flow OAuth client identity is unverified for corporate audits, and host shell execution lacks a kernel sandbox.",
     "sources": [
-      { "label": "Goose repository (AAIF)", "url": "https://github.com/aaif-goose/goose" },
-      { "label": "Goose providers", "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md" },
-      { "label": "Goose installation", "url": "https://goose-docs.ai/docs/getting-started/installation" },
-      { "label": "Goose CLI commands", "url": "https://goose-docs.ai/docs/guides/goose-cli-commands.md" },
-      { "label": "Goose usage data", "url": "https://goose-docs.ai/docs/guides/usage-data.md" }
-    ]
+      {
+        "label": "Goose repository (AAIF)",
+        "url": "https://github.com/aaif-goose/goose"
+      },
+      {
+        "label": "Goose providers",
+        "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md"
+      },
+      {
+        "label": "Goose installation",
+        "url": "https://goose-docs.ai/docs/getting-started/installation"
+      },
+      {
+        "label": "Goose CLI commands",
+        "url": "https://goose-docs.ai/docs/guides/goose-cli-commands.md"
+      },
+      {
+        "label": "Goose usage data",
+        "url": "https://goose-docs.ai/docs/guides/usage-data.md"
+      },
+      {
+        "label": "Goose computer controller MCP",
+        "url": "https://goose-docs.ai/docs/mcp/computer-controller-mcp"
+      }
+    ],
+    "tools": {
+      "vision": "partial",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "webSearch": "unverified",
+      "extensibilityNote": "MCP-native extensions, SKILL.md, PreToolUse blocking hooks, .goosehints/AGENTS.md.",
+      "summary": "Desktop source supports image drag/drop; browser automation via Playwright/Chrome DevTools MCP extensions; built-in Computer Controller extension provides macOS UI automation via Peekaboo CLI."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 under Linux Foundation (AAIF) governance with opt-in telemetry prompt and first-class AWS Bedrock, Vertex AI, Azure Entra ID, and LiteLLM routing.",
+      "wslNote": "Recommended natively on Windows (Desktop installer/portable ZIP + Git Bash/PowerShell), and CLI also runs inside WSL."
+    }
   },
   {
     "id": "qwen-code",
@@ -986,7 +1294,7 @@
     "license": "Apache-2.0",
     "repo": "QwenLM/qwen-code",
     "homepage": "https://github.com/QwenLM/qwen-code",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "31k",
     "latestRelease": "v0.29.4 (2026-12-04)",
     "providers": {
@@ -1087,11 +1395,39 @@
     "bestFor": "Privacy-first local/gateway developers who want OS sandboxing and a single harness that can delegate to Claude Code and Codex over ACP.",
     "keyGap": "Lowest score in the 13-harness GPT-6 Luna benchmark spread (17.2), and no direct GitHub Copilot/Bedrock/Vertex login.",
     "sources": [
-      { "label": "Qwen Code repository", "url": "https://github.com/QwenLM/qwen-code" },
-      { "label": "Qwen Code subagents & ACP client", "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/sub-agents/" },
-      { "label": "Qwen Code sandbox docs", "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/" },
-      { "label": "Qwen Code telemetry docs", "url": "https://qwenlm.github.io/qwen-code-docs/en/developers/development/telemetry/" }
-    ]
+      {
+        "label": "Qwen Code repository",
+        "url": "https://github.com/QwenLM/qwen-code"
+      },
+      {
+        "label": "Qwen Code subagents & ACP client",
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/sub-agents/"
+      },
+      {
+        "label": "Qwen Code sandbox docs",
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/"
+      },
+      {
+        "label": "Qwen Code telemetry docs",
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/developers/development/telemetry/"
+      },
+      {
+        "label": "Qwen Code browser use",
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/browser-use/"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "yes",
+      "computerUse": "partial",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, SKILL.md, hooks, QWEN.md/AGENTS.md, plugins, ACP client executors.",
+      "summary": "Clipboard image paste (Ctrl+V / Alt+V) plus /model --vision bridge for text-only main models; Chrome Web Store browser extension (macOS/Linux); native CUA computer-use driver documented for upcoming 0.27.0 release."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 open source with telemetry strictly off by default and Seatbelt/Docker/Podman/bubblewrap sandboxing; acts as both ACP server and ACP client for Claude Code and Codex.",
+      "wslNote": "Native Windows PowerShell and Desktop builds exist; deploying qwen serve as a local service on Windows currently recommends WSL2."
+    }
   },
   {
     "id": "kilo-cli",
@@ -1101,7 +1437,7 @@
     "license": "MIT",
     "repo": "Kilo-Org/kilocode",
     "homepage": "https://kilo.ai/docs/code-with-ai/platforms/cli",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "28k",
     "latestRelease": "v7.8.40 (2026-11-27)",
     "providers": {
@@ -1204,11 +1540,39 @@
     "bestFor": "Teams that like OpenCode's MIT architecture but want built-in Unix OS sandboxing and JetBrains/VS Code extensions.",
     "keyGap": "No formal GitHub Copilot partnership, OS sandbox does not work on Windows, and telemetry defaults on.",
     "sources": [
-      { "label": "Kilo CLI docs", "url": "https://kilo.ai/docs/code-with-ai/platforms/cli" },
-      { "label": "Kilo Code repository", "url": "https://github.com/Kilo-Org/kilocode" },
-      { "label": "Kilo sandboxing", "url": "https://kilo.ai/docs/getting-started/settings/sandboxing" },
-      { "label": "Kilo local models", "url": "https://kilo.ai/docs/automate/extending/local-models" }
-    ]
+      {
+        "label": "Kilo CLI docs",
+        "url": "https://kilo.ai/docs/code-with-ai/platforms/cli"
+      },
+      {
+        "label": "Kilo Code repository",
+        "url": "https://github.com/Kilo-Org/kilocode"
+      },
+      {
+        "label": "Kilo sandboxing",
+        "url": "https://kilo.ai/docs/getting-started/settings/sandboxing"
+      },
+      {
+        "label": "Kilo local models",
+        "url": "https://kilo.ai/docs/automate/extending/local-models"
+      },
+      {
+        "label": "Kilo browser use",
+        "url": "https://kilo.ai/docs/code-with-ai/features/browser-use"
+      }
+    ],
+    "tools": {
+      "vision": "partial",
+      "browserUse": "yes",
+      "computerUse": "unverified",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, SKILL.md, plugin hooks (tool.execute.before), AGENTS.md, Kilo Swarm.",
+      "summary": "Desktop image viewer and image-capable model flags; built-in browser automation across VS Code, CLI (Playwright in kilo.jsonc), and Desktop in-app browser; web search & fetch included."
+    },
+    "governance": {
+      "infrastructureNote": "MIT OpenCode fork adding Unix OS sandboxing (Seatbelt/bubblewrap) and Kilo cloud platform; telemetry defaults on (KILO_TELEMETRY_LEVEL=off); no formal GitHub Copilot partnership.",
+      "wslNote": "Standalone Windows ZIP and VS Code on WSL are supported (Desktop supports WSL share folders); OS sandboxing is unavailable on native Windows."
+    }
   },
   {
     "id": "pi",
@@ -1218,7 +1582,7 @@
     "license": "MIT",
     "repo": "earendil-works/pi",
     "homepage": "https://github.com/earendil-works/pi",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "126k",
     "latestRelease": "v1.8.0 (2026-12-03)",
     "providers": {
@@ -1328,12 +1692,39 @@
     "bestFor": "Hackable minimalist coding on personal machines or as an embeddable TypeScript agent SDK with ultra-low token overhead.",
     "keyGap": "Impersonates VS Code for GitHub Copilot OAuth, has no built-in OS sandbox/permissions, and omits subagents and plan mode by design.",
     "sources": [
-      { "label": "Pi repository", "url": "https://github.com/earendil-works/pi" },
-      { "label": "Pi GitHub Copilot OAuth source", "url": "https://github.com/earendil-works/pi/blob/HEAD/packages/ai/src/auth/oauth/github-copilot.ts" },
-      { "label": "Pi providers source", "url": "https://github.com/earendil-works/pi/tree/HEAD/packages/ai/src/providers" },
-      { "label": "Pi settings defaults", "url": "https://github.com/earendil-works/pi/blob/ab8525f/packages/coding-agent/src/core/settings-defaults.ts" },
-      { "label": "Pi docs index", "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/index.md" }
-    ]
+      {
+        "label": "Pi repository",
+        "url": "https://github.com/earendil-works/pi"
+      },
+      {
+        "label": "Pi GitHub Copilot OAuth source",
+        "url": "https://github.com/earendil-works/pi/blob/HEAD/packages/ai/src/auth/oauth/github-copilot.ts"
+      },
+      {
+        "label": "Pi providers source",
+        "url": "https://github.com/earendil-works/pi/tree/HEAD/packages/ai/src/providers"
+      },
+      {
+        "label": "Pi settings defaults",
+        "url": "https://github.com/earendil-works/pi/blob/ab8525f/packages/coding-agent/src/core/settings-defaults.ts"
+      },
+      {
+        "label": "Pi docs index",
+        "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/index.md"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "no",
+      "computerUse": "no",
+      "webSearch": "no",
+      "extensibilityNote": "Pi packages, extension lifecycle hooks, opt-in builtin:mcp, SKILL.md, /tree branching.",
+      "summary": "Terminal paste/drag for images into compatible terminals; deliberately minimal core omits built-in browser use, computer use, and web search (add via extensions)."
+    },
+    "governance": {
+      "infrastructureNote": "MIT open source with opt-in analytics (default false) and embeddable TypeScript SDK, but its GitHub Copilot OAuth module impersonates VS Code Copilot Chat ID (fails corporate OAuth audits).",
+      "wslNote": "Runs natively on Windows (PowerShell installer) or directly inside WSL; terminal/SDK harness with no separate GUI."
+    }
   },
   {
     "id": "oh-my-pi",
@@ -1343,7 +1734,7 @@
     "license": "MIT",
     "repo": "can1357/oh-my-pi",
     "homepage": "https://github.com/can1357/oh-my-pi",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "41k",
     "latestRelease": "v19.4.5 (2026-12-05)",
     "providers": {
@@ -1452,12 +1843,47 @@
     "bestFor": "Personal power users running API keys, ChatGPT OAuth, or local Ollama who want worktree subagents and fast native Windows execution.",
     "keyGap": "Borrows OpenCode and Copilot CLI OAuth IDs for GitHub Copilot and fingerprints Claude Code—unsuitable for corporate compliance.",
     "sources": [
-      { "label": "Oh My Pi repository", "url": "https://github.com/can1357/oh-my-pi" },
-      { "label": "Oh My Pi GitHub Copilot OAuth source", "url": "https://github.com/can1357/oh-my-pi/blob/HEAD/packages/ai/src/registry/oauth/github-copilot.ts" },
-      { "label": "Oh My Pi providers source", "url": "https://github.com/can1357/oh-my-pi/tree/HEAD/packages/ai/src/providers" },
-      { "label": "Oh My Pi telemetry settings", "url": "https://github.com/can1357/oh-my-pi/blob/8079c28/packages/coding-agent/src/telemetry-settings.ts" },
-      { "label": "Oh My Pi CLI reference", "url": "https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md" }
-    ]
+      {
+        "label": "Oh My Pi repository",
+        "url": "https://github.com/can1357/oh-my-pi"
+      },
+      {
+        "label": "Oh My Pi GitHub Copilot OAuth source",
+        "url": "https://github.com/can1357/oh-my-pi/blob/HEAD/packages/ai/src/registry/oauth/github-copilot.ts"
+      },
+      {
+        "label": "Oh My Pi providers source",
+        "url": "https://github.com/can1357/oh-my-pi/tree/HEAD/packages/ai/src/providers"
+      },
+      {
+        "label": "Oh My Pi telemetry settings",
+        "url": "https://github.com/can1357/oh-my-pi/blob/8079c28/packages/coding-agent/src/telemetry-settings.ts"
+      },
+      {
+        "label": "Oh My Pi CLI reference",
+        "url": "https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md"
+      },
+      {
+        "label": "Oh My Pi browser tool",
+        "url": "https://github.com/can1357/oh-my-pi/blob/21f9770/docs/tools/browser.md"
+      },
+      {
+        "label": "Oh My Pi computer tool",
+        "url": "https://github.com/can1357/oh-my-pi/blob/21f9770/docs/tools/computer.md"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "yes",
+      "computerUse": "yes",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, SKILL.md, blocking hooks, plugins, 60+ providers, Agent Hub.",
+      "summary": "Clipboard image paste (Ctrl+V / Alt+V); built-in browser tool (Puppeteer over Chromium / CDP / Chrome relay); built-in computer tool driving native host desktop windows, screenshots, and AX tree."
+    },
+    "governance": {
+      "infrastructureNote": "MIT Pi fork with zero vendor telemetry and strong local/API tooling, but borrows OpenCode and Copilot CLI OAuth client IDs for GitHub Copilot and fingerprints Claude Code (disqualified for corporate seat audits).",
+      "wslNote": "Native Windows executable (omp.exe) via PowerShell; WSL is also mentioned in README; no standalone Desktop GUI."
+    }
   },
   {
     "id": "cursor-agent",
@@ -1467,7 +1893,7 @@
     "license": "Proprietary (no public source repository)",
     "repo": null,
     "homepage": "https://docs.grok.com/build/overview",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "Unverified",
     "latestRelease": "Registry: grok-build 1.0.105 · cursor 2026.12.02",
     "providers": {
@@ -1567,12 +1993,39 @@
     "bestFor": "Existing Cursor/Grok Build subscribers wanting strong harness benchmark scores, native --worktree isolation, and sandbox profiles.",
     "keyGap": "Post-acquisition transition (Cursor → Grok Build) leaves legacy plan continuity and CLI telemetry defaults unverified; no Copilot/Bedrock/Vertex auth.",
     "sources": [
-      { "label": "Cursor joining SpaceX", "url": "https://cursor.com/blog/joining-spacex" },
-      { "label": "Grok Build overview", "url": "https://docs.grok.com/build/overview" },
-      { "label": "Grok Build CLI reference", "url": "https://docs.grok.com/build/cli/reference" },
-      { "label": "Grok Build enterprise & privacy", "url": "https://docs.grok.com/build/enterprise" },
-      { "label": "Grok Build headless & ACP", "url": "https://docs.grok.com/build/cli/headless-scripting" }
-    ]
+      {
+        "label": "Cursor joining SpaceX",
+        "url": "https://cursor.com/blog/joining-spacex"
+      },
+      {
+        "label": "Grok Build overview",
+        "url": "https://docs.grok.com/build/overview"
+      },
+      {
+        "label": "Grok Build CLI reference",
+        "url": "https://docs.grok.com/build/cli/reference"
+      },
+      {
+        "label": "Grok Build enterprise & privacy",
+        "url": "https://docs.grok.com/build/enterprise"
+      },
+      {
+        "label": "Grok Build headless & ACP",
+        "url": "https://docs.grok.com/build/cli/headless-scripting"
+      }
+    ],
+    "tools": {
+      "vision": "unverified",
+      "browserUse": "unverified",
+      "computerUse": "unverified",
+      "webSearch": "partial",
+      "extensibilityNote": "MCP servers, ~/.agents/skills, hooks, CLAUDE.md/AGENTS.md, plugin marketplaces.",
+      "summary": "CLI documents /imagine (image generation, not image input) and web search flag; image input, browser use, and computer use are unverified after the SpaceX Grok Build rebrand."
+    },
+    "governance": {
+      "infrastructureNote": "Proprietary closed binary rebranded from Cursor to Grok Build after SpaceX acquisition (August 2026); Enterprise Privacy Mode (ZDR, no training) defaults on, but CLI telemetry and legacy Cursor plan continuity remain unverified.",
+      "wslNote": "Separate Windows (PowerShell) and macOS/Linux/WSL installers documented; GUI-to-WSL2 backend is unverified."
+    }
   },
   {
     "id": "deepseek-harness",
@@ -1582,7 +2035,7 @@
     "license": "MIT",
     "repo": "deepseek-ai/deepseek-harness",
     "homepage": "https://github.com/deepseek-ai/deepseek-harness",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "291k",
     "latestRelease": "Prerelease dsh-v0.2.3-alpha.4 (2026-12-05)",
     "providers": {
@@ -1682,11 +2135,35 @@
     "bestFor": "Experimenting with a web-first MIT harness that delegates subagents across Claude Code, Codex, and arbitrary ACP children inside Landlock/bubblewrap sandboxes.",
     "keyGap": "Alpha developer preview without a security audit, unverified CLI Windows support, and no UI toggle for Desktop analytics.",
     "sources": [
-      { "label": "DeepSeek Harness repository", "url": "https://github.com/deepseek-ai/deepseek-harness" },
-      { "label": "DeepSeek subagent ACP client", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md" },
-      { "label": "DeepSeek telemetry note", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842/.agents/notes/archived/feature/2026-08-10-telemetry-default-off.md" },
-      { "label": "DeepSeek Desktop analytics README", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842/packages/client/product-analytics/README.md" }
-    ]
+      {
+        "label": "DeepSeek Harness repository",
+        "url": "https://github.com/deepseek-ai/deepseek-harness"
+      },
+      {
+        "label": "DeepSeek subagent ACP client",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md"
+      },
+      {
+        "label": "DeepSeek telemetry note",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842/.agents/notes/archived/feature/2026-08-10-telemetry-default-off.md"
+      },
+      {
+        "label": "DeepSeek Desktop analytics README",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842/packages/client/product-analytics/README.md"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "webSearch": "yes",
+      "extensibilityNote": "Plugin-first architecture, MCP client, ACP server & client (drives Claude Code/Codex).",
+      "summary": "Durable local image attachments replayed in history; experimental browser-use and computer-use packages exist in repo; web search included."
+    },
+    "governance": {
+      "infrastructureNote": "MIT open-source alpha developer preview without a security audit; split telemetry (feedback-gated sessions vs always-on Desktop product analytics).",
+      "wslNote": "Web UI (dsh web) is primary; Desktop has a Windows installer while WSL2 is documented for development only."
+    }
   },
   {
     "id": "deep-agents",
@@ -1696,7 +2173,7 @@
     "license": "MIT",
     "repo": "langchain-ai/deepagents",
     "homepage": "https://docs.langchain.com/oss/python/deepagents/cli",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "32k",
     "latestRelease": "deepagents 0.7.44 · dcode 0.2.16",
     "providers": {
@@ -1800,11 +2277,35 @@
     "bestFor": "Teams already building on LangGraph who want remote sandboxes, clean API-key billing, native ACP, and zero default telemetry.",
     "keyGap": "No subscription logins (no Copilot/Claude/ChatGPT/Google OAuth) and no documented native Windows install.",
     "sources": [
-      { "label": "Deep Agents repository", "url": "https://github.com/langchain-ai/deepagents" },
-      { "label": "Deep Agents overview", "url": "https://docs.langchain.com/oss/python/deepagents/overview" },
-      { "label": "Deep Agents CLI docs", "url": "https://docs.langchain.com/oss/python/deepagents/cli" },
-      { "label": "Deep Agents Code CLI reference", "url": "https://docs.langchain.com/oss/deepagents/code/cli-reference" }
-    ]
+      {
+        "label": "Deep Agents repository",
+        "url": "https://github.com/langchain-ai/deepagents"
+      },
+      {
+        "label": "Deep Agents overview",
+        "url": "https://docs.langchain.com/oss/python/deepagents/overview"
+      },
+      {
+        "label": "Deep Agents CLI docs",
+        "url": "https://docs.langchain.com/oss/python/deepagents/cli"
+      },
+      {
+        "label": "Deep Agents Code CLI reference",
+        "url": "https://docs.langchain.com/oss/deepagents/code/cli-reference"
+      }
+    ],
+    "tools": {
+      "vision": "partial",
+      "browserUse": "unverified",
+      "computerUse": "unverified",
+      "webSearch": "yes",
+      "extensibilityNote": "LangGraph subagent graphs, MCP client, SKILL.md, hooks.json, plugin marketplaces.",
+      "summary": "Source code handles clipboard/file image and video media (media_utils.py); web search via Tavily key; built-in browser and computer use are unverified."
+    },
+    "governance": {
+      "infrastructureNote": "MIT LangChain harness with API-key/cloud-only auth, remote sandboxes (Modal, Daytona, Runloop, Vercel), and zero default telemetry (LangSmith tracing strictly opt-in).",
+      "wslNote": "CLI install script detects Git Bash, but no official native Windows or WSL2 support page is documented."
+    }
   },
   {
     "id": "mistral-vibe",
@@ -1814,7 +2315,7 @@
     "license": "Apache-2.0",
     "repo": "mistralai/mistral-vibe",
     "homepage": "https://docs.mistral.ai/vibe/code/overview",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "5.6k",
     "latestRelease": "v3.2.1 (2026-12-03)",
     "providers": {
@@ -1915,11 +2416,35 @@
     "bestFor": "Teams wanting a European Apache-2.0 harness with TUI/Web/Desktop/VS Code parity, native ACP, and offline OpenAI-compatible models.",
     "keyGap": "No local OS sandbox, telemetry defaults on, and no GitHub Copilot/Bedrock/Vertex/Foundry enterprise logins.",
     "sources": [
-      { "label": "Mistral Vibe repository", "url": "https://github.com/mistralai/mistral-vibe" },
-      { "label": "Mistral Vibe overview", "url": "https://docs.mistral.ai/vibe/code/overview" },
-      { "label": "Mistral Vibe offline models", "url": "https://docs.mistral.ai/vibe/code/cli/offline-models" },
-      { "label": "Mistral Vibe configuration reference", "url": "https://docs.mistral.ai/vibe/code/cli/configuration-reference" }
-    ]
+      {
+        "label": "Mistral Vibe repository",
+        "url": "https://github.com/mistralai/mistral-vibe"
+      },
+      {
+        "label": "Mistral Vibe overview",
+        "url": "https://docs.mistral.ai/vibe/code/overview"
+      },
+      {
+        "label": "Mistral Vibe offline models",
+        "url": "https://docs.mistral.ai/vibe/code/cli/offline-models"
+      },
+      {
+        "label": "Mistral Vibe configuration reference",
+        "url": "https://docs.mistral.ai/vibe/code/cli/configuration-reference"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "unverified",
+      "computerUse": "unverified",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP servers, .vibe/skills & .agents/skills, hooks.toml, AGENTS.md, experimental plugins.",
+      "summary": "Clipboard image paste (Ctrl+V / Alt+V / /paste-image) and ACP image blocks; web search connector; built-in browser and computer use are unverified."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 official European vendor harness (Mistral) supporting offline local OpenAI-compatible servers; telemetry defaults on (enable_telemetry = false); no local OS sandbox.",
+      "wslNote": "Native Windows install via uv PowerShell; WSL2 workflow is unverified."
+    }
   },
   {
     "id": "kiro-cli",
@@ -1929,7 +2454,7 @@
     "license": "Proprietary (AWS)",
     "repo": "kirodotdev/Kiro",
     "homepage": "https://kiro.dev/docs/cli/",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-07",
     "starsLabel": "4.5k",
     "latestRelease": "Registry: 3.8.2",
     "providers": {
@@ -2030,10 +2555,38 @@
     "bestFor": "AWS-native organizations standardized on IAM Identity Center looking for an official AWS CLI harness with native ACP.",
     "keyGap": "Proprietary AWS-only cloud service (no Copilot/BYOK/local models), Windows 11 only, and thin public sandbox/telemetry docs.",
     "sources": [
-      { "label": "Kiro CLI docs", "url": "https://kiro.dev/docs/cli/" },
-      { "label": "Kiro installation", "url": "https://kiro.dev/docs/getting-started/installation/" },
-      { "label": "Kiro ACP docs", "url": "https://kiro.dev/docs/cli/acp/" },
-      { "label": "Kiro data protection", "url": "https://kiro.dev/docs/privacy-and-security/data-protection/" }
-    ]
+      {
+        "label": "Kiro CLI docs",
+        "url": "https://kiro.dev/docs/cli/"
+      },
+      {
+        "label": "Kiro installation",
+        "url": "https://kiro.dev/docs/getting-started/installation/"
+      },
+      {
+        "label": "Kiro ACP docs",
+        "url": "https://kiro.dev/docs/cli/acp/"
+      },
+      {
+        "label": "Kiro data protection",
+        "url": "https://kiro.dev/docs/privacy-and-security/data-protection/"
+      },
+      {
+        "label": "Kiro CLI image input",
+        "url": "https://kiro.dev/docs/cli/chat/images/"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "no",
+      "computerUse": "no",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, hooks, steering files, custom subagents, native kiro-cli acp.",
+      "summary": "Drag/drop, file path, or /paste image input (up to 10 images under 10 MB each); built-in web_search and web_fetch only (no browser or computer use in CLI 2.x tool catalog; V3 catalog unverified)."
+    },
+    "governance": {
+      "infrastructureNote": "Proprietary AWS cloud service (successor to Amazon Q Developer CLI) governed by AWS IAM Identity Center; telemetry defaults on for free and individual tiers.",
+      "wslNote": "Native Windows 11 (PowerShell) supported (Windows 10 unlisted); CLI desktop app retired in 3.0; WSL2 workflow unverified."
+    }
   }
 ]

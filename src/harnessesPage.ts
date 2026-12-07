@@ -2,6 +2,7 @@
 
 import {
   AUTH_STATUS_LABELS,
+  DEFAULT_COMPARE_IDS,
   DEFAULT_HARNESS_STATES,
   HARNESS_PRESETS,
   HARNESS_PROVIDERS,
@@ -25,6 +26,7 @@ import type {
 } from './core/types.ts';
 import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, TOOLS } from './data/index.ts';
 import { badge, byId, el, link, sourceList } from './ui/dom.ts';
+import { renderSideBySideComparator } from './ui/harnessCompareSideBySide.ts';
 import { HARNESS_TABS, renderHarnessPanel } from './ui/harnessesTables.ts';
 import type { HarnessTab } from './ui/harnessesTables.ts';
 import { initChangelog, initMyth, initTheme, readStorage, writeStorage } from './ui/theme.ts';
@@ -33,21 +35,55 @@ const HARNESS_PROFILE_KEY = 'bifrost.harnesses.profile';
 
 byId('data-freshness').textContent = `Verified ${HARNESS_VERIFIED_AT}`;
 
-function stateFromLocation(): { state: HarnessFilterState; tab: HarnessTab } {
+const KNOWN_HARNESS_IDS = new Set(HARNESS_COMPARE.map((h) => h.id));
+
+function sanitizeCompareIds(ids: readonly string[] | null): string[] {
+  const valid = (ids ?? []).filter((id) => KNOWN_HARNESS_IDS.has(id));
+  if (valid.length >= 2) return valid.slice(0, 4);
+  return [...DEFAULT_COMPARE_IDS];
+}
+
+function stateFromLocation(): { state: HarnessFilterState; tab: HarnessTab; compareIds: string[] } {
   const hash = location.hash;
   const shared = hash.includes('=');
   const decoded = decodeHarnessFragment(shared ? hash : readStorage(HARNESS_PROFILE_KEY) ?? '');
   const panelFromAnchor = /^#panel-(.+)$/.exec(hash)?.[1];
   const candidate = panelFromAnchor ?? decoded.tab;
   const tab = HARNESS_TABS.some(([id]) => id === candidate) ? candidate as HarnessTab : 'auth';
-  return { state: decoded.state, tab };
+  return { state: decoded.state, tab, compareIds: sanitizeCompareIds(decoded.compareIds) };
 }
 
 const initial = stateFromLocation();
 let state: HarnessFilterState = initial.state;
 let activeTab: HarnessTab = initial.tab;
+let compareIds: string[] = initial.compareIds;
+let onlyDifferences = false;
 let activeWorkflowId: string = HARNESS_WORKFLOWS[0]?.id ?? '';
 let matrixMatchedOnly = false;
+
+function renderSideBySide() {
+  const root = byId('harness-compare-root');
+  root.replaceChildren(renderSideBySideComparator({
+    allHarnesses: HARNESS_COMPARE,
+    selectedIds: compareIds,
+    mode: state.mode,
+    onlyDifferences,
+    tools: TOOLS,
+    onChangeSelected(nextIds) {
+      compareIds = sanitizeCompareIds(nextIds);
+      persistHash();
+      renderSideBySide();
+      renderAll();
+    },
+    onToggleDifferences(next) {
+      onlyDifferences = next;
+      renderSideBySide();
+    },
+    onShare() {
+      void copyShareUrl('Side-by-side comparison link copied.');
+    },
+  }));
+}
 
 function renderWorkflows() {
   const root = byId('harness-workflows-root');
@@ -344,6 +380,34 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
         ? badge('Telemetry on', 'amber')
         : null);
 
+  const inCompare = compareIds.includes(harness.id);
+  const compareBtn = el('button', {
+    type: 'button',
+    class: 'card-compare-btn',
+    'aria-pressed': String(inCompare),
+    disabled: !inCompare && compareIds.length >= 4,
+    title: inCompare
+      ? `Remove ${harness.name} from side-by-side comparison`
+      : compareIds.length >= 4
+        ? 'Side-by-side comparison holds up to 4 harnesses'
+        : `Add ${harness.name} to side-by-side comparison`,
+  }, inCompare ? '✓ In compare' : '+ Compare');
+  compareBtn.addEventListener('click', () => {
+    if (inCompare) {
+      if (compareIds.length <= 2) {
+        announce('Keep at least 2 harnesses in the side-by-side table.');
+        return;
+      }
+      compareIds = compareIds.filter((id) => id !== harness.id);
+    } else if (compareIds.length < 4) {
+      compareIds = [...compareIds, harness.id];
+    }
+    persistHash();
+    renderSideBySide();
+    renderAll();
+    announce(inCompare ? `Removed ${harness.name} from comparison.` : `Added ${harness.name} to side-by-side comparison.`);
+  });
+
   return el('article', { class: 'verdict-card harness-card', 'data-tone': fitTone },
     el('div', { class: 'verdict-content harness-card-content' },
       el('header', { class: 'verdict-heading' },
@@ -363,10 +427,11 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
       el('p', { class: 'verdict-gap' }, el('strong', {}, 'Key gap'), harness.keyGap),
       pills,
       el('footer', { class: 'verdict-footer' },
+        compareBtn,
         el('span', {}, state.providers.length > 0
-          ? `${matchedProviders.length}/${state.providers.length} selected routes · ${controlPlanesCount} control planes`
-          : `${harness.license} · ${controlPlanesCount} control planes`),
-        link('Docs / Repo ↗', primaryUrl))));
+          ? `${matchedProviders.length}/${state.providers.length} routes · ${controlPlanesCount} planes`
+          : `${harness.license} · ${controlPlanesCount} planes`),
+        link('Docs ↗', primaryUrl))));
 }
 
 function syncControls() {
@@ -462,7 +527,7 @@ function renderAll() {
 }
 
 function persistHash() {
-  const fragment = encodeHarnessFragment(state, activeTab);
+  const fragment = encodeHarnessFragment(state, activeTab, compareIds);
   writeStorage(HARNESS_PROFILE_KEY, fragment);
   if (location.hash !== fragment) {
     history.replaceState(null, '', fragment);
@@ -471,7 +536,22 @@ function persistHash() {
 
 function commitState() {
   persistHash();
+  renderSideBySide();
   renderAll();
+}
+
+async function copyShareUrl(successMessage: string) {
+  const url = `${location.origin}${location.pathname}${encodeHarnessFragment(state, activeTab, compareIds)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    shareFallback.hidden = true;
+    announce(successMessage);
+  } catch {
+    shareFallback.value = url;
+    shareFallback.hidden = false;
+    shareFallback.select();
+    announce('Copy the link from the box below.');
+  }
 }
 
 matrixMatchedCheckbox.addEventListener('change', () => {
@@ -485,29 +565,22 @@ byId('reset-harnesses').addEventListener('click', () => {
   announce('Filters reset for this profile.');
 });
 
-byId('share-harnesses').addEventListener('click', async () => {
-  const url = `${location.origin}${location.pathname}${encodeHarnessFragment(state, activeTab)}`;
-  try {
-    await navigator.clipboard.writeText(url);
-    shareFallback.hidden = true;
-    announce('Shareable filter link copied.');
-  } catch {
-    shareFallback.value = url;
-    shareFallback.hidden = false;
-    shareFallback.select();
-    announce('Copy the link from the box below.');
-  }
+byId('share-harnesses').addEventListener('click', () => {
+  void copyShareUrl('Shareable filter link copied.');
 });
 
 window.addEventListener('hashchange', () => {
   const next = stateFromLocation();
   state = next.state;
   activeTab = next.tab;
+  compareIds = next.compareIds;
+  renderSideBySide();
   renderAll();
 });
 
 initTheme();
 initMyth();
 initChangelog();
+renderSideBySide();
 renderWorkflows();
 renderAll();

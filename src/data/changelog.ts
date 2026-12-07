@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.12.0';
+export const VERSION = '0.13.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.13.0',
+    date: '2026-12-07',
+    summary: 'Added interactive 2–4 harness side-by-side comparison with Vision, Browser/Computer use, WSL2, and OpenCode governance highlights.',
+    items: [
+      'New Side-by-Side Comparator on /harnesses/: pick any 2 to 4 harnesses (default: OpenCode vs GitHub Copilot CLI & Copilot app vs Claude Code), toggle Show only differences, swap columns, add harnesses from verdict cards (+ Compare), and share the exact comparison via URL hash.',
+      'Verified and separated Vision / image input, Browser use, Computer use, WSL2 backend workflows, and managed infrastructure/governance across all 17 harnesses.',
+      'Reframed the corporate Windows + WSL2 workflow around formal approval and coexistence of OpenCode (MIT, zero default telemetry, official GitHub Copilot partnership, EU/US no-training Go/Zen hosting) alongside the first-party GitHub Copilot desktop app.',
+    ],
+  },
   {
     version: '0.12.0',
     date: '2026-12-06',

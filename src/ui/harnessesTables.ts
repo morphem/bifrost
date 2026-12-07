@@ -17,7 +17,7 @@ import { badge, descriptionList, el, link, sourceList, SUPPORT_LABELS } from './
 
 export const HARNESS_TABS = [
   ['auth', 'Auth & Providers'],
-  ['agentic', 'Agentic & Delegation'],
+  ['agentic', 'Agentic, Tools & Vision'],
   ['surfaces', 'Surfaces, Windows & ACP'],
   ['benchmarks', 'Benchmarks, Privacy & Vitality'],
 ] as const;
@@ -285,14 +285,16 @@ function supportCol(
 }
 
 const AGENTIC_COLUMNS: readonly SortableColumn[] = [
+  supportCol('Vision', 'Vision / image input', (h) => h.tools.vision, (h) => [h.tools.summary]),
+  supportCol('Browser', 'Browser use', (h) => h.tools.browserUse, (h) => [h.tools.summary]),
+  supportCol('Computer', 'Computer use', (h) => h.tools.computerUse, (h) => [h.tools.summary]),
   supportCol('Subagents', 'Native subagents', (h) => h.agentic.subagents, (h) => [h.agentic.summary]),
   supportCol('Parallel', 'Parallel subagents', (h) => h.agentic.parallel, (h) => [h.agentic.summary]),
   supportCol('Worktrees', 'Worktree isolation', (h) => h.agentic.worktreeIsolation, (h) => [h.agentic.summary]),
-  supportCol('Cross-harness', 'Teams & cross-harness delegation', (h) => h.agentic.crossHarness, (h) => [h.agentic.summary]),
   supportCol('Plan mode', 'Plan / read-only mode', (h) => h.agentic.planMode, (h) => [h.agentic.summary]),
   supportCol('Schedules', 'Background & cron schedules', (h) => h.agentic.schedules, (h) => [h.agentic.summary]),
   supportCol('OS Sandbox', 'OS sandbox & isolation', (h) => h.agentic.osSandbox, (h) => [h.agentic.sandboxNote]),
-  supportCol('MCP', 'MCP client support', (h) => h.agentic.mcpClient, (h) => [h.agentic.summary]),
+  supportCol('MCP', 'MCP client support', (h) => h.agentic.mcpClient, (h) => [h.tools.extensibilityNote]),
 ];
 
 function renderSortableMatrix(
