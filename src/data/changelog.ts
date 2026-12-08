@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.13.1';
+export const VERSION = '0.14.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.14.0',
+    date: '2026-12-08',
+    summary: 'Refreshed all 19 control planes to the 2026-12-08 releases, added 9 field notes, and started a watchlist for candidate tools.',
+    items: [
+      'Updated release facts and sources for Paseo v0.20.2, T3 Code v0.1.15, Orca v1.4.299, HAPI v0.37.3, Happy cli-1.2.8, Happier v0.2.28, Hermes Agent v1.0.0, OpenClaw v2026.12.5, Claude Code v2.1.339, OpenCode v2.4.6, OpenHands v1.50.0, Agent Orchestrator v0.15.10, Codeg v0.52.0, Agent of Empires v1.27.0, and ColliePWA v1.32.0. GitHub metadata is current for all 19 repositories.',
+      'New ToS warnings: Orca Beta automatic account switching rotates Claude and Codex plan accounts at usage limits, and nightly Agent Orchestrator Cloud keeps the Google agy token in an Orchestrator proxy. Local agy acp stays the clean route.',
+      'Voice and privacy changes: T3 Code optional read-aloud, the open Paseo dictation defect at each 15 s auto-commit, OpenHands dictation that needs a transcription endpoint and an install event before consent, Happy iOS analytics v7 sending a hashed account ID when signed in (install ID fallback), and the paid Happy Cloud in development.',
+      'Added docs/watchlist.md with Multica and Paradev as candidates, and Paperclip and Vibe Kanban as deferred or rejected.',
+    ],
+  },
   {
     version: '0.13.1',
     date: '2026-12-07',

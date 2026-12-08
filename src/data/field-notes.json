@@ -78,6 +78,23 @@
     "version": "v0.19.0"
   },
   {
+    "id": "paseo-dictation-commit-buffer-drop",
+    "toolId": "paseo",
+    "kind": "caveat",
+    "provenance": "practitioner",
+    "claim": "Batch dictation lost audio that arrived during the 15 s auto-commit upload. Reproduced on v0.19.3.",
+    "context": "Same report: streaming audio during recording saved a median 0.5 s (30 s clip) and 0.57 s (60 s clip). Fix PR #9028 is open; see also Discussion #12308.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "Paseo Discussion #6739 comment",
+      "url": "https://github.com/getpaseo/paseo/discussions/6739#discussioncomment-20194083"
+    },
+    "observedAt": "2026-12-08",
+    "version": "v0.19.3"
+  },
+  {
     "id": "t3-code-server-over-tailscale",
     "toolId": "t3-code",
     "kind": "praise",
@@ -137,6 +154,23 @@
     },
     "observedAt": "2026-11-27",
     "version": "v0.1.13"
+  },
+  {
+    "id": "t3-code-read-aloud",
+    "toolId": "t3-code",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Optional read-aloud speaks replies with system voices, a local model, Grok TTS, OpenRouter, or ElevenLabs.",
+    "context": "Off by default. Shipped in v0.1.15. OpenAI TTS is not offered.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "T3 Code PR #35910",
+      "url": "https://github.com/pingdotgg/t3code/pull/35910"
+    },
+    "observedAt": "2026-12-08",
+    "version": "v0.1.15"
   },
   {
     "id": "orca-two-machine-view",
@@ -217,22 +251,21 @@
     "context": "The meter polls `agy -p /usage` while `agy` is signed in and its status bar item shows. Hide the item to stop the polling. Paseo checks only when asked."
   },
   {
-    "id": "orca-acp-client-identity",
+    "id": "orca-automatic-account-switching",
     "toolId": "orca",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "Before v1.4.287, Orca sent the ACP client name `zed` to `agy acp`. Since v1.4.287, it sends its own name, `orca`.",
-    "context": "The same release restored the Antigravity usage meter as an opt-in switch, off by default, with a notice that outside usage checks are not officially supported.",
+    "claim": "Beta automatic account switching moves an agent to the next saved Claude or Codex account at a usage limit.",
+    "context": "Beta since v1.4.292; v1.4.297 continues chats on another account. Rotation of plan accounts to avoid limits is a provider-terms risk.",
     "axes": [
-      "tokenSink",
-      "privacy"
+      "tokenSink"
     ],
     "source": {
-      "label": "Orca PR #54404",
-      "url": "https://github.com/stablyai/orca/pull/54404"
+      "label": "Orca release v1.4.292",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.292"
     },
-    "observedAt": "2026-12-03",
-    "version": "v1.4.287"
+    "observedAt": "2026-12-08",
+    "version": "v1.4.292"
   },
   {
     "id": "herdr-no-tmux-glitches",
@@ -404,20 +437,36 @@
     "observedAt": "2026-11-27"
   },
   {
-    "id": "happy-closed-session-offline",
+    "id": "happy-cloud-credit-billing",
     "toolId": "happy",
-    "kind": "friction",
-    "provenance": "practitioner",
-    "claim": "A closed session stayed offline on mobile.",
-    "context": "The CLI 1.2.5 release notes explicitly preserve closed state.",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "A paid Happy Cloud is in development: waitlist, Stripe credit billing, and a monthly spending cap.",
+    "context": "Mobile billing settings are read-only. Public pricing is not in the repository on 2026-12-08.",
     "axes": [
-      "mobileRemote"
+      "privacy"
     ],
     "source": {
-      "label": "Happy discussion #218",
-      "url": "https://github.com/slopus/happy/discussions/218"
+      "label": "Happy commit 7b596d5",
+      "url": "https://github.com/slopus/happy/commit/7b596d5c63b55e09e2659bdf231347f9b1bf96ad"
     },
-    "observedAt": "2026-11-27"
+    "observedAt": "2026-12-08"
+  },
+  {
+    "id": "happy-analytics-account-identity",
+    "toolId": "happy",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Analytics v7 attaches a hashed account ID to iOS events when signed in (install ID fallback).",
+    "context": "Happy Relay forwards its existing anonId without re-hashing, and distinct_id stays the install ID. PRIVACY.md was updated in the same change.",
+    "axes": [
+      "privacy"
+    ],
+    "source": {
+      "label": "Happy commit 23f654e",
+      "url": "https://github.com/slopus/happy/commit/23f654ed714bcd176dec335dc54e9ecdc3dbc241"
+    },
+    "observedAt": "2026-12-08"
   },
   {
     "id": "collie-pwa-phone-journal",
@@ -719,23 +768,6 @@
     "observedAt": "2026-11-27"
   },
   {
-    "id": "openhands-canvas-lost-settings",
-    "toolId": "openhands-canvas",
-    "kind": "friction",
-    "provenance": "issue-tracker",
-    "claim": "Unsaved automation settings were lost when the user switched conversations.",
-    "context": "GitHub marks the report closed.",
-    "axes": [
-      "automation"
-    ],
-    "source": {
-      "label": "OpenHands issue #19871",
-      "url": "https://github.com/OpenHands/OpenHands/issues/19871"
-    },
-    "observedAt": "2026-11-27",
-    "version": "v1.42.0"
-  },
-  {
     "id": "openhands-canvas-slow-history",
     "toolId": "openhands-canvas",
     "kind": "friction",
@@ -750,6 +782,39 @@
       "url": "https://github.com/OpenHands/OpenHands/issues/16559"
     },
     "observedAt": "2026-11-27"
+  },
+  {
+    "id": "openhands-canvas-dictation-endpoint",
+    "toolId": "openhands-canvas",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Desktop dictation needs a configured transcription endpoint; without one, the microphone is hidden.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "OpenHands PR #20178",
+      "url": "https://github.com/OpenHands/OpenHands/pull/20178"
+    },
+    "observedAt": "2026-12-08",
+    "version": "v1.50.0"
+  },
+  {
+    "id": "openhands-canvas-preconsent-install-event",
+    "toolId": "openhands-canvas",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Canvas sends an anonymous PostHog install event before the user gives consent.",
+    "context": "After consent and Cloud sign-in, Canvas can link the event to the Cloud user.",
+    "axes": [
+      "privacy"
+    ],
+    "source": {
+      "label": "OpenHands telemetry guide (v1.50.0)",
+      "url": "https://github.com/OpenHands/OpenHands/blob/v1.50.0/.agents/skills/telemetry-analytics/references/guide.md"
+    },
+    "observedAt": "2026-12-08",
+    "version": "v1.50.0"
   },
   {
     "id": "zed-parallel-agents",
@@ -951,6 +1016,22 @@
     "observedAt": "2026-11-27"
   },
   {
+    "id": "claude-remote-control-mac-phone-messages",
+    "toolId": "claude-remote-control",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Phone messages to a session started on a Mac were lost.",
+    "context": "Open issue on 2026-12-08.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Claude Code issue #114361",
+      "url": "https://github.com/anthropics/claude-code/issues/114361"
+    },
+    "observedAt": "2026-12-08"
+  },
+  {
     "id": "agent-orchestrator-ci-feedback-loop",
     "toolId": "agent-orchestrator",
     "kind": "praise",
@@ -985,22 +1066,6 @@
     "observedAt": "2026-12-03"
   },
   {
-    "id": "agent-orchestrator-windows-resume",
-    "toolId": "agent-orchestrator",
-    "kind": "friction",
-    "provenance": "issue-tracker",
-    "claim": "On Windows, sessions could not resume after a daemon restart; only a fresh spawn recovered them.",
-    "context": "Open issue. The report also shows worker reports retrying many times against a stopped orchestrator.",
-    "axes": [
-      "extensibility"
-    ],
-    "source": {
-      "label": "Agent Orchestrator issue #6639",
-      "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/6639"
-    },
-    "observedAt": "2026-12-03"
-  },
-  {
     "id": "agent-orchestrator-agy-stuck-status",
     "toolId": "agent-orchestrator",
     "kind": "friction",
@@ -1015,6 +1080,23 @@
       "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/5050"
     },
     "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-orchestrator-cloud-agy-proxy",
+    "toolId": "agent-orchestrator",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Nightly AO Cloud runs agy while an Orchestrator model proxy holds and refreshes the Google token.",
+    "context": "Not in v0.15.10. The Antigravity terms forbid OAuth tokens in third-party software and model proxies. Local agy acp stays the clean route.",
+    "axes": [
+      "tokenSink",
+      "privacy"
+    ],
+    "source": {
+      "label": "Agent Orchestrator PR #9593",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9593"
+    },
+    "observedAt": "2026-12-08"
   },
   {
     "id": "codeg-official-agy-install",
