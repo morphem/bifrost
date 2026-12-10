@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.14.0';
+export const VERSION = '0.15.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.15.0',
+    date: '2026-12-10',
+    summary: 'Added the Google AI Ultra 30-day third-party pilot (2026-12-09 to 2027-01-09) for 7 listed apps, with its data terms and the Google AI Pro exclusion.',
+    items: [
+      'The Google policy now covers Google AI Pro and Ultra: Antigravity routes plus the Ultra pilot for Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi (per-app OAuth with PKCE and DPoP, machine-bound sign-in, re-login every 7 days, a separate monthly allowance, and 4 Gemini models). The Antigravity FAQ link is fixed.',
+      'Data caveat: pilot requests follow the Gemini API Unpaid Services terms, so Google may log prompts and code and use them to train models. Google AI Pro, Plus, Workspace, Education, Ultra for Business, and family members are not eligible.',
+      'Harness comparator: OpenCode v2.5.1, Pi v1.9.0, Hermes Agent v1.0.0, and Oh My Pi v19.4.10 show an Official amber Google AI Pro / Ultra route. The Oh My Pi antigravity-cli provider stays unauthorized. Other harnesses are not on the pilot list.',
+      'Control planes: OpenCode gets a Partial Google route, OpenClaw and Hermes Agent show the pilot end date, T3 Code cites Google as an allowed ACP route, and Orca v1.4.304 account switching now also covers Antigravity terminals. Added 3 field notes and refreshed GitHub metadata.',
+    ],
+  },
   {
     version: '0.14.0',
     date: '2026-12-08',

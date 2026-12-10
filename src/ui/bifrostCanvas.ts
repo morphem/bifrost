@@ -46,7 +46,7 @@ const PLAN_FALLBACK_HARNESS: Record<SubscriptionId, string> = {
 const COMPACT_PLANS: Record<SubscriptionId, string> = {
   'chatgpt-plus': 'OpenAI',
   'claude-pro': 'Claude',
-  'google-ai-pro': 'Antigravity',
+  'google-ai-pro': 'Google AI',
   'github-copilot': 'Copilot',
   cursor: 'Cursor',
   'opencode-go': 'OpenCode Go',
@@ -84,6 +84,9 @@ function routesFor(
     let harness = harnesses.find(({ id }) => id === reference)?.name ?? reference;
     if (!harness && subscription === 'google-ai-pro' && /\bgemini[ -]cli\b/i.test(route.summary)) {
       harness = 'Gemini CLI';
+    }
+    if (!harness && subscription === 'google-ai-pro' && /\bGoogle AI Ultra\b/i.test(route.summary)) {
+      harness = 'Ultra plan sign-in';
     }
 
     return {

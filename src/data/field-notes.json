@@ -255,17 +255,17 @@
     "toolId": "orca",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "Beta automatic account switching moves an agent to the next saved Claude or Codex account at a usage limit.",
-    "context": "Beta since v1.4.292; v1.4.297 continues chats on another account. Rotation of plan accounts to avoid limits is a provider-terms risk.",
+    "claim": "Beta account switching moves an agent to the next saved Claude, Codex, or Antigravity account at a usage limit.",
+    "context": "Beta since v1.4.292; v1.4.304 extends it to Codex and Antigravity terminals and workers. Rotation of plan accounts to avoid limits is a provider-terms risk.",
     "axes": [
       "tokenSink"
     ],
     "source": {
-      "label": "Orca release v1.4.292",
-      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.292"
+      "label": "Orca release v1.4.304",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.304"
     },
-    "observedAt": "2026-12-08",
-    "version": "v1.4.292"
+    "observedAt": "2026-12-10",
+    "version": "v1.4.304"
   },
   {
     "id": "herdr-no-tmux-glitches",
@@ -627,6 +627,24 @@
     "version": "v0.20.2"
   },
   {
+    "id": "hermes-agent-google-ai-ultra-pilot",
+    "toolId": "hermes-agent",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The Google AI Ultra pilot in the official Google plugin ends 2027-01-09; Google may train on prompts and code.",
+    "context": "Pilot requests follow the Gemini API Unpaid Services terms, with no Zero Data Retention. Google AI Pro is not eligible. Re-login every 7 days.",
+    "axes": [
+      "tokenSink",
+      "privacy"
+    ],
+    "source": {
+      "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+      "url": "https://ai.dev/connect"
+    },
+    "observedAt": "2026-12-10",
+    "version": "v1.0.0"
+  },
+  {
     "id": "openclaw-telegram-research",
     "toolId": "openclaw",
     "kind": "praise",
@@ -689,6 +707,22 @@
     },
     "observedAt": "2026-12-04",
     "version": "v2026.12.2"
+  },
+  {
+    "id": "openclaw-google-ai-ultra-pilot",
+    "toolId": "openclaw",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The Google provider signs in to the Google AI Ultra pilot (through 2027-01-09); Google AI Pro is not eligible.",
+    "context": "Google enabled the client on about 2026-12-09 with no OpenClaw update. Unpaid Services terms apply. Do not give group-chat members the Ultra model.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+      "url": "https://ai.dev/connect"
+    },
+    "observedAt": "2026-12-10"
   },
   {
     "id": "nanoclaw-async-bridge",
@@ -952,6 +986,24 @@
       "url": "https://www.reddit.com/r/opencodeCLI/comments/1xm00sa/session_cache_concurrency_issues_with_opencodego/"
     },
     "observedAt": "2026-11-27"
+  },
+  {
+    "id": "opencode-google-ai-ultra-pilot",
+    "toolId": "opencode",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "v2.5.1 joins the Google AI Ultra pilot (through 2027-01-09); Google may train on prompts under Unpaid Services terms.",
+    "context": "Personal Google AI Ultra only; Google AI Pro and Workspace are not eligible. Re-login every 7 days. Use a paid Gemini API key for confidential code.",
+    "axes": [
+      "tokenSink",
+      "privacy"
+    ],
+    "source": {
+      "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+      "url": "https://ai.dev/connect"
+    },
+    "observedAt": "2026-12-10",
+    "version": "v2.5.1"
   },
   {
     "id": "claude-remote-control-commute",

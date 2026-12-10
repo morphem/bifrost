@@ -199,7 +199,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-10",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
@@ -225,7 +225,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified `agy acp` and identifies as T3 Code. v0.1.13 removed quota reads through internal Google APIs and the OAuth token refresh. Since v0.1.15, T3 Code prefers a compatible `agy` on `PATH` and updates it with `agy update`; the managed download is the fallback.",
+        "summary": "Runs the unmodified agy acp and identifies as T3 Code. Google names T3 Code as an allowed ACP route on Antigravity limits; it does not need the Google AI Ultra third-party pilot. v0.1.13 removed quota reads through internal Google APIs and the OAuth token refresh. Since v0.1.15, T3 Code prefers a compatible agy on PATH and updates it with agy update; the managed download is the fallback.",
         "sourceUrl": "https://github.com/pingdotgg/t3code/pull/43026"
       },
       "github-copilot": {
@@ -358,6 +358,14 @@
       {
         "label": "PR #49288: redact OTLP URLs from telemetry",
         "url": "https://github.com/pingdotgg/t3code/pull/49288"
+      },
+      {
+        "label": "Google AI Studio: Antigravity and the Ultra pilot (names T3 Code)",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "Google blog: Google AI Ultra plan in eligible coding agents (2026-12-09)",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
       }
     ]
   },
@@ -370,7 +378,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-10",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -399,7 +407,7 @@
         "level": "yes",
         "tone": "amber",
         "summary": "Runs the unmodified `agy acp` in Orca chat (since v1.4.295, each chat runs on its own isolated Antigravity ACP server) and the `agy` CLI in terminals. Since v1.4.288, the usage meter is on by default and polls headless `agy -p /usage` while signed in and its status bar item shows. Headless `agy` writes commit text again.",
-        "tosNote": "Saved-account switching swaps the `agy` login file and can move a chat to another account at a usage limit. Google has not said if this is allowed.",
+        "tosNote": "Saved-account switching swaps the agy login file and can move a chat to another account at a usage limit. Since v1.4.304, automatic account switching also covers Antigravity terminals and terminal workers. Google has not said if this is allowed, and the terms forbid pooling entitlements across users.",
         "sourceUrl": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
       },
       "github-copilot": {
@@ -554,6 +562,10 @@
       {
         "label": "Release v1.4.299",
         "url": "https://github.com/stablyai/orca/releases/tag/v1.4.299"
+      },
+      {
+        "label": "Orca v1.4.304 release (account switching for Antigravity terminals)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.304"
       }
     ]
   },
@@ -1291,7 +1303,7 @@
     "licenseLabel": "MIT (forks must register their own Google OAuth client)",
     "homepage": "https://hermes-agent.nousresearch.com/docs/",
     "repo": "NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-10",
     "labPilot": false,
     "axes": {
       "mobileRemote": 60,
@@ -1316,8 +1328,8 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "The optional antigravity-cli skill calls the official `agy` as a tool. Community catalog plugins run Hermes on `agy` as its model. Since v1.0.0, the official Google plugin signs in to Gemini only for Google AI Ultra (separate plan allowance, 7-day sign-in grant); Google AI Pro is not eligible.",
-        "tosNote": "Catalog plugins that remove the `agy` tools to use it as a model, or link its OAuth token file, breach the 2026-12-01 terms. Use the skill or a Gemini API key.",
+        "summary": "The optional antigravity-cli skill calls the official agy as a tool. Community catalog plugins run Hermes on agy as its model. Since v1.0.0, the official Google plugin signs in to Gemini for Google AI Ultra only, on Google's official 30-day pilot (through 2027-01-09; separate plan allowance, 7-day re-login). Google AI Pro is not eligible.",
+        "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms: Google may log prompts and code and use them to train models (no Zero Data Retention). Catalog plugins that remove the agy tools to use it as a model, or link its OAuth token file, breach the 2026-12-01 terms. Use the skill or a Gemini API key.",
         "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md"
       },
       "github-copilot": {
@@ -1436,6 +1448,10 @@
       {
         "label": "Google Gemini guide (v1.0.0)",
         "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/guides/google-gemini.md"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents (pilot)",
+        "url": "https://ai.dev/connect"
       }
     ]
   },
@@ -1448,7 +1464,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-10",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1473,8 +1489,8 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Since v2026.12.2, native chat runs the unmodified `agy acp` with the CLI's own sign-in; OpenClaw stores no Antigravity credential. Fixed-choice Antigravity questions need an interactive client.",
-        "tosNote": "The terms forbid sharing one entitlement, so do not give group-chat members the Antigravity model. A third-party plugin that runs `agy` as the OpenClaw runtime is still close to the raw model proxy ban.",
+        "summary": "Since v2026.12.2, native chat runs the unmodified agy acp with the CLI's own sign-in; OpenClaw stores no Antigravity credential. Google AI Ultra only: the Google provider also signs in to Google's official 30-day Ultra pilot (live since about 2026-12-09, through 2027-01-09; Google lists OpenClaw). Google AI Pro is not eligible for the pilot.",
+        "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms (Google may train on prompts and code). The plan is personal: do not give group-chat members the Ultra or Antigravity model. A third-party plugin that runs agy as the OpenClaw runtime or reuses Antigravity tokens is still close to the raw model proxy ban.",
         "sourceUrl": "https://docs.openclaw.ai/tools/acp-agents-setup#google-antigravity-in-native-chat"
       },
       "github-copilot": {
@@ -1596,6 +1612,18 @@
       {
         "label": "Release v2026.12.6-beta.1 (iPhone automation, beta)",
         "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.6-beta.1"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents (pilot)",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "OpenClaw: Google AI Ultra plan provider docs",
+        "url": "https://docs.openclaw.ai/providers/google-ai-ultra-plan"
+      },
+      {
+        "label": "OpenClaw issue #210913: Google enabled the Ultra plan client",
+        "url": "https://github.com/openclaw/openclaw/issues/210913"
       }
     ]
   },
@@ -2015,7 +2043,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://opencode.ai",
     "repo": "anomalyco/opencode",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-10",
     "labPilot": true,
     "labNote": "Lab runs `opencode serve --service` on :8447 with claude-agent connected (12 Claude Pro models) and subagent profiles for GPT-6.2 Sol, GPT-6.1 Terra, Opus, Sonnet, and GLM 5.3 via OpenCode Go.",
     "axes": {
@@ -2040,11 +2068,11 @@
         "tosNote": "OpenCode replaces Claude Code tools. Whether Anthropic treats this as ordinary use of Claude Code is unverified; the doc page is noindex."
       },
       "google-ai-pro": {
-        "level": "no",
-        "tone": "dim",
-        "summary": "No built-in Antigravity provider. A built-in `agy acp` provider is an open pull request.",
-        "tosNote": "Community plugins that reuse Google OAuth tokens breach the terms. OpenCode removed them from its V1 ecosystem docs on 2026-12-01.",
-        "sourceUrl": "https://github.com/anomalyco/opencode/pull/67463"
+        "level": "partial",
+        "tone": "amber",
+        "summary": "Google AI Ultra only: since v2.5.1 (PR #69307), the built-in Google AI Ultra plan sign-in runs Gemini 4 models on Google's official 30-day pilot allowance (through 2027-01-09; Google lists OpenCode). Google AI Pro, Plus, and Workspace are not eligible. A built-in agy acp provider is still an open pull request.",
+        "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms: Google may log prompts and code and use them to train models, so use a paid Gemini API key for confidential code. Re-login every 7 days. Community plugins that reuse Antigravity OAuth tokens still breach the terms.",
+        "sourceUrl": "https://ai.dev/connect"
       },
       "github-copilot": {
         "level": "yes",
@@ -2176,6 +2204,18 @@
       {
         "label": "OpenCode Go guide (v2.4.6)",
         "url": "https://github.com/anomalyco/opencode/blob/v2.4.6/services/site/src/docs/content/console/go.mdx"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents (pilot)",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "OpenCode v2.5.1 release",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+      },
+      {
+        "label": "OpenCode PR #69307: Google AI Ultra plan sign-in on by default",
+        "url": "https://github.com/anomalyco/opencode/pull/69307"
       }
     ]
   },

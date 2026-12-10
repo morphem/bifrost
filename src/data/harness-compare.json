@@ -31,7 +31,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login. Gemini models are available through your GitHub Copilot subscription instead."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Gemini models are available through your GitHub Copilot subscription instead. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -176,9 +176,9 @@
     "license": "MIT",
     "repo": "anomalyco/opencode",
     "homepage": "https://opencode.ai/docs",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-10",
     "starsLabel": "231k",
-    "latestRelease": "v2.4.5 (2026-12-04)",
+    "latestRelease": "v2.5.1 (2026-12-09)",
     "providers": {
       "github-copilot": {
         "status": "official",
@@ -200,9 +200,11 @@
         "sourceUrl": "https://opencode.ai/docs/providers/"
       },
       "google-ai-plan": {
-        "status": "no",
-        "tone": "dim",
-        "summary": "No sanctioned Google AI Pro consumer OAuth route."
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v2.5.1 (PR #69307), the Google AI Ultra plan sign-in uses OpenCode's registered Google OAuth client (PKCE + DPoP). Re-login every 7 days; separate monthly pool. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key for confidential code. Personal @gmail.com Ultra accounts only; Workspace is not eligible.",
+        "sourceUrl": "https://ai.dev/connect"
       },
       "opencode-go": {
         "status": "native",
@@ -324,6 +326,18 @@
       {
         "label": "OpenCode tools & desktop browser",
         "url": "https://opencode.ai/docs/tools"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "OpenCode v2.5.1 release",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+      },
+      {
+        "label": "OpenCode PR #69307: Google AI Ultra plan sign-in on by default",
+        "url": "https://github.com/anomalyco/opencode/pull/69307"
       }
     ],
     "tools": {
@@ -372,7 +386,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "Anthropic models only; no Google AI Pro login."
+        "summary": "Anthropic models only; no Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -538,7 +552,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -845,7 +859,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro consumer login."
+        "summary": "No Google AI Pro or Ultra consumer sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "unverified",
@@ -980,9 +994,9 @@
     "license": "MIT",
     "repo": "NousResearch/hermes-agent",
     "homepage": "https://github.com/NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-10",
     "starsLabel": "269k",
-    "latestRelease": "v0.23.6 (2026-12-02)",
+    "latestRelease": "v1.0.0 (2026-12-08)",
     "providers": {
       "github-copilot": {
         "status": "official",
@@ -1004,9 +1018,11 @@
         "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
       },
       "google-ai-plan": {
-        "status": "no",
-        "tone": "dim",
-        "summary": "No Google AI Pro consumer login."
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v1.0.0, the official Google plugin signs in to the Google AI Ultra plan. Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key for confidential code. Hermes states that no Zero Data Retention applies.",
+        "sourceUrl": "https://ai.dev/connect"
       },
       "opencode-go": {
         "status": "cloud-api",
@@ -1117,6 +1133,18 @@
       {
         "label": "Hermes computer use docs",
         "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/computer-use"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "Hermes Agent v1.0.0 release",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"
+      },
+      {
+        "label": "Hermes Google Gemini guide at v1.0.0",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/guides/google-gemini.md"
       }
     ],
     "tools": {
@@ -1166,7 +1194,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "Gemini API key / Vertex only; no consumer Google AI Pro OAuth."
+        "summary": "Gemini API key / Vertex only; no consumer Google AI Pro or Ultra OAuth. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "unverified",
@@ -1316,7 +1344,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -1459,7 +1487,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No sanctioned Google AI Pro OAuth."
+        "summary": "No sanctioned Google AI Pro or Ultra OAuth. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "unverified",
@@ -1582,9 +1610,9 @@
     "license": "MIT",
     "repo": "earendil-works/pi",
     "homepage": "https://github.com/earendil-works/pi",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-10",
     "starsLabel": "126k",
-    "latestRelease": "v1.8.0 (2026-12-03)",
+    "latestRelease": "v1.9.0 (2026-12-09)",
     "providers": {
       "github-copilot": {
         "status": "impersonation",
@@ -1607,9 +1635,11 @@
         "sourceUrl": "https://github.com/earendil-works/pi"
       },
       "google-ai-plan": {
-        "status": "no",
-        "tone": "dim",
-        "summary": "No Google AI Pro OAuth module found."
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v1.9.0 (PR #12614), /login google-ai-ultra signs in to the Google AI Ultra plan. Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key for confidential code.",
+        "sourceUrl": "https://ai.dev/connect"
       },
       "opencode-go": {
         "status": "cloud-api",
@@ -1711,6 +1741,22 @@
       {
         "label": "Pi docs index",
         "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/index.md"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "Pi v1.9.0 release",
+        "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.0"
+      },
+      {
+        "label": "Pi PR #12614: Google AI Ultra plan",
+        "url": "https://github.com/earendil-works/pi/pull/12614"
+      },
+      {
+        "label": "Pi subscriptions docs at v1.9.0",
+        "url": "https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/subscriptions.md"
       }
     ],
     "tools": {
@@ -1734,9 +1780,9 @@
     "license": "MIT",
     "repo": "can1357/oh-my-pi",
     "homepage": "https://github.com/can1357/oh-my-pi",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-10",
     "starsLabel": "41k",
-    "latestRelease": "v19.4.5 (2026-12-05)",
+    "latestRelease": "v19.4.11 (2026-12-10)",
     "providers": {
       "github-copilot": {
         "status": "impersonation",
@@ -1758,10 +1804,11 @@
         "sourceUrl": "https://github.com/can1357/oh-my-pi"
       },
       "google-ai-plan": {
-        "status": "unofficial",
-        "tone": "violet",
-        "summary": "antigravity-cli provider drives agy as a model inside Oh My Pi's external agent loop on consumer OAuth, which sits close to Google's raw model proxy ban.",
-        "enterpriseNote": "Violates Google's 2026-12-01 raw model proxy restriction."
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v19.4.10, the google-ai-ultra provider signs in to the Google AI Ultra plan (Google lists omp). Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "The separate antigravity-cli provider still drives agy inside Oh My Pi's own agent loop; Google does not authorize it, and it sits close to the 2026-12-01 raw model proxy ban. Google states that Search grounding is not available on this plan, although the v19.4.10 notes claim it. Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key for confidential code.",
+        "sourceUrl": "https://ai.dev/connect"
       },
       "opencode-go": {
         "status": "unverified",
@@ -1870,6 +1917,18 @@
       {
         "label": "Oh My Pi computer tool",
         "url": "https://github.com/can1357/oh-my-pi/blob/21f9770/docs/tools/computer.md"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "Oh My Pi v19.4.10 release",
+        "url": "https://github.com/can1357/oh-my-pi/releases/tag/v19.4.10"
+      },
+      {
+        "label": "Oh My Pi commit: Google AI Ultra plan sign-in",
+        "url": "https://github.com/can1357/oh-my-pi/commit/28d999a1b096"
       }
     ],
     "tools": {
@@ -1915,7 +1974,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -2057,7 +2116,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "unverified",
@@ -2195,7 +2254,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "API keys only; no Google AI Pro OAuth."
+        "summary": "API keys only; no Google AI Pro or Ultra OAuth. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -2337,7 +2396,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",
@@ -2476,7 +2535,7 @@
       "google-ai-plan": {
         "status": "no",
         "tone": "dim",
-        "summary": "No Google AI Pro login."
+        "summary": "No Google AI Pro or Ultra plan sign-in. Not on the 7-app Google AI Ultra pilot list."
       },
       "opencode-go": {
         "status": "no",

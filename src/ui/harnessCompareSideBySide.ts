@@ -111,7 +111,7 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
         providerRow('GitHub Copilot', 'github-copilot', mode),
         providerRow('Claude plan', 'claude-plan', mode),
         providerRow('ChatGPT plan', 'chatgpt-plan', mode),
-        providerRow('Google AI Pro', 'google-ai-plan', mode),
+        providerRow('Google AI Pro / Ultra', 'google-ai-plan', mode),
         providerRow('OpenCode Go / Zen', 'opencode-go', mode),
         providerRow('AWS Bedrock', 'aws-bedrock', mode),
         providerRow('Google Vertex AI', 'google-vertex', mode),

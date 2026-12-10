@@ -147,3 +147,18 @@ test('providerCompareKey keeps distinct auth notes visible under Show only diffe
     'Unverified routes with no visible detail should collapse as equal',
   );
 });
+
+test('Google AI Ultra pilot apps have an official amber route, and unlisted harnesses stay unavailable', () => {
+  const byId = new Map(HARNESS_COMPARE.map((h) => [h.id, h]));
+  for (const id of ['opencode', 'pi', 'hermes', 'oh-my-pi']) {
+    const route = byId.get(id)!.providers['google-ai-plan'];
+    assert.equal(route.status, 'official', `${id} is on Google's 7-app Ultra pilot list`);
+    assert.equal(route.tone, 'amber', `${id} carries the Unpaid Services and Pro exclusion caveat`);
+    assert.match(route.summary, /Google AI Pro is not eligible/);
+    assert.match(route.summary, /2027-01-09/);
+  }
+  for (const id of ['claude-code', 'codex-cli', 'cline']) {
+    assert.equal(byId.get(id)!.providers['google-ai-plan'].status, 'no', `${id} is not on the Ultra pilot list`);
+  }
+  assert.equal(byId.get('antigravity-cli')!.providers['google-ai-plan'].status, 'native');
+});

@@ -113,8 +113,8 @@
         "badge": "MIT · Apache-2.0",
         "tone": "sky",
         "stack": "OpenCode · Hermes Agent · Oh My Pi (omp)",
-        "summary": "Switch between ChatGPT OAuth, GitHub Copilot, OpenCode Go, API keys, and local Ollama inside one interface with zero vendor telemetry.",
-        "caveat": "Watch provider terms: avoid Oh My Pi's antigravity-cli proxy or Anthropic OAuth spoofing if you want zero account-suspension risk.",
+        "summary": "Switch between ChatGPT OAuth, GitHub Copilot, OpenCode Go, API keys, and local Ollama inside one interface with zero vendor telemetry. OpenCode, Pi, Oh My Pi, and Hermes also sign in to the official Google AI Ultra 30-day pilot (through 2027-01-09).",
+        "caveat": "Watch provider terms: avoid Oh My Pi's antigravity-cli proxy or Anthropic OAuth spoofing if you want zero account-suspension risk. The Google AI Ultra pilot excludes Google AI Pro and follows Unpaid Services terms, so Google may train on your prompts and code.",
         "harnessIds": ["opencode", "hermes", "oh-my-pi"]
       },
       {
@@ -132,6 +132,7 @@
       { "label": "Artificial Analysis Coding Agent Index", "url": "https://artificialanalysis.ai/agents/coding-agents" },
       { "label": "Antigravity FAQ", "url": "https://antigravity.google/docs/faq" },
       { "label": "OpenCode providers", "url": "https://opencode.ai/docs/providers/" },
+      { "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents", "url": "https://ai.dev/connect" },
       { "label": "DeepSeek subagent ACP client", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md" }
     ]
   }

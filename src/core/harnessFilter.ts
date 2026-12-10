@@ -41,9 +41,9 @@ export const HARNESS_PROVIDERS: readonly HarnessProviderMeta[] = [
   },
   {
     id: 'google-ai-plan',
-    label: 'Google AI plan',
-    shortLabel: 'Google AI Pro',
-    hint: 'AI Pro · Ultra (Antigravity login)',
+    label: 'Google AI Pro / Ultra',
+    shortLabel: 'Google AI Pro / Ultra',
+    hint: 'AI Pro · Ultra (Antigravity; Ultra pilot sign-in in 7 listed apps)',
     group: 'subscription',
   },
   {
@@ -221,7 +221,7 @@ export const HARNESS_PRESETS: readonly HarnessPreset[] = [
     id: 'ind-multisub',
     mode: 'individual',
     label: 'Multi-subscription coding',
-    description: 'Personal coding across Claude, ChatGPT, Google AI Pro, and GitHub Copilot plans.',
+    description: 'Personal coding across Claude, ChatGPT, Google AI Pro or Ultra, and GitHub Copilot plans.',
     state: {
       mode: 'individual',
       providers: ['claude-plan', 'chatgpt-plan', 'google-ai-plan', 'github-copilot'],

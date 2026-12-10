@@ -95,8 +95,8 @@ export const SUBSCRIPTION_META: Record<
     group: 'major',
   },
   'google-ai-pro': {
-    label: 'Google / Antigravity',
-    shortLabel: 'Antigravity',
+    label: 'Google AI Pro / Ultra',
+    shortLabel: 'Google AI',
     tierHint: 'AI Pro · Ultra',
     group: 'major',
   },
