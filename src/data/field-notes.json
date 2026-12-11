@@ -173,6 +173,22 @@
     "version": "v0.1.15"
   },
   {
+    "id": "t3-code-mobile-dictation-language",
+    "toolId": "t3-code",
+    "kind": "caveat",
+    "provenance": "issue-tracker",
+    "claim": "Mobile sends auto as the dictation language when it uses a host or cloud provider.",
+    "context": "Open PR #46953 proposes sending the selected language, such as Polish.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "T3 Code PR #46953",
+      "url": "https://github.com/pingdotgg/t3code/pull/46953"
+    },
+    "observedAt": "2026-12-11"
+  },
+  {
     "id": "orca-two-machine-view",
     "toolId": "orca",
     "kind": "praise",
@@ -404,6 +420,23 @@
       "url": "https://github.com/tiann/hapi/discussions/98"
     },
     "observedAt": "2026-11-27"
+  },
+  {
+    "id": "hapi-custom-stt-language",
+    "toolId": "hapi",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "The hub passes pl-PL unchanged to a custom endpoint when Android or web selects Polish.",
+    "context": "If the endpoint accepts only pl, normalize the tag there or use automatic language detection with a Polish default.",
+    "axes": [
+      "voice"
+    ],
+    "source": {
+      "label": "HAPI hub transcription request",
+      "url": "https://github.com/tiann/hapi/blob/bea661caae6d85f302b5b90e88cb81a5f8c915fe/hub/src/web/routes/voice.ts#L98-L170"
+    },
+    "observedAt": "2026-12-11",
+    "version": "v0.37.3"
   },
   {
     "id": "happy-readable-output",
@@ -1284,16 +1317,17 @@
     "toolId": "happier",
     "kind": "praise",
     "provenance": "vendor",
-    "claim": "Local voice accepts a self-hosted OpenAI-compatible transcription endpoint or on-device neural STT.",
-    "context": "Local voice is an experimental feature that the user turns on in Settings.",
+    "claim": "Local voice sends completed recordings to a self-hosted OpenAI-compatible endpoint.",
+    "context": "Local voice is experimental. The client omits the language field. Set Polish or enable language detection on the endpoint.",
     "axes": [
       "voice"
     ],
     "source": {
-      "label": "Happier local voice providers",
-      "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/local-providers.mdx"
+      "label": "Happier v0.2.28 HTTP transcription client",
+      "url": "https://github.com/happier-dev/happier/blob/ui-web-v0.2.28/apps/ui/sources/voice/input/HttpSttController.ts#L17-L70"
     },
-    "observedAt": "2026-12-03"
+    "observedAt": "2026-12-11",
+    "version": "v0.2.28"
   },
   {
     "id": "happier-agy-pools-unapproved",

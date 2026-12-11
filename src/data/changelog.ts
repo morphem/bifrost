@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.15.0';
+export const VERSION = '0.15.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.15.1',
+    date: '2026-12-11',
+    summary: 'Verified custom transcription, live dictation preview, and Polish language support across control planes.',
+    items: [
+      'T3 Code and Happy have no released custom transcription endpoint. Herdr Mobile uses on-device dictation. Agent Orchestrator supports native mobile dictation.',
+      'Orca, Happier, HAPI, ColliePWA, and OpenHands Canvas send completed recordings to custom endpoints. Orca shows live text with local models on the host.',
+      'Documented language settings, editing before sending in Happier, and the T3 Code nightly dictation changes.',
+    ],
+  },
   {
     version: '0.15.0',
     date: '2026-12-10',

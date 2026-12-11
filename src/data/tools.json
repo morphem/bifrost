@@ -199,14 +199,14 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
       "mobileRemote": 82,
       "privacy": 42,
       "tokenSink": 82,
-      "voice": 62,
+      "voice": 60,
       "automation": 72,
       "extensibility": 78
     },
@@ -277,8 +277,8 @@
     },
     "capabilities": {
       "voiceDictation": "yes",
-      "customStt": "unverified",
-      "voiceSummary": "Mobile uses device transcription; desktop and web can send audio to the environment with local live preview. Cloud paths use fixed OpenAI, xAI, and OpenRouter endpoints. Since v0.1.15, optional read-aloud (off by default) uses system voices, a local model, or Grok TTS, OpenRouter, and ElevenLabs with the dictation keys. Polish UI since v0.1.14. A custom STT URL is unverified.",
+      "customStt": "no",
+      "voiceSummary": "Cloud dictation uses four fixed endpoints: OpenAI, xAI, OpenRouter, and ElevenLabs. Open PR #44270 proposes a batch endpoint for web and desktop only. It has a merge conflict and no maintainer vouch. The host runs local GGUF speech models with Vulkan or Metal, including models that support Polish. Mobile shows text after recording stops. Nightly build 6055 removed the desktop live text box in PR #52979. Optional read-aloud is available in stable v0.1.15.",
       "browserUse": "partial",
       "computerUse": "unverified",
       "cicdSchedules": "yes",
@@ -287,7 +287,7 @@
       "domainsSummary": "Desktop browser preview and annotation. Scheduled tasks, webhook-triggered tasks, and MCP milestone webhooks. Universal computer use and a standalone CI runner are unverified."
     },
     "bestFor": "Structured workflows and delegation across devices for users who accept several telemetry switches.",
-    "keyGap": "Telemetry is on by default with several independent opt-out paths; custom STT endpoint is unverified.",
+    "keyGap": "Telemetry is on by default and has several opt-out controls. Dictation has no released custom endpoint.",
     "workflow": [
       "Start a task in a desktop workspace.",
       "Pair your phone with the workspace.",
@@ -320,8 +320,24 @@
         "url": "https://github.com/pingdotgg/t3code/blob/v0.1.12/docs/user/remote-access.md"
       },
       {
-        "label": "Voice input",
-        "url": "https://github.com/pingdotgg/t3code/blob/v0.1.12/docs/user/voice-input.md"
+        "label": "Voice input guide",
+        "url": "https://github.com/pingdotgg/t3code/blob/6faf584c52e7bd45ffe23c4fac88a3d9e8beebb6/docs/user/voice-input.md"
+      },
+      {
+        "label": "Host audio runtime",
+        "url": "https://github.com/pingdotgg/t3code/blob/6faf584c52e7bd45ffe23c4fac88a3d9e8beebb6/packages/audio-cpp/src/runtime.ts"
+      },
+      {
+        "label": "Speech model catalog",
+        "url": "https://github.com/pingdotgg/t3code/blob/6faf584c52e7bd45ffe23c4fac88a3d9e8beebb6/apps/server/src/speech/catalog.json"
+      },
+      {
+        "label": "PR #44270 (open): custom transcription endpoint",
+        "url": "https://github.com/pingdotgg/t3code/pull/44270"
+      },
+      {
+        "label": "PR #52979: dictation redesign",
+        "url": "https://github.com/pingdotgg/t3code/pull/52979"
       },
       {
         "label": "Release v0.1.12",
@@ -378,7 +394,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -462,7 +478,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "Desktop dictation with local models; mobile inserts live text into a terminal. Source includes a configurable OpenAI-compatible transcription provider. A live Huginn test and conversational TTS are unverified.",
+      "voiceSummary": "In v1.4.305, mobile and desktop can use the host to send a completed recording to an OpenAI-compatible endpoint. Since change #40160, the host accepts an http:// address without a key. Local transcribe-cpp models on the host show live text on mobile and desktop and support Polish. The custom endpoint receives the selected language. Open PR #58493 proposes live preview for custom endpoints.",
       "browserUse": "yes",
       "computerUse": "partial",
       "cicdSchedules": "yes",
@@ -566,6 +582,26 @@
       {
         "label": "Orca v1.4.304 release (account switching for Antigravity terminals)",
         "url": "https://github.com/stablyai/orca/releases/tag/v1.4.304"
+      },
+      {
+        "label": "Change #40160: OpenAI-compatible transcription",
+        "url": "https://github.com/stablyai/orca/commit/9a45e8bdfb"
+      },
+      {
+        "label": "Custom transcription request and batch session",
+        "url": "https://github.com/stablyai/orca/blob/b7aa2c7771fa5d92eeb60c50981687302c9f1408/src/main/speech/openai-transcription-client.ts"
+      },
+      {
+        "label": "Mobile dictation through the host",
+        "url": "https://github.com/stablyai/orca/blob/b7aa2c7771fa5d92eeb60c50981687302c9f1408/src/main/runtime/speech/runtime-mobile-dictation-controller.ts#L125"
+      },
+      {
+        "label": "Dictation languages",
+        "url": "https://github.com/stablyai/orca/blob/b7aa2c7771fa5d92eeb60c50981687302c9f1408/src/shared/speech/models/dictation-language.ts"
+      },
+      {
+        "label": "PR #58493 (open): custom endpoint live preview",
+        "url": "https://github.com/stablyai/orca/pull/58493"
       }
     ]
   },
@@ -578,7 +614,7 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://herdr.dev/",
     "repo": "herdrdev/herdr",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -658,7 +694,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "no",
-      "voiceSummary": "Herdr Mobile compose includes on-device downloadable speech dictation or Apple/Google speech engines. No custom OpenAI-compatible STT endpoint is documented (pair with ColliePWA if needed).",
+      "voiceSummary": "Herdr Mobile source code is private. Its compose sheet uses Parakeet TDT 0.6B v3 through sherpa-onnx or the Apple or Google device recognizer. Parakeet supports Polish. The app has no documented custom endpoint. Open issues #6143 and #6356 report a model download timeout and missing Android keyboard dictation in terminal input.",
       "browserUse": "unverified",
       "computerUse": "no",
       "cicdSchedules": "partial",
@@ -722,6 +758,14 @@
       {
         "label": "herdr Antigravity agent detection",
         "url": "https://github.com/herdrdev/herdr/blob/v0.9.5/distribution/agent-detection/antigravity.toml"
+      },
+      {
+        "label": "Issue #6143: dictation model download timeout",
+        "url": "https://github.com/herdrdev/herdr/issues/6143"
+      },
+      {
+        "label": "Issue #6356: missing Android keyboard dictation",
+        "url": "https://github.com/herdrdev/herdr/issues/6356"
       }
     ]
   },
@@ -734,7 +778,7 @@
     "licenseLabel": "AGPL-3.0",
     "homepage": "https://hapi.run/",
     "repo": "tiann/hapi",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
@@ -815,7 +859,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "Native clients upload on stop; web shows live partials with realtime providers. The hub accepts an OpenAI-compatible transcription URL. Spoken assistant uses ElevenLabs, Gemini Live, or Qwen Realtime with their own credentials. Since v0.37.3, Android has per-machine dictation overrides.",
+      "voiceSummary": "The hub sends completed recordings to a custom HTTP endpoint. Set TRANSCRIPTION_BASE_URL to its API base, including /v1. Android v0.37.3 adds app-wide provider and language settings. Android and web send pl-PL for Polish. iOS omits the language field. Supported real-time web providers can show live text. The spoken assistant uses ElevenLabs, Gemini Live, or Qwen Realtime with separate credentials.",
       "browserUse": "no",
       "computerUse": "unverified",
       "cicdSchedules": "unverified",
@@ -852,8 +896,28 @@
         "url": "https://github.com/tiann/hapi/blob/v0.36.7/docs/privacy.md"
       },
       {
-        "label": "Voice assistant",
-        "url": "https://github.com/tiann/hapi/blob/v0.36.7/docs/guide/voice-assistant.md"
+        "label": "Voice assistant and transcription setup",
+        "url": "https://github.com/tiann/hapi/blob/bea661caae6d85f302b5b90e88cb81a5f8c915fe/docs/guide/voice-assistant.md#voice-input-and-assistant"
+      },
+      {
+        "label": "Hub transcription request",
+        "url": "https://github.com/tiann/hapi/blob/bea661caae6d85f302b5b90e88cb81a5f8c915fe/hub/src/web/routes/voice.ts#L98-L170"
+      },
+      {
+        "label": "PR #2140: Android provider and language settings",
+        "url": "https://github.com/tiann/hapi/pull/2140"
+      },
+      {
+        "label": "Android dictation languages",
+        "url": "https://github.com/tiann/hapi/blob/v0.37.3/android/app/src/main/kotlin/app/hapi/companion/feature/settings/DictationSettingsViewModel.kt#L59-L68"
+      },
+      {
+        "label": "Web dictation languages",
+        "url": "https://github.com/tiann/hapi/blob/bea661caae6d85f302b5b90e88cb81a5f8c915fe/web/src/lib/languages.ts#L42-L49"
+      },
+      {
+        "label": "iOS dictation upload",
+        "url": "https://github.com/tiann/hapi/blob/bea661caae6d85f302b5b90e88cb81a5f8c915fe/ios/Packages/HapiKit/Sources/HapiClient/Voice/DictationController.swift#L350-L365"
       },
       {
         "label": "HAPI agy ACP backend source",
@@ -872,7 +936,7 @@
         "url": "https://github.com/tiann/hapi/blob/main/cli/src/agent/agentQuotas.ts"
       },
       {
-        "label": "Release v0.37.3 (Android terminal, dictation overrides, peer replies)",
+        "label": "Release v0.37.3 (Android terminal, dictation settings, peer replies)",
         "url": "https://github.com/tiann/hapi/releases/tag/v0.37.3"
       }
     ]
@@ -886,13 +950,13 @@
     "licenseLabel": "MIT",
     "homepage": "https://happy.engineering/",
     "repo": "slopus/happy",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 85,
       "privacy": 55,
       "tokenSink": 64,
-      "voice": 72,
+      "voice": 60,
       "automation": 58,
       "extensibility": 64
     },
@@ -960,8 +1024,8 @@
     },
     "capabilities": {
       "voiceDictation": "partial",
-      "customStt": "unverified",
-      "voiceSummary": "iOS source has on-device dictation with live partials. Mobile voice agent uses ElevenLabs and can receive recent chat, paths, and permission arguments. Desktop has experimental GPT-Live voice. Android parity and a custom STT URL are unverified.",
+      "customStt": "no",
+      "voiceSummary": "The iPhone composer shows live text from on-device Apple Speech. Android composer dictation is unverified. Open iOS PR #2191 proposes a custom OpenAI-compatible endpoint for completed recordings. The mobile voice agent uses ElevenLabs and can receive recent chat, paths, and permission arguments. Desktop has experimental GPT-Live voice.",
       "browserUse": "unverified",
       "computerUse": "unverified",
       "cicdSchedules": "partial",
@@ -1020,6 +1084,14 @@
       {
         "label": "Commit 23f654e: analytics v7 account identity (iOS)",
         "url": "https://github.com/slopus/happy/commit/23f654ed714bcd176dec335dc54e9ecdc3dbc241"
+      },
+      {
+        "label": "iOS composer live preview",
+        "url": "https://github.com/slopus/happy/blob/9384913f30b3282b460573489f2456ffeceac9a4/packages/happy-ios/Sources/HappyUI/Agents/ChatViewController.swift#L349-L360"
+      },
+      {
+        "label": "PR #2191 (open): custom transcription endpoint on iOS",
+        "url": "https://github.com/slopus/happy/pull/2191"
       }
     ]
   },
@@ -1032,7 +1104,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://colliepwa.dev/",
     "repo": "AltanS/collie",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 78,
@@ -1110,7 +1182,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "Whistle speech is the default since v1.31.0 and keeps audio on the phone or host; custom OpenAI-compatible transcription URL or user command. v1.31.0 removed transcription through a Codex login. Streaming partials and TTS are unverified.",
+      "voiceSummary": "In v1.32.2, the host bridge can send a completed recording to a custom OpenAI-compatible endpoint or process it with a local command. Whistle is the default since v1.31.0 and detects Polish on the host or in the phone browser. All dictation providers process completed recordings. The v1.31.0 release removed transcription through Codex sign-in.",
       "browserUse": "unverified",
       "computerUse": "unverified",
       "cicdSchedules": "unverified",
@@ -1144,8 +1216,16 @@
         "url": "https://github.com/AltanS/collie/blob/v1.30.1/README.md"
       },
       {
-        "label": "Voice and push (v1.31.0)",
-        "url": "https://github.com/AltanS/collie/blob/v1.31.0/docs/voice-and-push.md"
+        "label": "Voice and push guide",
+        "url": "https://github.com/AltanS/collie/blob/main/docs/voice-and-push.md#voice-input-optional"
+      },
+      {
+        "label": "Whistle on the phone or host",
+        "url": "https://github.com/AltanS/collie/blob/main/docs/voice-and-push.md#whistle-speech-to-text-on-your-phone-or-your-host"
+      },
+      {
+        "label": "ColliePWA releases",
+        "url": "https://github.com/AltanS/collie/releases"
       },
       {
         "label": "Release v1.31.0 (no agent login reads, Codex speech removed)",
@@ -1765,7 +1845,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://docs.openhands.dev",
     "repo": "OpenHands/OpenHands",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 25,
@@ -1839,8 +1919,8 @@
     },
     "capabilities": {
       "voiceDictation": "partial",
-      "customStt": "unverified",
-      "voiceSummary": "Since v1.50.0, desktop dictation works only with a configured transcription endpoint; without one, the microphone is hidden. Spoken replies are unverified.",
+      "customStt": "yes",
+      "voiceSummary": "In v1.53.0, Voice input accepts an OpenAI-compatible API base URL ending in /v1, a model, and an optional key. It sends a completed recording with no language field. Set Polish or enable language detection on the endpoint. Since v1.50.0, desktop hides the microphone if you do not set an endpoint.",
       "browserUse": "unverified",
       "computerUse": "unverified",
       "cicdSchedules": "yes",
@@ -1849,7 +1929,7 @@
       "domainsSummary": "Schedule and webhook automations; integrations with Slack, GitHub, Linear, Notion. Browser use, computer use, and mobile are unverified."
     },
     "bestFor": "Teams who want open-source automations with an optional managed cloud backend.",
-    "keyGap": "Dictation needs a configured transcription endpoint; browser use, computer use, and mobile are unverified. Not run in the lab.",
+    "keyGap": "Desktop dictation needs a configured transcription endpoint. Browser use, computer use, and mobile support are unverified. The lab has not tested Canvas.",
     "workflow": [
       "Choose local or managed execution.",
       "Start a coding task from a webhook or schedule.",
@@ -1891,6 +1971,18 @@
       {
         "label": "Telemetry guide (v1.50.0)",
         "url": "https://github.com/OpenHands/OpenHands/blob/v1.50.0/.agents/skills/telemetry-analytics/references/guide.md"
+      },
+      {
+        "label": "OpenHands v1.53.0 release",
+        "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.53.0"
+      },
+      {
+        "label": "Voice input settings",
+        "url": "https://github.com/OpenHands/OpenHands/blob/v1.53.0/src/components/features/settings/app-settings/voice-input-settings.tsx#L34-L66"
+      },
+      {
+        "label": "Dictation request and recorder",
+        "url": "https://github.com/OpenHands/OpenHands/blob/v1.53.0/src/hooks/chat/use-dictation.ts#L35-L174"
       }
     ]
   },
@@ -2362,7 +2454,7 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://orchestrator.inc/",
     "repo": "OrchestratorInc/agent-orchestrator",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
@@ -2446,9 +2538,9 @@
       "summary": "Code stays on the machine, but telemetry is on by default and is not anonymous. Remote phone access off the LAN goes through Cloudflare without end-to-end encryption."
     },
     "capabilities": {
-      "voiceDictation": "partial",
+      "voiceDictation": "yes",
       "customStt": "no",
-      "voiceSummary": "Native Chat has dictation through an Apple speech helper (on-device recognition when the Mac supports it). No custom OpenAI-compatible STT endpoint and no spoken replies.",
+      "voiceSummary": "iOS and Android use the device speech recognizer. Main chat inserts text after recording stops. Reviewer replies show live text. Mac Chat uses Apple Speech and requests on-device recognition where available. Polish depends on the platform. The app provides no custom transcription endpoint or spoken replies.",
       "browserUse": "yes",
       "computerUse": "no",
       "cicdSchedules": "yes",
@@ -2506,8 +2598,20 @@
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/agyacp/driver.go"
       },
       {
-        "label": "Dictation helper source",
-        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/frontend/native/dictation-helper/main.swift"
+        "label": "Mac dictation helper",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/10ce70b2524c2b9dc651a240a699c5893c814bf4/frontend/native/dictation-helper/main.swift#L47-L54"
+      },
+      {
+        "label": "Mobile speech recognizer",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/10ce70b2524c2b9dc651a240a699c5893c814bf4/packages/mobile/lib/voice/deviceProvider.ts#L60-L95"
+      },
+      {
+        "label": "Mobile main chat composer",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/10ce70b2524c2b9dc651a240a699c5893c814bf4/packages/mobile/lib/chat/ChatComposer.tsx#L1179-L1185"
+      },
+      {
+        "label": "Mobile reviewer composer",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/10ce70b2524c2b9dc651a240a699c5893c814bf4/packages/mobile/lib/chat/ReviewerComposer.tsx#L141-L150"
       },
       {
         "label": "Release v0.15.9",
@@ -2890,7 +2994,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://happier.dev/",
     "repo": "happier-dev/happier",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 86,
@@ -2974,7 +3078,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "Realtime ElevenLabs voice (Happier-managed or own key) or experimental Local voice: device STT, an OpenAI-compatible `/v1/audio/transcriptions` endpoint, Gemini audio, or on-device Sherpa STT, with device, Kokoro, or OpenAI-compatible TTS. Since v0.2.28, local voice can put the transcript into the composer for editing before sending (send at once stays the default).",
+      "voiceSummary": "In v0.2.28, experimental Local voice sends each completed recording from the phone or browser to a custom /v1/audio/transcriptions endpoint. The request omits the language field. Set Polish or enable language detection on the endpoint. Insert into composer lets you edit the transcript before sending. Send remains the default. Other options include real-time ElevenLabs voice, Gemini audio, device or Sherpa recognition, and device, Kokoro, or OpenAI-compatible speech playback.",
       "browserUse": "no",
       "computerUse": "no",
       "cicdSchedules": "yes",
@@ -3046,6 +3150,14 @@
       {
         "label": "Release ui-web-v0.2.28",
         "url": "https://github.com/happier-dev/happier/releases/tag/ui-web-v0.2.28"
+      },
+      {
+        "label": "Happier v0.2.28 HTTP transcription client",
+        "url": "https://github.com/happier-dev/happier/blob/ui-web-v0.2.28/apps/ui/sources/voice/input/HttpSttController.ts#L17-L70"
+      },
+      {
+        "label": "PR #1122: insert the transcript into the composer",
+        "url": "https://github.com/happier-dev/happier/pull/1122"
       }
     ]
   }
