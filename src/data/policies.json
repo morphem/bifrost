@@ -4,14 +4,18 @@
     "name": "OpenAI / ChatGPT subscription",
     "priceLabel": "Plus · Pro · Team plans",
     "nativeHarness": "Codex CLI, Codex app, Codex Web",
-    "thirdPartyPosture": "Most open. \"Sign in with ChatGPT\" lets subscribers use their plan allowance in eligible third-party tools. Open-source tools are open to all users. Requests count toward the plan's Codex allowance, regardless of tier.",
-    "hardLine": "Do not share credentials or bypass limits or protective measures (OpenAI EEA terms for EU users). The eligible partner list changes over time.",
+    "thirdPartyPosture": "Most open. \"Sign in with ChatGPT\" lets subscribers use their plan allowance in eligible third-party tools. Open-source tools are open to all users. Requests count toward the plan's Codex allowance, regardless of tier. Use a separate CODEX_HOME for each Codex login. Select the directory manually when you start Codex.",
+    "hardLine": "Do not share credentials or bypass protective measures. OpenAI forbids “circumventing any rate limits”. Automatic account rotation to continue past a rate limit conflicts with those terms. The list of eligible third-party tools can change.",
     "tone": "cyan",
+    "verifiedAt": "2026-12-11",
     "sources": [
       { "label": "OpenAI Help: use your ChatGPT plan in other apps", "url": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites" },
       { "label": "Sign in with ChatGPT", "url": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt" },
       { "label": "Using Codex with your ChatGPT plan", "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" },
-      { "label": "OpenAI EEA terms of use", "url": "https://openai.com/policies/eu-terms-of-use/" }
+      { "label": "OpenAI EEA terms of use", "url": "https://openai.com/policies/eu-terms-of-use/" },
+      { "label": "Codex authentication and credential storage", "url": "https://developers.openai.com/codex/auth" },
+      { "label": "Codex credential isolation by home directory", "url": "https://github.com/openai/codex/blob/main/codex-rs/login/src/auth/storage.rs" },
+      { "label": "OpenAI Terms of Use", "url": "https://openai.com/policies/terms-of-use/" }
     ]
   },
   {
@@ -19,13 +23,16 @@
     "name": "Anthropic / Claude subscription",
     "priceLabel": "Pro · Max · Ultra plans",
     "nativeHarness": "Claude Code (CLI, desktop, IDE, Remote Control)",
-    "thirdPartyPosture": "Narrow. An individual user may sign in to the unmodified Claude Code binary with their own subscription. Agent SDK and `claude -p` signed in with the plan draw from subscription limits.",
-    "hardLine": "OAuth is for \"ordinary use of Claude Code and other native Anthropic applications\". Third-party developers must not offer Claude.ai login or route requests through plan credentials on behalf of their users. Agent SDK developers should use API keys. Enforcement can occur without prior notice.",
+    "thirdPartyPosture": "Use the unmodified Claude Code binary with your own subscription. Anthropic documents a separate CLAUDE_CONFIG_DIR per account for manual selection. Plan sign-in for the Agent SDK and claude -p draws from subscription limits.",
+    "hardLine": "Anthropic forbids third-party developers to collect, store, or swap Claude.ai credentials or route requests through users’ plan credentials. Anthropic forbids the use of multiple accounts to bypass product guardrails. Automatic rotation at a usage limit carries high enforcement risk. Anthropic directs Agent SDK developers to API keys and may enforce its terms without prior notice.",
     "tone": "amber",
+    "verifiedAt": "2026-12-11",
     "sources": [
       { "label": "Claude Code legal and compliance", "url": "https://code.claude.com/docs/en/legal-and-compliance" },
       { "label": "Use the Claude Agent SDK with your Claude plan", "url": "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan" },
-      { "label": "Anthropic consumer terms", "url": "https://www.anthropic.com/legal/consumer-terms" }
+      { "label": "Anthropic consumer terms", "url": "https://www.anthropic.com/legal/consumer-terms" },
+      { "label": "Claude Code authentication with multiple accounts", "url": "https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts" },
+      { "label": "Anthropic Usage Policy", "url": "https://www.anthropic.com/legal/aup" }
     ]
   },
   {
@@ -33,9 +40,10 @@
     "name": "Google AI Pro & Ultra (Antigravity + Ultra third-party pilot)",
     "priceLabel": "AI Pro · Ultra plans",
     "nativeHarness": "Antigravity app, agy CLI, official IDE extensions",
-    "thirdPartyPosture": "Antigravity (Pro and Ultra): since 2026-12-01, the unmodified Antigravity harness may run through its supported interfaces: a third-party UI over ACP (agy acp), a tool or subagent called from another harness, headless agy -p, and supported customization (custom agents, MCP servers, skills, rules, hooks, plugins). On 2026-12-02 a Google maintainer wrote (antigravity-cli#2065) that this update supersedes earlier guidance. A coordinating agent may delegate tasks to parallel unmodified agy acp worker sessions for one user on one personal quota. Google AI Ultra pilot (Ultra only): from 2026-12-09 to 2027-01-09, Google runs a fixed 30-day pilot. A personal @gmail.com Google AI Ultra subscriber (individual or paying family manager) may sign in to exactly 7 listed apps: Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Each app uses its own Google OAuth client (PKCE + DPoP). The credential is bound to the machine, and Google requires a new sign-in every 7 days. The pilot has a separate monthly allowance, shared by the 7 apps and independent of Antigravity, Gemini app, and AI Studio limits, plus a 1-minute burst limit. Models: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Gemini 3.5 Flash-Lite. Search grounding, Deep Research, File Search, image generation, and TTS are not available. Not eligible: Google AI Pro, Google AI Plus, Workspace, Education, Google AI Ultra for Business, and shared family members. Nothing changed for Google AI Pro on 2026-12-09.",
-    "hardLine": "Data and privacy: pilot requests follow the Gemini API Unpaid Services terms. Google may log prompts, code, and responses and use them to train models. Use a paid Gemini API key for corporate or confidential code. Still forbidden: Antigravity login, OAuth tokens, or proxies outside the official agy runtime, also inside the 7 listed apps. Do not connect the Ultra plan to an unlisted app, plugin, or proxy (risk of permanent loss of pilot access). Do not modify or bypass the runtime, or use the harness as a raw model proxy for an external agent loop. Do not share, pool, or resell plan access across users. Antigravity penalty: access suspension with an appeal path; the wider Google account is not affected.",
+    "thirdPartyPosture": "Antigravity (Pro and Ultra): since 2026-12-01, the unmodified Antigravity harness may run through its supported interfaces: a third-party UI over ACP (agy acp), a tool or subagent called from another harness, headless agy -p, and supported customization (custom agents, MCP servers, skills, rules, hooks, plugins). On 2026-12-02 a Google maintainer wrote (antigravity-cli#2065) that this update supersedes earlier guidance. A coordinating agent may delegate tasks to parallel unmodified agy acp worker sessions for one user on one personal quota. On 2026-12-10, an Antigravity collaborator confirmed that one person may manually switch between two separately paid accounts they own in unmodified agy. Use one account at a time. A family-shared plan provides one Antigravity quota for the group. Google AI Ultra pilot (Ultra only): from 2026-12-09 to 2027-01-09, Google runs a fixed 30-day pilot. A personal @gmail.com Google AI Ultra subscriber (individual or paying family manager) may sign in to exactly 7 listed apps: Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Each app uses its own Google OAuth client (PKCE + DPoP). The credential is bound to the machine, and Google requires a new sign-in every 7 days. The pilot has a separate monthly allowance, shared by the 7 apps and independent of Antigravity, Gemini app, and AI Studio limits, plus a 1-minute burst limit. Models: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Gemini 3.5 Flash-Lite. Search grounding, Deep Research, File Search, image generation, and TTS are not available. Not eligible: Google AI Pro, Google AI Plus, Workspace, Education, Google AI Ultra for Business, and shared family members. Nothing changed for Google AI Pro on 2026-12-09.",
+    "hardLine": "Data and privacy: pilot requests follow the Gemini API Unpaid Services terms. Google may log prompts, code, and responses and use them to train models. Use a paid Gemini API key for corporate or confidential code. Google forbids third-party storage or swapping of Antigravity OAuth tokens and use of Antigravity credentials or proxies outside the official agy runtime. Do not connect the Ultra plan to an unlisted app, plugin, or proxy (risk of permanent loss of pilot access). Do not modify or bypass the runtime, or use the harness as a raw model proxy for an external agent loop. Do not share, pool, or resell plan access across users. Antigravity penalty: access suspension with an appeal path; the wider Google account is not affected. Automatic rotation at a rate limit carries a high risk of Antigravity suspension.",
     "tone": "amber",
+    "verifiedAt": "2026-12-11",
     "sources": [
       { "label": "Google blog: Google AI Ultra plan in eligible coding agents (2026-12-09)", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" },
       { "label": "Google AI Studio: use your Google AI Ultra plan in eligible coding agents", "url": "https://ai.dev/connect" },
@@ -46,7 +54,9 @@
       { "label": "Maintainer reply after the change, antigravity-cli#2065 (2026-12-02)", "url": "https://github.com/google-antigravity/antigravity-cli/issues/2065#issuecomment-7354368702" },
       { "label": "Maintainer reply before the change, antigravity-cli#1993", "url": "https://github.com/google-antigravity/antigravity-cli/issues/1993#issuecomment-7276502929" },
       { "label": "Antigravity headless mode", "url": "https://antigravity.google/docs/cli/headless" },
-      { "label": "Antigravity ACP docs", "url": "https://antigravity.google/docs/ide/extensions/acp" }
+      { "label": "Antigravity ACP docs", "url": "https://antigravity.google/docs/ide/extensions/acp" },
+      { "label": "Antigravity collaborator on manual account switching (2026-12-10)", "url": "https://github.com/google-antigravity/antigravity-cli/issues/2224#issuecomment-7595463895" },
+      { "label": "Google One Help on shared family usage limits", "url": "https://support.google.com/googleone/answer/9004015" }
     ]
   },
   {

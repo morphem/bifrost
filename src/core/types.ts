@@ -139,6 +139,7 @@ export interface ProviderPolicy {
   thirdPartyPosture: string;
   hardLine: string;
   tone: SemanticTone;
+  verifiedAt?: string;
   sources: SourceRef[];
 }
 

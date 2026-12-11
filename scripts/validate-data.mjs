@@ -312,7 +312,7 @@ const policies = array(record({
   hardLine: string,
   tone,
   sources,
-}));
+}, { verifiedAt: date }));
 
 const sourceRef = record({ label: string, url: https });
 const axisList = array(choice([...AXIS_IDS]));

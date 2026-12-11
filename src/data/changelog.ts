@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.15.1';
+export const VERSION = '0.15.2';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.15.2',
+    date: '2026-12-11',
+    summary: 'Documented account switching within a provider and the terms that apply at rate limits.',
+    items: [
+      'Paseo, T3 Code, and OpenCode support manual account selection. Orca, Agent Orchestrator, and Agent of Empires offer opt-in switching at usage limits.',
+      'Hermes Agent, OpenClaw, and Oh My Pi can rotate credentials. Using subscription OAuth for rotation can breach provider terms or lead to suspension.',
+      'Added the documented Claude Code and Codex login directories and Google’s clarification for two separately paid Antigravity accounts.',
+    ],
+  },
   {
     version: '0.15.1',
     date: '2026-12-11',

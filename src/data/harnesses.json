@@ -12,8 +12,8 @@
     "plansLabel": "Claude plans · Bedrock · Vertex · Foundry",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy, ColliePWA, OpenClaw (`/acp spawn`), OpenHands Agent Canvas, Zed, OpenCode (`claude-agent`); Conduit and NanoClaw use the Claude Agent SDK",
     "tosTone": "amber",
-    "tosNote": "Plan login is for ordinary use of the unmodified binary. Wrappers that replace Claude Code tools or use the Agent SDK with plan login are amber. Wrappers that extract the OAuth token are violet.",
-    "sourceUrl": "https://code.claude.com/docs/en/legal-and-compliance"
+    "tosNote": "Use CLAUDE_CONFIG_DIR to select a separate login in unmodified Claude Code. Anthropic forbids third-party tools to store or swap Claude.ai credentials. Tool replacement and Agent SDK plan login carry terms risk.",
+    "sourceUrl": "https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts"
   },
   {
     "id": "codex-cli",
@@ -28,8 +28,8 @@
     "plansLabel": "ChatGPT plans · Bedrock · Azure · Local",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy, ColliePWA, Conduit, NanoClaw, OpenHands Agent Canvas, Zed; OpenClaw and Hermes use its app-server",
     "tosTone": "cyan",
-    "tosNote": "Safest subagent and background backend in third-party tools. Do not share credentials or bypass limits.",
-    "sourceUrl": "https://github.com/openai/codex"
+    "tosNote": "Use a separate CODEX_HOME for each login and select it manually. OpenAI forbids rotation to circumvent rate limits.",
+    "sourceUrl": "https://developers.openai.com/codex/auth"
   },
   {
     "id": "antigravity-cli",
@@ -44,8 +44,8 @@
     "plansLabel": "Google AI plans · Gemini API · Vertex AI",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), Zed, OpenClaw (native chat since v2026.12.2); Oh My Pi drives it through its `antigravity-cli` provider",
     "tosTone": "amber",
-    "tosNote": "Since 2026-12-01, the unmodified `agy` may run through ACP, in headless mode, and as a tool or subagent from another harness. OAuth tokens in third-party software, a modified runtime, a raw model proxy, and shared accounts are forbidden. On 2026-12-02 Google wrote (#2065) that the update supersedes earlier guidance: one user may delegate to parallel unmodified `agy acp` workers.",
-    "sourceUrl": "https://antigravity.google/docs/faq"
+    "tosNote": "Unmodified agy supports ACP, headless calls, and parallel workers on one quota. A Google collaborator confirms manual switching between two personal paid accounts, one at a time. Google forbids third-party Antigravity token storage.",
+    "sourceUrl": "https://github.com/google-antigravity/antigravity-cli/issues/2224#issuecomment-7595463895"
   },
   {
     "id": "opencode",
@@ -60,8 +60,8 @@
     "plansLabel": "Copilot partner · Go/Zen · ChatGPT · Google AI Ultra · Clouds",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), ColliePWA, Conduit, NanoClaw, OpenHands Agent Canvas, Zed; OpenCode wraps the Claude Code binary",
     "tosTone": "amber",
-    "tosNote": "GitHub Copilot (formal partnership 2026-01-16), Go, and cloud/API keys are clean, though corporate IT still reviews third-party binaries. The `claude-agent` route replaces Claude Code tools; Anthropic's stance is unverified. The Google AI Ultra plan sign-in is on Google's 7-app pilot list through 2027-01-09; Google may log prompts and code and use them for training (Unpaid Services terms).",
-    "sourceUrl": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/"
+    "tosNote": "GitHub Copilot (formal partnership 2026-01-16), Go, and cloud/API keys are clean, though corporate IT still reviews third-party binaries. The `claude-agent` route replaces Claude Code tools; Anthropic's stance is unverified. The Google AI Ultra plan sign-in is on Google's 7-app pilot list through 2027-01-09; Google may log prompts and code and use them for training (Unpaid Services terms). Account switching is manual, with one active account per provider.",
+    "sourceUrl": "https://opencode.ai/docs/cli/providers"
   },
   {
     "id": "pi",
@@ -92,8 +92,8 @@
     "plansLabel": "60+ providers · Impersonated Copilot · Google AI Ultra · Antigravity",
     "wrapsOrImportedBy": "Fork of Pi. Supported by Paseo, Orca, ColliePWA (integration code).",
     "tosTone": "violet",
-    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth. Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. The google-ai-ultra provider is on Google's 7-app Ultra pilot list (through 2027-01-09, Unpaid Services terms); Google does not authorize the antigravity-cli provider.",
-    "sourceUrl": "https://github.com/can1357/oh-my-pi/blob/HEAD/packages/ai/src/registry/oauth/github-copilot.ts"
+    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth. Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. The google-ai-ultra provider is on Google's 7-app Ultra pilot list (through 2027-01-09, Unpaid Services terms); Google does not authorize the antigravity-cli provider. Automatic rotation of subscription OAuth accounts at usage limits carries high enforcement risk.",
+    "sourceUrl": "https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md"
   },
   {
     "id": "hermes",

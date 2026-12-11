@@ -176,7 +176,7 @@
     "license": "MIT",
     "repo": "anomalyco/opencode",
     "homepage": "https://opencode.ai/docs",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "starsLabel": "231k",
     "latestRelease": "v2.5.1 (2026-12-09)",
     "providers": {
@@ -196,8 +196,8 @@
       "chatgpt-plan": {
         "status": "official",
         "tone": "cyan",
-        "summary": "Supports Sign in with ChatGPT (Plus/Pro) under OpenAI's open-source third-party program.",
-        "sourceUrl": "https://opencode.ai/docs/providers/"
+        "summary": "Supports Sign in with ChatGPT (Plus/Pro) under OpenAI's open-source third-party program. Switch accounts manually. One account is active per provider.",
+        "sourceUrl": "https://opencode.ai/docs/cli/providers"
       },
       "google-ai-plan": {
         "status": "official",
@@ -338,6 +338,14 @@
       {
         "label": "OpenCode PR #69307: Google AI Ultra plan sign-in on by default",
         "url": "https://github.com/anomalyco/opencode/pull/69307"
+      },
+      {
+        "label": "OpenCode CLI provider account selection",
+        "url": "https://opencode.ai/docs/cli/providers"
+      },
+      {
+        "label": "OpenCode request for per-session account selection",
+        "url": "https://github.com/anomalyco/opencode/issues/54136"
       }
     ],
     "tools": {
@@ -361,7 +369,7 @@
     "license": "Proprietary (no license file)",
     "repo": "anthropics/claude-code",
     "homepage": "https://code.claude.com/docs/en/overview",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-11",
     "starsLabel": "158k",
     "latestRelease": "v2.1.337 (2026-12-04)",
     "providers": {
@@ -374,9 +382,9 @@
       "claude-plan": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Native login for Claude Pro, Max, Ultra, Team, and Enterprise (with SSO).",
+        "summary": "Native login for Claude Pro, Max, Ultra, Team, and Enterprise (with SSO). Select a separate login manually with CLAUDE_CONFIG_DIR.",
         "enterpriseNote": "Anthropic Team/Enterprise SSO stays within Anthropic's commercial terms.",
-        "sourceUrl": "https://code.claude.com/docs/en/legal-and-compliance"
+        "sourceUrl": "https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts"
       },
       "chatgpt-plan": {
         "status": "no",
@@ -506,6 +514,10 @@
       {
         "label": "Claude Code computer use",
         "url": "https://code.claude.com/docs/en/computer-use"
+      },
+      {
+        "label": "Claude Code authentication with multiple accounts",
+        "url": "https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts"
       }
     ],
     "tools": {
@@ -529,7 +541,7 @@
     "license": "Apache-2.0",
     "repo": "openai/codex",
     "homepage": "https://github.com/openai/codex",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-11",
     "starsLabel": "137k",
     "latestRelease": "rust-v0.174.0 (2026-12-04)",
     "providers": {
@@ -546,8 +558,8 @@
       "chatgpt-plan": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Native codex login (browser OAuth, device auth, and enterprise access token) for ChatGPT Plus, Pro, Team, and Enterprise.",
-        "sourceUrl": "https://learn.chatgpt.com/docs/auth"
+        "summary": "Native codex login (browser OAuth, device auth, and enterprise access token) for ChatGPT Plus, Pro, Team, and Enterprise. Select a separate login manually with CODEX_HOME.",
+        "sourceUrl": "https://developers.openai.com/codex/auth"
       },
       "google-ai-plan": {
         "status": "no",
@@ -664,6 +676,14 @@
       {
         "label": "Codex browser & computer use",
         "url": "https://learn.chatgpt.com/codex/computer-use"
+      },
+      {
+        "label": "Codex authentication and credential storage",
+        "url": "https://developers.openai.com/codex/auth"
+      },
+      {
+        "label": "Codex credential isolation by home directory",
+        "url": "https://github.com/openai/codex/blob/main/codex-rs/login/src/auth/storage.rs"
       }
     ],
     "tools": {
@@ -687,7 +707,7 @@
     "license": "Proprietary (no license file)",
     "repo": "google-antigravity/antigravity-cli",
     "homepage": "https://antigravity.google/docs/cli/acp",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2026-12-11",
     "starsLabel": "3.5k",
     "latestRelease": "1.5.25 (2026-12-05)",
     "providers": {
@@ -709,9 +729,9 @@
       "google-ai-plan": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Native consumer OAuth for Google AI Free, Plus, Pro, and Ultra. Consumer Gemini CLI access moved to agy on 2026-06-18.",
+        "summary": "Native consumer OAuth for Google AI Free, Plus, Pro, and Ultra. Consumer Gemini CLI access moved to agy on 2026-06-18. A Google collaborator confirms manual switching in unmodified agy between two personal paid accounts, one at a time.",
         "enterpriseNote": "Since 2026-12-01, unmodified agy may run via ACP, headless -p, or parallel subagents for one user on one quota; sharing accounts or extracting OAuth tokens stays forbidden.",
-        "sourceUrl": "https://antigravity.google/docs/faq"
+        "sourceUrl": "https://github.com/google-antigravity/antigravity-cli/issues/2224#issuecomment-7595463895"
       },
       "opencode-go": {
         "status": "no",
@@ -812,6 +832,10 @@
       {
         "label": "Antigravity browser docs",
         "url": "https://antigravity.google/docs/browser/"
+      },
+      {
+        "label": "Antigravity collaborator on manual account switching",
+        "url": "https://github.com/google-antigravity/antigravity-cli/issues/2224#issuecomment-7595463895"
       }
     ],
     "tools": {
@@ -1780,7 +1804,7 @@
     "license": "MIT",
     "repo": "can1357/oh-my-pi",
     "homepage": "https://github.com/can1357/oh-my-pi",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "starsLabel": "41k",
     "latestRelease": "v19.4.11 (2026-12-10)",
     "providers": {
@@ -1800,8 +1824,8 @@
       "chatgpt-plan": {
         "status": "official",
         "tone": "cyan",
-        "summary": "Supports ChatGPT Codex OAuth.",
-        "sourceUrl": "https://github.com/can1357/oh-my-pi"
+        "summary": "Supports ChatGPT Codex OAuth and rotates saved accounts automatically. Rotation to circumvent rate limits conflicts with OpenAI’s Terms of Use.",
+        "sourceUrl": "https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md"
       },
       "google-ai-plan": {
         "status": "official",
@@ -1929,6 +1953,14 @@
       {
         "label": "Oh My Pi commit: Google AI Ultra plan sign-in",
         "url": "https://github.com/can1357/oh-my-pi/commit/28d999a1b096"
+      },
+      {
+        "label": "Oh My Pi provider logins and account rotation",
+        "url": "https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md"
+      },
+      {
+        "label": "OpenAI Terms of Use",
+        "url": "https://openai.com/policies/terms-of-use/"
       }
     ],
     "tools": {

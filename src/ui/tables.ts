@@ -188,6 +188,9 @@ function policyCard(policy: ProviderPolicy): HTMLElement {
       ['Native harness', policy.nativeHarness],
       ['Third-party use', policy.thirdPartyPosture],
       ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': policy.tone }, policy.hardLine)],
+      ...(policy.verifiedAt
+        ? [['Verified', el('time', { datetime: policy.verifiedAt }, policy.verifiedAt)] as const]
+        : []),
     ]),
     sourceList(policy.sources));
 }

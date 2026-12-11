@@ -271,16 +271,16 @@
     "toolId": "orca",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "Beta account switching moves an agent to the next saved Claude, Codex, or Antigravity account at a usage limit.",
-    "context": "Beta since v1.4.292; v1.4.304 extends it to Codex and Antigravity terminals and workers. Rotation of plan accounts to avoid limits is a provider-terms risk.",
+    "claim": "Opt-in switching changes Claude, Codex, or Antigravity accounts at a usage limit. This carries high suspension risk.",
+    "context": "Select saved accounts in Settings → Accounts. Orca stores and swaps Claude and Antigravity OAuth credentials, which the respective providers forbid.",
     "axes": [
       "tokenSink"
     ],
     "source": {
-      "label": "Orca release v1.4.304",
+      "label": "Orca v1.4.304 terminal account switching",
       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.304"
     },
-    "observedAt": "2026-12-10",
+    "observedAt": "2026-12-11",
     "version": "v1.4.304"
   },
   {
@@ -678,6 +678,22 @@
     "version": "v1.0.0"
   },
   {
+    "id": "hermes-agent-credential-pool-rotation",
+    "toolId": "hermes-agent",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Hermes credential pools rotate credentials when a request reaches a rate or billing limit.",
+    "context": "Pools can use API keys or OAuth credentials. Rotation to bypass subscription limits carries high enforcement risk. API keys follow provider API terms.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Hermes Agent credential pools",
+      "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/credential-pools.md"
+    },
+    "observedAt": "2026-12-11"
+  },
+  {
     "id": "openclaw-telegram-research",
     "toolId": "openclaw",
     "kind": "praise",
@@ -756,6 +772,22 @@
       "url": "https://ai.dev/connect"
     },
     "observedAt": "2026-12-10"
+  },
+  {
+    "id": "openclaw-authentication-profile-rotation",
+    "toolId": "openclaw",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "OpenClaw tries another authentication profile before it falls back to another model.",
+    "context": "Profiles can use API keys or OAuth credentials. Rotation to bypass subscription limits carries high enforcement risk. API keys follow provider API terms.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "OpenClaw model failover",
+      "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-failover.md"
+    },
+    "observedAt": "2026-12-11"
   },
   {
     "id": "nanoclaw-async-bridge",
@@ -1184,6 +1216,22 @@
     "observedAt": "2026-12-08"
   },
   {
+    "id": "agent-orchestrator-account-vault",
+    "toolId": "agent-orchestrator",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "The Codex account vault can select the active account for the device.",
+    "context": "Chat also offers an opt-in retry on another saved Claude Code or Codex account. Using plan accounts to avoid rate limits carries high enforcement risk.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Agent Orchestrator Codex account vault (PR #4722)",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4722"
+    },
+    "observedAt": "2026-12-11"
+  },
+  {
     "id": "codeg-official-agy-install",
     "toolId": "codeg",
     "kind": "praise",
@@ -1311,6 +1359,22 @@
       "url": "https://github.com/agent-of-empires/agent-of-empires/issues/2420"
     },
     "observedAt": "2026-12-03"
+  },
+  {
+    "id": "agent-of-empires-manual-account-switch",
+    "toolId": "agent-of-empires",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "The aoe acp switch-account command can move a structured Claude session to another configured account.",
+    "context": "Opt-in rate-limit failover is also available. Automatic rotation of Claude plan accounts at a usage limit carries high enforcement risk.",
+    "axes": [
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Agent of Empires account switching (PR #5449)",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/pull/5449"
+    },
+    "observedAt": "2026-12-11"
   },
   {
     "id": "happier-custom-stt",

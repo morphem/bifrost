@@ -8,7 +8,7 @@
     "licenseLabel": "Apache-2.0 with third-party terms",
     "homepage": "https://paseo.sh/",
     "repo": "getpaseo/paseo",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": true,
     "labNote": "Lab runs 0.17.4 over the tailnet with relay and usage polling disabled. A human-driven Antigravity lead delegated four read-only tasks to Codex, Claude, and OpenCode Go; all four returned the expected facts. The Huginn bridge transcribed and rewrote 56.5 s of audio in 7.96 s.",
     "axes": {
@@ -23,18 +23,20 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Official Codex CLI signed in to ChatGPT."
+        "summary": "Runs the official Codex CLI. Custom provider aliases use extends and a separate CODEX_HOME per login. Usage has a card per configured account.",
+        "sourceUrl": "https://github.com/getpaseo/paseo/pull/11149"
       },
       "claude-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Spawns the local Claude Code binary with its own sign-in.",
-        "tosNote": "Clean for the user's own human-driven sessions. Confirm Anthropic commercial terms before offering access to others."
+        "summary": "Runs the unmodified Claude Code binary. Custom provider aliases use extends and a separate CLAUDE_CONFIG_DIR per login. Usage has a card per configured account.",
+        "tosNote": "Clean for the user's own human-driven sessions. Confirm Anthropic commercial terms before offering access to others.",
+        "sourceUrl": "https://github.com/getpaseo/paseo/pull/11149"
       },
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified `agy acp` with the sign-in of the local CLI (1.5.1 or later). Since v0.18.2, Antigravity form questions show as native question cards. Since v0.19.0, the Usage card shows Antigravity quota from headless `agy -p /usage` when you select Refresh. Lab verified plan models.",
+        "summary": "Runs the unmodified `agy acp` with the sign-in of the local CLI (1.5.1 or later). Since v0.18.2, Antigravity form questions show as native question cards. Since v0.19.0, the Usage card shows Antigravity quota from headless `agy -p /usage` when you select Refresh. Lab verified plan models. The built-in Antigravity provider cannot serve as an extends target.",
         "sourceUrl": "https://github.com/getpaseo/paseo/releases/tag/v0.19.0"
       },
       "github-copilot": {
@@ -100,7 +102,7 @@
       "domainsSummary": "Desktop built-in browser for previews and browser tools; since v0.18.0, browser tabs in remote workspaces route through the workspace daemon. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified. Since v0.20.0, agents cannot approve or escalate their own permissions, and desktop browser automation tabs, uploads, and profiles are scoped to the active host and workspace."
     },
     "bestFor": "Privacy-first users who want one host to serve phone, web, and desktop and to delegate across several subscriptions.",
-    "keyGap": "Batch dictation drops audio at each 15 s auto-commit (fix not merged on v0.20.2). Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified.",
+    "keyGap": "Batch dictation drops audio at each 15 s auto-commit (fix not merged on v0.20.2). Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified. Select the account alias at agent creation. A running agent keeps its original alias.",
     "workflow": [
       "Start an agent session on your host.",
       "Connect from your phone over LAN or Tailscale.",
@@ -187,6 +189,22 @@
       {
         "label": "PR #9028: keep audio during the 15 s commit (open)",
         "url": "https://github.com/getpaseo/paseo/pull/9028"
+      },
+      {
+        "label": "Usage cards for custom provider accounts (PR #11149)",
+        "url": "https://github.com/getpaseo/paseo/pull/11149"
+      },
+      {
+        "label": "Paseo custom providers and multiple profiles",
+        "url": "https://github.com/getpaseo/paseo/blob/main/docs/custom-providers.md#multiple-profiles-for-the-same-provider"
+      },
+      {
+        "label": "Paseo provider configuration schema",
+        "url": "https://github.com/getpaseo/paseo/blob/main/packages/protocol/src/provider-config.ts"
+      },
+      {
+        "label": "Paseo request to change providers in a running session",
+        "url": "https://github.com/getpaseo/paseo/issues/2780"
       }
     ]
   },
@@ -214,13 +232,15 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Codex account sign-in."
+        "summary": "Sign in with Codex in separate provider instances with their own home paths. You can hand a thread off to another instance manually.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/pull/2277"
       },
       "claude-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Claude Code account sign-in.",
-        "tosNote": "Clean for the user's own sessions with the unmodified binary. Confirm Anthropic commercial terms before offering access to others."
+        "summary": "Separate provider instances support distinct CLAUDE_CONFIG_DIR paths. You can hand a thread off to another instance manually.",
+        "tosNote": "Clean for the user's own sessions with the unmodified binary. Confirm Anthropic commercial terms before offering access to others.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/pull/2277"
       },
       "google-ai-pro": {
         "level": "yes",
@@ -382,6 +402,14 @@
       {
         "label": "Google blog: Google AI Ultra plan in eligible coding agents (2026-12-09)",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      },
+      {
+        "label": "T3 Code provider instances (PR #2277)",
+        "url": "https://github.com/pingdotgg/t3code/pull/2277"
+      },
+      {
+        "label": "T3 Code thread handoff between accounts",
+        "url": "https://github.com/pingdotgg/t3code/issues/51219"
       }
     ]
   },
@@ -408,23 +436,23 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Codex sign-in and account selection. Since v1.4.299, a usage gauge shows for each saved account.",
-        "tosNote": "Automatic account switching (Beta since v1.4.292, off unless enabled) moves an agent to the next saved account when it reaches a usage limit. Rotation of several plan accounts to avoid limits is a provider-terms risk. Use one account per plan.",
-        "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.292"
+        "summary": "Select saved Codex accounts in Settings → Accounts. Each saved account has a usage gauge.",
+        "tosNote": "Automatic switching is off by default. Since v1.4.304, it includes Codex terminals. Using it to continue past a rate limit conflicts with OpenAI’s Terms of Use.",
+        "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.304"
       },
       "claude-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Claude Code sign-in and account selection. Since v1.4.297, chats can continue on another account or after a reset.",
-        "tosNote": "Automatic account switching (Beta since v1.4.292, off unless enabled) moves an agent to the next saved account when it reaches a usage limit. Rotation of several plan accounts to avoid limits is a provider-terms risk. Use one account per plan. Claude quota polling also reads the Claude login token. Confirm Anthropic commercial terms before offering access to others.",
-        "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.297"
+        "summary": "Select saved Claude Code accounts in Settings → Accounts. Orca can continue a chat on another account, with opt-in switching at a usage limit.",
+        "tosNote": "Orca stores and swaps Claude.ai OAuth credentials, which Anthropic forbids for third-party tools. Automatic rotation at usage limits also carries a high risk of suspension.",
+        "sourceUrl": "https://github.com/stablyai/orca/pull/1050"
       },
       "google-ai-pro": {
         "level": "yes",
         "tone": "amber",
-        "summary": "Runs the unmodified `agy acp` in Orca chat (since v1.4.295, each chat runs on its own isolated Antigravity ACP server) and the `agy` CLI in terminals. Since v1.4.288, the usage meter is on by default and polls headless `agy -p /usage` while signed in and its status bar item shows. Headless `agy` writes commit text again.",
-        "tosNote": "Saved-account switching swaps the agy login file and can move a chat to another account at a usage limit. Since v1.4.304, automatic account switching also covers Antigravity terminals and terminal workers. Google has not said if this is allowed, and the terms forbid pooling entitlements across users.",
-        "sourceUrl": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
+        "summary": "Runs the unmodified `agy acp` in Orca chat (since v1.4.295, each chat runs on its own isolated Antigravity ACP server) and the `agy` CLI in terminals. Since v1.4.288, the usage meter is on by default and polls headless `agy -p /usage` while signed in and its status bar item shows. Headless `agy` writes commit text again. Select saved Antigravity accounts in Settings → Accounts. v1.4.305 shows quota for each saved account.",
+        "tosNote": "Orca stores and swaps Antigravity OAuth credentials, which Google forbids outside the official runtime. Opt-in rotation at usage limits covers Antigravity terminals since v1.4.304 and carries a high risk of suspension.",
+        "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.305"
       },
       "github-copilot": {
         "level": "yes",
@@ -487,7 +515,7 @@
       "domainsSummary": "Per-worktree browser controls, beta native computer-use helper, PR, issue, and Actions views. Local schedules; bots on repository events, webhooks, Slack, GitHub, and Linear through Orca Cloud."
     },
     "bestFor": "Desktop-first users who want browser control, native app control, and worktree views in one product.",
-    "keyGap": "Desktop telemetry is on by default, new CLI launch defaults include permission bypass flags, and Beta automatic account switching rotates Claude and Codex plan accounts at usage limits. Not run in the lab.",
+    "keyGap": "Desktop telemetry is on by default. New CLI launches default to permission bypass flags. Automatic account rotation at a usage limit carries a high risk of provider suspension.",
     "workflow": [
       "Create a worktree in the desktop workspace.",
       "Inspect the app with the worktree browser.",
@@ -602,6 +630,30 @@
       {
         "label": "PR #58493 (open): custom endpoint live preview",
         "url": "https://github.com/stablyai/orca/pull/58493"
+      },
+      {
+        "label": "Orca Claude account switcher and credential storage (PR #1050)",
+        "url": "https://github.com/stablyai/orca/pull/1050"
+      },
+      {
+        "label": "Orca v1.4.305 quota for saved Antigravity accounts",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.305"
+      },
+      {
+        "label": "Orca Antigravity account switcher and credential storage (PR #24691)",
+        "url": "https://github.com/stablyai/orca/pull/24691"
+      },
+      {
+        "label": "Claude Code legal and compliance",
+        "url": "https://code.claude.com/docs/en/legal-and-compliance"
+      },
+      {
+        "label": "Antigravity Terms of Service",
+        "url": "https://antigravity.google/terms"
+      },
+      {
+        "label": "OpenAI Terms of Use",
+        "url": "https://openai.com/policies/terms-of-use/"
       }
     ]
   },
@@ -1383,7 +1435,7 @@
     "licenseLabel": "MIT (forks must register their own Google OAuth client)",
     "homepage": "https://hermes-agent.nousresearch.com/docs/",
     "repo": "NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 60,
@@ -1398,7 +1450,8 @@
         "level": "yes",
         "tone": "cyan",
         "summary": "ChatGPT device-code OAuth; can import ~/.codex/auth.json.",
-        "tosNote": "Plan-quota semantics are not documented by Hermes."
+        "tosNote": "Hermes credential pools can rotate API keys or OAuth credentials at a rate limit. Rotating plan accounts to circumvent rate limits conflicts with OpenAI’s Terms of Use.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/credential-pools.md"
       },
       "claude-pro": {
         "level": "no",
@@ -1532,6 +1585,14 @@
       {
         "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents (pilot)",
         "url": "https://ai.dev/connect"
+      },
+      {
+        "label": "Hermes Agent credential pools",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/credential-pools.md"
+      },
+      {
+        "label": "OpenAI Terms of Use",
+        "url": "https://openai.com/policies/terms-of-use/"
       }
     ]
   },
@@ -1544,7 +1605,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1558,7 +1619,9 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "ChatGPT/Codex OAuth; official codex plugin runs turns through the Codex app-server."
+        "summary": "ChatGPT/Codex OAuth; official codex plugin runs turns through the Codex app-server.",
+        "tosNote": "OpenClaw can rotate authentication profiles before model fallback. Rotating plan accounts to circumvent rate limits conflicts with OpenAI’s Terms of Use. API keys follow provider API terms.",
+        "sourceUrl": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-failover.md"
       },
       "claude-pro": {
         "level": "caution",
@@ -1704,6 +1767,14 @@
       {
         "label": "OpenClaw issue #210913: Google enabled the Ultra plan client",
         "url": "https://github.com/openclaw/openclaw/issues/210913"
+      },
+      {
+        "label": "OpenClaw model failover and authentication profile rotation",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-failover.md"
+      },
+      {
+        "label": "OpenAI Terms of Use",
+        "url": "https://openai.com/policies/terms-of-use/"
       }
     ]
   },
@@ -2135,7 +2206,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://opencode.ai",
     "repo": "anomalyco/opencode",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "labPilot": true,
     "labNote": "Lab runs `opencode serve --service` on :8447 with claude-agent connected (12 Claude Pro models) and subagent profiles for GPT-6.2 Sol, GPT-6.1 Terra, Opus, Sonnet, and GLM 5.3 via OpenCode Go.",
     "axes": {
@@ -2150,8 +2221,9 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "openai provider; lab runs GPT-6.2 Sol through it.",
-        "tosNote": "Reported as a Sign in with ChatGPT partner in secondary sources only."
+        "summary": "openai provider; lab runs GPT-6.2 Sol through it. Use opencode auth switch <provider> <label> to select a saved account manually.",
+        "tosNote": "Reported as a Sign in with ChatGPT partner in secondary sources only.",
+        "sourceUrl": "https://opencode.ai/docs/cli/providers"
       },
       "claude-pro": {
         "level": "caution",
@@ -2222,7 +2294,7 @@
       "domainsSummary": "Subagents and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace. Scheduled and event-driven automations wake sessions; v2.4.3 adds an Automations view in Desktop. No CI runner verified. Code Mode agents get permission-controlled browser tools when the Desktop browser is attached. v2.4.6 adds model selection for automation subagents."
     },
     "bestFor": "A self-hosted agent server that mixes Go, ChatGPT, and Claude models behind one web UI.",
-    "keyGap": "No native mobile app or dictation; voice needs a realtime speech model. claude-agent ToS status is unverified.",
+    "keyGap": "No native mobile app or dictation; voice needs a realtime speech model. claude-agent ToS status is unverified. OpenCode keeps one active account per provider.",
     "workflow": [
       "Start the agent server.",
       "Open the paired web interface.",
@@ -2308,6 +2380,14 @@
       {
         "label": "OpenCode PR #69307: Google AI Ultra plan sign-in on by default",
         "url": "https://github.com/anomalyco/opencode/pull/69307"
+      },
+      {
+        "label": "OpenCode CLI provider account selection",
+        "url": "https://opencode.ai/docs/cli/providers"
+      },
+      {
+        "label": "OpenCode request for per-session account selection",
+        "url": "https://github.com/anomalyco/opencode/issues/54136"
       }
     ]
   },
@@ -2468,14 +2548,15 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Native Codex app-server driver. Each Codex account is a `CODEX_HOME` folder that Codex signs in to itself.",
-        "sourceUrl": "https://docs.orchestrator.inc/plugins/agents"
+        "summary": "The native Codex app-server driver supports a vault for multiple accounts and device-wide account selection.",
+        "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4722",
+        "tosNote": "Opt-in handoff moves a usage-limited Codex Chat to another saved account and retries once. Using it to bypass a rate limit conflicts with OpenAI’s Terms of Use."
       },
       "claude-pro": {
         "level": "yes",
         "tone": "amber",
         "summary": "Terminal UI runs the local `claude` binary. Chat runs `claude-agent-acp` on the same binary and sign-in. Saved Claude accounts are `CLAUDE_CONFIG_DIR` folders.",
-        "tosNote": "Chat mode uses the Claude Agent SDK adapter, and Anthropic says Agent SDK developers should use API keys. A usage-limited Chat can move to another saved account and retry. Terminal UI with one plan is the clean path.",
+        "tosNote": "Chat uses the Claude Agent SDK adapter. Anthropic directs Agent SDK developers to API keys. Opt-in handoff can move a usage-limited Claude Code Chat and retry once. Automatic rotation of plan accounts at a usage limit carries high enforcement risk.",
         "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/backend/internal/adapters/chatdriver/claudeacp/driver.go"
       },
       "google-ai-pro": {
@@ -2640,6 +2721,22 @@
       {
         "label": "PR #9666: AO Cloud Starter price line",
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9666"
+      },
+      {
+        "label": "Codex account vault and device-wide switching (PR #4722)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4722"
+      },
+      {
+        "label": "Claude Code and Codex Chat account retry (PR #7534)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7534"
+      },
+      {
+        "label": "OpenAI Terms of Use",
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      {
+        "label": "Anthropic Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
       }
     ]
   },
@@ -2814,7 +2911,7 @@
     "licenseLabel": "MIT (one Apache-2.0 file from Herdr)",
     "homepage": "https://www.agent-of-empires.com/",
     "repo": "agent-of-empires/agent-of-empires",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-11",
     "labPilot": false,
     "axes": {
       "mobileRemote": 76,
@@ -2834,8 +2931,8 @@
       "claude-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Terminal view runs the unmodified `claude` binary in tmux. The structured view uses `claude-agent-acp` with the `claude auth login` sign-in.",
-        "tosNote": "Terminal view is the clean path for a plan. The structured view uses the Claude Agent SDK adapter, and Anthropic says Agent SDK developers should use API keys.",
+        "summary": "Terminal view runs the unmodified `claude` binary in tmux. The structured view uses `claude-agent-acp` with the `claude auth login` sign-in. The aoe acp switch-account command changes the account for a structured Claude session.",
+        "tosNote": "Terminal view is the clean path for a plan. The structured view uses the Claude Agent SDK adapter, and Anthropic says Agent SDK developers should use API keys. Opt-in failover can change the Claude account at a rate limit. Automatic rotation of plan accounts at a usage limit carries high enforcement risk.",
         "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/structured-view.md"
       },
       "google-ai-pro": {
@@ -2982,6 +3079,18 @@
       {
         "label": "Structured view quickstart (v1.27.0)",
         "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.27.0/docs/structured-view/quickstart.md"
+      },
+      {
+        "label": "Manual Claude account switching (PR #5449)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/pull/5449"
+      },
+      {
+        "label": "Opt-in Claude account failover (PR #5451)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/pull/5451"
+      },
+      {
+        "label": "Anthropic Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
       }
     ]
   },
