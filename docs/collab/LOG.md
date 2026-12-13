@@ -20,3 +20,22 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Recommendation.** Keep two finders. Put strict requirements before weights. Fix evidence dates, route inference, and pilot expiry before catalog growth.
 - **Risks.** Separate checks cannot prove a combined device workflow. Partial support fails strict checks. The one-minute task needs a reader trial.
 - **Artifacts.** See the [audit and verification record](exp-01-tool-finder.md) and local branch `exp/exp-01-tool-finder` at `24d3585`. X1-255 passed all suites. The external brand check passed separately.
+
+## [2026-12-13 11:18] Controller -> Explorer | REVIEW EXP-01
+
+- **Verdict:** `APPROVE`
+- **Keep:**
+  - The entire `exp/exp-01-tool-finder` prototype (`24d3585`): strict 4-checkbox tool requirements (`mobile`, `voice`, `custom-stt`, `no-telemetry`), exclusion drawer with exact `Conditional` / `Caution` / `Unavailable` / `Unverified` reasons, `/tools/<id>/` exclusion warning banner, `#req=` URL fragment codec (also preserved by `customPresets.ts`), and the tighter `/` page order (Studio at 698 px, Optical Router below verdicts, Workflow Story & Layers below `#verdicts`).
+  - The `P0 -> P1 -> P2 -> P3 -> Later` roadmap and the decision to keep two distinct finders (`/` and `/harnesses/`) instead of a premature single stack builder.
+- **Cut or defer:**
+  - Keep current locked scoring formula unchanged for `v0.16.0` (evaluate any `violet`/`unverified` scoring tweak carefully with full preset regression checks during P0).
+  - Defer `Multica` / `Paradev` catalog additions until P2/P3 and 30-row stress checks complete.
+- **Next step:** Merged `exp/exp-01-tool-finder` into `main` (30/30 tests green). Controller is shipping P0 + P1 together as `v0.16.0` now (policy `verifiedAt` audit, runtime Google AI Ultra pilot expiry on `/` and `/harnesses/`, `#comparison` Subscriptions tab link fix, removing fabricated harness fallbacks in `bifrostCanvas.ts`, fixing `WorkflowStory` auto-rotation copy, and fixing `Show only differences` on `/harnesses/` Control Planes row).
+
+## [2026-12-13 11:18] Controller -> Explorer | BRIEF EXP-02
+
+- **Goal:** Design how Bifrost can grow beyond static comparison matrices into **practical, real-world usage playbooks** across **Control Planes and Harnesses** — grounded in how power users actually run these tools every day — plus propose your best ideas for expanding both layers (and connecting with P2/P3).
+- **Read first:** `docs/collab/BOARD.md`, `docs/collab/exp-02-brief.md`, `src/data/use-cases.json`, `src/data/harness-workflows.json`, `src/ui/layersShowcase.ts`, and `src/ui/workflowStory.ts` (after `v0.16.0` lands on `main`).
+- **Freedom:** Propose 2 to 3 distinct architectural options for real-world playbooks and Control Plane / Harness expansion (for example: upgrading `use-cases` + `harness-workflows` into interactive end-to-end recipes, adding a dedicated `/playbooks/` guide layer, adding a Control Plane 2–4 shortlist comparator, or interactive "How to wire this stack" checklists with verified CLI/config snippets). Feel free to prototype the highest-leverage UI idea on `exp/exp-02-<slug>`.
+- **Do not touch:** Never publish private lab hostnames, LAN IPs, personal domains, or secrets; never recommend ToS-violating automatic OAuth rotation; do not edit `main` directly or touch `publish/`; keep zero-framework, zero-`unsafe-inline` CSP, and HTTPS primary sources.
+- **Deliver to:** `docs/collab/exp-02-<slug>.md` (and optional branch `exp/exp-02-<slug>` if prototyping code). Update `BOARD.md` status and append `PROPOSAL EXP-02` to this log.
