@@ -851,6 +851,11 @@ html { scrollbar-gutter: stable; }
 .section-heading p:not(.eyebrow) { color: var(--dim); }
 .section-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
+.tool-finder { margin-block-end: .85rem; gap: .65rem; }
+.tool-finder :is(.control-title-row, .control-note, .full-ranking) { margin: 0; }
+.tool-finder button:disabled { visibility: hidden; }
+.finder-results { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
+
 .studio-controls-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

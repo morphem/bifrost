@@ -4,7 +4,7 @@
 //   node scripts/check-screens.mjs [output-directory]
 //
 // The script serves dist/ with `vite preview`, applies the production Content-Security-Policy
-// from nginx.generated.conf to every document, and opens the home page and three tool pages in
+// from nginx.generated.conf to every document, and opens both finders and three tool pages in
 // the dark theme, the light theme, and a 390 px phone viewport. It saves one screenshot per
 // view. It fails when a page logs a console error, throws, violates the CSP, or scrolls
 // sideways.
@@ -75,6 +75,10 @@ try {
       tab.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
       tab.on('pageerror', (error) => errors.push(String(error)));
       await tab.goto(origin + page.path, { waitUntil: 'networkidle' });
+      if (page.name === 'home') {
+        console.log(view.name, 'Studio and first results (px)', await tab.evaluate(() =>
+          ['studio', 'spotlight'].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().top))));
+      }
       const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       const file = join(outDir, `${page.name}-${view.name}.png`);
       await tab.screenshot({ path: file, fullPage: true });
@@ -183,6 +187,52 @@ try {
 
   if (qaErrors.length) failures.push(`harnesses interactive QA errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} harnesses interactive QA checks`);
+
+  qaErrors.length = 0;
+  await qaPage.goto(origin + '/', { waitUntil: 'networkidle' });
+  await qaPage.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of ['mobile', 'custom-stt', 'no-telemetry']) {
+    await qaPage.focus(`input[name="requirement"][value="${id}"]`);
+    await qaPage.keyboard.press('Space');
+  }
+  const link = qaPage.url();
+  const ids = await qaPage.locator('#router-access a').evaluateAll((links) => links.map((a) => a.pathname));
+  if (!new URL(link).hash.includes('req=') || ids.join(',') !== '/tools/paseo/,/tools/hapi/') {
+    failures.push(`unexpected finder results or fragment ${ids} ${link}`);
+  }
+  await qaPage.click('#view-results');
+  if (qaPage.url() !== link || !await qaPage.locator('#verdicts:focus').count()) failures.push('results jump lost focus or state');
+  await qaPage.click('#reset-profile');
+  await qaPage.goto(origin + '/tools/paseo/');
+  await qaPage.goto(link);
+  await qaPage.waitForSelector('#requirements input:checked', { state: 'attached' });
+  await qaPage.click('#excluded-summary');
+  if (await qaPage.locator('#excluded-list article').count() !== 17 ||
+      await qaPage.locator('#spotlight article').count() !== 2 ||
+      await qaPage.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
+    failures.push('shared finder results or exclusions failed on mobile');
+  }
+  await qaPage.locator('.tool-finder').screenshot({ path: join(outDir, 'finder-phone-light.png') });
+  await qaPage.click('#excluded-list a[href="./tools/conduit/"]');
+  if (!(await qaPage.locator('.excluded-card').innerText()).includes('Unverified')) failures.push('missing guide exclusion');
+  await qaPage.goto(origin + '/');
+  if (await qaPage.locator('#requirements input:checked').count() !== 3) failures.push('saved requirements lost');
+  await qaPage.click('label:has(input[name="category"][value="acp-editor"])');
+  if (await qaPage.locator('#router-access a, #spotlight article').count()) failures.push('expected empty ranking');
+  await qaPage.click('#clear-requirements');
+  if (await qaPage.locator('#spotlight article').count() !== 2 || new URL(qaPage.url()).hash.includes('req=')) {
+    failures.push('clearing requirements did not preserve the agent style');
+  }
+  await qaPage.click('#reset-profile');
+  await qaPage.click('label:has(input[name="requirement"][value="custom-stt"])');
+  await qaPage.click('.usecase-chip:has-text("Keep a local agent moving from your phone")');
+  if (new URLSearchParams(new URL(qaPage.url()).hash.slice(1)).get('u') !== 'phone-commute' ||
+      await qaPage.locator('#spotlight article').count() !== 3 ||
+      await qaPage.locator('#excluded-list article').count() !== 16) {
+    failures.push('workflow and requirements lost tools');
+  }
+  if (qaErrors.length) failures.push(`tool finder interactive QA errors: ${qaErrors[0]}`);
+  console.log(`${failures.length ? 'FAIL' : 'ok  '} tool finder interactive QA checks`);
   await qaPage.close();
   await qaCtx.close();
 } finally {

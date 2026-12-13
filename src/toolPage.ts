@@ -1,13 +1,13 @@
-import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools } from './core/scoring.ts';
+import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions } from './core/scoring.ts';
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
-import { HARNESSES, TOOLS, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
+import { HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
 import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './ui/dom.ts';
 import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
 import { scoreRing } from './ui/scoreRing.ts';
-import { demoList, harnessUrl, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
+import { demoList, exclusionList, harnessUrl, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage } from './ui/theme.ts';
 
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
@@ -19,7 +19,7 @@ function actionLink(label: string, url: string, primary = false): HTMLAnchorElem
   return anchor;
 }
 
-function toolHero(tool: ToolRecord, score: number): HTMLElement {
+function toolHero(tool: ToolRecord, score: number, warning: HTMLElement | null): HTMLElement {
   const demo = tool.demos[0];
   return el('header', { class: 'tool-hero' },
     el('div', { class: 'tool-hero-art verdict-card' },
@@ -30,6 +30,7 @@ function toolHero(tool: ToolRecord, score: number): HTMLElement {
       el('div', { class: 'tool-fit section-actions' }, scoreRing(score, `Fit score ${score} of 100 against your profile`),
         el('div', { 'aria-hidden': 'true' },
           el('strong', {}, 'Fit score'), el('p', { class: 'muted' }, 'Against your profile'))),
+      warning,
       el('div', { class: 'tool-hero-actions section-actions' },
         actionLink('Official site', tool.homepage),
         tool.repo ? actionLink('GitHub repository', `https://github.com/${tool.repo}`) : null,
@@ -170,7 +171,9 @@ function toolPager(index: number): HTMLElement {
 function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): void {
   const savedProfile = readStorage(PROFILE_KEY);
   const profile = savedProfile ? decodeProfileFragment(savedProfile).profile : DEFAULT_PROFILE;
-  const verdict = rankTools([tool], { ...profile, category: 'all', onlyOpenSource: false })[0];
+  const workflow = USE_CASES.find(({ id }) => id === profile.useCase);
+  const reasons = toolExclusions(tool, profile, workflow);
+  const verdict = rankTools([tool], { ...profile, category: 'all', onlyOpenSource: false, requirements: [] })[0];
   const snapshot = getGitHubSnapshot(tool.repo);
 
   root.replaceChildren(
@@ -178,7 +181,9 @@ function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): voi
       el('a', { href: '../../' }, '← Back to comparison'),
       el('span', { class: 'muted' }, CATEGORY_LABELS[tool.category]),
       tool.labPilot ? badge('Lab pilot') : null),
-    toolHero(tool, verdict.score),
+    toolHero(tool, verdict.score, reasons.length ? el('aside', { class: 'excluded-card' },
+      el('strong', {}, 'Your filters exclude this tool. The score shows weighted fit only.'),
+      exclusionList(tool, reasons)) : null),
     atAGlance(tool, snapshot),
     fieldNotesSection(getFieldNotesForTool(tool.id), verdict.axisBreakdown),
     el('div', { class: 'tool-sections studio-controls page-section' },

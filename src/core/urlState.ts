@@ -1,4 +1,5 @@
 import { AXIS_IDS, DEFAULT_PROFILE, snapPriority } from './scoring.ts';
+import { TOOL_REQUIREMENTS } from './types.ts';
 import type { AxisId, SubscriptionId, ToolCategory, UserProfile } from './types.ts';
 
 const VALID_CATEGORIES = new Set<ToolCategory | 'all'>([
@@ -40,6 +41,9 @@ export function encodeProfileFragment(profile: UserProfile, activeTab?: string):
   if (profile.onlyOpenSource) {
     params.set('oss', '1');
   }
+  if (profile.requirements?.length) {
+    params.set('req', profile.requirements.join(','));
+  }
   params.set('subs', profile.subscriptions.join(','));
   for (const axis of AXIS_IDS) {
     params.set(AXIS_KEYS[axis], String(snapPriority(profile.priorities[axis])));
@@ -73,6 +77,10 @@ export function decodeProfileFragment(
   }
 
   profile.onlyOpenSource = params.get('oss') === '1';
+
+  const requested = params.get('req')?.split(',') ?? [];
+  const requirements = TOOL_REQUIREMENTS.filter((id) => requested.includes(id));
+  if (requirements.length) profile.requirements = requirements;
 
   if (params.has('subs')) {
     const rawSubs = params.get('subs') ?? '';
