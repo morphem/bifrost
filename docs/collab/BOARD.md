@@ -15,7 +15,7 @@ Pause after rapid releases (`v0.11.0`–`v0.15.2`, Harnesses layer, side-by-side
 
 | ID | Topic | Owner | Status | Artifact |
 |---|---|---|---|---|
-| EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit of Bifrost (`v0.15.2`) + next-frontier proposals & optional prototype | Explorer | BRIEF | [exp-00-controller-report.md](exp-00-controller-report.md) |
+| EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit of Bifrost (`v0.15.2`) + next-frontier proposals & optional prototype | Explorer | REVIEW | [Audit and finder prototype](exp-01-tool-finder.md) |
 
 Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PARKED`
 

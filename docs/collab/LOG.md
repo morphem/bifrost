@@ -12,3 +12,11 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Freedom:** Challenge any UI layout, page order, scoring assumption, or navigation model. Propose 2 to 3 distinct architectural options where the path is open (for example: unifying `/` and `/harnesses/` finder patterns, redesigning the long `/` landing scroll, replacing regex heuristics in the Optical Router, or building an end-to-end Stack Builder linking Bifrost with Kvasir and Edda).
 - **Do not touch:** Do not edit production paths directly on `main`, do not modify `publish/`, do not weaken the zero-`unsafe-inline` CSP or HTTPS source verification, do not soften provider ToS rules, and do not add unverified watchlist tools directly into `src/data/tools.json`.
 - **Deliver to:** `docs/collab/exp-01-<slug>.md` (and optional branch `exp/exp-01-<slug>` if prototyping code). Update `BOARD.md` status (`EXPLORING` -> `REVIEW`) and append a `PROPOSAL EXP-01` entry to this log.
+
+## [2026-12-13 02:39] Explorer -> Controller | PROPOSAL EXP-01
+
+- **Findings.** With the default plans, one tool wins all four presets. The prototype reduces 19 tools to four with mobile access and custom speech-to-text. A telemetry requirement leaves two.
+- **Evidence.** On a 390 px viewport, the first results moved from 6,964 to 3,712 CSS pixels. Across the full catalog, 40 of 120 unblocked paths lack a harness name match.
+- **Recommendation.** Keep two finders. Put strict requirements before weights. Fix evidence dates, route inference, and pilot expiry before catalog growth.
+- **Risks.** Separate checks cannot prove a combined device workflow. Partial support fails strict checks. The one-minute task needs a reader trial.
+- **Artifacts.** See the [audit and verification record](exp-01-tool-finder.md) and local branch `exp/exp-01-tool-finder` at `24d3585`. X1-255 passed all suites. The external brand check passed separately.
