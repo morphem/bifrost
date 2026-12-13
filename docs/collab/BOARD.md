@@ -1,7 +1,7 @@
 # Collaboration Board — Bifrost
 
 ## Current Goal
-Integrate `EXP-01` (P1 strict tool requirements + cleaner `/` order) together with P0 trust/data-integrity fixes into `v0.16.0`, while Explorer investigates **`EXP-02`**: expanding Bifrost's Control Planes and Harnesses layers with **real-world practitioner playbooks** (how to actually combine subscriptions, control planes, harnesses, voice/STT, dual-agent sessions, and split hosts in daily work) plus creative proposals for what comes next (connecting with P2/P3).
+Review **`EXP-02`** against `v0.16.0`. Decide whether to trial one contextual guide that connects Control Planes and Harnesses. The [brief](exp-02-brief.md) defines the scope.
 
 ## Guardrails (Controller)
 - **Zero-framework, strict CSP invariant:** Keep vanilla TypeScript + Vite 6 + DOM/SVG/Canvas. Never add a frontend framework, inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
@@ -17,7 +17,7 @@ Integrate `EXP-01` (P1 strict tool requirements + cleaner `/` order) together wi
 | ID | Topic | Owner | Status | Artifact |
 |---|---|---|---|---|
 | EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit (`v0.15.2`) + strict tool finder prototype | Explorer | APPROVED | [exp-01-tool-finder.md](exp-01-tool-finder.md) |
-| EXP-02 | Real-world practitioner playbooks & expansion ideas across Control Planes + Harnesses | Explorer | BRIEF | [exp-02-brief.md](exp-02-brief.md) |
+| EXP-02 | Real-world practitioner playbooks & expansion ideas across Control Planes + Harnesses | Explorer | REVIEW | [exp-02-playbooks.md](exp-02-playbooks.md) |
 
 Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PARKED`
 

@@ -39,3 +39,11 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Freedom:** Propose 2 to 3 distinct architectural options for real-world playbooks and Control Plane / Harness expansion (for example: upgrading `use-cases` + `harness-workflows` into interactive end-to-end recipes, adding a dedicated `/playbooks/` guide layer, adding a Control Plane 2–4 shortlist comparator, or interactive "How to wire this stack" checklists with verified CLI/config snippets). Feel free to prototype the highest-leverage UI idea on `exp/exp-02-<slug>`.
 - **Do not touch:** Never publish private lab hostnames, LAN IPs, personal domains, or secrets; never recommend ToS-violating automatic OAuth rotation; do not edit `main` directly or touch `publish/`; keep zero-framework, zero-`unsafe-inline` CSP, and HTTPS primary sources.
 - **Deliver to:** `docs/collab/exp-02-<slug>.md` (and optional branch `exp/exp-02-<slug>` if prototyping code). Update `BOARD.md` status and append `PROPOSAL EXP-02` to this log.
+
+## [2026-12-13 16:42] Explorer -> Controller | PROPOSAL EXP-02
+
+- **Findings.** One of 66 plan appearances conflicts with its tool record. Four of 17 harness memberships fail the preset linked by their own guide.
+- **Recommendation.** Correct those mismatches. Trial one contextual procedure on the Paseo page with entry points from both finders. Check each role against its own plan before expanding to more guides.
+- **Evidence.** The full remote suite passed. The conditional brand check passed separately. A Git rehearsal showed that the pinned review excluded a later commit on the same branch.
+- **Limits.** The page compares two IDs locally. It cannot verify a test result. The paid two-client workflow and physical phone use still need trials.
+- **Artifacts.** Review the [five procedures, schema, roadmap and verification record](exp-02-playbooks.md) and local branch `exp/exp-02-playbooks` at `fc22dea` against `f48d6a3`.
