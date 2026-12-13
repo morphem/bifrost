@@ -7,6 +7,7 @@ import type {
   HarnessProviderId,
   HarnessRequirementId,
   SemanticTone,
+  ToolRecord,
 } from './types.ts';
 
 export interface HarnessProviderMeta {
@@ -43,7 +44,7 @@ export const HARNESS_PROVIDERS: readonly HarnessProviderMeta[] = [
     id: 'google-ai-plan',
     label: 'Google AI Pro / Ultra',
     shortLabel: 'Google AI Pro / Ultra',
-    hint: 'AI Pro · Ultra (Antigravity; Ultra pilot sign-in in 7 listed apps)',
+    hint: 'Personal Google AI Pro or Ultra sign-in. Check each harness for eligible tiers.',
     group: 'subscription',
   },
   {
@@ -503,10 +504,16 @@ const VALID_PROVIDER_SET = new Set<string>(HARNESS_PROVIDER_IDS);
 const VALID_REQ_SET = new Set<string>(HARNESS_REQUIREMENT_IDS);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+export function controlPlaneCompareKey(harnessId: string, tools: readonly ToolRecord[]): string {
+  const ids = tools.filter((tool) => tool.harnesses.includes(harnessId)).map((tool) => tool.id);
+  return [...new Set(ids)].sort().join(',');
+}
+
 export function encodeHarnessFragment(
   state: HarnessFilterState,
   activeTab?: string,
   compareIds?: readonly string[],
+  onlyDifferences = false,
 ): string {
   const params = new URLSearchParams();
   params.set('mode', state.mode === 'organization' ? 'org' : 'ind');
@@ -525,15 +532,16 @@ export function encodeHarnessFragment(
       params.set('cmp', compareIds.join(','));
     }
   }
+  if (onlyDifferences) params.set('diff', '1');
   return `#${params.toString()}`;
 }
 
 export function decodeHarnessFragment(
   fragment: string,
-): { state: HarnessFilterState; tab: string | null; compareIds: string[] | null } {
+): { state: HarnessFilterState; tab: string | null; compareIds: string[] | null; onlyDifferences: boolean } {
   const raw = fragment.startsWith('#') ? fragment.slice(1) : fragment;
   if (!raw || !raw.includes('=')) {
-    return { state: structuredClone(DEFAULT_HARNESS_STATES.organization), tab: null, compareIds: null };
+    return { state: structuredClone(DEFAULT_HARNESS_STATES.organization), tab: null, compareIds: null, onlyDifferences: false };
   }
 
   const params = new URLSearchParams(raw);
@@ -576,7 +584,7 @@ export function decodeHarnessFragment(
     if (parsed.length >= 2) compareIds = parsed;
   }
 
-  return { state: base, tab: params.get('tab'), compareIds };
+  return { state: base, tab: params.get('tab'), compareIds, onlyDifferences: params.get('diff') === '1' };
 }
 
 export type HarnessHashAction =

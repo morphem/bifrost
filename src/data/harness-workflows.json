@@ -113,8 +113,8 @@
         "badge": "MIT · Apache-2.0",
         "tone": "sky",
         "stack": "OpenCode · Hermes Agent · Oh My Pi (omp)",
-        "summary": "Switch between ChatGPT OAuth, GitHub Copilot, OpenCode Go, API keys, and local Ollama inside one interface with zero vendor telemetry. OpenCode, Pi, Oh My Pi, and Hermes also sign in to the official Google AI Ultra 30-day pilot (through 2027-01-09).",
-        "caveat": "Watch provider terms: avoid Oh My Pi's antigravity-cli proxy or Anthropic OAuth spoofing if you want zero account-suspension risk. The Google AI Ultra pilot excludes Google AI Pro and follows Unpaid Services terms, so Google may train on your prompts and code.",
+        "summary": "Switch between ChatGPT OAuth, GitHub Copilot, OpenCode Go, API keys, and local Ollama inside one interface with zero vendor telemetry.",
+        "caveat": "Watch provider terms: avoid Oh My Pi's antigravity-cli proxy or Anthropic OAuth spoofing if you want zero account-suspension risk. See the provider sign-in matrix for current Google AI routes.",
         "harnessIds": ["opencode", "hermes", "oh-my-pi"]
       },
       {

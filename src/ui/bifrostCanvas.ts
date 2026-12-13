@@ -33,16 +33,6 @@ const PLAN_HARNESS: Record<SubscriptionId, RegExp> = {
   'api-keys': /\bapi\b/i,
 };
 
-const PLAN_FALLBACK_HARNESS: Record<SubscriptionId, string> = {
-  'chatgpt-plus': 'Codex CLI',
-  'claude-pro': 'Claude Code',
-  'google-ai-pro': 'Antigravity ACP',
-  'github-copilot': 'Copilot CLI / ACP',
-  cursor: 'Cursor CLI / ACP',
-  'opencode-go': 'OpenCode / Go',
-  'api-keys': 'API connector',
-};
-
 const COMPACT_PLANS: Record<SubscriptionId, string> = {
   'chatgpt-plus': 'OpenAI',
   'claude-pro': 'Claude',
@@ -54,7 +44,7 @@ const COMPACT_PLANS: Record<SubscriptionId, string> = {
 };
 
 /** Classify one subscription → tool route. Blocked routes never get a harness. */
-function routesFor(
+export function routesFor(
   subscriptions: readonly SubscriptionId[],
   ranked: readonly RankedTool[],
   harnesses: readonly HarnessRecord[],
@@ -67,10 +57,10 @@ function routesFor(
 
     let tone = route.tone;
     let state: RouteState = 'flowing';
-    if (route.level === 'unverified' || tone === 'dim') {
+    if (route.level === 'unverified') {
       tone = 'dim';
       state = 'unverified';
-    } else if (tone === 'cyan' && route.level !== 'yes') {
+    } else if (tone === 'dim' || (tone === 'cyan' && route.level !== 'yes')) {
       tone = 'amber';
     } else if (tone === 'cyan' && /\bdelegat(?:e|ed|es|ion)\b/i.test(route.summary)) {
       tone = 'sky';
@@ -85,13 +75,13 @@ function routesFor(
     if (!harness && subscription === 'google-ai-pro' && /\bgemini[ -]cli\b/i.test(route.summary)) {
       harness = 'Gemini CLI';
     }
-    if (!harness && subscription === 'google-ai-pro' && /\bGoogle AI Ultra\b/i.test(route.summary)) {
+    if (!harness && subscription === 'google-ai-pro' && state === 'flowing' && /^Google AI Ultra only:/i.test(route.summary)) {
       harness = 'Ultra plan sign-in';
     }
 
     return {
       subscription,
-      harness: harness ?? PLAN_FALLBACK_HARNESS[subscription],
+      harness: harness ?? (subscription === 'api-keys' ? 'API connector' : 'Harness unverified'),
       toolId: tool.id,
       tone,
       state,

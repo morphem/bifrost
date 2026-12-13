@@ -1,6 +1,7 @@
 import {
   AUTH_STATUS_LABELS,
   HARNESS_COMPARE_PRESETS,
+  controlPlaneCompareKey,
   providerCompareKey,
 } from '../core/harnessFilter.ts';
 import type {
@@ -165,7 +166,7 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
         },
         {
           label: 'Control planes',
-          keyValue: (h) => String(tools.filter((t) => t.harnesses.includes(h.id)).length),
+          keyValue: (h) => controlPlaneCompareKey(h.id, tools),
           render: (h) => {
             const planes = tools.filter((t) => t.harnesses.includes(h.id));
             return planes.length > 0

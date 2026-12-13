@@ -19,17 +19,19 @@ import {
   matchHarnessPreset,
 } from './core/harnessFilter.ts';
 import type { EvaluatedHarness } from './core/harnessFilter.ts';
+import { resolveHarnessPilots } from './core/notices.ts';
 import type {
   HarnessFilterState,
   HarnessProfileMode,
   HarnessProviderId,
   HarnessRequirementId,
 } from './core/types.ts';
-import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, TOOLS } from './data/index.ts';
+import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, PILOT_NOTICES, TOOLS } from './data/index.ts';
 import { badge, byId, el, link, sourceList } from './ui/dom.ts';
 import { renderSideBySideComparator } from './ui/harnessCompareSideBySide.ts';
 import { HARNESS_TABS, renderHarnessPanel } from './ui/harnessesTables.ts';
 import type { HarnessTab } from './ui/harnessesTables.ts';
+import { renderPilotNotices, watchPilotWindows } from './ui/notices.ts';
 import { initChangelog, initMyth, initTheme, readStorage, writeStorage } from './ui/theme.ts';
 
 const HARNESS_PROFILE_KEY = 'bifrost.harnesses.profile';
@@ -44,23 +46,24 @@ function sanitizeCompareIds(ids: readonly string[] | null): string[] {
   return [...DEFAULT_COMPARE_IDS];
 }
 
-function stateFromLocation(): { state: HarnessFilterState; tab: HarnessTab; compareIds: string[] } {
+function stateFromLocation() {
   const hash = location.hash;
   const shared = hash.includes('=');
   const decoded = decodeHarnessFragment(shared ? hash : readStorage(HARNESS_PROFILE_KEY) ?? '');
   const panelFromAnchor = /^#panel-(.+)$/.exec(hash)?.[1];
   const candidate = panelFromAnchor ?? decoded.tab;
   const tab = HARNESS_TABS.some(([id]) => id === candidate) ? candidate as HarnessTab : 'auth';
-  return { state: decoded.state, tab, compareIds: sanitizeCompareIds(decoded.compareIds) };
+  return { state: decoded.state, tab, compareIds: sanitizeCompareIds(decoded.compareIds), onlyDifferences: decoded.onlyDifferences };
 }
 
 const initial = stateFromLocation();
 let state: HarnessFilterState = initial.state;
 let activeTab: HarnessTab = initial.tab;
 let compareIds: string[] = initial.compareIds;
-let onlyDifferences = false;
+let onlyDifferences = initial.onlyDifferences;
 let activeWorkflowId: string = HARNESS_WORKFLOWS[0]?.id ?? '';
 let matrixMatchedOnly = false;
+let harnesses = HARNESS_COMPARE;
 
 function restoreSideBySideFocus(root: HTMLElement, focusKey: string | null) {
   if (!focusKey) return;
@@ -89,7 +92,7 @@ function renderSideBySide() {
   const focusKey = activeEl?.dataset.focusKey ?? null;
 
   root.replaceChildren(renderSideBySideComparator({
-    allHarnesses: HARNESS_COMPARE,
+    allHarnesses: harnesses,
     selectedIds: compareIds,
     mode: state.mode,
     onlyDifferences,
@@ -102,6 +105,7 @@ function renderSideBySide() {
     },
     onToggleDifferences(next) {
       onlyDifferences = next;
+      persistHash();
       renderSideBySide();
     },
     onShare(fallbackInput) {
@@ -505,7 +509,7 @@ function syncControls() {
 
   for (const { meta, input, count } of providerControls) {
     input.checked = state.providers.includes(meta.id);
-    const usable = HARNESS_COMPARE.filter((h) => {
+    const usable = harnesses.filter((h) => {
       const status = h.providers[meta.id].status;
       return state.sanctionedOnly ? isSanctionedAuth(status) : isUsableAuth(status);
     }).length;
@@ -523,7 +527,7 @@ function syncControls() {
 
 function renderAll() {
   syncControls();
-  const evaluation = evaluateHarnesses(HARNESS_COMPARE, state);
+  const evaluation = evaluateHarnesses(harnesses, state);
   const matchedIds = new Set(evaluation.matched.map(({ harness }) => harness.id));
 
   harnessModeBadge.textContent = state.mode === 'organization'
@@ -563,8 +567,8 @@ function renderAll() {
   }
 
   const visibleHarnesses = matrixMatchedOnly
-    ? HARNESS_COMPARE.filter((h) => matchedIds.has(h.id))
-    : HARNESS_COMPARE;
+    ? harnesses.filter((h) => matchedIds.has(h.id))
+    : harnesses;
 
   for (const { id, panel } of tabElements) {
     panel.replaceChildren(renderHarnessPanel(id, {
@@ -578,7 +582,7 @@ function renderAll() {
 }
 
 function persistHash() {
-  const fragment = encodeHarnessFragment(state, activeTab, compareIds);
+  const fragment = encodeHarnessFragment(state, activeTab, compareIds, onlyDifferences);
   writeStorage(HARNESS_PROFILE_KEY, fragment);
   if (location.hash !== fragment) {
     history.replaceState(null, '', fragment);
@@ -592,7 +596,7 @@ function commitState() {
 }
 
 async function copyShareUrl(successMessage: string, fallbackEl: HTMLInputElement = shareFallback) {
-  const url = `${location.origin}${location.pathname}${encodeHarnessFragment(state, activeTab, compareIds)}`;
+  const url = `${location.origin}${location.pathname}${encodeHarnessFragment(state, activeTab, compareIds, onlyDifferences)}`;
   shareFallback.hidden = true;
   const sbsFallback = document.getElementById('sbs-share-fallback');
   if (sbsFallback instanceof HTMLInputElement) sbsFallback.hidden = true;
@@ -637,6 +641,7 @@ window.addEventListener('hashchange', () => {
   state = next.state;
   activeTab = next.tab;
   compareIds = next.compareIds;
+  onlyDifferences = next.onlyDifferences;
   renderSideBySide();
   renderAll();
 });
@@ -644,6 +649,13 @@ window.addEventListener('hashchange', () => {
 initTheme();
 initMyth();
 initChangelog();
-renderSideBySide();
 renderWorkflows();
-renderAll();
+watchPilotWindows(PILOT_NOTICES, (now) => {
+  harnesses = HARNESS_COMPARE.map((harness) => resolveHarnessPilots(harness, PILOT_NOTICES, now));
+  renderPilotNotices(byId('terms-notices'), PILOT_NOTICES, now, 'harness-comparison', 'See provider sign-in →', () => {
+    selectTab('auth', true);
+    byId('harness-comparison').scrollIntoView();
+  });
+  renderSideBySide();
+  renderAll();
+});

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 
+import { isCalendarDay } from '../src/core/notices.ts';
 import { AXIS_IDS, SUBSCRIPTION_META } from '../src/core/scoring.ts';
 import { HARNESS_PROVIDER_IDS } from '../src/core/harnessFilter.ts';
 
@@ -23,8 +24,7 @@ export function isIsoDate(value) {
       !/^\d{4}-\d{2}-\d{2}(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d{2}:[0-5]\d))?$/.test(value) ||
       !Number.isFinite(Date.parse(value))) return false;
 
-  const date = value.slice(0, 10);
-  return new Date(date).toISOString().slice(0, 10) === date;
+  return isCalendarDay(value.slice(0, 10));
 }
 
 function check(valid, path, expected) {
@@ -46,6 +46,10 @@ function id(value, path) {
 
 function date(value, path) {
   check(isIsoDate(value), path, 'Enter a valid ISO date or timestamp.');
+}
+
+function calendarDay(value, path) {
+  check(isCalendarDay(value), path, 'Enter a valid date in YYYY-MM-DD format.');
 }
 
 function repository(value, path) {
@@ -311,8 +315,23 @@ const policies = array(record({
   thirdPartyPosture: string,
   hardLine: string,
   tone,
+  verifiedAt: calendarDay,
   sources,
-}, { verifiedAt: date }));
+}));
+
+const notices = array(record({
+  id,
+  title: string,
+  summary: string,
+  startsAt: calendarDay,
+  endsAt: calendarDay,
+  policyId: choice(subscriptionIds),
+  harnessProviderId: choice(HARNESS_PROVIDER_IDS),
+  verifiedAt: calendarDay,
+  sources,
+  pilotOnlyToolIds: array(id),
+  pilotOnlyHarnessIds: array(id),
+}));
 
 const sourceRef = record({ label: string, url: https });
 const axisList = array(choice([...AXIS_IDS]));
@@ -481,6 +500,34 @@ export function validateData() {
   const policyIds = new Set(policyRecords.map((policy) => policy.id));
   for (const id of subscriptionIds) {
     check(policyIds.has(id), 'src/data/policies.json', 'Add the policy for "' + id + '".');
+  }
+
+  const noticeRecords = validateFile('notices.json', notices);
+  for (const [index, notice] of noticeRecords.entries()) {
+    const path = 'src/data/notices.json[' + index + ']';
+    const policy = policyRecords.find(({ id }) => id === notice.policyId);
+    check(notice.startsAt <= notice.endsAt, path + '.endsAt', 'Use an end date on or after the start date.');
+    check(policy, path + '.policyId', 'Use a policy ID from policies.json.');
+    const urls = new Set(notice.sources.map(({ url }) => url));
+    for (const url of urls) {
+      check(policy.sources.some((source) => source.url === url), path + '.sources', 'Add the notice source to its policy.');
+    }
+
+    const toolPath = path + '.pilotOnlyToolIds';
+    check(new Set(notice.pilotOnlyToolIds).size === notice.pilotOnlyToolIds.length, toolPath, 'Remove duplicate tool IDs.');
+    for (const id of notice.pilotOnlyToolIds) {
+      const route = toolById.get(id)?.subscriptions[notice.policyId];
+      check(route && urls.has(route.sourceUrl) && ['yes', 'partial', 'caution'].includes(route.level),
+        toolPath, 'Use an ID with a supported route that cites this pilot: ' + id + '.');
+    }
+
+    const harnessPath = path + '.pilotOnlyHarnessIds';
+    check(new Set(notice.pilotOnlyHarnessIds).size === notice.pilotOnlyHarnessIds.length, harnessPath, 'Remove duplicate harness IDs.');
+    for (const id of notice.pilotOnlyHarnessIds) {
+      const route = harnessCompareRecords.find((entry) => entry.id === id)?.providers[notice.harnessProviderId];
+      check(route?.status === 'official' && urls.has(route.sourceUrl),
+        harnessPath, 'Use an ID with an official route that cites this pilot: ' + id + '.');
+    }
   }
 
   const snapshot = readData('github-snapshot.json');

@@ -204,19 +204,17 @@ function policyCard(policy: ProviderPolicy): HTMLElement {
       ['Native harness', policy.nativeHarness],
       ['Third-party use', policy.thirdPartyPosture],
       ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': policy.tone }, policy.hardLine)],
-      ...(policy.verifiedAt
-        ? [['Verified', el('time', { datetime: policy.verifiedAt }, policy.verifiedAt)] as const]
-        : []),
+      ['Verified', el('time', { datetime: policy.verifiedAt }, policy.verifiedAt)],
     ]),
     sourceList(policy.sources));
 }
 
-function subscriptions(): HTMLElement[] {
+function subscriptions(tools: readonly ToolRecord[]): HTMLElement[] {
   const labels = PLAN_IDS.map((id) => SUBSCRIPTION_META[id].shortLabel);
   const inspector = matrixInspector('subscription-detail');
   const { region, head, body } = tableFrame('routes', 'Subscription route by tool', 'subscription-matrix');
   head.append(...['Tool', ...labels].map(columnHeading));
-  for (const tool of TOOLS) {
+  for (const tool of tools) {
     body.append(cellRow(toolLink(tool), labels, PLAN_IDS.map((id) => {
       const route = tool.subscriptions[id];
       const { symbol, short } = SUPPORT_MATRIX[route.level];
@@ -505,7 +503,7 @@ function vitality(): HTMLElement[] {
         el('p', {}, 'Satisfaction is capability divided by priority, capped at 100%. Zero priorities are skipped. If all priorities are zero, priority fit is 70.'),
         el('p', {}, 'Subscription fit averages the selected routes. With no selected subscriptions, subscription fit is 100.'),
         descriptionList([
-          ['Route values', 'Supported 100%. Caution 65%. Conditional 55%. Unverified 25%. Unavailable 0%. Violet overrides a route to 15%.'],
+          ['Route values', 'Supported 100%. Caution 65%. Conditional 55%. Unverified and unavailable 0%. Other violet routes score 15%.'],
           ['Policy penalties', 'Subtract 8 points per violet route and 2 points per amber route. A penalty applies only to a selected route that has an explicit policy note. A violet route without a policy note is a gap, not a terms conflict, and gets no penalty.'],
           ['Order', 'Round and clamp the final score to 0–100. Break ties by subscription fit, then tool name.'],
         ]),
@@ -518,9 +516,9 @@ function vitality(): HTMLElement[] {
   ];
 }
 
-export function renderComparisonPanel(tab: ComparisonTab): HTMLElement {
+export function renderComparisonPanel(tab: ComparisonTab, tools: readonly ToolRecord[] = TOOLS): HTMLElement {
   const builders = { subscriptions, capabilities, privacy, harnesses, vitality };
   const title = COMPARISON_TABS.find(([id]) => id === tab)?.[1];
   return el('div', { class: 'comparison-panel-inner' },
-    el('h3', {}, title), ...builders[tab]());
+    el('h3', {}, title), ...builders[tab](tools));
 }

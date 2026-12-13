@@ -139,8 +139,22 @@ export interface ProviderPolicy {
   thirdPartyPosture: string;
   hardLine: string;
   tone: SemanticTone;
-  verifiedAt?: string;
+  verifiedAt: string;
   sources: SourceRef[];
+}
+
+export interface PilotNotice {
+  id: string;
+  title: string;
+  summary: string;
+  startsAt: string;
+  endsAt: string;
+  policyId: SubscriptionId;
+  harnessProviderId: HarnessProviderId;
+  verifiedAt: string;
+  sources: SourceRef[];
+  pilotOnlyToolIds: string[];
+  pilotOnlyHarnessIds: string[];
 }
 
 export const TOOL_REQUIREMENTS = ['mobile', 'voice', 'custom-stt', 'no-telemetry'] as const;

@@ -4,10 +4,10 @@
 //   node scripts/check-screens.mjs [output-directory]
 //
 // The script serves dist/ with `vite preview`, applies the production Content-Security-Policy
-// from nginx.generated.conf to every document, and opens both finders and three tool pages in
+// from nginx.generated.conf to every document. It checks both finders and three tool pages in
 // the dark theme, the light theme, and a 390 px phone viewport. It saves one screenshot per
 // view. It fails when a page logs a console error, throws, violates the CSP, or scrolls
-// sideways.
+// sideways. Interactive checks cover finder state, comparison tabs, and pilot expiry.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -100,6 +100,9 @@ try {
     await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': csp } });
   });
   const qaPage = await qaCtx.newPage();
+  const lastPilotDay = new Date('2027-01-09T23:59:59Z');
+  const afterPilot = new Date('2027-01-10T00:00:00Z');
+  await qaPage.clock.setFixedTime(lastPilotDay);
   const qaErrors = [];
   qaPage.on('console', (m) => m.type() === 'error' && qaErrors.push(m.text()));
   qaPage.on('pageerror', (e) => qaErrors.push(String(e)));
@@ -186,9 +189,35 @@ try {
   }
 
   if (qaErrors.length) failures.push(`harnesses interactive QA errors: ${qaErrors[0]}`);
+  await qaPage.goto(`${origin}/harnesses/#mode=ind&providers=google-ai-plan&sanctioned=1&cmp=copilot-cli,cursor-agent&diff=1`);
+  await qaPage.waitForSelector('.terms-notice');
+  if (!await qaPage.locator('[data-focus-key="diff-toggle"]').isChecked() ||
+      !await qaPage.getByRole('rowheader', { name: 'Control planes', exact: true }).count()) {
+    failures.push('harnesses shared differences mode hid different control plane sets');
+  }
+  await qaPage.click('#tab-surfaces');
+  const harnessProfile = new URLSearchParams(new URL(qaPage.url()).hash.slice(1));
+  harnessProfile.delete('tab');
+  await qaPage.click('.terms-notice-link');
+  if (await qaPage.locator('#tab-auth').getAttribute('aria-selected') !== 'true' ||
+      new URL(qaPage.url()).hash !== `#${harnessProfile}` ||
+      !await qaPage.locator('#harness-comparison').evaluate((section) => {
+        const { top } = section.getBoundingClientRect();
+        return top >= 0 && top < 32;
+      })) {
+    failures.push('harness notice did not open provider sign-in with the same filter and comparator state');
+  }
+  await qaPage.clock.setFixedTime(afterPilot);
+  await qaPage.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  if (await qaPage.locator('.terms-notice').count() ||
+      !(await qaPage.locator('#harness-summary').innerText()).startsWith('1 of 17')) {
+    failures.push('harness notice or sanctioned Google routes remained active after expiry');
+  }
+  if (qaErrors.length) failures.push(`harnesses pilot QA errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} harnesses interactive QA checks`);
 
   qaErrors.length = 0;
+  await qaPage.clock.setFixedTime(lastPilotDay);
   await qaPage.goto(origin + '/', { waitUntil: 'networkidle' });
   await qaPage.emulateMedia({ reducedMotion: 'reduce' });
   for (const id of ['mobile', 'custom-stt', 'no-telemetry']) {
@@ -202,6 +231,16 @@ try {
   }
   await qaPage.click('#view-results');
   if (qaPage.url() !== link || !await qaPage.locator('#verdicts:focus').count()) failures.push('results jump lost focus or state');
+  await qaPage.getByRole('tab', { name: 'Privacy & Telemetry' }).click();
+  await qaPage.getByRole('link', { name: 'See Subscriptions & ToS →' }).click();
+  if (await qaPage.locator('#tab-subscriptions').getAttribute('aria-selected') !== 'true' ||
+      qaPage.url() !== link || await qaPage.locator('#requirements input:checked').count() !== 3 ||
+      !await qaPage.locator('#comparison').evaluate((section) => {
+        const { top } = section.getBoundingClientRect();
+        return top >= 0 && top < 32;
+      })) {
+    failures.push('home notice did not open Subscriptions & ToS and scroll to comparison with the same requirements');
+  }
   await qaPage.click('#reset-profile');
   await qaPage.goto(origin + '/tools/paseo/');
   await qaPage.goto(link);
@@ -230,6 +269,17 @@ try {
       await qaPage.locator('#spotlight article').count() !== 3 ||
       await qaPage.locator('#excluded-list article').count() !== 16) {
     failures.push('workflow and requirements lost tools');
+  }
+  await qaPage.clock.setFixedTime(afterPilot);
+  await qaPage.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  if (await qaPage.locator('.terms-notice').count() ||
+      !await qaPage.getByRole('button', { name: 'OpenCode, Google AI Pro / Ultra, Unverified' }).count() ||
+      !await qaPage.getByRole('button', { name: 'OpenClaw, Google AI Pro / Ultra, Conditional' }).count()) {
+    failures.push('home notice or Google route statuses did not update after expiry');
+  }
+  await qaPage.goto(origin + '/tools/opencode/');
+  if (!(await qaPage.locator('.tool-plan-card').filter({ hasText: 'Google AI' }).innerText()).includes('Unverified')) {
+    failures.push('OpenCode guide still lists the pilot route as usable after expiry');
   }
   if (qaErrors.length) failures.push(`tool finder interactive QA errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} tool finder interactive QA checks`);

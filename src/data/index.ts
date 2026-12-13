@@ -4,6 +4,7 @@ import type {
   HarnessComparisonRecord,
   HarnessRecord,
   HarnessWorkflowGuide,
+  PilotNotice,
   ProviderPolicy,
   ToolRecord,
   UseCase,
@@ -13,6 +14,7 @@ import githubSnapshotJson from './github-snapshot.json';
 import harnessCompareJson from './harness-compare.json';
 import harnessWorkflowsJson from './harness-workflows.json';
 import harnessesJson from './harnesses.json';
+import noticesJson from './notices.json';
 import policiesJson from './policies.json';
 import toolsJson from './tools.json';
 import useCasesJson from './use-cases.json';
@@ -34,6 +36,8 @@ export const HARNESS_WORKFLOWS: readonly HarnessWorkflowGuide[] =
 
 export const PROVIDER_POLICIES: readonly ProviderPolicy[] =
   policiesJson as unknown as ProviderPolicy[];
+
+export const PILOT_NOTICES: readonly PilotNotice[] = noticesJson as unknown as PilotNotice[];
 
 export const FIELD_NOTES: readonly FieldNote[] = fieldNotesJson as unknown as FieldNote[];
 

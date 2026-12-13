@@ -40,7 +40,7 @@
     "latestRelease": "1.5.25 (2026-12-05)",
     "acpSupport": "yes",
     "acpNote": "Native `agy acp` (ACP registry `antigravity-acp`). Consumer Gemini CLI access moved to `agy` on 2026-06-18.",
-    "subscriptions": "Google AI Free, Plus, Pro, Ultra (consumer OAuth); Gemini API key; Google Cloud / Vertex AI. Separate from the Google AI Ultra third-party pilot (2026-12-09 to 2027-01-09), which uses each listed app's own sign-in and its own monthly pool; Google AI Pro is not eligible for that pilot",
+    "subscriptions": "Google AI Free, Plus, Pro, Ultra (consumer OAuth); Gemini API key; Google Cloud / Vertex AI.",
     "plansLabel": "Google AI plans · Gemini API · Vertex AI",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), Zed, OpenClaw (native chat since v2026.12.2); Oh My Pi drives it through its `antigravity-cli` provider",
     "tosTone": "amber",
@@ -56,11 +56,11 @@
     "latestRelease": "v2.5.1 (2026-12-09)",
     "acpSupport": "yes",
     "acpNote": "Native `opencode acp`, registered in the ACP registry as `opencode`.",
-    "subscriptions": "Official GitHub Copilot partner (Pro, Pro+, Business, Enterprise, GHE.com); OpenCode Go and Zen; ChatGPT Plus/Pro; Google AI Ultra plan sign-in since v2.5.1 (30-day pilot, 2026-12-09 to 2027-01-09; Unpaid Services terms; Google AI Pro is not eligible); Claude via `claude-agent`; Bedrock, Vertex, Azure, Ollama",
-    "plansLabel": "Copilot partner · Go/Zen · ChatGPT · Google AI Ultra · Clouds",
+    "subscriptions": "Official GitHub Copilot partner (Pro, Pro+, Business, Enterprise, GHE.com); OpenCode Go and Zen; ChatGPT Plus/Pro; Claude via `claude-agent`; Bedrock, Vertex, Azure, Ollama",
+    "plansLabel": "Copilot partner · Go/Zen · ChatGPT · Clouds",
     "wrapsOrImportedBy": "Paseo, T3 Code, Orca, HAPI, Happy (beta), ColliePWA, Conduit, NanoClaw, OpenHands Agent Canvas, Zed; OpenCode wraps the Claude Code binary",
     "tosTone": "amber",
-    "tosNote": "GitHub Copilot (formal partnership 2026-01-16), Go, and cloud/API keys are clean, though corporate IT still reviews third-party binaries. The `claude-agent` route replaces Claude Code tools; Anthropic's stance is unverified. The Google AI Ultra plan sign-in is on Google's 7-app pilot list through 2027-01-09; Google may log prompts and code and use them for training (Unpaid Services terms). Account switching is manual, with one active account per provider.",
+    "tosNote": "GitHub Copilot (formal partnership 2026-01-16), Go, and cloud/API keys are clean, though corporate IT still reviews third-party binaries. The `claude-agent` route replaces Claude Code tools; Anthropic's stance is unverified. Account switching is manual, with one active account per provider. See the harness comparison for Google AI login status.",
     "sourceUrl": "https://opencode.ai/docs/cli/providers"
   },
   {
@@ -72,11 +72,11 @@
     "latestRelease": "v1.9.0 (2026-12-09)",
     "acpSupport": "partial",
     "acpNote": "Through the registry adapter `pi-acp`. HAPI uses Pi's own JSON-line RPC.",
-    "subscriptions": "OAuth modules for Anthropic (Claude Pro/Max), ChatGPT/Codex, GitHub Copilot (impersonates VS Code Copilot Chat ID), OpenCode Go, Google AI Ultra plan (google-ai-ultra since v1.9.0, official 30-day pilot, 2026-12-09 to 2027-01-09; Unpaid Services terms; Google AI Pro is not eligible); Bedrock, Vertex, Azure, API keys",
-    "plansLabel": "Claude · ChatGPT · Copilot (impersonation) · Google AI Ultra · Clouds",
+    "subscriptions": "OAuth modules for Anthropic (Claude Pro/Max), ChatGPT/Codex, GitHub Copilot (impersonates VS Code Copilot Chat ID), OpenCode Go; Bedrock, Vertex, Azure, API keys",
+    "plansLabel": "Claude · ChatGPT · Copilot (impersonation) · Clouds",
     "wrapsOrImportedBy": "OpenClaw (core), Paseo, T3 Code, Orca, HAPI, ColliePWA, OpenHands Agent Canvas, Zed; DeepSeek Harness uses `pi-ai`",
     "tosTone": "amber",
-    "tosNote": "Its GitHub Copilot OAuth module uses the VS Code Copilot Chat client ID (`Iv1.b507a08c87ecfe98`) and headers, which fails corporate OAuth audits. Its Anthropic OAuth module runs Claude plan credentials outside the Claude Code binary. Its Google AI Ultra plan sign-in is a separate, Google-listed pilot client (through 2027-01-09, Unpaid Services terms).",
+    "tosNote": "Its GitHub Copilot OAuth module uses the VS Code Copilot Chat client ID (`Iv1.b507a08c87ecfe98`) and headers, which fails corporate OAuth audits. Its Anthropic OAuth module runs Claude plan credentials outside the Claude Code binary. See the harness comparison for Google AI login status.",
     "sourceUrl": "https://github.com/earendil-works/pi/blob/HEAD/packages/ai/src/auth/oauth/github-copilot.ts"
   },
   {
@@ -88,11 +88,11 @@
     "latestRelease": "v19.4.11 (2026-12-10)",
     "acpSupport": "yes",
     "acpNote": "Native `omp acp`; works in Zed. Not listed in the ACP registry.",
-    "subscriptions": "60+ providers, including ChatGPT Codex OAuth, GitHub Copilot (borrows OpenCode ID on github.com and Copilot CLI ID on GHE.com), `antigravity-cli`, Google AI Ultra plan (google-ai-ultra since v19.4.10, official 30-day pilot, 2026-12-09 to 2027-01-09; Unpaid Services terms; Google AI Pro is not eligible), Bedrock, Vertex, Azure, Ollama",
-    "plansLabel": "60+ providers · Impersonated Copilot · Google AI Ultra · Antigravity",
+    "subscriptions": "60+ providers, including ChatGPT Codex OAuth, GitHub Copilot (borrows OpenCode ID on github.com and Copilot CLI ID on GHE.com), `antigravity-cli`, Bedrock, Vertex, Azure, Ollama",
+    "plansLabel": "60+ providers · Impersonated Copilot · Antigravity",
     "wrapsOrImportedBy": "Fork of Pi. Supported by Paseo, Orca, ColliePWA (integration code).",
     "tosTone": "violet",
-    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth. Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. The google-ai-ultra provider is on Google's 7-app Ultra pilot list (through 2027-01-09, Unpaid Services terms); Google does not authorize the antigravity-cli provider. Automatic rotation of subscription OAuth accounts at usage limits carries high enforcement risk.",
+    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth. Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. Automatic rotation of subscription OAuth accounts at usage limits carries high enforcement risk. Google does not authorize the antigravity-cli provider. See the harness comparison for Google AI login status.",
     "sourceUrl": "https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md"
   },
   {
@@ -104,11 +104,11 @@
     "latestRelease": "v1.0.0 (2026-12-08)",
     "acpSupport": "yes",
     "acpNote": "Native `hermes acp` server; labs plugin `github-copilot` supports both official `copilot-acp` and editor-impersonating `copilot`. Not in the ACP registry.",
-    "subscriptions": "ChatGPT (Codex OAuth); Claude Max extra usage only; GitHub Copilot (`copilot-acp` labs plugin); OpenCode Go; Google AI Ultra plan (official Google plugin since v1.0.0; 30-day pilot, 2026-12-09 to 2027-01-09; Unpaid Services terms; Google AI Pro is not eligible); Nous Portal; API keys; local models",
-    "plansLabel": "ChatGPT · Copilot ACP · OpenCode Go · Google AI Ultra · API keys",
+    "subscriptions": "ChatGPT (Codex OAuth); Claude Max extra usage only; GitHub Copilot (`copilot-acp` labs plugin); OpenCode Go; Nous Portal; API keys; local models",
+    "plansLabel": "ChatGPT · Copilot ACP · OpenCode Go · API keys",
     "wrapsOrImportedBy": "Paseo ACP catalog, Orca catalog, ColliePWA (integration code). Hermes imports OpenClaw, Claude Code, Codex, and Cursor config.",
     "tosTone": "cyan",
-    "tosNote": "Takes the strict reading of Anthropic terms (no Claude Pro OAuth). For Copilot, use `copilot-acp` (runs official Copilot CLI), not the `copilot` editor-OAuth path. The Google AI Ultra plan sign-in is on Google's 7-app pilot list through 2027-01-09; Unpaid Services terms apply (no Zero Data Retention).",
+    "tosNote": "Takes the strict reading of Anthropic terms (no Claude Pro OAuth). For Copilot, use `copilot-acp` (runs official Copilot CLI), not the `copilot` editor-OAuth path. See the harness comparison for Google AI login status.",
     "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
   },
   {

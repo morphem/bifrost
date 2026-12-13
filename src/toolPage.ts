@@ -1,11 +1,13 @@
+import { resolveToolPilots } from './core/notices.ts';
 import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions } from './core/scoring.ts';
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
-import { HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
+import { HARNESSES, PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
 import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './ui/dom.ts';
 import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
+import { watchPilotWindows } from './ui/notices.ts';
 import { scoreRing } from './ui/scoreRing.ts';
 import { demoList, exclusionList, harnessUrl, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage } from './ui/theme.ts';
@@ -205,7 +207,12 @@ const index = TOOLS.findIndex(({ id }) => id === document.body.dataset.toolId);
 const tool = TOOLS[index];
 
 if (tool) {
-  renderToolPage(root, tool, index);
+  const notices = PILOT_NOTICES.filter((notice) => notice.pilotOnlyToolIds.includes(tool.id));
+  if (notices.length) {
+    watchPilotWindows(notices, (now) => renderToolPage(root, resolveToolPilots(tool, notices, now), index));
+  } else {
+    renderToolPage(root, tool, index);
+  }
 } else {
   root.replaceChildren(el('h1', {}, 'Tool guide unavailable'), el('a', { href: '../../' }, 'Back to comparison'));
 }

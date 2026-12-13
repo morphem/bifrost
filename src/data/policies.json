@@ -40,8 +40,8 @@
     "name": "Google AI Pro & Ultra (Antigravity + Ultra third-party pilot)",
     "priceLabel": "AI Pro · Ultra plans",
     "nativeHarness": "Antigravity app, agy CLI, official IDE extensions",
-    "thirdPartyPosture": "Antigravity (Pro and Ultra): since 2026-12-01, the unmodified Antigravity harness may run through its supported interfaces: a third-party UI over ACP (agy acp), a tool or subagent called from another harness, headless agy -p, and supported customization (custom agents, MCP servers, skills, rules, hooks, plugins). On 2026-12-02 a Google maintainer wrote (antigravity-cli#2065) that this update supersedes earlier guidance. A coordinating agent may delegate tasks to parallel unmodified agy acp worker sessions for one user on one personal quota. On 2026-12-10, an Antigravity collaborator confirmed that one person may manually switch between two separately paid accounts they own in unmodified agy. Use one account at a time. A family-shared plan provides one Antigravity quota for the group. Google AI Ultra pilot (Ultra only): from 2026-12-09 to 2027-01-09, Google runs a fixed 30-day pilot. A personal @gmail.com Google AI Ultra subscriber (individual or paying family manager) may sign in to exactly 7 listed apps: Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Each app uses its own Google OAuth client (PKCE + DPoP). The credential is bound to the machine, and Google requires a new sign-in every 7 days. The pilot has a separate monthly allowance, shared by the 7 apps and independent of Antigravity, Gemini app, and AI Studio limits, plus a 1-minute burst limit. Models: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Gemini 3.5 Flash-Lite. Search grounding, Deep Research, File Search, image generation, and TTS are not available. Not eligible: Google AI Pro, Google AI Plus, Workspace, Education, Google AI Ultra for Business, and shared family members. Nothing changed for Google AI Pro on 2026-12-09.",
-    "hardLine": "Data and privacy: pilot requests follow the Gemini API Unpaid Services terms. Google may log prompts, code, and responses and use them to train models. Use a paid Gemini API key for corporate or confidential code. Google forbids third-party storage or swapping of Antigravity OAuth tokens and use of Antigravity credentials or proxies outside the official agy runtime. Do not connect the Ultra plan to an unlisted app, plugin, or proxy (risk of permanent loss of pilot access). Do not modify or bypass the runtime, or use the harness as a raw model proxy for an external agent loop. Do not share, pool, or resell plan access across users. Antigravity penalty: access suspension with an appeal path; the wider Google account is not affected. Automatic rotation at a rate limit carries a high risk of Antigravity suspension.",
+    "thirdPartyPosture": "Antigravity (Pro and Ultra): since 2026-12-01, the unmodified Antigravity harness may run through its supported interfaces: a third-party UI over ACP (agy acp), a tool or subagent called from another harness, headless agy -p, and supported customization (custom agents, MCP servers, skills, rules, hooks, plugins). On 2026-12-02 a Google maintainer wrote (antigravity-cli#2065) that this update supersedes earlier guidance. A coordinating agent may delegate tasks to parallel unmodified agy acp worker sessions for one user on one personal quota. On 2026-12-10, an Antigravity collaborator confirmed that one person may manually switch between two separately paid accounts they own in unmodified agy. Use one account at a time. A family-shared plan provides one Antigravity quota for the group. Google announced a separate pilot for 2026-12-09 through 2027-01-09. It covered personal Google AI Ultra subscribers, including paying family managers, in Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. The pilot used a separate monthly allowance and required a new sign-in every 7 days. Google AI Pro, Google AI Plus, Workspace, Education, Ultra for Business, and shared family members were outside its scope.",
+    "hardLine": "Google applied Gemini API Unpaid Services terms to pilot requests. Under those terms, Google may log prompts, code, and responses and use them to train models. Use a paid Gemini API key for corporate or confidential code. Google forbids third-party storage or swapping of Antigravity OAuth tokens and use of Antigravity credentials or proxies outside the official agy runtime. The pilot applied only to the listed apps. Do not modify or bypass the runtime, or use the harness as a raw model proxy for an external agent loop. Do not share, pool, or resell plan access across users. Antigravity penalty: access suspension with an appeal path; the wider Google account is not affected. Automatic rotation at a rate limit carries a high risk of Antigravity suspension.",
     "tone": "amber",
     "verifiedAt": "2026-12-11",
     "sources": [
@@ -64,29 +64,35 @@
     "name": "GitHub Copilot subscription",
     "priceLabel": "Pro · Business · Enterprise",
     "nativeHarness": "GitHub Copilot app (desktop + WSL2 + worktrees), Copilot CLI (`copilot --acp`, Copilot Fusion), Copilot SDK, IDE extensions",
-    "thirdPartyPosture": "Official routes are the GitHub Copilot desktop app (enabled by default in Business/Enterprise under a policy separate from CLI), Copilot CLI (`copilot --acp`), Copilot SDK (GA 2026-06-02), IDE extensions, VS Code Language Model API (Cline), and OpenCode (formal GitHub partnership announced 2026-01-16 for Pro, Pro+, Business, and Enterprise). Monthly plans moved to GitHub AI Credits on 2026-06-01 (Business 1,900; Enterprise 3,900 credits/user/month).",
-    "hardLine": "Enterprise policy controls cover IDEs, Copilot app, Copilot CLI, cloud, and code review—not third-party clients, and local BYOK keys in Copilot CLI bypass Enterprise model policies. Harnesses that impersonate another OAuth client ID (Pi, Oh My Pi, Crush) or copy IDE tokens hide the real client in OAuth audits and fail corporate compliance.",
+    "thirdPartyPosture": "GitHub documents the Copilot desktop app, CLI, SDK, and IDE extensions. The app has its own policy, enabled by default for Business and Enterprise. GitHub lists OpenCode as a partner for Pro, Pro+, Business, and Enterprise. Each Business seat adds 1,900 monthly AI credits to the shared pool. Each Enterprise seat adds 3,900.",
+    "hardLine": "GitHub applies enterprise model controls to Copilot CLI. The controls do not govern personal model keys that users configure locally. Review third-party authentication against your organization’s OAuth and audit requirements.",
     "tone": "cyan",
+    "verifiedAt": "2026-12-13",
     "sources": [
       { "label": "GitHub Copilot app overview", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" },
       { "label": "GitHub Changelog: Copilot supports OpenCode (2026-01-16)", "url": "https://blog.github.com/changelog/2026-01-16-github-copilot-now-supports-opencode/" },
       { "label": "Administer Copilot CLI for your enterprise", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise" },
       { "label": "GitHub Copilot Fusion docs", "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion" },
-      { "label": "ACP Registry: github-copilot", "url": "https://github.com/agentclientprotocol/registry/blob/main/github-copilot/agent.json" }
+      { "label": "ACP Registry: github-copilot", "url": "https://github.com/agentclientprotocol/registry/blob/main/github-copilot/agent.json" },
+      { "label": "GitHub Copilot SDK release", "url": "https://blog.github.com/changelog/2026-06-02-copilot-sdk-is-now-generally-available/" },
+      { "label": "GitHub Copilot seat allowances", "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles" }
     ]
   },
   {
     "id": "cursor",
     "name": "Grok Build (formerly Cursor) subscription",
-    "priceLabel": "Pro · Ultra · Teams plans",
+    "priceLabel": "The X Subscription · Legacy plans",
     "nativeHarness": "Grok Build desktop and CLI (`grok agent stdio`; legacy `cursor-agent acp`)",
-    "thirdPartyPosture": "Cursor was acquired by SpaceX in August 2026 and rebranded to Grok Build (`docs.grok.com/build`). Both `grok-build` and `cursor` remain in the ACP registry, allowing compatible control planes to invoke the official binary.",
-    "hardLine": "Third-party tools must invoke the official CLI or SDK rather than extracting session tokens. Continuity of legacy Cursor plan logins inside `grok` requires re-verification.",
+    "thirdPartyPosture": "SpaceX acquired Cursor in August 2026. The ACP registry lists Grok Build and the legacy Cursor agent. Compatible control planes can invoke the registered client.",
+    "hardLine": "Use the documented command-line client or an official SDK. Sign-in with a specific legacy Cursor plan in the new `grok` client remains unverified.",
     "tone": "amber",
+    "verifiedAt": "2026-12-13",
     "sources": [
       { "label": "Cursor joining SpaceX announcement", "url": "https://cursor.com/blog/joining-spacex" },
       { "label": "Grok Build overview", "url": "https://docs.grok.com/build/overview" },
-      { "label": "ACP Registry: grok-build", "url": "https://github.com/agentclientprotocol/registry/tree/main/grok-build" }
+      { "label": "ACP Registry: grok-build", "url": "https://github.com/agentclientprotocol/registry/blob/main/grok-build/agent.json" },
+      { "label": "ACP Registry: cursor", "url": "https://github.com/agentclientprotocol/registry/blob/main/cursor/agent.json" },
+      { "label": "Legacy Grok Build plans", "url": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans" }
     ]
   },
   {
@@ -94,9 +100,10 @@
     "name": "OpenCode Go",
     "priceLabel": "Optional coding plan",
     "nativeHarness": "OpenCode (API key for validated harnesses)",
-    "thirdPartyPosture": "Open but niche. Go issues an API key for OpenCode and validated harnesses (Claude Code, Codex, Hermes, Pi). Safe for background and bulk worker runs.",
-    "hardLine": "Requests must carry the required session identifier and follow the coding-agent traffic rules. An arbitrary OpenAI-compatible key field does not prove Go support. Workspace privacy defaults block training endpoints and limit regions to the EU and the US.",
+    "thirdPartyPosture": "Go accepts workspace API keys from OpenCode and compatible coding agents. OpenCode documents session support in Claude Code, Codex, Hermes, and Pi.",
+    "hardLine": "Coding requests must identify the client and include a stable session ID. Decision and embedding requests are exempt from the session header requirement. The default privacy settings block paid endpoints that train on request data and allow Europe and the United States. Without saved settings, requests from China can also use the Global region.",
     "tone": "cyan",
+    "verifiedAt": "2026-12-13",
     "sources": [
       { "label": "OpenCode Go guide", "url": "https://opencode.ai/docs/console/go/" },
       { "label": "OpenCode Go docs source", "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/console/go.mdx" }
@@ -105,15 +112,16 @@
   {
     "id": "api-keys",
     "name": "Direct API keys",
-    "priceLabel": "Pay per token",
-    "nativeHarness": "Any harness that accepts provider API keys",
-    "thirdPartyPosture": "Open. Normal API billing applies with no consumer plan caps. This is the documented route for Agent SDK apps and for agent-driven Google work (Gemini API key or Google Cloud).",
-    "hardLine": "Normal provider API terms apply. Spend scales directly with token consumption.",
+    "priceLabel": "Usage-based billing",
+    "nativeHarness": "Harnesses that accept the provider’s API key",
+    "thirdPartyPosture": "Anthropic directs third-party Agent SDK apps to Claude API keys or supported cloud providers. Codex accepts an OpenAI API key. Antigravity ACP accepts a Gemini API key or Google Cloud authentication.",
+    "hardLine": "Provider API terms, prices, and limits apply. API usage is billed separately from consumer plan usage.",
     "tone": "cyan",
+    "verifiedAt": "2026-12-13",
     "sources": [
       { "label": "Claude Code legal and compliance", "url": "https://code.claude.com/docs/en/legal-and-compliance" },
-      { "label": "Codex authentication", "url": "https://developers.openai.com/codex/auth" },
-      { "label": "Antigravity ACP authentication", "url": "https://antigravity.google/docs/ide/extensions/acp#authentication" }
+      { "label": "Codex authentication", "url": "https://learn.chatgpt.com/docs/auth" },
+      { "label": "Antigravity ACP authentication", "url": "https://antigravity.google/docs/ide/extensions/acp/#authentication" }
     ]
   }
 ]

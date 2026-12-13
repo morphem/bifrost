@@ -6,13 +6,14 @@ import {
   DEFAULT_HARNESS_STATES,
   HARNESS_PRESETS,
   classifyHarnessHash,
+  controlPlaneCompareKey,
   decodeHarnessFragment,
   encodeHarnessFragment,
   evaluateHarnesses,
   matchHarnessPreset,
   providerCompareKey,
 } from '../src/core/harnessFilter.ts';
-import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord } from '../src/core/types.ts';
+import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord, ToolRecord } from '../src/core/types.ts';
 
 const HARNESS_COMPARE: readonly HarnessComparisonRecord[] = JSON.parse(
   readFileSync('src/data/harness-compare.json', 'utf8'),
@@ -88,6 +89,27 @@ test('harness filter fragment encodes, decodes, and matches presets cleanly', ()
   assert.equal(invalid.state.sanctionedOnly, false);
   assert.deepEqual(invalid.state.requirements, ['os-sandbox']);
   assert.equal(invalid.compareIds, null);
+});
+
+test('shared harness comparison links preserve differences mode', () => {
+  const state = DEFAULT_HARNESS_STATES.individual;
+  const ids = ['copilot-cli', 'cursor-agent'];
+  const encoded = encodeHarnessFragment(state, 'surfaces', ids, true);
+  assert.match(encoded, /&diff=1$/);
+  assert.deepEqual(decodeHarnessFragment(encoded), { state, tab: 'surfaces', compareIds: ids, onlyDifferences: true });
+  assert.equal(decodeHarnessFragment(encodeHarnessFragment(state, 'auth', ids)).onlyDifferences, false);
+  assert.equal(decodeHarnessFragment('#mode=ind&diff=0').onlyDifferences, false);
+  assert.equal(decodeHarnessFragment('#harness-compare').onlyDifferences, false);
+});
+
+test('control plane comparison uses tool IDs even when counts match', () => {
+  const tools: ToolRecord[] = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
+  const copilot = controlPlaneCompareKey('copilot-cli', tools);
+  const cursor = controlPlaneCompareKey('cursor-agent', tools);
+  assert.equal(copilot.split(',').length, 8);
+  assert.equal(cursor.split(',').length, 8);
+  assert.notEqual(copilot, cursor);
+  assert.equal(controlPlaneCompareKey('copilot-cli', [...tools].reverse()), copilot);
 });
 
 test('every harness-compare entry links to harnesses.json and has 17 curated harnesses', () => {

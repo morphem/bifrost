@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import { resolveToolPilots } from './core/notices.ts';
 import {
   AXIS_IDS,
   AXIS_META,
@@ -14,13 +15,14 @@ import {
 import { TOOL_REQUIREMENTS, type ToolRequirement } from './core/types.ts';
 import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
-import { DATA_VERIFIED_AT, HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
+import { DATA_VERIFIED_AT, HARNESSES, PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
 import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { createOpticalRouter } from './ui/bifrostCanvas.ts';
 import { renderCustomPresetsBar } from './ui/customPresets.ts';
 import { badge, byId, CATEGORY_LABELS, el } from './ui/dom.ts';
 import { cardFieldSummary } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
+import { renderPilotNotices, watchPilotWindows } from './ui/notices.ts';
 import { scoreRing } from './ui/scoreRing.ts';
 import { COMPARISON_TABS, exclusionList, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
@@ -52,6 +54,7 @@ function profileFromLocation() {
 const initial = profileFromLocation();
 let profile = initial.profile;
 let activeTab: ComparisonTab = 'subscriptions';
+let tools = TOOLS;
 let ranked: RankedTool[] = [];
 
 const showBlocked = byId<HTMLInputElement>('show-blocked');
@@ -368,7 +371,7 @@ let currentTransition: ViewTransition | undefined;
 
 function updateRanking(animate: boolean) {
   const revision = ++renderRevision;
-  const all = rankTools(TOOLS, profile);
+  const all = rankTools(tools, profile);
   const useCase = USE_CASES.find(({ id }) => id === profile.useCase);
   ranked = useCase ? all.filter(({ tool }) => useCase.toolIds.includes(tool.id)) : all;
   syncUseCases(all);
@@ -382,7 +385,7 @@ function updateRanking(animate: boolean) {
       el('a', { href: toolPageHref(tool.id) }, tool.name)));
   }
   updateRouter();
-  const excluded = TOOLS.flatMap((tool) => {
+  const excluded = tools.flatMap((tool) => {
     const reasons = toolExclusions(tool, profile, useCase);
     if (!reasons.length) return [];
     return [el('article', { class: 'excluded-card' },
@@ -447,7 +450,7 @@ const tabs = COMPARISON_TABS.map(([id, label]) => {
   const panel = el('section', {
     id: `panel-${id}`, class: 'comparison-panel', role: 'tabpanel',
     'aria-labelledby': tab.id, hidden: 'until-found',
-  }, renderComparisonPanel(id));
+  }, id === 'subscriptions' ? null : renderComparisonPanel(id));
   tabList.append(tab);
   tabPanels.append(panel);
   tab.addEventListener('click', () => selectTab(id, true, true));
@@ -557,4 +560,13 @@ initMyth();
 initChangelog();
 selectTab(initial.tab, false, true);
 if (location.hash.includes('=')) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
-updateRanking(false);
+watchPilotWindows(PILOT_NOTICES, (now) => {
+  tools = TOOLS.map((tool) => resolveToolPilots(tool, PILOT_NOTICES, now));
+  byId('panel-subscriptions').replaceChildren(renderComparisonPanel('subscriptions', tools));
+  renderPilotNotices(byId('terms-notices'), PILOT_NOTICES, now, 'comparison', 'See Subscriptions & ToS →', () => {
+    selectTab('subscriptions', true, true);
+    byId('tab-subscriptions').focus({ preventScroll: true });
+    byId('comparison').scrollIntoView();
+  });
+  updateRanking(false);
+});

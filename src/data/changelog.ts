@@ -5,9 +5,22 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.15.2';
+export const VERSION = '0.16.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.16.0',
+    date: '2026-12-13',
+    summary: 'Find tools by strict requirements and see which provider routes have current evidence.',
+    items: [
+      'The home page puts requirements and results first. The exclusion drawer and tool guides explain which requirements a tool fails.',
+      'Rechecked the Copilot, Grok Build, OpenCode Go, and API key policies. Every policy requires a verification date.',
+      'Both finders show the Google AI Ultra pilot notice during its UTC date range. Pilot-only routes become unverified after the last day.',
+      'Notice links open the relevant comparison tab and preserve filters and selected harnesses.',
+      'The Optical Router marks unnamed harnesses as unverified and shows conditional routes as usable. The subway example shows manual provider selection.',
+      'The comparator checks the full set of control planes and saves the differences toggle in shared links. Unavailable and unverified routes earn zero subscription credit.',
+    ],
+  },
   {
     version: '0.15.2',
     date: '2026-12-11',

@@ -1461,8 +1461,8 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "The optional antigravity-cli skill calls the official agy as a tool. Community catalog plugins run Hermes on agy as its model. Since v1.0.0, the official Google plugin signs in to Gemini for Google AI Ultra only, on Google's official 30-day pilot (through 2027-01-09; separate plan allowance, 7-day re-login). Google AI Pro is not eligible.",
-        "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms: Google may log prompts and code and use them to train models (no Zero Data Retention). Catalog plugins that remove the agy tools to use it as a model, or link its OAuth token file, breach the 2026-12-01 terms. Use the skill or a Gemini API key.",
+        "summary": "The optional antigravity-cli skill calls the official agy as a tool. Google listed the separate Google plugin for the Ultra pilot through 2027-01-09.",
+        "tosNote": "Use the official agy as a tool. Google forbids plugins that remove its tools to use it as a model or reuse its OAuth tokens.",
         "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md"
       },
       "github-copilot": {
@@ -1519,7 +1519,7 @@
       "domainsSummary": "Browser toolset, computer_use via cua-driver on macOS, Windows, Linux. Cron scheduler, webhooks, GitHub PR review guide. Imports OpenClaw, Claude Code, Codex, and Cursor config. Since v1.0.0, a remote agent can use the computer that runs Desktop only if the user enables local execution, and the Desktop and Webapp Inbox collects results from scheduled chats."
     },
     "bestFor": "A 24/7 personal agent with strong voice, scheduling, and clear per-provider billing rules.",
-    "keyGap": "No native Claude Pro route; the official Gemini plugin requires Google AI Ultra (Google AI Pro works only via the optional agy CLI skill); mobile is through chat apps, the phone connector, or Termux. Not run in the lab.",
+    "keyGap": "No native Claude Pro route. The optional Antigravity CLI skill calls agy as a tool. Mobile access uses chat apps, the phone connector, or Termux. The lab has no test record.",
     "workflow": [
       "Connect a chat channel to the gateway.",
       "Send a task in chat.",
@@ -1632,8 +1632,8 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Since v2026.12.2, native chat runs the unmodified agy acp with the CLI's own sign-in; OpenClaw stores no Antigravity credential. Google AI Ultra only: the Google provider also signs in to Google's official 30-day Ultra pilot (live since about 2026-12-09, through 2027-01-09; Google lists OpenClaw). Google AI Pro is not eligible for the pilot.",
-        "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms (Google may train on prompts and code). The plan is personal: do not give group-chat members the Ultra or Antigravity model. A third-party plugin that runs agy as the OpenClaw runtime or reuses Antigravity tokens is still close to the raw model proxy ban.",
+        "summary": "Since v2026.12.2, native chat runs the unmodified agy acp with the CLI’s own sign-in. The CLI keeps the Antigravity credential. Google listed the separate Google provider for the Ultra pilot through 2027-01-09.",
+        "tosNote": "Use a personal account for the Antigravity route. Do not share it in group chats. Using agy as a raw model proxy or reusing its OAuth tokens conflicts with Google’s terms.",
         "sourceUrl": "https://docs.openclaw.ai/tools/acp-agents-setup#google-antigravity-in-native-chat"
       },
       "github-copilot": {

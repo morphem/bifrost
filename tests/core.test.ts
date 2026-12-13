@@ -174,6 +174,7 @@ test('rankTools applies ToS penalties only to routes with a ToS note', () => {
 
   const [withoutNotes] = rankTools([candidate], profile);
   assert.equal(withoutNotes.tosPenalty, 0);
+  assert.equal(withoutNotes.subscriptionScore, 0);
   assert.deepEqual(withoutNotes.missingSubscriptions, ['google-ai-pro']);
   assert.deepEqual(withoutNotes.cautionSubscriptions, ['claude-pro']);
 
@@ -182,6 +183,19 @@ test('rankTools applies ToS penalties only to routes with a ToS note', () => {
   const [withNotes] = rankTools([candidate], profile);
   assert.equal(withNotes.tosPenalty, 10);
   assert.equal(withNotes.score, withoutNotes.score - 10);
+});
+
+test('unavailable and unverified routes earn zero subscription credit with any tone', () => {
+  const candidate = tool('candidate');
+  const profile: UserProfile = { ...neutral, subscriptions: ['google-ai-pro'] };
+  for (const level of ['no', 'unverified'] as const) {
+    for (const tone of ['dim', 'violet', 'amber', 'cyan', 'sky'] as const) {
+      candidate.subscriptions['google-ai-pro'] = { ...supported, level, tone };
+      const [result] = rankTools([candidate], profile);
+      assert.equal(result.subscriptionScore, 0, `${level} and ${tone}`);
+      assert.equal(result.score, 48, `${level} and ${tone}`);
+    }
+  }
 });
 
 test('rankTools sorts score and subscription ties by lab pilot before tool name', () => {

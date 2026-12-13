@@ -208,6 +208,7 @@ export function matchPreset(profile: UserProfile): PresetDefinition | null {
 }
 
 function supportScore(level: SupportLevel, tone: string): number {
+  if (level === 'no' || level === 'unverified') return 0;
   if (tone === 'violet') return 0.15;
   switch (level) {
     case 'yes':
@@ -216,10 +217,6 @@ function supportScore(level: SupportLevel, tone: string): number {
       return 0.65;
     case 'partial':
       return 0.55;
-    case 'unverified':
-      return 0.25;
-    case 'no':
-      return 0;
   }
 }
 

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "google-ai-ultra-pilot",
+    "title": "Google AI Ultra pilot",
+    "summary": "The 30-day pilot gives personal Google AI Ultra accounts a separate allowance in Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Google may use pilot data to train models under the Unpaid Services terms. Google AI Pro is ineligible. Unmodified Antigravity CLI routes operate separately.",
+    "startsAt": "2026-12-09",
+    "endsAt": "2027-01-09",
+    "policyId": "google-ai-pro",
+    "harnessProviderId": "google-ai-plan",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Google announcement",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      },
+      {
+        "label": "Google eligibility and terms",
+        "url": "https://ai.dev/connect"
+      }
+    ],
+    "pilotOnlyToolIds": ["opencode"],
+    "pilotOnlyHarnessIds": ["opencode", "pi", "hermes", "oh-my-pi"]
+  }
+]
