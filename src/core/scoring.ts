@@ -6,6 +6,8 @@ import type {
   SubscriptionId,
   SupportLevel,
   ToolRecord,
+  ToolRequirement,
+  UseCase,
   UserProfile,
 } from './types.ts';
 
@@ -226,19 +228,30 @@ export function clampScore(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
+export type ToolExclusion = ToolRequirement | 'category' | 'open-source' | 'workflow';
+
+// A score cannot prove a requirement. Keep partial and unknown evidence distinct in the UI.
+export function toolExclusions(tool: ToolRecord, profile: UserProfile, workflow?: UseCase): ToolExclusion[] {
+  const failed: ToolExclusion[] = [];
+  if (profile.category !== 'all' && tool.category !== profile.category) failed.push('category');
+  if (profile.onlyOpenSource && !tool.openSource) failed.push('open-source');
+  if (workflow && !workflow.toolIds.includes(tool.id)) failed.push('workflow');
+
+  const { voiceDictation, customStt } = tool.capabilities;
+  const meets: Record<ToolRequirement, boolean> = {
+    mobile: tool.surfaces.mobile === 'yes',
+    voice: voiceDictation === 'yes' || customStt === 'yes',
+    'custom-stt': customStt === 'yes',
+    'no-telemetry': tool.privacy.telemetryDefault === 'none',
+  };
+  return failed.concat((profile.requirements ?? []).filter((id) => !meets[id]));
+}
+
 export function rankTools(
   tools: readonly ToolRecord[],
   profile: UserProfile,
 ): RankedTool[] {
-  const filtered = tools.filter((tool) => {
-    if (profile.category !== 'all' && tool.category !== profile.category) {
-      return false;
-    }
-    if (profile.onlyOpenSource && !tool.openSource) {
-      return false;
-    }
-    return true;
-  });
+  const filtered = tools.filter((tool) => !toolExclusions(tool, profile).length);
 
   const activeWeightSum = AXIS_IDS.reduce(
     (sum, axis) => sum + Math.max(0, profile.priorities[axis]),

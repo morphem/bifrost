@@ -9,7 +9,9 @@ import {
   SUBSCRIPTION_META,
   matchPreset,
   rankTools,
+  toolExclusions,
 } from './core/scoring.ts';
+import { TOOL_REQUIREMENTS, type ToolRequirement } from './core/types.ts';
 import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
 import { DATA_VERIFIED_AT, HARNESSES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
@@ -20,7 +22,7 @@ import { badge, byId, CATEGORY_LABELS, el } from './ui/dom.ts';
 import { cardFieldSummary } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
 import { scoreRing } from './ui/scoreRing.ts';
-import { COMPARISON_TABS, renderComparisonPanel } from './ui/tables.ts';
+import { COMPARISON_TABS, exclusionList, renderComparisonPanel } from './ui/tables.ts';
 import type { ComparisonTab } from './ui/tables.ts';
 import { mountLayersShowcase } from './ui/layersShowcase.ts';
 import { initChangelog, initMyth, initTheme, PROFILE_KEY, readStorage, writeStorage } from './ui/theme.ts';
@@ -138,6 +140,37 @@ onlyOpenSource.addEventListener('change', () => {
   commitProfile();
 });
 
+const requirementLabels: Record<ToolRequirement, string> = {
+  mobile: 'Mobile access',
+  voice: 'Voice input',
+  'custom-stt': 'Custom speech-to-text',
+  'no-telemetry': 'Telemetry off by default',
+};
+const requirements = TOOL_REQUIREMENTS.map((id) => {
+  const input = el('input', { type: 'checkbox', class: 'choice-input', name: 'requirement', value: id });
+  byId('requirements').append(el('label', { class: 'plan-chip' }, input, requirementLabels[id]));
+  input.addEventListener('change', () => {
+    const selected = requirements.filter(({ input }) => input.checked).map(({ id }) => id);
+    if (selected.length) profile.requirements = selected;
+    else delete profile.requirements;
+    commitProfile();
+  });
+  return { id, input };
+});
+
+const clearRequirements = byId<HTMLButtonElement>('clear-requirements');
+clearRequirements.addEventListener('click', () => {
+  delete profile.requirements;
+  requirements[0].input.focus({ preventScroll: true });
+  commitProfile();
+});
+
+byId('view-results').addEventListener('click', () => {
+  const results = byId('verdicts');
+  results.focus({ preventScroll: true });
+  results.scrollIntoView();
+});
+
 const criteriaControls = AXIS_IDS.map((axis) => {
   const meta = AXIS_META[axis];
   const groupName = `priority-${axis}`;
@@ -249,6 +282,8 @@ function syncControls() {
 
   categories.forEach(({ id, input }) => { input.checked = profile.category === id; });
   onlyOpenSource.checked = profile.onlyOpenSource;
+  for (const { id, input } of requirements) input.checked = profile.requirements?.includes(id) ?? false;
+  clearRequirements.disabled = !profile.requirements?.length;
 
   criteriaControls.forEach(({ axis, valueLabel, options }) => {
     const current = profile.priorities[axis];
@@ -347,16 +382,26 @@ function updateRanking(animate: boolean) {
       el('a', { href: toolPageHref(tool.id) }, tool.name)));
   }
   updateRouter();
-  let summary: string;
-  if (useCase) {
-    summary = ranked.length
-      ? `${ranked.length} of ${all.length} ranked ${all.length === 1 ? 'tool' : 'tools'} fit the use case “${useCase.title}”.`
-      : 'No tool for this use case matches these filters. Select All workflows, or change the category or open-source filter.';
-  } else {
-    summary = ranked.length
-      ? `${ranked.length} ${ranked.length === 1 ? 'tool' : 'tools'} ranked for this profile.`
-      : 'No tools match these filters. Change the category or turn off the open-source filter.';
-  }
+  const excluded = TOOLS.flatMap((tool) => {
+    const reasons = toolExclusions(tool, profile, useCase);
+    if (!reasons.length) return [];
+    return [el('article', { class: 'excluded-card' },
+      el('header', {}, el('a', { href: toolPageHref(tool.id) }, tool.name),
+        el('small', {}, `Verified ${tool.verifiedAt}`)),
+      exclusionList(tool, reasons))];
+  });
+  const drawer = byId<HTMLDetailsElement>('excluded-tools');
+  drawer.hidden = !excluded.length;
+  if (drawer.hidden) drawer.open = false;
+  byId('excluded-summary').textContent = `Excluded by current filters (${excluded.length}) · See why`;
+  byId('excluded-list').replaceChildren(...excluded);
+  byId('edit-filters').hidden = ranked.length > 0;
+  byId('tool-router').hidden = ranked.length === 0;
+  const count = `${ranked.length} of ${TOOLS.length} tools`;
+  byId('match-count').textContent = count;
+  const summary = ranked.length
+    ? `${count} match your filters${useCase ? ` for “${useCase.title}”` : ''}.`
+    : 'No tools match. Change a requirement, the agent style, or the workflow.';
   if (rankSummary.textContent !== summary) rankSummary.textContent = summary;
 
   function render() {

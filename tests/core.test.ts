@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority } from '../src/core/scoring.ts';
+import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority, toolExclusions } from '../src/core/scoring.ts';
 import type { SubscriptionRoute, ToolRecord, UserProfile } from '../src/core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from '../src/core/urlState.ts';
 
@@ -352,4 +352,32 @@ test('real data: each preset with the default plans surfaces its specialists', {
   // The presets must not all agree on the top 3.
   const verdicts = new Set(PRESET_PROFILES.map(({ id }) => top3(id).join(',')));
   assert.ok(verdicts.size >= 3, 'Presets must give at least 3 different top-3 lists.');
+});
+
+test('strict requirements preserve scores and reject incomplete evidence', () => {
+  const match = tool('match');
+  match.surfaces.mobile = 'yes';
+  match.capabilities.customStt = 'yes';
+  const strict: UserProfile = { ...neutral, requirements: ['mobile', 'voice', 'custom-stt', 'no-telemetry'] };
+  const other = tool('other');
+  other.axes.mobileRemote = 100;
+  other.privacy.telemetryDefault = 'minimal';
+  for (const level of ['partial', 'no', 'caution', 'unverified'] as const) {
+    other.surfaces.mobile = level;
+    other.capabilities.voiceDictation = level;
+    other.capabilities.customStt = level;
+    assert.deepEqual(toolExclusions(other, strict), strict.requirements);
+    assert.deepEqual(rankTools([other, match], strict), rankTools([match], neutral));
+  }
+  other.capabilities.voiceDictation = 'yes';
+  assert.deepEqual(toolExclusions(other, strict), ['mobile', 'custom-stt', 'no-telemetry']);
+  assert.deepEqual(toolExclusions(other, { ...neutral, requirements: ['voice'] }), []);
+});
+
+test('tool requirements survive sharing and discard duplicate or unknown IDs', () => {
+  const { profile } = decodeProfileFragment('#req=voice,mobile,voice,bogus&u=phone-commute');
+  assert.deepEqual(profile.requirements, ['mobile', 'voice']);
+  assert.deepEqual(decodeProfileFragment(encodeProfileFragment(profile, 'privacy')), { profile, tab: 'privacy' });
+  assert.deepEqual(decodeProfileFragment('#req=unknown').profile, DEFAULT_PROFILE);
+  assert.ok(!encodeProfileFragment(DEFAULT_PROFILE).includes('req='));
 });

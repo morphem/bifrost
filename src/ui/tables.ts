@@ -1,7 +1,7 @@
-import { SUBSCRIPTION_META } from '../core/scoring.ts';
+import { SUBSCRIPTION_META, type ToolExclusion } from '../core/scoring.ts';
 import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
 import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot } from '../data/index.ts';
-import { badge, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
+import { badge, CATEGORY_LABELS, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
 
 export const COMPARISON_TABS = [
   ['subscriptions', 'Subscriptions & ToS'],
@@ -25,6 +25,22 @@ const TELEMETRY_LABELS: Record<ToolRecord['privacy']['telemetryDefault'], string
   'cloud-required': 'Cloud required',
   unverified: 'Unverified',
 };
+
+export function exclusionList(tool: ToolRecord, reasons: ToolExclusion[]): HTMLElement {
+  const { customStt, voiceDictation } = tool.capabilities;
+  const messages: Record<ToolExclusion, string> = {
+    category: `Different agent style · ${CATEGORY_LABELS[tool.category]}`,
+    'open-source': 'Requires open source',
+    workflow: 'Outside the selected workflow',
+    mobile: `Mobile · ${SUPPORT_LABELS[tool.surfaces.mobile]}`,
+    voice: `Dictation · ${SUPPORT_LABELS[voiceDictation]} / Custom speech-to-text · ${SUPPORT_LABELS[customStt]}`,
+    'custom-stt': `Custom speech-to-text · ${SUPPORT_LABELS[customStt]}`,
+    'no-telemetry': `Telemetry · ${TELEMETRY_LABELS[tool.privacy.telemetryDefault]}`,
+  };
+  // The voice reason already reports both input routes.
+  const distinct = reasons.filter((reason) => reason !== 'custom-stt' || !reasons.includes('voice'));
+  return el('ul', {}, ...distinct.map((reason) => el('li', {}, messages[reason])));
+}
 
 const PRIVACY_LABELS: Record<SemanticTone, string> = {
   cyan: 'Favorable',

@@ -143,7 +143,11 @@ export interface ProviderPolicy {
   sources: SourceRef[];
 }
 
+export const TOOL_REQUIREMENTS = ['mobile', 'voice', 'custom-stt', 'no-telemetry'] as const;
+export type ToolRequirement = typeof TOOL_REQUIREMENTS[number];
+
 export interface UserProfile {
+  requirements?: ToolRequirement[];
   category: ToolCategory | 'all';
   subscriptions: SubscriptionId[];
   priorities: Record<AxisId, number>;
