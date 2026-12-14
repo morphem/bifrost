@@ -71,3 +71,12 @@ scripts/x1-run all         # run test, data, build, scale and screen suites on X
 | `scripts/` · `tests/` | Offline data validator, dist link/CSP checker (also checks that preview URLs use the production origin and resolve to files in `dist/`), nginx CSP hash renderer, GitHub metadata refresher, `node:test` unit suite. |
 | `Dockerfile` · `deploy/` · `unraid/` · `.github/workflows/` | Hardened `99:100` nginx container, SWAG `site-confs` vhost, Unraid template (port `8692`), CI + GHCR publish workflows, weekly `refresh-github.yml` (Monday 06:00 UTC) that opens a pull request when `github-snapshot.json` data changes. |
 | `docs/requirements.md` · `docs/research/` | Approved requirements and full primary-source research reports (2026-11-26). |
+
+## Optional product counts
+
+Visitors can use every feature without making a choice. The local usage module reads a
+site-specific preference. Only explicit opt-in permits fixed event names. Never add form
+values, addresses, identifiers or raw URLs. Keep the release constant in usage.js and the
+SWAG allowlist in deploy/ in sync when a measurement cohort changes. Deploy the allowlist
+before the client. Keep prior categories while older clients are active. Run the live browser
+checks documented in the BlinkNeuron landing repository after deployment.

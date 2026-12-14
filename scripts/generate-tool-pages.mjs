@@ -50,6 +50,8 @@ ${previewMeta(tool)}
 ${themeBlock}
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../src/styles/main.css">
+<link rel="stylesheet" href="../../src/usage.css">
+<script type="module" src="../../src/usage.js"></script>
 </head>
 
 <body data-tool-id="${tool.id}">
@@ -100,6 +102,7 @@ ${themeBlock}
   </article>
 </main>
 
+<div class="page-width" data-usage="tool" hidden></div>
 <footer class="site-footer page-width">
   <div class="wordmark"><span>blink</span><b>neuron</b></div>
   <p>Krzysztof Prawdzik · BlinkNeuron</p>
