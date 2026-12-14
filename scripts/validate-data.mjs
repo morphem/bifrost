@@ -158,7 +158,7 @@ const capabilities = record({
   worktreesDelegation: support,
   sessionImport: support,
   domainsSummary: string,
-});
+}, { livePreview: string, manualProfiles: string });
 const demos = array(record({
   label: string,
   url: https,

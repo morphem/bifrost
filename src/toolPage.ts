@@ -162,7 +162,7 @@ function auditCard(tool: ToolRecord): HTMLElement {
         el('details', { class: 'cell-disclosure' },
           el('summary', {}, 'Voice and automation notes'),
           descriptionList([['Voice', capabilities.voiceSummary], ['Automation', capabilities.domainsSummary]])))),
-    el('div', { class: 'tool-sources' },
+    el('div', { id: 'audit', class: 'tool-sources' },
       el('h3', {}, 'Primary sources'),
       el('p', { class: 'muted' }, 'Verified ', el('time', { datetime: tool.verifiedAt }, tool.verifiedAt)),
       sourceList(tool.sources)));

@@ -89,7 +89,6 @@ function renderSideBySide() {
       void copyShareUrl('Side-by-side comparison link copied.', fallbackInput);
     },
   }), compareIds.length);
-
 }
 
 function renderWorkflows() {

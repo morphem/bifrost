@@ -26,7 +26,7 @@ const TELEMETRY_LABELS: Record<ToolRecord['privacy']['telemetryDefault'], string
   unverified: 'Unverified',
 };
 
-export function exclusionList(tool: ToolRecord, reasons: ToolExclusion[]): HTMLElement {
+export function exclusionMessages(tool: ToolRecord, reasons: ToolExclusion[]) {
   const { customStt, voiceDictation } = tool.capabilities;
   const messages: Record<ToolExclusion, string> = {
     category: `Different agent style · ${CATEGORY_LABELS[tool.category]}`,
@@ -39,7 +39,11 @@ export function exclusionList(tool: ToolRecord, reasons: ToolExclusion[]): HTMLE
   };
   // The voice reason already reports both input routes.
   const distinct = reasons.filter((reason) => reason !== 'custom-stt' || !reasons.includes('voice'));
-  return el('ul', {}, ...distinct.map((reason) => el('li', {}, messages[reason])));
+  return distinct.map((reason) => messages[reason]);
+}
+
+export function exclusionList(tool: ToolRecord, reasons: ToolExclusion[]): HTMLElement {
+  return el('ul', {}, ...exclusionMessages(tool, reasons).map((text) => el('li', {}, text)));
 }
 
 const PRIVACY_LABELS: Record<SemanticTone, string> = {

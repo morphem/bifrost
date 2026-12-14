@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+import { readPlaneComparison, withPlaneComparison } from './core/planeComparison.ts';
+import { mountComparison, renderComparison } from './ui/comparison.ts';
+import { planeGroups } from './ui/planeComparison.ts';
 import { resolveToolPilots } from './core/notices.ts';
 import {
   AXIS_IDS,
@@ -45,10 +48,58 @@ function withKnownUseCase(next: UserProfile): UserProfile {
 
 function profileFromLocation() {
   const hash = location.hash;
-  const shared = hash.includes('=');
+  // A playbook supplies just a shortlist. Keep the reader's saved profile.
+  const shared = hash.includes('=') && !isShortlistOnly(hash);
   const saved = decodeProfileFragment(shared ? hash : readStorage(PROFILE_KEY) ?? '');
   const panel = /^#panel-(.+)$/.exec(hash)?.[1];
   return { profile: withKnownUseCase(saved.profile), tab: panel ?? saved.tab };
+}
+
+function isShortlistOnly(hash: string) {
+  const params = new URLSearchParams(hash.slice(1));
+  return params.has('cmp') && [...params.keys()].every((key) => key === 'cmp' || key === 'diff');
+}
+
+const planeIds = TOOLS.filter((tool) => tool.category === 'control-plane').map((tool) => tool.id);
+const planePanel = byId<HTMLDetailsElement>('plane-compare');
+let comparison = readPlaneComparison(location.hash, planeIds);
+planePanel.open = Boolean(comparison);
+
+function showPlanes() {
+  if (!comparison) return;
+  const { ids, onlyDifferences } = comparison;
+  function refresh(next: string[], diff: boolean) {
+    comparison = { ids: next, onlyDifferences: diff };
+    saveProfile();
+    showPlanes();
+  }
+  mountComparison(byId('plane-compare-root'), renderComparison({
+    items: tools.filter((tool) => tool.category === 'control-plane'),
+    selectedIds: ids, onlyDifferences, itemLabel: 'control plane',
+    groups: planeGroups(profile),
+    meta: (tool) => el('div', { class: 'sbs-col-meta' },
+      el('a', { href: toolPageHref(tool.id) + '#audit' }, `Sources · ${tool.verifiedAt}`)),
+    onChangeSelected: (next) => refresh(next, onlyDifferences),
+    onToggleDifferences: (next) => refresh(ids, next),
+    onShare: (fallback) => copyProfile(fallback),
+  }), ids.length);
+}
+
+planePanel.addEventListener('toggle', () => {
+  if (planePanel.open === Boolean(comparison)) return;
+  if (planePanel.open) {
+    const matches = ranked.filter(({ tool }) => tool.category === 'control-plane').map(({ tool }) => tool.id);
+    comparison = { ids: [...new Set([...matches, ...planeIds])].slice(0, 2), onlyDifferences: false };
+    showPlanes();
+  } else {
+    comparison = null;
+    byId('plane-compare-root').replaceChildren();
+  }
+  saveProfile();
+});
+
+function revealComparison() {
+  if (comparison) requestAnimationFrame(() => planePanel.scrollIntoView({ block: 'start' }));
 }
 
 const initial = profileFromLocation();
@@ -374,6 +425,7 @@ function updateRanking(animate: boolean) {
   const all = rankTools(tools, profile);
   const useCase = USE_CASES.find(({ id }) => id === profile.useCase);
   ranked = useCase ? all.filter(({ tool }) => useCase.toolIds.includes(tool.id)) : all;
+  showPlanes();
   syncUseCases(all);
   syncControls();
   const order = ranked.map(({ tool }) => tool.id).join(' ');
@@ -431,7 +483,8 @@ function updateRanking(animate: boolean) {
 function saveProfile() {
   const fragment = encodeProfileFragment(profile, activeTab);
   writeStorage(PROFILE_KEY, fragment);
-  history.replaceState(history.state, '', fragment);
+  const url = comparison ? withPlaneComparison(fragment, comparison.ids, comparison.onlyDifferences) : fragment;
+  history.replaceState(history.state, '', url);
 }
 
 function commitProfile() {
@@ -509,6 +562,10 @@ window.addEventListener('hashchange', () => {
   if (location.hash && !location.hash.includes('=') && !location.hash.startsWith('#panel-')) return;
   const next = profileFromLocation();
   profile = next.profile;
+  comparison = readPlaneComparison(location.hash, planeIds);
+  planePanel.open = Boolean(comparison);
+  if (!comparison) byId('plane-compare-root').replaceChildren();
+  revealComparison();
   selectTab(next.tab, false, true);
   writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
   updateRanking(false);
@@ -528,10 +585,11 @@ byId('reset-profile').addEventListener('click', () => {
   announce('Workflow profile reset.');
 });
 
-byId('share-profile').addEventListener('click', async () => {
+byId('share-profile').addEventListener('click', () => copyProfile(byId<HTMLInputElement>('share-fallback')));
+
+async function copyProfile(fallback: HTMLInputElement) {
   saveProfile();
   const url = location.href;
-  const fallback = byId<HTMLInputElement>('share-fallback');
   try {
     await navigator.clipboard.writeText(url);
     fallback.hidden = true;
@@ -543,7 +601,7 @@ byId('share-profile').addEventListener('click', async () => {
     fallback.select();
     announce('Copy the selected profile link.');
   }
-});
+}
 
 initTheme(() => {
   router.refreshTheme();
@@ -559,7 +617,7 @@ mountLayersShowcase(byId('layers'), (category) => {
 initMyth();
 initChangelog();
 selectTab(initial.tab, false, true);
-if (location.hash.includes('=')) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
+if (location.hash.includes('=') && !isShortlistOnly(location.hash)) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
 watchPilotWindows(PILOT_NOTICES, (now) => {
   tools = TOOLS.map((tool) => resolveToolPilots(tool, PILOT_NOTICES, now));
   byId('panel-subscriptions').replaceChildren(renderComparisonPanel('subscriptions', tools));
@@ -570,3 +628,4 @@ watchPilotWindows(PILOT_NOTICES, (now) => {
   });
   updateRanking(false);
 });
+revealComparison();

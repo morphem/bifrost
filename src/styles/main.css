@@ -1260,7 +1260,7 @@ html { scrollbar-gutter: stable; }
 
 .text-button:hover { text-decoration-color: currentColor; }
 .full-ranking { margin-block-start: 1rem; }
-.full-ranking summary {
+.full-ranking > summary {
   width: fit-content;
   padding: .55rem .75rem;
   border: 1px solid var(--edge);
@@ -1269,7 +1269,7 @@ html { scrollbar-gutter: stable; }
   font-size: .9rem;
   font-weight: 650;
 }
-.full-ranking[open] summary { margin-bottom: .85rem; }
+.full-ranking[open] > summary { margin-bottom: .85rem; }
 
 @supports (view-transition-name: attr(data-view-name type(<custom-ident>))) {
   .verdict-card { view-transition-name: attr(data-view-name type(<custom-ident>), none); }
@@ -2762,7 +2762,7 @@ html { scrollbar-gutter: stable; }
 }
 .bridge-chip:hover { border-color: var(--cyan); color: var(--text); }
 
-/* Side-by-side 2-4 harness comparator */
+/* Shared side-by-side comparison */
 .harness-compare-section { padding-block-start: clamp(1.8rem, 3.6vw, 2.8rem); }
 .sbs-stage {
   display: grid;
@@ -3054,4 +3054,43 @@ html { scrollbar-gutter: stable; }
   .mode-card:has(:checked) {
     border-color: Highlight;
   }
+}
+
+/* Control planes use a bounded table on desktop and a stack per feature on phones. */
+#plane-compare > .muted { margin-block-end: 1rem; }
+#plane-compare .sbs-region { max-height: 72svh; }
+#plane-compare .sbs-remove { min-width: 44px; min-height: 44px; }
+#plane-compare .sbs-select, #plane-compare .sbs-col-select { min-height: 44px; }
+#plane-compare .sbs-table[data-cols="4"] { min-width: 69rem; }
+#plane-compare ul { margin: 0; padding-inline-start: 1.15rem; }
+.plane-evidence summary { color: var(--sky); cursor: pointer; padding-block: .4rem; }
+.plane-evidence p { margin-block: .45rem; }
+.plane-caution { color: var(--amber); }
+@media (max-width: 760px) {
+  #plane-compare .sbs-region { max-height: none; overflow: visible; }
+  #plane-compare .sbs-table[data-cols],
+  #plane-compare :is(thead, tbody, tr, th, td) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    position: static;
+  }
+  #plane-compare thead .sbs-feature-col { display: none; }
+  #plane-compare .sbs-table tbody .sbs-feature-col {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--raise);
+  }
+  #plane-compare td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: .55rem;
+    align-items: start;
+  }
+  #plane-compare td[data-label]::before { content: attr(data-label); color: var(--dim); font-weight: 650; }
+  #plane-compare .sbs-col-meta { margin-block-start: 0; }
+  #plane-compare .sbs-col-meta a { padding-block: .5rem; }
+  #plane-compare .sbs-select, #plane-compare .sbs-col-select { font-size: 1rem; }
+  #plane-compare .sbs-cell { min-width: 0; }
+  #plane-compare .badge { white-space: normal; }
 }

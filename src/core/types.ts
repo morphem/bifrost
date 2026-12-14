@@ -72,6 +72,8 @@ export interface PrivacyAudit {
 export interface DomainCapabilities {
   voiceDictation: SupportLevel;
   customStt: SupportLevel;
+  livePreview?: string;
+  manualProfiles?: string;
   voiceSummary: string;
   browserUse: SupportLevel;
   computerUse: SupportLevel;
