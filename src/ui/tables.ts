@@ -1,6 +1,7 @@
+import { harnessFacts } from './harnessFacts.ts';
 import { SUBSCRIPTION_META, type ToolExclusion } from '../core/scoring.ts';
 import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
-import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot } from '../data/index.ts';
+import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot, verifiedRange } from '../data/index.ts';
 import { badge, CATEGORY_LABELS, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
 
 export const COMPARISON_TABS = [
@@ -415,12 +416,7 @@ function privacy(): HTMLElement[] {
 
 /** Link target for a harness: its GitHub repository, or its primary source when no public repository exists. */
 export function harnessUrl(harness: HarnessRecord): string {
-  return harness.repo ? `https://github.com/${harness.repo}` : harness.sourceUrl;
-}
-
-function harnessStars(harness: HarnessRecord): string {
-  if (harness.starsLabel !== 'Unverified') return `${harness.starsLabel} stars`;
-  return harness.repo ? 'Stars unverified' : 'Docs only';
+  return harness.repo ? `https://github.com/${harness.repo}` : harness.sources[0].url;
 }
 
 function harnesses(): HTMLElement[] {
@@ -430,7 +426,7 @@ function harnesses(): HTMLElement[] {
   for (const harness of HARNESSES) {
     body.append(cellRow(el('div', { class: 'harness-name' },
       link(harness.name, harnessUrl(harness)),
-      el('small', {}, harnessStars(harness))), labels, [
+      el('small', {}, `Verified ${harness.verifiedAt}`)), labels, [
       harness.license,
       support(harness.acpSupport),
       harness.plansLabel,
@@ -438,16 +434,16 @@ function harnesses(): HTMLElement[] {
         descriptionList([
           ['Agent Client Protocol', harness.acpNote],
           ['Subscriptions', harness.subscriptions],
-          ['Integration', harness.wrapsOrImportedBy],
-          ['Latest release', harness.latestRelease],
+          ['Listed by', TOOLS.filter((tool) => tool.harnesses.includes(harness.id)).map((tool) => tool.name).join(' · ') || 'No listed tools'],
+          ['Repository', harnessFacts(harness)],
           ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': harness.tosTone }, harness.tosNote)],
         ]),
-        link('Primary source', harness.sourceUrl)),
+        sourceList(harness.sources)),
     ]));
   }
   return [
     el('div', { class: 'harness-layer-callout' },
-      el('p', {}, `Verified ${DATA_VERIFIED_AT}. Need to compare coding harnesses directly across GitHub Copilot Enterprise, subscription logins, subagent delegation, OS sandboxes, and Windows/WSL?`),
+      el('p', {}, `Verified ${verifiedRange(HARNESSES)}. Need to compare coding harnesses directly across GitHub Copilot Enterprise, subscription logins, subagent delegation, OS sandboxes, and Windows/WSL?`),
       el('a', { class: 'button', href: './harnesses/' }, 'Open full Harnesses comparison →')),
     region,
   ];

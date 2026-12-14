@@ -1,3 +1,4 @@
+import { harnessFacts } from './harnessFacts.ts';
 import {
   AUTH_STATUS_LABELS,
   HARNESS_PROVIDERS,
@@ -476,7 +477,7 @@ function benchmarksPanel({ harnesses, matchedIds }: HarnessMatrixContext): HTMLE
       badge(ghe.short, ghe.tone),
       el('div', { class: 'route-cell' },
         el('span', {}, harness.license),
-        el('span', { class: 'muted' }, `${harness.starsLabel} · ${harness.latestRelease}`)),
+        harnessFacts(harness)),
       el('details', { class: 'cell-disclosure' },
         el('summary', {}, `${harness.sources.length} sources`),
         el('p', {}, harness.privacy.summary),

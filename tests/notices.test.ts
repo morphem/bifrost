@@ -10,7 +10,8 @@ import { routesFor } from '../src/ui/bifrostCanvas.ts';
 
 const notices: PilotNotice[] = JSON.parse(readFileSync('src/data/notices.json', 'utf8'));
 const tools: ToolRecord[] = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
-const harnesses: HarnessComparisonRecord[] = JSON.parse(readFileSync('src/data/harness-compare.json', 'utf8'));
+const harnesses: HarnessComparisonRecord[] = JSON.parse(readFileSync('src/data/harnesses.json', 'utf8'))
+  .filter((entry: { kind: string }) => entry.kind === 'harness');
 const notice = notices[0];
 const before = new Date('2026-12-08T23:59:59.999Z');
 const lastDay = new Date('2027-01-09T23:59:59.999Z');

@@ -190,22 +190,11 @@ const tools = array(record({
   sources,
 }, { labNote: string }));
 
-const harnesses = array(record({
-  id,
-  name: string,
-  repo: nullable(repository),
-  starsLabel: string,
-  license: string,
-  latestRelease: string,
-  acpSupport: support,
-  acpNote: string,
-  subscriptions: string,
-  plansLabel: string,
-  wrapsOrImportedBy: string,
-  tosTone: tone,
-  tosNote: string,
-  sourceUrl: https,
-}));
+const catalogFields = {
+  id, name: string, repo: nullable(repository), license: string, verifiedAt: calendarDay, sources,
+  acpSupport: support, acpNote: string, subscriptions: string, plansLabel: string, tosTone: tone, tosNote: string,
+};
+const protocol = record({ ...catalogFields, kind: choice(['protocol']) });
 
 const harnessAuthRoute = record({
   status: harnessAuthStatus,
@@ -216,17 +205,12 @@ const harnessAuthRoute = record({
   sourceUrl: https,
 });
 
-const harnessCompare = array(record({
-  id,
-  name: string,
+const client = record({
+  ...catalogFields,
+  kind: choice(['harness']),
   tagline: string,
   openSource: boolean,
-  license: string,
-  repo: nullable(repository),
   homepage: https,
-  verifiedAt: date,
-  starsLabel: string,
-  latestRelease: string,
   providers: fields(HARNESS_PROVIDER_IDS, harnessAuthRoute),
   enterprise: record({
     copilotPosture,
@@ -283,8 +267,12 @@ const harnessCompare = array(record({
   }),
   bestFor: string,
   keyGap: string,
-  sources,
-}));
+});
+
+const harnesses = array((entry, path) => {
+  const isProtocol = entry?.id === 'acp-protocol';
+  (isProtocol ? protocol : client)(entry, path);
+});
 
 const harnessWorkflowPath = record({
   label: string,
@@ -372,6 +360,24 @@ const snapshotEntry = record({
   sourceUrl: https,
 }, { forks: count });
 
+// A protocol is a reference. Only products get repository statistics.
+export function repositorySet(tools, registry) {
+  const repos = new Set();
+  for (const rows of [tools, registry]) {
+    check(Array.isArray(rows) && rows.length, 'catalog', 'Enter a non-empty array.');
+    for (const row of rows) {
+      if (rows === registry) {
+        check(row?.kind === (row?.id === 'acp-protocol' ? 'protocol' : 'harness'), 'harnesses.json', 'Check the entry kind.');
+        if (row.kind === 'protocol') continue;
+      }
+      if (row?.repo === null) continue;
+      repository(row?.repo, 'catalog.repo');
+      repos.add(row.repo);
+    }
+  }
+  return repos;
+}
+
 export function readData(file) {
   const path = 'src/data/' + file;
   try {
@@ -442,7 +448,8 @@ export function validateData() {
     check(ceiling.length === 0, path + ' (' + tool.id + ')', ceiling.join(' '));
   }
   const harnessRecords = validateFile('harnesses.json', harnesses);
-  const harnessCompareRecords = validateFile('harness-compare.json', harnessCompare);
+  const harnessCompareRecords = harnessRecords.filter((row) => row.kind === 'harness');
+  check(harnessRecords.some((row) => row.kind === 'protocol'), 'harnesses.json', 'Include the ACP protocol.');
   const harnessWorkflowRecords = validateFile('harness-workflows.json', harnessWorkflows);
   const policyRecords = validateFile('policies.json', policies);
   const harnessIds = new Set(harnessRecords.map((harness) => harness.id));
@@ -452,13 +459,13 @@ export function validateData() {
     for (const [pIdx, routePath] of wf.paths.entries()) {
       for (const [hIdx, hId] of routePath.harnessIds.entries()) {
         check(compareIds.has(hId), wfPath + '.paths[' + pIdx + '].harnessIds[' + hIdx + ']',
-          'Use a harness ID from harness-compare.json.');
+          'Select a comparable harness from harnesses.json.');
       }
     }
   }
-  for (const [index, entry] of harnessCompareRecords.entries()) {
-    const entryPath = 'src/data/harness-compare.json[' + index + ']';
-    check(harnessIds.has(entry.id), entryPath + '.id', 'Use a harness ID from harnesses.json.');
+  for (const [index, entry] of harnessRecords.entries()) {
+    if (entry.kind === 'protocol') continue;
+    const entryPath = 'src/data/harnesses.json[' + index + ']';
     for (const [providerId, route] of Object.entries(entry.providers)) {
       if (route.sourceUrl !== undefined) {
         check(entry.sources.some((source) => source.url === route.sourceUrl),
@@ -571,14 +578,15 @@ export function validateData() {
   const snapshot = readData('github-snapshot.json');
   const path = 'src/data/github-snapshot.json';
   object(snapshot, path);
-  const repositories = new Set(toolRecords.map((tool) => tool.repo).filter((repo) => repo !== null));
+  const repositories = repositorySet(toolRecords, harnessRecords);
   for (const repo of repositories) {
     check(Object.hasOwn(snapshot, repo), path, 'Add the snapshot entry for "' + repo + '".');
   }
   for (const [repo, entry] of Object.entries(snapshot)) {
     const entryPath = path + '[' + JSON.stringify(repo) + ']';
-    check(repositories.has(repo), entryPath, 'Use a repository from tools.json.');
+    check(repositories.has(repo), entryPath, 'Use an active tool or harness repository.');
     snapshotEntry(entry, entryPath);
+    check(entry.sourceUrl === 'https://api.github.com/repos/' + repo, entryPath, 'Match the GitHub API source to the key.');
     check(entry.repo === repo, entryPath + '.repo', 'Match the repository to its snapshot key.');
     check((entry.latestRelease === null) === (entry.latestReleaseDate === null),
       entryPath + '.latestReleaseDate', 'Set the release tag and date together.');

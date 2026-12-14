@@ -1,3 +1,4 @@
+import { harnessFacts } from './harnessFacts.ts';
 import {
   AUTH_STATUS_LABELS,
   HARNESS_COMPARE_PRESETS,
@@ -72,7 +73,7 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
           keyValue: (h) => `${h.openSource}:${h.license}`,
           render: (h) => el('div', { class: 'sbs-cell' },
             badge(h.openSource ? 'Open source' : 'Proprietary', h.openSource ? 'cyan' : 'dim'),
-            el('span', { class: 'sbs-note' }, `${h.license} · ${h.starsLabel} · ${h.latestRelease}`)),
+            el('span', { class: 'sbs-note' }, h.license), harnessFacts(h)),
         },
         {
           label: 'Infrastructure & governance',
