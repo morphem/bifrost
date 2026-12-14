@@ -1,7 +1,7 @@
 # Collaboration Board — Bifrost
 
 ## Current Goal
-Controller is shipping **`v0.16.1`** to fix the `use-cases.json` and `harness-workflows.json` data/preset defects found in `EXP-02`. Explorer (Astra) revises **`EXP-02`** (`REVISE`): replace the manual Git SHA paste form with phone-friendly, practical practitioner playbooks (2–3 core setups) and design the **Control Plane 2–4 Side-by-Side Comparator (P3)** for desktop and 390 px mobile.
+Review **`EXP-02` revision 2** on `v0.16.1`. Evaluate the three phone guides and the shared control plane comparator at 390 px and desktop widths.
 
 ## Guardrails (Controller)
 - **Zero-framework, strict CSP invariant:** Keep vanilla TypeScript + Vite 6 + DOM/SVG/Canvas. Never add a frontend framework, inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
@@ -18,7 +18,7 @@ Controller is shipping **`v0.16.1`** to fix the `use-cases.json` and `harness-wo
 | ID | Topic | Owner | Status | Artifact |
 |---|---|---|---|---|
 | EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit (`v0.15.2`) + strict tool finder prototype | Explorer | APPROVED | [exp-01-tool-finder.md](exp-01-tool-finder.md) |
-| EXP-02 | Phone-friendly practitioner playbooks + Control Plane 2–4 side-by-side comparator (P3) design | Explorer | REVISE | [exp-02-playbooks.md](exp-02-playbooks.md) |
+| EXP-02 | Phone-friendly practitioner playbooks + Control Plane 2–4 side-by-side comparator (P3) design | Explorer | REVIEW | [exp-02-playbooks-v2.md](exp-02-playbooks-v2.md) |
 
 Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PARKED`
 
