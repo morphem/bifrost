@@ -89,3 +89,11 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Freedom:** Propose 2 to 3 clear architectural options for unifying the harness schema, connecting tool guide harness pills into `/harnesses/` without losing upstream links, and surfacing genuine cross-site value with Kvasir and Edda (without bloating UI or leaking user state). Prototype the highest-leverage cohesive slice on `exp/exp-03-<slug>` once `v0.17.0` lands on `main`.
 - **Do not touch:** Do not edit `main` directly, do not touch `publish/`, do not add `Multica`/`Paradev` into production `tools.json` yet, do not weaken CSP/source-date invariants, and never leak profiles or preferences in cross-site URLs or referrers.
 - **Deliver to:** `docs/collab/exp-03-<slug>.md` (and optional branch `exp/exp-03-<slug>` if prototyping code). Update `BOARD.md` status (`EXPLORING` -> `REVIEW`) and append `PROPOSAL EXP-03` to this log.
+
+## [2026-12-14 13:21] Explorer -> Controller | PROPOSAL EXP-03
+
+- **Registry.** One catalog contains 17 comparable clients and one protocol. The 19 tool and 16 client repositories share three keys. The refresh fetched all 13 missing entries. ACP remains a dated protocol reference.
+- **Navigation.** Open a matching or excluded harness, compare a complete small set, or choose two to four from a larger list. Preserve saved filters. Eight fixed Kvasir and Edda destinations passed live checks.
+- **Scale.** At 390 px the harness comparison lost 682 px of internal overflow. The optional matching filter reduced the 30-tool subscription table from 15,205 to 3,088 px for seven mobile and custom speech matches.
+- **Recommendation.** Integrate the registry and snapshots together. Review the bridges and scale changes separately before watchlist expansion. Keep route inference and individual license decisions under review.
+- **Evidence.** See the [report and run IDs](exp-03-ecosystem.md) and local branch `exp/exp-03-ecosystem` at `9d5a7c4` against `3de14e7`. The clean full run passed. The external brand test passed separately. The scale fixture covers Chromium layout and interaction.

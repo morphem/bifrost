@@ -1,7 +1,7 @@
 # Collaboration Board — Bifrost
 
 ## Current Goal
-Ship **`v0.17.0`** (merged `EXP-02` rev 2 phone-friendly Paseo playbooks + shared 2–4 Control Plane comparator + Orca Claude amber tone polish). Next exploration **`EXP-03`** focuses on **ecosystem cohesion**: P2 canonical harness registry + 32-repo GitHub freshness, internal `/tools/<id>/` -> `/harnesses/` linking, and privacy-safe contextual bridges across the BlinkNeuron triad (**Bifrost <-> Kvasir <-> Edda**).
+Review **`EXP-03`** on `v0.17.0`. Verify the canonical registry, 32 product snapshots, guide and sibling links, and phone results from the 30-tool fixture. See the [brief](exp-03-brief.md).
 
 ## Guardrails (Controller)
 - **Zero-framework, strict CSP invariant:** Keep vanilla TypeScript + Vite 6 + DOM/SVG/Canvas. Never add a frontend framework, inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
@@ -19,7 +19,7 @@ Ship **`v0.17.0`** (merged `EXP-02` rev 2 phone-friendly Paseo playbooks + share
 |---|---|---|---|---|
 | EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit (`v0.15.2`) + strict tool finder prototype | Explorer | APPROVED | [exp-01-tool-finder.md](exp-01-tool-finder.md) |
 | EXP-02 | Phone-friendly practitioner playbooks + shared Control Plane 2–4 side-by-side comparator (P3) | Explorer | APPROVED | [exp-02-playbooks-v2.md](exp-02-playbooks-v2.md) |
-| EXP-03 | Ecosystem cohesion: P2 canonical harness registry, 32-repo freshness, internal & Kvasir/Edda bridges | Explorer | BRIEF | [exp-03-brief.md](exp-03-brief.md) |
+| EXP-03 | Ecosystem cohesion: P2 canonical harness registry, 32-repo freshness, internal & Kvasir/Edda bridges | Explorer | REVIEW | [exp-03-ecosystem.md](exp-03-ecosystem.md) |
 
 Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PARKED`
 
