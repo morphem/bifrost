@@ -1,3 +1,4 @@
+import { playbookIndex } from './playbookIndex.ts';
 import type { SemanticTone } from '../core/types.ts';
 import { el, svg } from './dom.ts';
 
@@ -236,7 +237,7 @@ export function mountWorkflowStory(container: HTMLElement): void {
       pause),
     viewport,
     el('div', { class: 'story-steps', role: 'group', 'aria-label': 'Story scenes' }, ...steps));
-  container.replaceChildren(root);
+  container.replaceChildren(root, playbookIndex('./'));
 
   const badgeText = liveBadge.querySelector('.cockpit-live-text');
 

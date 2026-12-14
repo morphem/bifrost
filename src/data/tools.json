@@ -93,6 +93,8 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
+      "livePreview": "No live text in the mobile pilot. Check the final draft.",
+      "manualProfiles": "Separate Claude and Codex profiles. Start the session with the intended login.",
       "voiceSummary": "Dictation on by default; opt-in Voice Mode with STT and TTS. Local models or OpenAI-compatible endpoints with separate keys and base URLs. Mobile overlay did not render live partials in the pilot; no Polish local TTS voice found. Known defect on v0.20.2: OpenAI-compatible batch dictation drops audio that arrives while a 15 s auto-commit segment uploads (reproduced on v0.19.3; fix PR #9028 is open). Workaround: PASEO_DICTATION_AUTO_COMMIT_SECONDS=0, with a 25 s finalization cap.",
       "browserUse": "partial",
       "computerUse": "unverified",
@@ -298,6 +300,8 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "no",
+      "livePreview": "Mobile text appears after recording stops.",
+      "manualProfiles": "Separate Claude and Codex instances. Hand off a thread manually.",
       "voiceSummary": "Cloud dictation uses four fixed endpoints: OpenAI, xAI, OpenRouter, and ElevenLabs. Open PR #44270 proposes a batch endpoint for web and desktop only. It has a merge conflict and no maintainer vouch. The host runs local GGUF speech models with Vulkan or Metal, including models that support Polish. Mobile shows text after recording stops. Nightly build 6055 removed the desktop live text box in PR #52979. Optional read-aloud is available in stable v0.1.15.",
       "browserUse": "partial",
       "computerUse": "unverified",
@@ -506,6 +510,8 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
+      "livePreview": "Live with local models. The custom endpoint receives a completed recording.",
+      "manualProfiles": "Select Codex accounts manually. Avoid stored Claude credentials and automatic switching.",
       "voiceSummary": "In v1.4.305, mobile and desktop can use the host to send a completed recording to an OpenAI-compatible endpoint. Since change #40160, the host accepts an http:// address without a key. Local transcribe-cpp models on the host show live text on mobile and desktop and support Polish. The custom endpoint receives the selected language. Open PR #58493 proposes live preview for custom endpoints.",
       "browserUse": "yes",
       "computerUse": "partial",
@@ -911,6 +917,7 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
+      "livePreview": "Live with selected web providers. The custom endpoint receives a completed recording.",
       "voiceSummary": "The hub sends completed recordings to a custom HTTP endpoint. Set TRANSCRIPTION_BASE_URL to its API base, including /v1. Android v0.37.3 adds app-wide provider and language settings. Android and web send pl-PL for Polish. iOS omits the language field. Supported real-time web providers can show live text. The spoken assistant uses ElevenLabs, Gemini Live, or Qwen Realtime with separate credentials.",
       "browserUse": "no",
       "computerUse": "unverified",

@@ -1,3 +1,5 @@
+import { playbookHost } from './data/playbooks.ts';
+import { playbookSection } from './ui/playbooks.ts';
 import { resolveToolPilots } from './core/notices.ts';
 import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions, useCasePlanRoutes } from './core/scoring.ts';
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
@@ -162,7 +164,7 @@ function auditCard(tool: ToolRecord): HTMLElement {
         el('details', { class: 'cell-disclosure' },
           el('summary', {}, 'Voice and automation notes'),
           descriptionList([['Voice', capabilities.voiceSummary], ['Automation', capabilities.domainsSummary]])))),
-    el('div', { class: 'tool-sources' },
+    el('div', { id: 'audit', class: 'tool-sources' },
       el('h3', {}, 'Primary sources'),
       el('p', { class: 'muted' }, 'Verified ', el('time', { datetime: tool.verifiedAt }, tool.verifiedAt)),
       sourceList(tool.sources)));
@@ -194,6 +196,7 @@ function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): voi
       el('strong', {}, 'Your filters exclude this tool. The score shows weighted fit only.'),
       exclusionList(tool, reasons)) : null),
     atAGlance(tool, snapshot),
+    ...(tool.id === playbookHost ? [playbookSection()] : []),
     fieldNotesSection(getFieldNotesForTool(tool.id), verdict.axisBreakdown),
     el('div', { class: 'tool-sections studio-controls page-section' },
       el('div', { class: 'studio-layout' },

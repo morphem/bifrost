@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 
+import { checked, clients, clientSources, playbookHost, playbooks, playbookWorkflow } from '../src/data/playbooks.ts';
 import { isCalendarDay } from '../src/core/notices.ts';
 import { AXIS_IDS, SUBSCRIPTION_META } from '../src/core/scoring.ts';
 import { HARNESS_PROVIDER_IDS } from '../src/core/harnessFilter.ts';
@@ -158,7 +159,7 @@ const capabilities = record({
   worktreesDelegation: support,
   sessionImport: support,
   domainsSummary: string,
-});
+}, { livePreview: string, manualProfiles: string });
 const demos = array(record({
   label: string,
   url: https,
@@ -477,6 +478,41 @@ export function validateData() {
   }
   const toolById = new Map(toolRecords.map((tool) => [tool.id, tool]));
   const noteRecords = validateFile('field-notes.json', fieldNotes);
+  const guidePath = 'src/data/playbooks.ts';
+  calendarDay(checked, guidePath + '.checked');
+  sources(clientSources, guidePath + '.clientSources');
+  const host = toolById.get(playbookHost);
+  check(host?.category === 'control-plane', guidePath, 'Choose a control plane.');
+  check(harnessWorkflowRecords.some((wf) => wf.id === playbookWorkflow && wf.mode === 'individual'),
+    guidePath, 'Link an individual workflow.');
+  const nativePlans = { 'codex-cli': ['chatgpt-plan', 'chatgpt-plus'], 'claude-code': ['claude-plan', 'claude-pro'] };
+  check(clients.length === 2 && new Set(clients.map((c) => c.harnessId)).size === 2, guidePath, 'Select two clients.');
+  for (const { harnessId, providerId, planId } of clients) {
+    const provider = harnessCompareRecords.find((h) => h.id === harnessId)?.providers[providerId];
+    const route = host.subscriptions[planId];
+    check(nativePlans[harnessId]?.[0] === providerId && nativePlans[harnessId]?.[1] === planId &&
+      host.harnesses.includes(harnessId) && provider?.status === 'native' && provider.sourceUrl &&
+      route?.level === 'yes' && route.tone === 'cyan' && route.sourceUrl && policyRecords.some((p) => p.id === planId),
+      guidePath, 'Check the native client, plan, policy and sources for ' + harnessId + '.');
+  }
+  check(new Set(playbooks.map((b) => b.id)).size === playbooks.length, guidePath, 'Use distinct playbook IDs.');
+  for (const book of playbooks) {
+    const path = guidePath + '.' + book.id;
+    id(book.id, path);
+    sources(book.sources, path);
+    check(book.planes.length >= 2 && book.planes.length <= 4 && book.planes.includes(playbookHost) &&
+      new Set(book.planes).size === book.planes.length && book.planes.every((slug) => toolById.get(slug)?.category === 'control-plane'),
+      path, 'Compare the host with one to three other control planes.');
+    if (book.fieldNote) check(noteRecords.some((n) => n.id === book.fieldNote && n.toolId === playbookHost),
+      path, 'Use a field note for the host.');
+    for (const step of book.steps) {
+      string(step.text, path);
+      if (step.copy !== undefined || step.label !== undefined) {
+        string(step.copy, path);
+        string(step.label, path);
+      }
+    }
+  }
   const notesPerTool = new Map();
   for (const [index, note] of noteRecords.entries()) {
     const path = 'src/data/field-notes.json[' + index + ']';
