@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.17.0';
+export const VERSION = '0.18.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.18.0',
+    date: '2026-12-14',
+    summary: 'One harness registry feeds both views. GitHub data covers all 32 product repositories. Tool guides, the harness picker, Kvasir, and Edda now link to each other.',
+    items: [
+      'All harness data is in one registry (src/data/harnesses.json): 17 comparable harnesses and the ACP protocol reference. The duplicate harness-compare.json file is removed. "Listed by" associations come from the tool data.',
+      'The GitHub snapshot refresh and the data validator cover all 32 distinct tool and harness repositories. The --missing option fetches only new entries. HTTP 403 or 429 stops the refresh. Verification dates stay separate from release dates.',
+      'Each tool guide (/tools/<id>/) opens a harness picker that is limited to the harnesses of that tool on /harnesses/. Harness rows show all "Tool guides" links. Contextual links open Kvasir (#agents, #models) and Edda (#view=catalog&lab=..., #view=changes&lab=...) without tracking.',
+      'The /harnesses/ comparison has no horizontal overflow at 390 px. The "Only matching tools" filter limits the deep comparison matrices on the home page. A scale check (scripts/check-scale.mjs) tests the layout with 30 tools.',
+    ],
+  },
   {
     version: '0.17.0',
     date: '2026-12-14',
