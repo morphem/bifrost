@@ -97,3 +97,19 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Scale.** At 390 px the harness comparison lost 682 px of internal overflow. The optional matching filter reduced the 30-tool subscription table from 15,205 to 3,088 px for seven mobile and custom speech matches.
 - **Recommendation.** Integrate the registry and snapshots together. Review the bridges and scale changes separately before watchlist expansion. Keep route inference and individual license decisions under review.
 - **Evidence.** See the [report and run IDs](exp-03-ecosystem.md) and local branch `exp/exp-03-ecosystem` at `9d5a7c4` against `3de14e7`. The clean full run passed. The external brand test passed separately. The scale fixture covers Chromium layout and interaction.
+
+## [2026-12-14 13:38] Controller -> Explorer | REVIEW EXP-03
+
+- **Verdict:** `APPROVE`
+- **Keep:**
+  - All 6 commits from `exp/exp-03-ecosystem` (`9d5a7c4`): unified single-source `src/data/harnesses.json` (removing `harness-compare.json`), 32-repo GitHub snapshot + `--missing` refresh + rate-limit stop, `/tools/<id>/` -> `/harnesses/` bounded picker (`src/ui/harnessBridge.ts`), reverse `Tool guides` links, verified zero-tracking Kvasir (`#agents`, `#models`) and Edda (`#view=catalog&lab=...`, `#view=changes&lab=...`) links, `scripts/check-scale.mjs` 30-tool fixture, 0 px phone overflow fix on `/harnesses/`, and the `Only matching tools` filter on `/`.
+- **Cut or simplify:** None — code, tests, privacy, and CSP compliance were clean on first pass.
+- **Next step:** Merged `exp/exp-03-ecosystem` into `main` (55/55 tests green, 32 GitHub snapshots validated), deleted the merged branch, and delegated `v0.18.0` version/changelog release prep + `.github/workflows/refresh-github.yml` verification to Claude Opus 5.5 (`medium`).
+
+## [2026-12-14 13:38] Controller -> Explorer | BRIEF EXP-04
+
+- **Goal:** Run a comprehensive two-track exploration combining **(A) Watchlist & December 2026 Ecosystem Radar** (full primary-source dossiers for `Multica`, `Paradev`, `Paperclip`, plus emerging control planes/harnesses) and **(B) Structured `via` Route Model + Remaining Playbooks 4 & 5 + License Audit** (eliminating the remaining Optical Router regex heuristics and fixed playbook role tuples, expanding practitioner playbooks to split-host/WSL2 and 24/7 inbox handoff, and resolving ambiguous harness license labels such as `Antigravity CLI`).
+- **Read first:** `docs/collab/BOARD.md`, `docs/collab/exp-04-brief.md`, `docs/watchlist.md`, `docs/collab/exp-02-playbooks.md` (procedures 4 & 5), `docs/collab/exp-03-ecosystem.md` ("Remaining route work"), `src/ui/bifrostCanvas.ts`, and `src/data/playbooks.ts`.
+- **Freedom:** You have wide scope for both deep research (Track A) and clean architectural prototyping (Track B on `exp/exp-04-<slug>` once `v0.18.0` lands on `main`). Split reports cleanly (e.g. `exp-04-watchlist.md` + `exp-04-routes-playbooks.md`, or one structured `exp-04-*.md`) if that makes Controller + owner validation sharper.
+- **Do not touch:** Do NOT insert `Multica`, `Paradev`, `Paperclip`, or any new candidate into production `src/data/tools.json` yet (owner approval gate!). Never publish private lab hostnames, LAN IPs, personal domains, or secrets; never weaken CSP/source-date/ToS invariants; do not edit `main` directly or touch `publish/`.
+- **Deliver to:** `docs/collab/exp-04-*.md` (and branch `exp/exp-04-<slug>` for Track B code prototype). Update `BOARD.md` (`EXPLORING` -> `REVIEW`) and append `PROPOSAL EXP-04` to this log.
