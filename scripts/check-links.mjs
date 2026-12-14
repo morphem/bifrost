@@ -90,7 +90,18 @@ function checkLinks() {
   const previews = [];
   const issues = new Set();
   const htmlFiles = ['index.html', ...globSync('**/*.html', { cwd: 'dist' }).filter((file) => file !== 'index.html').sort()];
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+  const home = readFileSync('dist/index.html', 'utf8');
+  if (!readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: ' + productionOrigin + '/sitemap.xml')) {
+    issues.add('robots.txt must link to the production sitemap.');
+  }
   for (const file of htmlFiles) {
+    // Google serves this public ownership proof as a single line of plain text.
+    if (/^google[0-9a-f]{16}\.html$/.test(file) &&
+        readFileSync('dist/' + file, 'utf8') === 'google-site-verification: ' + file) continue;
+    const path = file.slice(0, -'index.html'.length);
+    if (!sitemap.includes('<loc>' + productionOrigin + '/' + path + '</loc>')) issues.add('Missing sitemap entry for ' + file);
+    if (path.startsWith('tools/') && !home.includes('href="./' + path + '"')) issues.add('Missing directory link to ' + file);
     const html = readFileSync('dist/' + file, 'utf8');
     themeScript(html, 'dist/' + file);
     const anchors = new Set();

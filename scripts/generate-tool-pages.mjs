@@ -86,7 +86,19 @@ ${themeBlock}
   </nav>
 </header>
 
-<main id="tool-page-root" class="page-width" tabindex="-1"></main>
+<main id="tool-page-root" class="page-width" tabindex="-1">
+  <article class="page-section">
+    <h1>${escapeHtml(tool.name)}</h1>
+    <p>${escapeHtml(tool.tagline)}</p>
+    <h2>Best fit</h2>
+    <p>${escapeHtml(tool.bestFor)}</p>
+    <h2>Limitations</h2>
+    <p>${escapeHtml(tool.keyGap)}</p>
+    <h2>Sources checked on ${escapeHtml(tool.verifiedAt)}</h2>
+    <ul>${tool.sources.map(({ label, url }) =>
+      `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join('')}</ul>
+  </article>
+</main>
 
 <footer class="site-footer page-width">
   <div class="wordmark"><span>blink</span><b>neuron</b></div>
@@ -131,6 +143,19 @@ try {
   }
 
   mkdirSync('tools', { recursive: true });
+  const links = tools.map((tool) =>
+    `<li><a href="./tools/${tool.id}/">${escapeHtml(tool.name)}</a> — ${escapeHtml(tool.tagline)}</li>`);
+  writeFileSync('tools/directory.inc', `<ul>${links.join('\n')}</ul>`);
+  const paths = ['/', '/harnesses/', ...Array.from(pages.keys(), (id) => `/tools/${id}/`)];
+  const entries = paths.map((path) => `  <url><loc>${ORIGIN}${path}</loc></url>`);
+  writeFileSync('public/sitemap.xml', [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    '</urlset>',
+    '',
+  ].join('\n'));
+
   for (const [id, html] of pages) {
     const directory = join('tools', id);
     mkdirSync(directory, { recursive: true });

@@ -5,9 +5,15 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.18.1';
+export const VERSION = '0.18.2';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.18.2',
+    date: '2026-12-14',
+    summary: 'Tool guides now work without JavaScript.',
+    items: ['Browse the directory and read each tool’s best fit, limitations and sources before the comparison loads.'],
+  },
   {
     version: '0.18.1',
     date: '2026-12-14',

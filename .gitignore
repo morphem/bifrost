@@ -7,3 +7,5 @@ nginx.generated.conf
 *.log
 .env
 .env.*
+
+/public/sitemap.xml
