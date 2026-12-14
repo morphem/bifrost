@@ -18,6 +18,7 @@ import {
   isUsableAuth,
   matchHarnessPreset,
 } from './core/harnessFilter.ts';
+import { comparisonIds } from './core/comparison.ts';
 import type { EvaluatedHarness } from './core/harnessFilter.ts';
 import { resolveHarnessPilots } from './core/notices.ts';
 import type {
@@ -51,8 +52,13 @@ function sanitizeCompareIds(ids: readonly string[] | null): string[] {
 
 function stateFromLocation() {
   const hash = location.hash;
-  const shared = hash.includes('=');
-  const decoded = decodeHarnessFragment(shared ? hash : readStorage(HARNESS_PROFILE_KEY) ?? '');
+  const params = new URLSearchParams(hash.slice(1));
+  const shortlist = params.has('cmp') && [...params.keys()].every((key) => key === 'cmp' || key === 'diff');
+  const decoded = decodeHarnessFragment(hash.includes('=') && !shortlist ? hash : readStorage(HARNESS_PROFILE_KEY) ?? '');
+  if (shortlist) {
+    decoded.compareIds = comparisonIds(params, (id) => KNOWN_HARNESS_IDS.has(id)) ?? decoded.compareIds;
+    if (params.has('diff')) decoded.onlyDifferences = params.get('diff') === '1';
+  }
   const panelFromAnchor = /^#panel-(.+)$/.exec(hash)?.[1];
   const candidate = panelFromAnchor ?? decoded.tab;
   const tab = HARNESS_TABS.some(([id]) => id === candidate) ? candidate as HarnessTab : 'auth';
@@ -408,10 +414,29 @@ const WINDOWS_PILL: Record<string, { label: string; tone: 'cyan' | 'amber' | 'di
   unverified: { label: 'Windows unverified', tone: 'dim' },
 };
 
+function relatedGuides(id: string) {
+  const related = TOOLS.filter((tool) => tool.harnesses.includes(id));
+  return related.length ? el('details', { class: 'cell-disclosure' },
+    el('summary', {}, `Tool guides (${related.length})`),
+    el('div', { class: 'bridge-links' }, ...related.map((tool) =>
+      el('a', { class: 'bridge-chip', href: `../tools/${tool.id}/` }, tool.name)))) : null;
+}
+
+function revealEntry() {
+  const id = location.hash.slice(1);
+  if (!id.startsWith('entry-')) return;
+  const card = document.getElementById(id);
+  if (!card) return;
+  if (excludedDetails.contains(card)) excludedDetails.open = true;
+  card.tabIndex = -1;
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'start' });
+}
+
 function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
   const { harness, fitLabel, fitTone, bestRoute, matchedProviders } = item;
   const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
-  const controlPlanesCount = TOOLS.filter((tool) => tool.harnesses.includes(harness.id)).length;
+  const controlPlanesCount = TOOLS.filter((tool) => tool.category === 'control-plane' && tool.harnesses.includes(harness.id)).length;
   const win = WINDOWS_PILL[harness.enterprise.windowsSupport];
 
   const routeLine = bestRoute
@@ -460,7 +485,7 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
     announce(currentlyIn ? `Removed ${harness.name} from comparison.` : `Added ${harness.name} to side-by-side comparison.`);
   });
 
-  return el('article', { class: 'verdict-card harness-card', 'data-tone': fitTone },
+  return el('article', { id: 'entry-' + harness.id, class: 'verdict-card harness-card', 'data-tone': fitTone },
     el('div', { class: 'verdict-content harness-card-content' },
       el('header', { class: 'verdict-heading' },
         el('div', {},
@@ -478,6 +503,7 @@ function renderHarnessCard(item: EvaluatedHarness, index: number): HTMLElement {
       el('p', { class: 'verdict-best' }, el('strong', {}, 'Best for'), harness.bestFor),
       el('p', { class: 'verdict-gap' }, el('strong', {}, 'Key gap'), harness.keyGap),
       pills,
+      relatedGuides(harness.id),
       el('footer', { class: 'verdict-footer' },
         compareBtn,
         el('span', {}, state.providers.length > 0
@@ -570,11 +596,11 @@ function renderAll() {
     excludedDetails.hidden = false;
     excludedSummary.textContent = `Excluded by current filters (${evaluation.excluded.length} harnesses) — inspect why`;
     excludedList.replaceChildren(...evaluation.excluded.map(({ harness, reasons }) =>
-      el('article', { class: 'excluded-card' },
+      el('article', { id: 'entry-' + harness.id, class: 'excluded-card' },
         el('header', {},
           el('strong', {}, harness.name),
           badge(harness.license, 'dim')),
-        el('ul', {}, ...reasons.map((reason) => el('li', {}, reason))))));
+        el('ul', {}, ...reasons.map((reason) => el('li', {}, reason))), relatedGuides(harness.id))));
   } else {
     excludedDetails.hidden = true;
     excludedList.replaceChildren();
@@ -643,7 +669,7 @@ byId('share-harnesses').addEventListener('click', () => {
 
 window.addEventListener('hashchange', () => {
   const action = classifyHarnessHash(location.hash);
-  if (action.kind === 'anchor') return;
+  if (action.kind === 'anchor') return revealEntry();
   if (action.kind === 'tab') {
     if (HARNESS_TABS.some(([id]) => id === action.tab)) {
       activeTab = action.tab as HarnessTab;
@@ -658,6 +684,7 @@ window.addEventListener('hashchange', () => {
   onlyDifferences = next.onlyDifferences;
   renderSideBySide();
   renderAll();
+  if (new URLSearchParams(location.hash.slice(1)).has('cmp')) byId('harness-compare').scrollIntoView();
 });
 
 initTheme();
@@ -676,3 +703,4 @@ watchPilotWindows(PILOT_NOTICES, (now) => {
 if (new URLSearchParams(location.hash.slice(1)).has('cmp')) {
   requestAnimationFrame(() => byId('harness-compare').scrollIntoView());
 }
+revealEntry();

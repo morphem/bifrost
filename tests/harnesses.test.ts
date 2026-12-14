@@ -15,12 +15,11 @@ import {
 } from '../src/core/harnessFilter.ts';
 import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord, HarnessWorkflowGuide, ToolRecord } from '../src/core/types.ts';
 
-const HARNESS_COMPARE: readonly HarnessComparisonRecord[] = JSON.parse(
-  readFileSync('src/data/harness-compare.json', 'utf8'),
-);
 const HARNESSES: readonly HarnessRecord[] = JSON.parse(
   readFileSync('src/data/harnesses.json', 'utf8'),
 );
+
+const HARNESS_COMPARE = HARNESSES.filter((h): h is HarnessComparisonRecord => h.kind === 'harness');
 
 test('organization mode with GitHub Copilot and sanctioned auth excludes impersonating harnesses with reasons', () => {
   const result = evaluateHarnesses(HARNESS_COMPARE, DEFAULT_HARNESS_STATES.organization);
@@ -106,17 +105,23 @@ test('control plane comparison uses tool IDs even when counts match', () => {
   const tools: ToolRecord[] = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
   const copilot = controlPlaneCompareKey('copilot-cli', tools);
   const cursor = controlPlaneCompareKey('cursor-agent', tools);
-  assert.equal(copilot.split(',').length, 8);
-  assert.equal(cursor.split(',').length, 8);
+  assert.equal(copilot.split(',').length, cursor.split(',').length);
+  assert.equal(copilot, controlPlaneCompareKey('copilot-cli', tools.filter((t) => t.category === 'control-plane')));
+  assert.equal(cursor, controlPlaneCompareKey('cursor-agent', tools.filter((t) => t.category === 'control-plane')));
   assert.notEqual(copilot, cursor);
   assert.equal(controlPlaneCompareKey('copilot-cli', [...tools].reverse()), copilot);
 });
 
-test('every harness-compare entry links to harnesses.json and has 17 curated harnesses', () => {
+test('the canonical registry contains 17 comparable harnesses and one protocol', () => {
+  assert.deepEqual(HARNESSES.filter((h) => h.kind === 'protocol').map((h) => h.id), ['acp-protocol']);
+  for (const entry of HARNESSES) {
+    assert.match(entry.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+    for (const field of ['starsLabel', 'latestRelease', 'wrapsOrImportedBy']) assert.ok(!(field in entry));
+  }
   const ids = new Set(HARNESSES.map(({ id }) => id));
   assert.equal(HARNESS_COMPARE.length, 17);
+  assert.equal(ids.size, HARNESSES.length);
   for (const entry of HARNESS_COMPARE) {
-    assert.ok(ids.has(entry.id), `Missing ${entry.id} in harnesses.json`);
     assert.ok(entry.sources.length > 0, `${entry.id} must have at least one primary source`);
   }
 });

@@ -11,7 +11,6 @@ import type {
 } from '../core/types';
 import fieldNotesJson from './field-notes.json';
 import githubSnapshotJson from './github-snapshot.json';
-import harnessCompareJson from './harness-compare.json';
 import harnessWorkflowsJson from './harness-workflows.json';
 import harnessesJson from './harnesses.json';
 import noticesJson from './notices.json';
@@ -28,8 +27,9 @@ export const GITHUB_SNAPSHOTS: Readonly<Record<string, GitHubSnapshot>> =
 
 export const HARNESSES: readonly HarnessRecord[] = harnessesJson as unknown as HarnessRecord[];
 
-export const HARNESS_COMPARE: readonly HarnessComparisonRecord[] =
-  harnessCompareJson as unknown as HarnessComparisonRecord[];
+export const HARNESS_COMPARE = HARNESSES.filter(
+  (entry): entry is HarnessComparisonRecord => entry.kind === 'harness',
+);
 
 export const HARNESS_WORKFLOWS: readonly HarnessWorkflowGuide[] =
   harnessWorkflowsJson as unknown as HarnessWorkflowGuide[];

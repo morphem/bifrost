@@ -506,7 +506,7 @@ const VALID_REQ_SET = new Set<string>(HARNESS_REQUIREMENT_IDS);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function controlPlaneCompareKey(harnessId: string, tools: readonly ToolRecord[]): string {
-  const ids = tools.filter((tool) => tool.harnesses.includes(harnessId)).map((tool) => tool.id);
+  const ids = tools.filter((tool) => tool.category === 'control-plane' && tool.harnesses.includes(harnessId)).map((tool) => tool.id);
   return [...new Set(ids)].sort().join(',');
 }
 

@@ -16,7 +16,7 @@ import {
   toolExclusions,
 } from './core/scoring.ts';
 import { TOOL_REQUIREMENTS, type ToolRequirement } from './core/types.ts';
-import type { PriorityLevel, RankedTool, SubscriptionId, UserProfile } from './core/types.ts';
+import type { PriorityLevel, RankedTool, SubscriptionId, ToolRecord, UserProfile } from './core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from './core/urlState.ts';
 import { DATA_VERIFIED_AT, HARNESSES, PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool } from './data/index.ts';
 import { refreshToolArt, toolArtImage } from './ui/art.ts';
@@ -425,6 +425,7 @@ function updateRanking(animate: boolean) {
   const all = rankTools(tools, profile);
   const useCase = USE_CASES.find(({ id }) => id === profile.useCase);
   ranked = useCase ? all.filter(({ tool }) => useCase.toolIds.includes(tool.id)) : all;
+  updateMatrices();
   showPlanes();
   syncUseCases(all);
   syncControls();
@@ -503,13 +504,32 @@ const tabs = COMPARISON_TABS.map(([id, label]) => {
   const panel = el('section', {
     id: `panel-${id}`, class: 'comparison-panel', role: 'tabpanel',
     'aria-labelledby': tab.id, hidden: 'until-found',
-  }, id === 'subscriptions' ? null : renderComparisonPanel(id));
+  }, id === 'harnesses' ? renderComparisonPanel(id) : null);
   tabList.append(tab);
   tabPanels.append(panel);
   tab.addEventListener('click', () => selectTab(id, true, true));
   panel.addEventListener('beforematch', () => selectTab(id, true, true));
   return { id, tab, panel };
 });
+
+const matchingOnly = byId<HTMLInputElement>('matrix-matched-only');
+let matrixRows: readonly ToolRecord[] | undefined;
+
+function updateMatrices() {
+  const matched = new Set(ranked.map(({ tool }) => tool.id));
+  const rows = matchingOnly.checked ? tools.filter((tool) => matched.has(tool.id)) : tools;
+  // Keep the pinned cells and sort when only the ranking changes.
+  if (matrixRows?.length === rows.length && rows.every((tool, i) => matrixRows?.[i] === tool)) return;
+  matrixRows = rows;
+  byId('matrix-scope').textContent = (rows.length
+    ? `Tool tables show ${rows.length} of ${tools.length} tools.`
+    : 'No tools match. Turn off Only matching tools to see all rows.') + ' The harness catalog stays complete.';
+  for (const { id, panel } of tabs) {
+    if (id !== 'harnesses') panel.replaceChildren(renderComparisonPanel(id, rows));
+  }
+}
+
+matchingOnly.addEventListener('change', updateMatrices);
 
 function updateTabEdges() {
   tabList.toggleAttribute('data-fade-start', tabList.scrollLeft > 2);
@@ -620,7 +640,6 @@ selectTab(initial.tab, false, true);
 if (location.hash.includes('=') && !isShortlistOnly(location.hash)) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
 watchPilotWindows(PILOT_NOTICES, (now) => {
   tools = TOOLS.map((tool) => resolveToolPilots(tool, PILOT_NOTICES, now));
-  byId('panel-subscriptions').replaceChildren(renderComparisonPanel('subscriptions', tools));
   renderPilotNotices(byId('terms-notices'), PILOT_NOTICES, now, 'comparison', 'See Subscriptions & ToS →', () => {
     selectTab('subscriptions', true, true);
     byId('tab-subscriptions').focus({ preventScroll: true });

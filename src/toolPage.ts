@@ -1,17 +1,18 @@
+import { harnessBridge } from './ui/harnessBridge.ts';
 import { playbookHost } from './data/playbooks.ts';
 import { playbookSection } from './ui/playbooks.ts';
 import { resolveToolPilots } from './core/notices.ts';
 import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions, useCasePlanRoutes } from './core/scoring.ts';
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
-import { HARNESSES, PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
+import { PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
 import { refreshToolArt, toolArtImage } from './ui/art.ts';
 import { badge, byId, CATEGORY_LABELS, descriptionList, el, link, sourceList, support } from './ui/dom.ts';
 import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
 import { watchPilotWindows } from './ui/notices.ts';
 import { scoreRing } from './ui/scoreRing.ts';
-import { demoList, exclusionList, harnessUrl, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
+import { demoList, exclusionList, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage } from './ui/theme.ts';
 
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
@@ -112,14 +113,6 @@ function workflowCard(tool: ToolRecord, profile: UserProfile): HTMLElement {
 }
 
 function routeCard(tool: ToolRecord, profile: UserProfile): HTMLElement {
-  const harnesses = tool.harnesses.map((id) => {
-    const harness = HARNESSES.find((entry) => entry.id === id);
-    if (!harness) return badge(id);
-    const anchor = link(harness.name, harnessUrl(harness));
-    anchor.className = 'harness-pill badge';
-    return anchor;
-  });
-
   return el('section', { class: 'tool-section tool-routes studio-block' },
     el('h2', {}, 'Subscription routes & harnesses'),
     el('ul', { class: 'tool-plan-grid audit-routes criteria-grid' }, ...PLAN_IDS.map((id) => {
@@ -135,10 +128,7 @@ function routeCard(tool: ToolRecord, profile: UserProfile): HTMLElement {
           el('p', {}, route.summary),
           route.tosNote ? el('p', { class: 'route-note' }, route.tosNote) : null));
     })),
-    el('h3', {}, 'Supported harnesses'),
-    harnesses.length
-      ? el('div', { class: 'harness-pills verdict-labels' }, ...harnesses)
-      : el('p', { class: 'muted' }, 'No harness is listed.'));
+    harnessBridge(tool));
 }
 
 function auditCard(tool: ToolRecord): HTMLElement {

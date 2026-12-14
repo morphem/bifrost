@@ -1,3 +1,4 @@
+import { harnessFacts } from './harnessFacts.ts';
 import {
   AUTH_STATUS_LABELS,
   HARNESS_COMPARE_PRESETS,
@@ -72,7 +73,7 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
           keyValue: (h) => `${h.openSource}:${h.license}`,
           render: (h) => el('div', { class: 'sbs-cell' },
             badge(h.openSource ? 'Open source' : 'Proprietary', h.openSource ? 'cyan' : 'dim'),
-            el('span', { class: 'sbs-note' }, `${h.license} · ${h.starsLabel} · ${h.latestRelease}`)),
+            el('span', { class: 'sbs-note' }, h.license), harnessFacts(h)),
         },
         {
           label: 'Infrastructure & governance',
@@ -158,11 +159,10 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
           label: 'Control planes',
           keyValue: (h) => controlPlaneCompareKey(h.id, tools),
           render: (h) => {
-            const planes = tools.filter((t) => t.harnesses.includes(h.id));
+            const planes = tools.filter((t) => t.category === 'control-plane' && t.harnesses.includes(h.id));
             return planes.length > 0
-              ? el('div', { class: 'bridge-links' }, ...planes.slice(0, 6).map((tool) =>
-                el('a', { class: 'bridge-chip', href: `../tools/${tool.id}/` }, tool.name)),
-                planes.length > 6 ? el('span', { class: 'sbs-note' }, `+${planes.length - 6} more`) : null)
+              ? el('div', { class: 'bridge-links' }, ...planes.map((tool) =>
+                el('a', { class: 'bridge-chip', href: `../tools/${tool.id}/` }, tool.name)))
               : el('span', { class: 'sbs-note' }, 'ACP catalog / standalone');
           },
         },
@@ -297,7 +297,7 @@ export function renderSideBySideComparator({
 
   return renderComparison({
     items: allHarnesses, selectedIds, onlyDifferences, onChangeSelected, onToggleDifferences, onShare,
-    groups: buildGroups(mode, tools), itemLabel: 'harness', presetBar,
+    groups: buildGroups(mode, tools), itemLabel: 'harness', presetBar, jumpToRow: true,
     meta(harness) {
       const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
       return el('div', { class: 'sbs-col-meta' },

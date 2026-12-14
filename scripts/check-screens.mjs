@@ -174,16 +174,23 @@ try {
     failures.push('harnesses diff toggle hid GitHub Copilot row between Oh My Pi and Pi');
   }
 
-  // Test 4-column horizontal scroll, sticky Dimension header, focus + scrollLeft + pinned matrix preservation.
+  // Check stacked rows on the phone and horizontal scroll recovery at tablet width.
   await qaPage.click('[data-focus-key="preset-enterprise-multi"]');
+  await qaPage.locator('#harness-compare-root').screenshot({ path: join(outDir, 'harness-compare-phone-light.png') });
+  if (await qaPage.locator('.sbs-region').evaluate((node) => node.scrollWidth > node.clientWidth) ||
+      !await qaPage.locator('.sbs-table tbody th.sbs-feature-col').first().evaluate((node) => getComputedStyle(node).position === 'sticky')) {
+    failures.push('phone harness comparison needs horizontal scroll or lost its sticky heading');
+  }
+  await qaPage.setViewportSize({ width: 768, height: 900 });
   const pinCheckBefore = await qaPage.evaluate(() => {
     const cellBtn = document.querySelector('#comparison-panels .matrix-cell-btn');
     if (cellBtn instanceof HTMLElement) cellBtn.click();
     return document.querySelector('#comparison-panels .matrix-cell-btn[data-pinned]') !== null;
   });
-  await qaPage.evaluate(() => {
+  const beforeSwap = await qaPage.evaluate(() => {
     const region = document.querySelector('.sbs-region');
-    if (region) region.scrollLeft = 400;
+    region.scrollLeft = 400;
+    return region.scrollLeft;
   });
   const stickyDelta = await qaPage.evaluate(() => {
     const region = document.querySelector('.sbs-region').getBoundingClientRect();
@@ -191,7 +198,7 @@ try {
     return Math.abs(corner.left - region.left);
   });
   if (stickyDelta > 2) {
-    failures.push(`harnesses Dimension corner header not sticky on 390px: delta=${stickyDelta}px`);
+    failures.push(`harnesses Dimension corner header not sticky at tablet width: delta=${stickyDelta}px`);
   }
   await qaPage.focus('[data-focus-key="col-select-3"]');
   await qaPage.selectOption('[data-focus-key="col-select-3"]', 'claude-code');
@@ -200,7 +207,7 @@ try {
     focusedKey: document.activeElement?.getAttribute('data-focus-key'),
     pinnedStillOpen: document.querySelector('#comparison-panels .matrix-cell-btn[data-pinned]') !== null,
   }));
-  if (swapCheck.scrollLeft < 300) {
+  if (!beforeSwap || swapCheck.scrollLeft !== beforeSwap) {
     failures.push(`harnesses column swap reset scrollLeft to ${swapCheck.scrollLeft}`);
   }
   if (swapCheck.focusedKey !== 'col-select-3') {
@@ -210,6 +217,7 @@ try {
     failures.push(`harnesses column swap wiped pinned matrix cell (before=${pinCheckBefore}, after=${swapCheck.pinnedStillOpen})`);
   }
 
+  await qaPage.setViewportSize({ width: 390, height: 900 });
   // Clipboard denial should show inline #sbs-share-fallback, not Finder's #share-fallback.
   await qaPage.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', {
@@ -433,6 +441,66 @@ try {
   if (pair !== 'codex-cli,claude-code' || !qaPage.url().includes('sanctioned=1')) failures.push('wrong client comparison');
   if (qaErrors.length) failures.push(`playbook and control plane errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} playbook and control plane comparisons`);
+  qaErrors.length = 0;
+  const saved = '#mode=org&providers=github-copilot&sanctioned=1&req=worktree-isolation&tab=surfaces';
+  await qaPage.evaluate((value) => localStorage.setItem('bifrost.harnesses.profile', value), saved);
+  const stored = () => qaPage.evaluate(() => localStorage.getItem('bifrost.harnesses.profile'));
+  await qaPage.goto(origin + '/tools/claude-remote-control/');
+  const bridge = qaPage.locator('.guide-bridge');
+  if (await bridge.locator('a.button').isVisible()) failures.push('single client offered a fabricated pair');
+  await bridge.locator('a[href$="#entry-claude-code"]').click();
+  const excludedEntry = qaPage.locator('#excluded-harnesses[open] #entry-claude-code');
+  await excludedEntry.waitFor();
+  if (await stored() !== saved) failures.push('single entry changed saved filters');
+  await excludedEntry.locator('summary').click();
+  await excludedEntry.locator('a[href="../tools/opencode/"]').click();
+  await bridge.locator('a.button').click();
+  const selection = () => qaPage.locator('.sbs-col-select').evaluateAll((els) => els.map((el) => el.value).join(','));
+  await qaPage.waitForSelector('.sbs-col-select');
+  if (await selection() !== 'opencode,claude-code' || await stored() !== saved ||
+    !await qaPage.locator('#tab-surfaces[aria-selected="true"]').count()) failures.push('tool pair reset the saved profile or tab');
+  await qaPage.goto(origin + '/tools/paseo/');
+  const inputs = bridge.locator('input');
+  if (await inputs.count() < 5 || await bridge.locator('input[value="acp-protocol"]').count()) failures.push('invalid client picker');
+  for (const index of [0, 1, 2, 4]) await inputs.nth(index).check();
+  if (!await inputs.nth(3).isDisabled()) failures.push('picker allowed a fifth column');
+  await inputs.nth(0).uncheck();
+  await inputs.last().check();
+  const expected = await bridge.locator('input:checked').evaluateAll((els) => els.map((el) => el.value).join(','));
+  await bridge.screenshot({ path: join(outDir, 'harness-picker-phone-light.png') });
+  if (await qaPage.evaluate(() => document.documentElement.scrollWidth > innerWidth)) failures.push('picker overflow');
+  if (!await bridge.locator('a[rel~="noreferrer"][href^="https://"]').count()) failures.push('missing upstream route');
+  await bridge.locator('a.button').click();
+  await qaPage.waitForSelector('.sbs-col-select');
+  if (await selection() !== expected || await stored() !== saved) failures.push('chosen harnesses changed during navigation');
+  const siblings = async (selector) => qaPage.locator(selector).evaluateAll((anchors) => anchors.map((a) => {
+    if (!a.relList.contains('noopener') || !a.relList.contains('noreferrer') || a.target !== '_blank' || a.search) {
+      throw new Error('Unsafe cross-site link');
+    }
+    return a.href;
+  }).sort());
+  const board = await siblings('.harness-bench-callout a[href*="kvasir.blinkneuron.eu"]');
+  if (board.join() !== 'https://kvasir.blinkneuron.eu/#agents,https://kvasir.blinkneuron.eu/#models') failures.push('unexpected benchmark target');
+  await qaPage.goto(origin + '/#req=mobile&subs=claude-pro');
+  const labs = await siblings('.lab-links a');
+  const expectedLabs = ['openai', 'anthropic', 'google'].flatMap((lab) =>
+    ['catalog', 'changes'].map((view) => `https://edda.blinkneuron.eu/#view=${view}&lab=${lab}`)).sort();
+  if (labs.join() !== expectedLabs.join()) failures.push('unexpected Edda mapping');
+  // Intercept the outgoing request. The browser must send no query, fragment or referrer.
+  const edda = 'https://edda.blinkneuron.eu/';
+  await qaCtx.route(edda + '**', (route) => route.fulfill({ contentType: 'text/plain', body: 'Test destination' }));
+  await qaPage.click('#panel-subscriptions .policy-disclosure > summary');
+  const [outbound, destination] = await Promise.all([
+    qaCtx.waitForEvent('request', (request) => request.url().startsWith(edda)),
+    qaPage.waitForEvent('popup'),
+    qaPage.locator('.lab-links a').first().click(),
+  ]);
+  if (outbound.url() !== edda || outbound.headers().referer || await destination.evaluate(() => Boolean(window.opener))) {
+    failures.push('cross-site navigation exposed state or an opener');
+  }
+  await destination.close();
+  if (qaErrors.length) failures.push(`bridge errors: ${qaErrors[0]}`);
+  console.log(`${failures.length ? 'FAIL' : 'ok  '} harness guide round trips and fixed sibling links`);
   await qaPage.close();
   await qaCtx.close();
 } finally {

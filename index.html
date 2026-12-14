@@ -192,9 +192,12 @@ try {
       <div>
         <p class="eyebrow">Evidence and sources</p>
         <h2 id="comparison-title">Deep comparison</h2>
-        <p>These tables include all tools, even those your filters exclude.</p>
+        <p id="matrix-scope" role="status">Tool tables include all tools. The harness catalog stays complete.</p>
       </div>
-      <p class="eyebrow" id="data-freshness"></p>
+      <div class="comparison-meta-row">
+        <label class="switch-label"><input id="matrix-matched-only" type="checkbox"> Only matching tools</label>
+        <p class="eyebrow" id="data-freshness"></p>
+      </div>
     </div>
     <div class="tabs-frame">
       <div class="tabs" id="comparison-tabs" role="tablist" aria-label="Comparison topics"></div>

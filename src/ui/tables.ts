@@ -1,6 +1,7 @@
+import { harnessFacts } from './harnessFacts.ts';
 import { SUBSCRIPTION_META, type ToolExclusion } from '../core/scoring.ts';
 import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
-import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot } from '../data/index.ts';
+import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot, verifiedRange } from '../data/index.ts';
 import { badge, CATEGORY_LABELS, descriptionList, el, link, sourceList, support, SUPPORT_LABELS } from './dom.ts';
 
 export const COMPARISON_TABS = [
@@ -200,7 +201,12 @@ function glyph(symbol: string): HTMLSpanElement {
   return el('span', { class: 'matrix-glyph', 'aria-hidden': 'true' }, symbol);
 }
 
+const LABS: Partial<Record<SubscriptionId, string>> = {
+  'chatgpt-plus': 'openai', 'claude-pro': 'anthropic', 'google-ai-pro': 'google',
+};
+
 function policyCard(policy: ProviderPolicy): HTMLElement {
+  const lab = LABS[policy.id];
   return el('article', { class: 'evidence-card policy-card', 'data-tone': policy.tone },
     el('header', { class: 'evidence-card-heading' },
       el('h4', {}, policy.name), badge(policy.priceLabel)),
@@ -210,7 +216,10 @@ function policyCard(policy: ProviderPolicy): HTMLElement {
       ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': policy.tone }, policy.hardLine)],
       ['Verified', el('time', { datetime: policy.verifiedAt }, policy.verifiedAt)],
     ]),
-    sourceList(policy.sources));
+    sourceList(policy.sources),
+    lab ? el('div', { class: 'section-actions lab-links' },
+      link('Model cards in Edda ↗', `https://edda.blinkneuron.eu/#view=catalog&lab=${lab}`),
+      link('Changes by lab in Edda ↗', `https://edda.blinkneuron.eu/#view=changes&lab=${lab}`)) : null);
 }
 
 function subscriptions(tools: readonly ToolRecord[]): HTMLElement[] {
@@ -297,12 +306,12 @@ const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
   capabilityColumn('Import', 'Session import', (tool) => tool.capabilities.sessionImport, domainsSummary),
 ];
 
-function capabilities(): HTMLElement[] {
+function capabilities(tools: readonly ToolRecord[]): HTMLElement[] {
   const inspector = matrixInspector('capability-detail');
   const { region, head, body } = tableFrame('capability-matrix', 'Surfaces and capabilities by tool', 'capability-matrix');
   const fields = [{ label: 'Tool', name: 'Tool' }, ...CAPABILITY_COLUMNS];
   const labels = CAPABILITY_COLUMNS.map(({ name }) => name);
-  const entries = TOOLS.map((tool) => ({
+  const entries = tools.map((tool) => ({
     tool,
     row: cellRow(toolLink(tool), labels, CAPABILITY_COLUMNS.map((column) => {
       const { text, status, tone, level } = column.read(tool);
@@ -392,11 +401,11 @@ export function privacyDetails(tool: ToolRecord): HTMLElement {
   ]);
 }
 
-function privacy(): HTMLElement[] {
+function privacy(tools: readonly ToolRecord[]): HTMLElement[] {
   const labels = ['Telemetry default', 'Verdict', 'Hosting', 'Auth / relay'];
   const { region, head, body } = tableFrame('privacy-matrix', 'Privacy defaults by tool', 'privacy-matrix');
   head.append(...['Tool', ...labels].map(columnHeading));
-  for (const tool of TOOLS) {
+  for (const tool of tools) {
     const { summary, verdictTone } = tool.privacy;
     body.append(cellRow(toolLink(tool), labels, [
       telemetryBadge(tool),
@@ -415,12 +424,7 @@ function privacy(): HTMLElement[] {
 
 /** Link target for a harness: its GitHub repository, or its primary source when no public repository exists. */
 export function harnessUrl(harness: HarnessRecord): string {
-  return harness.repo ? `https://github.com/${harness.repo}` : harness.sourceUrl;
-}
-
-function harnessStars(harness: HarnessRecord): string {
-  if (harness.starsLabel !== 'Unverified') return `${harness.starsLabel} stars`;
-  return harness.repo ? 'Stars unverified' : 'Docs only';
+  return harness.repo ? `https://github.com/${harness.repo}` : harness.sources[0].url;
 }
 
 function harnesses(): HTMLElement[] {
@@ -430,7 +434,7 @@ function harnesses(): HTMLElement[] {
   for (const harness of HARNESSES) {
     body.append(cellRow(el('div', { class: 'harness-name' },
       link(harness.name, harnessUrl(harness)),
-      el('small', {}, harnessStars(harness))), labels, [
+      el('small', {}, `Verified ${harness.verifiedAt}`)), labels, [
       harness.license,
       support(harness.acpSupport),
       harness.plansLabel,
@@ -438,16 +442,16 @@ function harnesses(): HTMLElement[] {
         descriptionList([
           ['Agent Client Protocol', harness.acpNote],
           ['Subscriptions', harness.subscriptions],
-          ['Integration', harness.wrapsOrImportedBy],
-          ['Latest release', harness.latestRelease],
+          ['Listed by', TOOLS.filter((tool) => tool.harnesses.includes(harness.id)).map((tool) => tool.name).join(' · ') || 'No listed tools'],
+          ['Repository', harnessFacts(harness)],
           ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': harness.tosTone }, harness.tosNote)],
         ]),
-        link('Primary source', harness.sourceUrl)),
+        sourceList(harness.sources)),
     ]));
   }
   return [
     el('div', { class: 'harness-layer-callout' },
-      el('p', {}, `Verified ${DATA_VERIFIED_AT}. Need to compare coding harnesses directly across GitHub Copilot Enterprise, subscription logins, subagent delegation, OS sandboxes, and Windows/WSL?`),
+      el('p', {}, `Verified ${verifiedRange(HARNESSES)}. Need to compare coding harnesses directly across GitHub Copilot Enterprise, subscription logins, subagent delegation, OS sandboxes, and Windows/WSL?`),
       el('a', { class: 'button', href: './harnesses/' }, 'Open full Harnesses comparison →')),
     region,
   ];
@@ -462,7 +466,7 @@ export function snapshotDetails(snapshot: GitHubSnapshot): HTMLElement {
   return descriptionList([
     ['Stars', count(snapshot.stars)],
     ['Forks', count(snapshot.forks)],
-    ['License', snapshot.license],
+    ['GitHub license field', snapshot.license],
     ['Latest release', release || 'Unverified'],
     ['Last push', snapshot.lastPush?.slice(0, 10) ?? 'Unverified'],
     ['Open issues & PRs', count(snapshot.openIssuesAndPrs)],
@@ -476,11 +480,11 @@ export function demoList(tool: ToolRecord): HTMLElement {
     el('li', {}, link(demo.label, demo.url), badge(demo.kind))));
 }
 
-function vitality(): HTMLElement[] {
+function vitality(tools: readonly ToolRecord[]): HTMLElement[] {
   const labels = ['Stars', 'Latest release', 'Last push', 'License', 'Official demo'];
   const { region, head, body } = tableFrame('vitality-matrix', 'GitHub snapshots and official demos', 'vitality-matrix');
   head.append(...['Tool', ...labels].map(columnHeading));
-  for (const tool of TOOLS) {
+  for (const tool of tools) {
     const snapshot = getGitHubSnapshot(tool.repo);
     const demo = tool.demos[0];
     let stars: Cell = 'Unverified';

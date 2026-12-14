@@ -116,21 +116,19 @@ export interface ToolRecord {
 }
 
 export interface HarnessRecord {
+  kind: 'harness' | 'protocol';
   id: string;
   name: string;
-  /** GitHub `owner/repo`, or `null` when no public source repository exists (use `sourceUrl`). */
   repo: string | null;
-  starsLabel: string;
   license: string;
-  latestRelease: string;
+  verifiedAt: string;
+  sources: SourceRef[];
   acpSupport: SupportLevel;
   acpNote: string;
   subscriptions: string;
   plansLabel: string;
-  wrapsOrImportedBy: string;
   tosTone: SemanticTone;
   tosNote: string;
-  sourceUrl: string;
 }
 
 export interface ProviderPolicy {
@@ -272,17 +270,11 @@ export type HarnessWindowsSupport = 'native' | 'partial' | 'wsl' | 'unverified';
 
 export type HarnessTelemetryDefault = 'none' | 'opt-in' | 'minimal' | 'on' | 'unverified';
 
-export interface HarnessComparisonRecord {
-  id: string;
-  name: string;
+export interface HarnessComparisonRecord extends HarnessRecord {
+  kind: 'harness';
   tagline: string;
   openSource: boolean;
-  license: string;
-  repo: string | null;
   homepage: string;
-  verifiedAt: string;
-  starsLabel: string;
-  latestRelease: string;
   providers: Record<HarnessProviderId, HarnessAuthRoute>;
   enterprise: {
     copilotPosture: HarnessCopilotPosture;
@@ -339,7 +331,6 @@ export interface HarnessComparisonRecord {
   };
   bestFor: string;
   keyGap: string;
-  sources: SourceRef[];
 }
 
 export type HarnessProfileMode = 'organization' | 'individual';
