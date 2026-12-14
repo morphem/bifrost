@@ -13,7 +13,7 @@ import {
   matchHarnessPreset,
   providerCompareKey,
 } from '../src/core/harnessFilter.ts';
-import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord, ToolRecord } from '../src/core/types.ts';
+import type { HarnessComparisonRecord, HarnessFilterState, HarnessRecord, HarnessWorkflowGuide, ToolRecord } from '../src/core/types.ts';
 
 const HARNESS_COMPARE: readonly HarnessComparisonRecord[] = JSON.parse(
   readFileSync('src/data/harness-compare.json', 'utf8'),
@@ -183,4 +183,43 @@ test('Google AI Ultra pilot apps have an official amber route, and unlisted harn
     assert.equal(byId.get(id)!.providers['google-ai-plan'].status, 'no', `${id} is not on the Ultra pilot list`);
   }
   assert.equal(byId.get('antigravity-cli')!.providers['google-ai-plan'].status, 'native');
+});
+
+const WORKFLOWS: readonly HarnessWorkflowGuide[] = JSON.parse(
+  readFileSync('src/data/harness-workflows.json', 'utf8'),
+);
+
+test('featured harness workflows have a verification date and no marketing overstatements', () => {
+  const banned = [/zero tos friction/i, /already approved in most orgs/i, /already-approved/i, /zero-retention terms/i];
+  for (const wf of WORKFLOWS) {
+    assert.match(wf.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `${wf.id}: Enter verifiedAt as YYYY-MM-DD.`);
+    assert.equal(new Date(`${wf.verifiedAt}T00:00:00Z`).toISOString().slice(0, 10), wf.verifiedAt);
+    const text = JSON.stringify(wf);
+    for (const pattern of banned) assert.doesNotMatch(text, pattern, `${wf.id}: Remove the overstatement ${pattern}.`);
+  }
+});
+
+test('featured workflow presets disclose each named harness that they exclude', () => {
+  // The presets stay strict. The Harnesses page shows these exclusions on each path card.
+  const expected: Record<string, string[]> = {
+    'org-copilot-wsl-migration': [],
+    'org-cloud-tenants': ['goose', 'opencode'],
+    'ind-multi-sub': ['deepseek-harness', 'qwen-code'],
+  };
+  assert.deepEqual(WORKFLOWS.map(({ id }) => id).sort(), Object.keys(expected).sort());
+  for (const wf of WORKFLOWS) {
+    const preset = HARNESS_PRESETS.find(({ id }) => id === wf.presetId)!;
+    const result = evaluateHarnesses(HARNESS_COMPARE, preset.state);
+    const matched = new Set(result.matched.map(({ harness }) => harness.id));
+    const excluded = new Map(result.excluded.map(({ harness, reasons }) => [harness.id, reasons]));
+    const named = [...new Set(wf.paths.flatMap(({ harnessIds }) => harnessIds))];
+    for (const id of named) {
+      assert.ok(matched.has(id) !== excluded.has(id), `${wf.id}: ${id} must be either matched or excluded.`);
+      if (excluded.has(id)) assert.ok(excluded.get(id)!.length > 0, `${wf.id}: ${id} needs an exclusion reason.`);
+    }
+    assert.deepEqual(named.filter((id) => excluded.has(id)).sort(), expected[wf.id], wf.id);
+  }
+  const sandbox = (id: string) => HARNESS_COMPARE.find((h) => h.id === id)!.agentic.osSandbox;
+  assert.notEqual(sandbox('goose'), 'yes', 'Do not mark a sandbox as verified to fit a preset.');
+  assert.notEqual(sandbox('opencode'), 'yes', 'Do not mark a sandbox as verified to fit a preset.');
 });

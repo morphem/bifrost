@@ -144,9 +144,15 @@ function renderWorkflows() {
         el('span', {}, wf.shortLabel));
     }));
 
+  const preset = HARNESS_PRESETS.find(({ id }) => id === current.presetId);
+  const presetResult = preset ? evaluateHarnesses(harnesses, preset.state) : null;
+  const excludedById = new Map(presetResult?.excluded.map((item) => [item.harness.id, item.reasons]) ?? []);
+  const nameById = new Map(harnesses.map((h) => [h.id, h.name]));
+  const namedIds = [...new Set(current.paths.flatMap(({ harnessIds }) => harnessIds))];
+  const namedExcluded = namedIds.filter((id) => excludedById.has(id));
+
   const applyButton = el('button', { type: 'button', class: 'button primary-button' }, 'Load this profile in Finder ↓');
   applyButton.addEventListener('click', () => {
-    const preset = HARNESS_PRESETS.find(({ id }) => id === current.presetId);
     if (preset) {
       state = structuredClone(preset.state);
       commitState();
@@ -155,23 +161,57 @@ function renderWorkflows() {
     announce(`Loaded ${current.shortLabel} filter.`);
   });
 
+  const presetNote = preset && presetResult
+    ? el('p', { class: 'workflow-preset-note' },
+      `The ${preset.label} filter matches ${presetResult.matched.length} of ${harnesses.length} harnesses. `,
+      namedExcluded.length
+        ? `It excludes ${namedExcluded.length} of the ${namedIds.length} harnesses that this guide names. Each path card shows the reasons.`
+        : `It includes all ${namedIds.length} harnesses that this guide names.`,
+      preset.state.providers.length > 1 ? ' A harness matches when it has a route for at least one selected provider.' : '')
+    : null;
+
+  function comparePathButton(harnessIds: readonly string[], stack: string): HTMLButtonElement | null {
+    if (harnessIds.length < 2 || harnessIds.length > 4) return null;
+    const button = el('button', { type: 'button', class: 'button workflow-compare-btn' }, 'Compare this path ↑');
+    button.addEventListener('click', () => {
+      compareIds = sanitizeCompareIds(harnessIds);
+      persistHash();
+      renderSideBySide();
+      syncCompareButtons();
+      byId('harness-compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      announce(`Comparing ${stack} side by side.`);
+    });
+    return button;
+  }
+
   const pathsGrid = el('div', { class: 'workflow-paths-grid' },
-    ...current.paths.map((item) =>
-      el('article', { class: 'workflow-path-card', 'data-tone': item.tone },
+    ...current.paths.map((item) => {
+      const excluded = item.harnessIds.filter((id) => excludedById.has(id));
+      return el('article', { class: 'workflow-path-card', 'data-tone': item.tone },
         el('header', { class: 'workflow-path-head' },
           el('span', { class: 'eyebrow' }, item.label),
           badge(item.badge, item.tone)),
         el('h4', {}, item.stack),
         el('p', { class: 'workflow-path-summary' }, item.summary),
-        el('p', { class: 'workflow-path-caveat' }, el('strong', {}, 'Caveat: '), item.caveat))));
+        el('p', { class: 'workflow-path-caveat' }, el('strong', {}, 'Caveat: '), item.caveat),
+        excluded.length && preset
+          ? el('div', { class: 'workflow-path-exclusions' },
+            el('p', {}, badge('Outside the preset filter', 'violet'), ` The ${preset.label} filter excludes:`),
+            el('ul', {}, ...excluded.map((id) =>
+              el('li', {}, el('strong', {}, `${nameById.get(id) ?? id}: `), excludedById.get(id)!.join(' ')))))
+          : null,
+        comparePathButton(item.harnessIds, item.stack));
+    }));
 
   const card = el('div', { class: 'studio-block workflow-stage' },
     el('header', { class: 'workflow-stage-head' },
       el('div', {},
         el('p', { class: 'eyebrow' }, current.eyebrow),
         el('h3', {}, current.title),
-        el('p', { class: 'muted' }, current.summary)),
+        el('p', { class: 'muted' }, current.summary),
+        el('p', { class: 'muted' }, 'Verified ', el('time', { datetime: current.verifiedAt }, current.verifiedAt))),
       applyButton),
+    presetNote,
     pathsGrid,
     el('aside', { class: 'workflow-audit-note' },
       el('strong', {}, 'Compliance & audit note: '),
@@ -649,13 +689,13 @@ window.addEventListener('hashchange', () => {
 initTheme();
 initMyth();
 initChangelog();
-renderWorkflows();
 watchPilotWindows(PILOT_NOTICES, (now) => {
   harnesses = HARNESS_COMPARE.map((harness) => resolveHarnessPilots(harness, PILOT_NOTICES, now));
   renderPilotNotices(byId('terms-notices'), PILOT_NOTICES, now, 'harness-comparison', 'See provider sign-in →', () => {
     selectTab('auth', true);
     byId('harness-comparison').scrollIntoView();
   });
+  renderWorkflows();
   renderSideBySide();
   renderAll();
 });

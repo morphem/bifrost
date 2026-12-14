@@ -7,6 +7,7 @@
     "title": "Sanctioned harnesses on a corporate Copilot Enterprise laptop (Windows + WSL2)",
     "summary": "Your repositories and Linux toolchain live in WSL2, your Windows laptop is IT-managed, and model access runs through GitHub Copilot Enterprise. Compare the three cleanest paths for formal security approval and daily productivity.",
     "presetId": "org-copilot",
+    "verifiedAt": "2026-12-14",
     "paths": [
       {
         "label": "Transparent open-source partner",
@@ -28,10 +29,10 @@
       },
       {
         "label": "IDE-centric option",
-        "badge": "Already approved in most orgs",
+        "badge": "Existing VS Code setup",
         "tone": "sky",
         "stack": "VS Code (Windows) + Remote-WSL + Copilot CLI (/ide) or Cline",
-        "summary": "Uses already-approved VS Code with Remote-WSL, Copilot CLI /ide visual diffs, or open-source Cline via the official VS Code Language Model API without OAuth spoofing.",
+        "summary": "Uses VS Code with Remote-WSL, Copilot CLI /ide visual diffs, or open-source Cline through the official VS Code Language Model API without OAuth spoofing. Your employer must still approve each extension and CLI.",
         "caveat": "VS Code's newer Agents window still shows occasional Windows vs WSL path friction compared to OpenCode Desktop or the GitHub Copilot app.",
         "harnessIds": ["copilot-cli", "cline"]
       }
@@ -53,6 +54,7 @@
     "title": "Running coding harnesses inside AWS Bedrock, Vertex AI, or Azure Foundry",
     "summary": "When prompts must stay inside your organization's cloud contract with IAM, ADC, or Entra ID authentication and OS-level execution sandboxing.",
     "presetId": "org-cloud",
+    "verifiedAt": "2026-12-14",
     "paths": [
       {
         "label": "Anthropic cloud standard",
@@ -82,7 +84,7 @@
         "harnessIds": ["opencode", "goose", "kilo-cli"]
       }
     ],
-    "auditNote": "Cloud tenant routes inherit your employer's AWS, GCP, or Azure data-processing agreement and zero-retention terms—making them the cleanest alternative when consumer subscriptions are disallowed.",
+    "auditNote": "Cloud tenant routes use your employer's AWS, GCP, or Azure agreement. Data retention and processing terms depend on that contract and on the tenant settings. Before you use a route, verify the contract, the retention settings, and local security approval.",
     "sources": [
       { "label": "Claude Code on Bedrock", "url": "https://code.claude.com/docs/en/amazon-bedrock" },
       { "label": "Claude Code on Vertex AI", "url": "https://code.claude.com/docs/en/google-vertex-ai" },
@@ -98,10 +100,11 @@
     "title": "Personal coding machine across multiple subscriptions and local models",
     "summary": "Mix native vendor harnesses for maximum single-model quality with open-source multi-provider harnesses and local Ollama on your own hardware.",
     "presetId": "ind-multisub",
+    "verifiedAt": "2026-12-14",
     "paths": [
       {
         "label": "Native vendor harnesses",
-        "badge": "Zero ToS friction",
+        "badge": "First-party binaries",
         "tone": "cyan",
         "stack": "Claude Code · Codex CLI · Antigravity CLI (agy)",
         "summary": "Each vendor's own binary delivers top AA Coding Agent Index v2.1 scores (agy + Gemini 4 Neon Extra High 58.6, Claude Code + Opus 5.5 Max 58.2, Codex #1 on same-model spread 25.9) with full OS sandboxing.",

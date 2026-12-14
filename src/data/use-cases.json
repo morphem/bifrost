@@ -42,7 +42,8 @@
         "label": "Agent Orchestrator README",
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.9/README.md"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "parallel-worktrees",
@@ -59,7 +60,8 @@
       "orca",
       "agent-orchestrator",
       "codeg",
-      "agent-of-empires"
+      "agent-of-empires",
+      "paseo"
     ],
     "plans": [
       "claude-pro",
@@ -90,8 +92,13 @@
       {
         "label": "Agent of Empires worktrees guide",
         "url": "https://github.com/agent-of-empires/agent-of-empires/blob/v1.26.0/docs/guides/worktrees.md"
+      },
+      {
+        "label": "Paseo parallel tasks guide",
+        "url": "https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/parallel-development.md"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "multi-host-terminal",
@@ -127,7 +134,8 @@
         "label": "Happier machines and the daemon",
         "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/apps/daemon.mdx"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "always-on-homelab",
@@ -161,7 +169,8 @@
         "label": "Codeg chat channels",
         "url": "https://docs.codeg.app/guide/chat-channels"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "split-build-review",
@@ -178,7 +187,8 @@
       "opencode",
       "openhands-canvas",
       "agent-orchestrator",
-      "codeg"
+      "codeg",
+      "paseo"
     ],
     "plans": [
       "chatgpt-plus",
@@ -205,8 +215,17 @@
       {
         "label": "Codeg multi-agent collaboration",
         "url": "https://docs.codeg.app/guide/multi-agent"
+      },
+      {
+        "label": "Paseo parallel tasks guide",
+        "url": "https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/parallel-development.md"
+      },
+      {
+        "label": "Paseo providers guide",
+        "url": "https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/providers.md"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "voice-first-lab",
@@ -240,6 +259,7 @@
         "label": "Happier local voice providers",
         "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/voice/local-providers.mdx"
       }
-    ]
+    ],
+    "verifiedAt": "2026-12-14"
   }
 ]

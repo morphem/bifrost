@@ -283,6 +283,37 @@ try {
   }
   if (qaErrors.length) failures.push(`tool finder interactive QA errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} tool finder interactive QA checks`);
+
+  // A tool guide shows the route of this tool for each scenario plan and opens the saved use case.
+  qaErrors.length = 0;
+  await qaPage.evaluate(() => localStorage.setItem('bifrost.profile', '#u=phone-commute'));
+  await qaPage.goto(origin + '/tools/claude-remote-control/', { waitUntil: 'networkidle' });
+  const phoneChip = qaPage.getByRole('button', { name: 'Keep a local agent moving from your phone' });
+  if (await phoneChip.getAttribute('aria-pressed') !== 'true') {
+    failures.push('Claude Remote Control guide did not open the saved phone commute use case');
+  }
+  const planRoutes = qaPage.locator('.usecase-plan-routes li');
+  const openAiRoute = await planRoutes.filter({ hasText: 'OpenAI' }).innerText().catch(() => '');
+  const claudeRoute = await planRoutes.filter({ hasText: 'Claude' }).innerText().catch(() => '');
+  if (!openAiRoute.includes('Unavailable') || !claudeRoute.includes('Supported') ||
+      await qaPage.getByText(/Plans: Claude · OpenAI/).count()) {
+    failures.push(`Claude Remote Control phone commute plan routes are wrong: OpenAI="${openAiRoute}" Claude="${claudeRoute}"`);
+  }
+
+  // Each harness workflow path discloses exclusions by its preset and compares its own harnesses.
+  await qaPage.goto(origin + '/harnesses/', { waitUntil: 'networkidle' });
+  await qaPage.locator('.workflow-pill', { hasText: 'Corporate cloud tenants' }).click();
+  const cloudExclusions = await qaPage.locator('.workflow-path-exclusions').innerText().catch(() => '');
+  if (!cloudExclusions.includes('OpenCode') || !cloudExclusions.includes('Goose')) {
+    failures.push(`Cloud tenants workflow does not disclose excluded harnesses: "${cloudExclusions}"`);
+  }
+  await qaPage.locator('.workflow-path-card', { hasText: 'Kilo CLI' }).getByRole('button', { name: 'Compare this path ↑' }).click();
+  const pathCols = await qaPage.evaluate(() => [...document.querySelectorAll('.sbs-col-select')].map((s) => s.value));
+  if (pathCols.join(',') !== 'opencode,goose,kilo-cli') {
+    failures.push(`Compare this path loaded the wrong harnesses: ${pathCols.join(',')}`);
+  }
+  if (qaErrors.length) failures.push(`use case and workflow QA errors: ${qaErrors[0]}`);
+  console.log(`${failures.length ? 'FAIL' : 'ok  '} use case routes and workflow exclusion checks`);
   await qaPage.close();
   await qaCtx.close();
 } finally {

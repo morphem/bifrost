@@ -5,9 +5,21 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.16.0';
+export const VERSION = '0.16.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.16.1',
+    date: '2026-12-14',
+    summary: 'Tool guides show the route of each tool for each scenario plan. Harness guides show which named harnesses their preset excludes.',
+    items: [
+      'Each use case on a tool guide shows the route status of that tool for each listed plan. The guide opens the use case from your profile.',
+      'Paseo is now listed for parallel worktrees and for split implementation and review, with links to its primary documentation.',
+      'Each harness path card shows the harnesses that its preset excludes and the reasons. A path with two to four harnesses has a button that opens them in the side-by-side comparison.',
+      'Removed unsupported claims about approval, terms friction, and data retention. Cloud tenant routes now require a check of the contract, retention settings, and local security approval.',
+      'Every use case and harness guide has a verification date.',
+    ],
+  },
   {
     version: '0.16.0',
     date: '2026-12-13',

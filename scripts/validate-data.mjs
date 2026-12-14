@@ -303,6 +303,7 @@ const harnessWorkflows = array(record({
   title: string,
   summary: string,
   presetId: id,
+  verifiedAt: calendarDay,
   paths: tuple(3, harnessWorkflowPath),
   auditNote: string,
   sources,
@@ -354,6 +355,7 @@ const useCases = array(record({
   toolIds: array(id),
   plans: array(choice(subscriptionIds)),
   evidence: array(sourceRef),
+  verifiedAt: calendarDay,
 }));
 
 const count = nullable(integer(0, Number.MAX_SAFE_INTEGER));

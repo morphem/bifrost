@@ -1,5 +1,5 @@
 import { resolveToolPilots } from './core/notices.ts';
-import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions } from './core/scoring.ts';
+import { DEFAULT_PROFILE, SUBSCRIPTION_META, rankTools, toolExclusions, useCasePlanRoutes } from './core/scoring.ts';
 import type { GitHubSnapshot, SubscriptionId, ToolRecord, UseCase, UserProfile } from './core/types.ts';
 import { decodeProfileFragment } from './core/urlState.ts';
 import { HARNESSES, PILOT_NOTICES, TOOLS, USE_CASES, getFieldNotesForTool, getGitHubSnapshot, getUseCasesForTool } from './data/index.ts';
@@ -59,15 +59,21 @@ function atAGlance(tool: ToolRecord, snapshot: GitHubSnapshot | null): HTMLEleme
           snapshotDetails(snapshot), link('GitHub source', snapshot.sourceUrl)) : null)));
 }
 
-function useCaseDetail(useCase: UseCase): HTMLElement {
+function useCaseDetail(tool: ToolRecord, useCase: UseCase): HTMLElement {
   return el('div', { class: 'usecase-detail' },
     el('p', {}, useCase.summary),
+    el('h3', { class: 'usecase-plans-title' }, `Plan routes on ${tool.name}`),
+    el('ul', { class: 'usecase-plan-routes', 'aria-label': `Plan routes on ${tool.name} for this workflow` },
+      ...useCasePlanRoutes(tool, useCase).map(({ plan, route }) =>
+        el('li', { class: 'route-label', title: route.summary },
+          el('strong', {}, SUBSCRIPTION_META[plan].shortLabel),
+          support(route.level, route.tone)))),
     el('div', { class: 'usecase-detail-meta' },
-      el('span', {}, `Plans: ${useCase.plans.map((id) => SUBSCRIPTION_META[id].shortLabel).join(' · ')}`),
+      el('span', {}, 'Verified ', el('time', { datetime: useCase.verifiedAt }, useCase.verifiedAt)),
       ...useCase.evidence.map(({ label, url }) => link(label, url))));
 }
 
-function workflowCard(tool: ToolRecord): HTMLElement {
+function workflowCard(tool: ToolRecord, profile: UserProfile): HTMLElement {
   const useCases = getUseCasesForTool(tool.id);
   const steps = el('ol', { class: 'usecase-steps criteria-grid' });
   const detail = el('div', { hidden: true });
@@ -79,7 +85,7 @@ function workflowCard(tool: ToolRecord): HTMLElement {
   function show(index: number) {
     const option = options[index];
     steps.replaceChildren(...option.steps.map((step) => el('li', {}, step)));
-    detail.replaceChildren(...(option.useCase ? [useCaseDetail(option.useCase)] : []));
+    detail.replaceChildren(...(option.useCase ? [useCaseDetail(tool, option.useCase)] : []));
     detail.hidden = !option.useCase;
     chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === index)));
   }
@@ -89,7 +95,8 @@ function workflowCard(tool: ToolRecord): HTMLElement {
     chip.addEventListener('click', () => show(index));
     return chip;
   }) : [];
-  show(0);
+  // Open the use case from the saved profile when this tool supports it.
+  show(Math.max(0, options.findIndex(({ useCase }) => useCase !== undefined && useCase.id === profile.useCase)));
 
   return el('section', { class: 'usecase-card studio-block' },
     el('h2', {}, 'Typical workflow & demo'),
@@ -190,7 +197,7 @@ function renderToolPage(root: HTMLElement, tool: ToolRecord, index: number): voi
     fieldNotesSection(getFieldNotesForTool(tool.id), verdict.axisBreakdown),
     el('div', { class: 'tool-sections studio-controls page-section' },
       el('div', { class: 'studio-layout' },
-        workflowCard(tool),
+        workflowCard(tool, profile),
         el('section', { class: 'tool-section tool-profile studio-block' },
           el('h2', {}, 'Fit against your profile'), renderFitAxes(verdict.axisBreakdown),
           el('a', { href: '../../#studio' }, 'Adjust profile in Studio →'))),

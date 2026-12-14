@@ -4,6 +4,7 @@ import type {
   PriorityLevel,
   RankedTool,
   SubscriptionId,
+  SubscriptionRoute,
   SupportLevel,
   ToolRecord,
   ToolRequirement,
@@ -242,6 +243,17 @@ export function toolExclusions(tool: ToolRecord, profile: UserProfile, workflow?
     'no-telemetry': tool.privacy.telemetryDefault === 'none',
   };
   return failed.concat((profile.requirements ?? []).filter((id) => !meets[id]));
+}
+
+/**
+ * Returns the route of this tool for each plan that the use case lists.
+ * A use case lists plans for the scenario. Each tool can support a different subset of them.
+ */
+export function useCasePlanRoutes(
+  tool: ToolRecord,
+  useCase: UseCase,
+): Array<{ plan: SubscriptionId; route: SubscriptionRoute }> {
+  return useCase.plans.map((plan) => ({ plan, route: tool.subscriptions[plan] }));
 }
 
 export function rankTools(

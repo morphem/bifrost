@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority, toolExclusions } from '../src/core/scoring.ts';
-import type { SubscriptionRoute, ToolRecord, UserProfile } from '../src/core/types.ts';
+import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority, toolExclusions, useCasePlanRoutes } from '../src/core/scoring.ts';
+import type { SubscriptionRoute, ToolRecord, UseCase, UserProfile } from '../src/core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from '../src/core/urlState.ts';
 
 const neutral: UserProfile = {
@@ -394,4 +394,34 @@ test('tool requirements survive sharing and discard duplicate or unknown IDs', (
   assert.deepEqual(decodeProfileFragment(encodeProfileFragment(profile, 'privacy')), { profile, tab: 'privacy' });
   assert.deepEqual(decodeProfileFragment('#req=unknown').profile, DEFAULT_PROFILE);
   assert.ok(!encodeProfileFragment(DEFAULT_PROFILE).includes('req='));
+});
+
+test('every use case has a verification date, known tools, and HTTPS evidence', () => {
+  const tools = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
+  const useCases = JSON.parse(readFileSync('src/data/use-cases.json', 'utf8')) as UseCase[];
+  const toolIds = new Set(tools.map(({ id }) => id));
+  assert.equal(useCases.length, 6);
+  for (const useCase of useCases) {
+    assert.match(useCase.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, useCase.id + ': Enter verifiedAt as YYYY-MM-DD.');
+    assert.equal(new Date(useCase.verifiedAt + 'T00:00:00Z').toISOString().slice(0, 10), useCase.verifiedAt,
+      useCase.id + ': Enter a real calendar day.');
+    for (const id of useCase.toolIds) assert.ok(toolIds.has(id), useCase.id + ': Unknown tool ' + id + '.');
+    for (const { url } of useCase.evidence) assert.ok(/^https:\/\//.test(url), useCase.id + ': Use HTTPS evidence.');
+  }
+  const byId = new Map(useCases.map((useCase) => [useCase.id, useCase]));
+  assert.ok(byId.get('parallel-worktrees')!.toolIds.includes('paseo'));
+  assert.ok(byId.get('split-build-review')!.toolIds.includes('paseo'));
+});
+
+test('use case plan routes come from each tool, not from the scenario plan list', () => {
+  const tools = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
+  const useCases = JSON.parse(readFileSync('src/data/use-cases.json', 'utf8')) as UseCase[];
+  const remote = tools.find(({ id }) => id === 'claude-remote-control')!;
+  const phone = useCases.find(({ id }) => id === 'phone-commute')!;
+  assert.ok(phone.toolIds.includes(remote.id), 'Claude Remote Control supports the phone commute on a Claude plan.');
+
+  const routes = new Map(useCasePlanRoutes(remote, phone).map(({ plan, route }) => [plan, route.level]));
+  assert.deepEqual([...routes.keys()], phone.plans);
+  assert.equal(routes.get('chatgpt-plus'), 'no', 'Claude Remote Control has no ChatGPT Plus route.');
+  assert.equal(routes.get('claude-pro'), 'yes');
 });

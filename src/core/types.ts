@@ -225,6 +225,8 @@ export interface UseCase {
   toolIds: string[];
   plans: SubscriptionId[];
   evidence: SourceRef[];
+  /** UTC calendar day (YYYY-MM-DD) of the last check of the tool list and evidence. */
+  verifiedAt: string;
 }
 
 export type HarnessProviderId =
@@ -376,6 +378,8 @@ export interface HarnessWorkflowGuide {
   title: string;
   summary: string;
   presetId: string;
+  /** UTC calendar day (YYYY-MM-DD) of the last check of the paths and sources. */
+  verifiedAt: string;
   paths: [HarnessWorkflowPath, HarnessWorkflowPath, HarnessWorkflowPath];
   auditNote: string;
   sources: SourceRef[];

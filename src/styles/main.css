@@ -2020,6 +2020,15 @@ html { scrollbar-gutter: stable; }
   background: var(--raise);
 }
 .usecase-detail-meta { display: flex; flex-wrap: wrap; gap: .3rem .75rem; color: var(--dim); font-size: .8rem; }
+.usecase-plans-title { font-size: .85rem; }
+.usecase-plan-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 @container (width < 40rem) {
   .field-notes-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2990,6 +2999,18 @@ html { scrollbar-gutter: stable; }
 .workflow-path-summary { font-size: .87rem; color: var(--text); line-height: 1.48; }
 .workflow-path-caveat { font-size: .82rem; color: var(--dim); line-height: 1.45; }
 .workflow-path-caveat strong { color: color-mix(in srgb, var(--amber) 65%, var(--text)); }
+.workflow-path-exclusions {
+  display: grid;
+  gap: .3rem;
+  padding: .55rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--edge));
+  border-radius: .55rem;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.workflow-path-exclusions ul { margin: 0; padding-inline-start: 1.1rem; }
+.workflow-compare-btn { justify-self: start; }
+.workflow-preset-note { font-size: .85rem; color: var(--dim); line-height: 1.5; }
 .workflow-audit-note {
   padding: .75rem .95rem;
   border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--edge));
