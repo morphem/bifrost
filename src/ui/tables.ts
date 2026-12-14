@@ -306,12 +306,12 @@ const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
   capabilityColumn('Import', 'Session import', (tool) => tool.capabilities.sessionImport, domainsSummary),
 ];
 
-function capabilities(): HTMLElement[] {
+function capabilities(tools: readonly ToolRecord[]): HTMLElement[] {
   const inspector = matrixInspector('capability-detail');
   const { region, head, body } = tableFrame('capability-matrix', 'Surfaces and capabilities by tool', 'capability-matrix');
   const fields = [{ label: 'Tool', name: 'Tool' }, ...CAPABILITY_COLUMNS];
   const labels = CAPABILITY_COLUMNS.map(({ name }) => name);
-  const entries = TOOLS.map((tool) => ({
+  const entries = tools.map((tool) => ({
     tool,
     row: cellRow(toolLink(tool), labels, CAPABILITY_COLUMNS.map((column) => {
       const { text, status, tone, level } = column.read(tool);
@@ -401,11 +401,11 @@ export function privacyDetails(tool: ToolRecord): HTMLElement {
   ]);
 }
 
-function privacy(): HTMLElement[] {
+function privacy(tools: readonly ToolRecord[]): HTMLElement[] {
   const labels = ['Telemetry default', 'Verdict', 'Hosting', 'Auth / relay'];
   const { region, head, body } = tableFrame('privacy-matrix', 'Privacy defaults by tool', 'privacy-matrix');
   head.append(...['Tool', ...labels].map(columnHeading));
-  for (const tool of TOOLS) {
+  for (const tool of tools) {
     const { summary, verdictTone } = tool.privacy;
     body.append(cellRow(toolLink(tool), labels, [
       telemetryBadge(tool),
@@ -480,11 +480,11 @@ export function demoList(tool: ToolRecord): HTMLElement {
     el('li', {}, link(demo.label, demo.url), badge(demo.kind))));
 }
 
-function vitality(): HTMLElement[] {
+function vitality(tools: readonly ToolRecord[]): HTMLElement[] {
   const labels = ['Stars', 'Latest release', 'Last push', 'License', 'Official demo'];
   const { region, head, body } = tableFrame('vitality-matrix', 'GitHub snapshots and official demos', 'vitality-matrix');
   head.append(...['Tool', ...labels].map(columnHeading));
-  for (const tool of TOOLS) {
+  for (const tool of tools) {
     const snapshot = getGitHubSnapshot(tool.repo);
     const demo = tool.demos[0];
     let stars: Cell = 'Unverified';

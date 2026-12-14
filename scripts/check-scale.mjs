@@ -63,6 +63,25 @@ async function measure(browser, origin, width, count, home) {
     const cell = page.locator('#panel-subscriptions tbody tr:last-child .matrix-cell-btn').last();
     await cell.click();
     assert.ok(await cell.evaluate((button) => button.hasAttribute('data-pinned')));
+    const original = page.url();
+    await page.goto(origin + '/#req=mobile,custom-stt');
+    await page.waitForFunction(() => document.querySelectorAll('#requirements input:checked').length === 2);
+    const profileUrl = page.url();
+    await page.check('#matrix-matched-only');
+    const matches = (count === tools.length ? tools : fixture).filter((t) =>
+      t.surfaces.mobile === 'yes' && t.capabilities.customStt === 'yes').length;
+    for (const id of tabs) {
+      assert.equal(await page.locator(`#panel-${id} .table-region tbody tr`).count(), id === 'harnesses' ? 18 : matches);
+    }
+    const subscriptions = page.locator('#panel-subscriptions .table-region table');
+    stats.filtered = Math.round(await subscriptions.evaluate((node) => node.getBoundingClientRect().height));
+    stats.matches = matches;
+    assert.equal(page.url(), profileUrl);
+    assert.notEqual(original, profileUrl);
+    await page.goto(origin + '/#cat=autonomous-bot&req=mobile,custom-stt,no-telemetry');
+    await page.waitForFunction(() => document.querySelector('#matrix-scope').textContent.includes('No tools match'));
+    await page.uncheck('#matrix-matched-only');
+    assert.equal(await subscriptions.locator('tbody tr').count(), count);
   } else {
     await page.click('#tab-surfaces');
     await page.click('#panel-surfaces .policy-disclosure > summary');
