@@ -1,15 +1,15 @@
 # Collaboration Board — Bifrost
 
 ## Current Goal
-Review **`EXP-02` revision 2** on `v0.16.1`. Evaluate the three phone guides and the shared control plane comparator at 390 px and desktop widths.
+Ship **`v0.17.0`** (merged `EXP-02` rev 2 phone-friendly Paseo playbooks + shared 2–4 Control Plane comparator + Orca Claude amber tone polish). Next exploration **`EXP-03`** focuses on **ecosystem cohesion**: P2 canonical harness registry + 32-repo GitHub freshness, internal `/tools/<id>/` -> `/harnesses/` linking, and privacy-safe contextual bridges across the BlinkNeuron triad (**Bifrost <-> Kvasir <-> Edda**).
 
 ## Guardrails (Controller)
 - **Zero-framework, strict CSP invariant:** Keep vanilla TypeScript + Vite 6 + DOM/SVG/Canvas. Never add a frontend framework, inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
 - **Evidence & ToS invariant:** Every tool, harness, CLI flag, config key, and policy claim must carry a verification date and primary HTTPS sources. Never soften ToS boundaries or recommend automatic subscription OAuth rotation.
-- **Phone-first ergonomics:** Never require pasting raw 40/64-char Git hashes or terminal output into web forms; readers use Bifrost on a phone.
-- **Public-site privacy:** Bifrost is public on `bifrost.blinkneuron.eu`. Generalize real lab workflows into reproducible practitioner patterns. Never publish private hostnames, LAN IPs, personal private domains, or secrets.
+- **Phone-first ergonomics:** Never require pasting raw 40/64-char Git hashes or terminal output into web forms; readers use Bifrost on a phone. Keep all interactive views zero-overflow at 390 px.
+- **Public-site privacy:** Bifrost is public on `bifrost.blinkneuron.eu`. Generalize real lab workflows into reproducible practitioner patterns. Never publish private hostnames, LAN IPs, personal private domains, or secrets. Never leak user profiles, presets, or preferences in cross-site query strings or referrers.
 - **Brand & copy:** Follow `../xreal/brand-blinkneuron.md` (HTML-text `blinkneuron` wordmark, dark/light `bn.theme`, semantic colors only: cyan = fit, violet = gap/conflict, sky = delegation, amber = caveat/ToS). Never use cryptic abbreviations in UI pills, buttons, or headers.
-- **Protect live state & branches:** Never edit production paths directly on `main` without Controller review. Put any interactive code prototype on a dedicated `exp/exp-02-<slug>` branch (rebased onto `v0.16.1`). Never deploy to Node304 or modify `publish/`.
+- **Protect live state & branches:** Never edit production paths directly on `main` without Controller review. Put any interactive code prototype on a dedicated `exp/exp-03-<slug>` branch (based on `v0.17.0`). Never deploy to Node304 or modify `publish/`.
 - **Verification gate before any future merge:** `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, `npm run render:nginx`, and `scripts/x1-run all`.
 - **Language:** Write all `docs/collab/` files in English under ASD-STE100 discipline (`../xreal/CONSTITUTION.md` §1). Speak to the owner in Polish.
 
@@ -18,7 +18,8 @@ Review **`EXP-02` revision 2** on `v0.16.1`. Evaluate the three phone guides and
 | ID | Topic | Owner | Status | Artifact |
 |---|---|---|---|---|
 | EXP-01 | Fresh-eyes product, IA, UX, and data-architecture audit (`v0.15.2`) + strict tool finder prototype | Explorer | APPROVED | [exp-01-tool-finder.md](exp-01-tool-finder.md) |
-| EXP-02 | Phone-friendly practitioner playbooks + Control Plane 2–4 side-by-side comparator (P3) design | Explorer | REVIEW | [exp-02-playbooks-v2.md](exp-02-playbooks-v2.md) |
+| EXP-02 | Phone-friendly practitioner playbooks + shared Control Plane 2–4 side-by-side comparator (P3) | Explorer | APPROVED | [exp-02-playbooks-v2.md](exp-02-playbooks-v2.md) |
+| EXP-03 | Ecosystem cohesion: P2 canonical harness registry, 32-repo freshness, internal & Kvasir/Edda bridges | Explorer | BRIEF | [exp-03-brief.md](exp-03-brief.md) |
 
 Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PARKED`
 
@@ -29,4 +30,4 @@ Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PA
 - **2026-12-03:** Add a Control Plane hard-requirement filter mode (implemented in `EXP-01`, shipped in `v0.16.0`).
 - **2026-12-08:** Watchlist candidates (`Multica`, `Paradev`) enter `src/data/tools.json` only after a full primary-source review, category-fit check, and owner approval.
 - **2026-12-13:** Dual-agent Mode A (manual Paseo session switch) via committed `docs/collab/` blackboard; delegate sub-tasks to Claude Opus 5.5 (`medium`).
-- **2026-12-14:** Rejected manual Git SHA paste widgets in Bifrost (phone-first ergonomics). Keep Option C contextual playbooks, fix existing scenario/preset bugs in `v0.16.1`, and send `EXP-02` back (`REVISE`) for practical phone-friendly playbooks + Control Plane 2–4 side-by-side comparator design.
+- **2026-12-14:** Rejected manual Git SHA paste widgets (phone-first ergonomics). Approved `EXP-02` rev 2 (`APPROVE`, shipping as `v0.17.0`); launch `EXP-03` to unify the harness registry, freshness pipeline, and BlinkNeuron ecosystem bridges.
