@@ -3065,7 +3065,7 @@ html { scrollbar-gutter: stable; }
 #plane-compare ul { margin: 0; padding-inline-start: 1.15rem; }
 .plane-evidence summary { color: var(--sky); cursor: pointer; padding-block: .4rem; }
 .plane-evidence p { margin-block: .45rem; }
-.plane-caution { color: var(--amber); }
+.plane-caution { color: color-mix(in srgb, var(--amber) 60%, var(--text)); }
 @media (max-width: 760px) {
   #plane-compare .sbs-region { max-height: none; overflow: visible; }
   #plane-compare .sbs-table[data-cols],
@@ -3092,6 +3092,11 @@ html { scrollbar-gutter: stable; }
   #plane-compare .sbs-col-meta a { padding-block: .5rem; }
   #plane-compare .sbs-select, #plane-compare .sbs-col-select { font-size: 1rem; }
   #plane-compare .sbs-cell { min-width: 0; }
+  #plane-compare .sbs-toolbar-left { display: contents; }
+  #plane-compare .sbs-select:disabled { display: none; }
+  #plane-compare .sbs-diff-toggle { min-height: 44px; }
+  #plane-compare .sbs-table tbody .sbs-feature-col:focus { outline-offset: -3px; }
+  #plane-compare .plane-evidence summary { min-height: 44px; }
   #plane-compare .badge { white-space: normal; }
 }
 

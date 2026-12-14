@@ -75,7 +75,7 @@ function showPlanes() {
   }
   mountComparison(byId('plane-compare-root'), renderComparison({
     items: tools.filter((tool) => tool.category === 'control-plane'),
-    selectedIds: ids, onlyDifferences, itemLabel: 'control plane',
+    selectedIds: ids, onlyDifferences, itemLabel: 'control plane', jumpToRow: true,
     groups: planeGroups(profile),
     meta: (tool) => el('div', { class: 'sbs-col-meta' },
       el('a', { href: toolPageHref(tool.id) + '#audit' }, `Sources · ${tool.verifiedAt}`)),
@@ -481,6 +481,7 @@ function updateRanking(animate: boolean) {
 }
 
 function saveProfile() {
+  byId<HTMLInputElement>('share-fallback').hidden = true;
   const fragment = encodeProfileFragment(profile, activeTab);
   writeStorage(PROFILE_KEY, fragment);
   const url = comparison ? withPlaneComparison(fragment, comparison.ids, comparison.onlyDifferences) : fragment;
@@ -488,7 +489,6 @@ function saveProfile() {
 }
 
 function commitProfile() {
-  byId<HTMLInputElement>('share-fallback').hidden = true;
   saveProfile();
   updateRanking(true);
 }
@@ -567,7 +567,7 @@ window.addEventListener('hashchange', () => {
   if (!comparison) byId('plane-compare-root').replaceChildren();
   revealComparison();
   selectTab(next.tab, false, true);
-  writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
+  if (!isShortlistOnly(location.hash)) writeStorage(PROFILE_KEY, encodeProfileFragment(profile, activeTab));
   updateRanking(false);
 });
 

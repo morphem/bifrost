@@ -92,6 +92,10 @@ try {
           return Math.max(document.documentElement.scrollWidth - innerWidth, region.scrollWidth - region.clientWidth);
         });
         if (overflow > 1) failures.push(`${view.name} four planes overflow by ${overflow}px`);
+        const account = panel.locator('tr').filter({ hasText: 'Anthropic / Claude' }).locator('td[data-label="Orca"]');
+        if (!(await account.innerText()).includes('Check terms') || !await account.locator('.plane-caution').isVisible()) {
+          failures.push('Orca plan lost its policy warning');
+        }
         if (view.width > 760) {
           const drift = await panel.locator('.sbs-region').evaluate((region) => {
             const heading = region.querySelector('thead th');
@@ -100,6 +104,12 @@ try {
             return region.scrollTop ? Math.abs(heading.getBoundingClientRect().top - top) : Infinity;
           });
           if (drift > 2) failures.push(`${view.name} plane headers did not stay visible`);
+        } else {
+          const offset = await panel.getByRole('rowheader', { name: 'Live preview' }).evaluate((heading) => {
+            window.scrollBy(0, heading.getBoundingClientRect().top + 45);
+            return Math.abs(heading.getBoundingClientRect().top);
+          });
+          if (offset > 2) failures.push('phone feature heading did not stick');
         }
       }
       if (page.name === 'paseo') {
@@ -363,6 +373,10 @@ try {
     await qaPage.evaluate(() => localStorage.getItem('bifrost.profile')) !== '#req=custom-stt&subs=chatgpt-plus') {
     failures.push('playbook lost the control planes, excluded route or saved profile');
   }
+  await panel.getByLabel('Jump to a feature').selectOption({ label: 'Live preview' });
+  if (await qaPage.evaluate(() => document.activeElement?.textContent) !== 'Live preview') {
+    failures.push('feature jump lost focus');
+  }
   await panel.locator('[data-focus-key="col-remove-3"]').click();
   if (await columns() !== 'paseo,orca,hapi' || !await panel.locator('[data-focus-key="col-select-2"]').evaluate((el) => el === document.activeElement)) {
     failures.push('remove column changed the wrong selection or lost focus');
@@ -378,6 +392,11 @@ try {
     !await filterRow.count() || !await qaPage.evaluate(() => document.activeElement?.dataset.focusKey === 'diff-toggle')) {
     failures.push('differences did not hide identical mobile support, preserve exclusions and restore focus');
   }
+  await qaPage.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: { writeText: () => Promise.reject(new Error('denied')) },
+  }));
+  await panel.getByText('Copy compare link').click();
+  if (await panel.locator('#sbs-share-fallback').inputValue() !== qaPage.url()) failures.push('invalid comparison fallback');
   await qaPage.reload();
   await panel.waitFor();
   if (await columns() !== 'paseo,happy,hapi,t3-code' || !await panel.locator('[data-focus-key="diff-toggle"]').isChecked() ||
@@ -385,6 +404,11 @@ try {
   await qaPage.click('#plane-compare > summary');
   await qaPage.waitForFunction(() => !location.hash.includes('cmp='));
   if (qaPage.url().includes('diff=')) failures.push('closed comparison left stale differences');
+  await qaPage.click('#plane-compare > summary');
+  await qaPage.waitForSelector('#plane-compare .sbs-col-select');
+  if (await panel.locator('.sbs-col-select').count() !== 2 || !await panel.locator('.sbs-remove').first().isDisabled()) {
+    failures.push('default comparison did not keep a pair');
+  }
   await qaPage.goto(origin + '/harnesses/');
   await qaPage.click('label:has(input[value="ind-multi-sub"])');
   await qaPage.click('a[href$="paseo/#split-review"]');

@@ -15,9 +15,8 @@ import type {
   SupportLevel,
   ToolRecord,
 } from '../core/types.ts';
-import { badge, el, link, support } from './dom.ts';
-
 import { renderComparison, type CompareGroup, type CompareRow } from './comparison.ts';
+import { badge, el, link, support } from './dom.ts';
 
 type CompareRowSpec = CompareRow<HarnessComparisonRecord>;
 type CompareGroupSpec = CompareGroup<HarnessComparisonRecord>;

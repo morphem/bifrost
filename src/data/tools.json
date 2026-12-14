@@ -511,7 +511,7 @@
       "voiceDictation": "yes",
       "customStt": "yes",
       "livePreview": "Live with local models. The custom endpoint receives a completed recording.",
-      "manualProfiles": "Select a saved account manually. Keep automatic switching off.",
+      "manualProfiles": "Select Codex accounts manually. Avoid stored Claude credentials and automatic switching.",
       "voiceSummary": "In v1.4.305, mobile and desktop can use the host to send a completed recording to an OpenAI-compatible endpoint. Since change #40160, the host accepts an http:// address without a key. Local transcribe-cpp models on the host show live text on mobile and desktop and support Polish. The custom endpoint receives the selected language. Open PR #58493 proposes live preview for custom endpoints.",
       "browserUse": "yes",
       "computerUse": "partial",

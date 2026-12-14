@@ -55,12 +55,13 @@ interface ComparisonProps<T> {
   groups: readonly CompareGroup<T>[];
   itemLabel: string;
   presetBar?: HTMLElement;
+  jumpToRow?: boolean;
   meta: (item: T) => HTMLElement;
 }
 
 export function renderComparison<T extends { id: string, name: string }>({
   items, selectedIds, onlyDifferences, onChangeSelected, onToggleDifferences, onShare,
-  groups, itemLabel, presetBar, meta,
+  groups, itemLabel, presetBar, meta, jumpToRow,
 }: ComparisonProps<T>): HTMLElement {
   const byIdMap = new Map(items.map((h) => [h.id, h] as const));
   const selected = selectedIds
@@ -202,6 +203,22 @@ export function renderComparison<T extends { id: string, name: string }>({
     tabindex: 0,
     'aria-labelledby': captionId,
   }, table);
+
+  if (jumpToRow && visibleRowCount) {
+    const headers = [...tbody.querySelectorAll<HTMLElement>('[scope="row"]')];
+    const jump = el('select', { class: 'sbs-select', 'aria-label': 'Jump to a feature' },
+      el('option', { value: '' }, 'Jump to a feature…'),
+      ...headers.map((header, index) => el('option', { value: index }, header.textContent)));
+    jump.addEventListener('change', () => {
+      if (!jump.value) return;
+      const target = headers[Number(jump.value)];
+      jump.value = '';
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'center', inline: 'nearest' });
+    });
+    toolbar.prepend(jump);
+  }
 
   return el('div', { class: 'studio-block sbs-stage' },
     presetBar,

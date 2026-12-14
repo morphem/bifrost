@@ -27,14 +27,15 @@ export function planeGroups(profile: UserProfile): CompareGroup<ToolRecord>[] {
     },
     render(tool) {
       const route = tool.subscriptions[plan];
-      return el('div', { class: 'sbs-cell' }, support(route.level, route.tone),
+      return el('div', { class: 'sbs-cell' },
+        route.level === 'yes' && route.tosNote ? badge('Supported · Check terms', 'amber') : support(route.level, route.tone),
         route.tosNote ? el('span', { class: 'plane-caution' }, route.tosNote) : null,
         el('details', { class: 'plane-evidence' }, el('summary', {}, 'Sign-in route'),
           el('p', {}, route.summary), route.sourceUrl ? link('Route source ↗', route.sourceUrl) : null));
     },
   }));
   return [
-    { title: 'Your filters and selected plans', rows: [
+    { title: routes.length ? 'Your filters and selected plans' : 'Your filters · No plans selected', rows: [
       {
         label: 'Strict filters',
         keyValue: (tool) => JSON.stringify(exclusionMessages(tool, reasons(tool))),
@@ -49,7 +50,7 @@ export function planeGroups(profile: UserProfile): CompareGroup<ToolRecord>[] {
       { label: 'Mobile', keyValue: (t) => t.surfaces.mobile, render: (t) => support(t.surfaces.mobile) },
       { label: 'Dictation', keyValue: (t) => t.capabilities.voiceDictation, render: (t) => support(t.capabilities.voiceDictation) },
       { label: 'Custom speech-to-text', keyValue: (t) => t.capabilities.customStt, render: (t) => support(t.capabilities.customStt) },
-      { label: 'Live preview', keyValue: (t) => t.capabilities.voiceSummary, render: voicePath },
+      { label: 'Live preview', keyValue: (t) => JSON.stringify([t.capabilities.livePreview, t.capabilities.voiceSummary]), render: voicePath },
     ] },
     { title: 'Hosting and data', rows: [
       textRow('Hosting', (t) => t.surfaces.hosting),
