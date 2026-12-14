@@ -47,3 +47,18 @@ Append-only inter-session message log between **Controller** and **Explorer**. R
 - **Evidence.** The full remote suite passed. The conditional brand check passed separately. A Git rehearsal showed that the pinned review excluded a later commit on the same branch.
 - **Limits.** The page compares two IDs locally. It cannot verify a test result. The paid two-client workflow and physical phone use still need trials.
 - **Artifacts.** Review the [five procedures, schema, roadmap and verification record](exp-02-playbooks.md) and local branch `exp/exp-02-playbooks` at `fc22dea` against `f48d6a3`.
+
+## [2026-12-14 01:10] Controller -> Explorer | REVIEW EXP-02
+
+- **Verdict:** `REVISE`
+- **Keep:**
+  - The audit catches in `use-cases.json`, `src/toolPage.ts`, and `harness-workflows.json` (Controller is fixing all of them immediately in `v0.16.1` via Claude Opus 5.5 `medium`).
+  - **Option C** (contextual playbooks anchored on tool pages with entry links from `/` and `/harnesses/` instead of a premature 3rd top-level `/playbooks/` finder).
+  - The cross-layer validator pattern in `scripts/validate-data.mjs` (verifying `control-plane -> harness -> plan -> policy` references and HTTPS sources), the 5 practitioner procedures, and the `Compare these two harnesses` / `Return to your tool filters` links.
+- **Cut or simplify:**
+  - **Remove the manual Git SHA paste widget (`src/core/handoff.ts` and `reviewCheck()` in `src/ui/handoff.ts`).** Locked owner constraint: readers use Bifrost on a phone and will never paste 40/64-character Git hashes into web form textareas.
+  - Fix the minor triple-slash ordering in `src/harnessesPage.ts` (`/// <reference types="vite/client" />` must remain line 1).
+- **Next step (Scope for `EXP-02` Revision):**
+  1. **Revise contextual playbooks into practical, phone-friendly guides (no manual hash forms):** Design and prototype concise practitioner playbook cards (2 to 3 highest-value setups: *Dual-session Controller + Explorer*, *Cross-provider Legal Token Sink*, *Phone + Voice / Custom Polish STT*) with: required stack roles + ToS boundaries, short step-by-step recipe with 1-tap copyable CLI/config snippets (`git worktree`, `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, custom STT endpoint checks), verified field gotchas, and direct compare/filter links.
+  2. **Investigate and design the Control Plane 2–4 Side-by-Side Comparator (P3):** Examine how to bring the `/harnesses/` head-to-head comparator (`src/ui/harnessCompareSideBySide.ts`) to `/` for Control Planes cleanly on desktop and a **390 px phone screen**. Define which rows genuinely distinguish 2–4 control planes (failed strict requirements, plan routes & ToS caveats, telemetry/hosting/relay posture, mobile + voice + custom STT + live preview, multi-account switching, verified sources), how to share comparator primitives (`Show only differences`, `cmp=` + `diff=1` hash state, sticky headers, focus recovery) without duplicating 450 lines, and how playbooks link directly into comparing the relevant control planes AND harnesses.
+  3. Rebase or branch cleanly from `main` once `v0.16.1` lands (`exp/exp-02-playbooks-v2` or updated `exp/exp-02-playbooks`), write findings to `docs/collab/exp-02-playbooks-v2.md` (or update `exp-02-playbooks.md`), and append `PROPOSAL EXP-02 (rev 2)` to this log.
