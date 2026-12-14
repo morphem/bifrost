@@ -486,6 +486,19 @@ try {
   const expectedLabs = ['openai', 'anthropic', 'google'].flatMap((lab) =>
     ['catalog', 'changes'].map((view) => `https://edda.blinkneuron.eu/#view=${view}&lab=${lab}`)).sort();
   if (labs.join() !== expectedLabs.join()) failures.push('unexpected Edda mapping');
+  // Intercept the outgoing request. The browser must send no query, fragment or referrer.
+  const edda = 'https://edda.blinkneuron.eu/';
+  await qaCtx.route(edda + '**', (route) => route.fulfill({ contentType: 'text/plain', body: 'Test destination' }));
+  await qaPage.click('#panel-subscriptions .policy-disclosure > summary');
+  const [outbound, destination] = await Promise.all([
+    qaCtx.waitForEvent('request', (request) => request.url().startsWith(edda)),
+    qaPage.waitForEvent('popup'),
+    qaPage.locator('.lab-links a').first().click(),
+  ]);
+  if (outbound.url() !== edda || outbound.headers().referer || await destination.evaluate(() => Boolean(window.opener))) {
+    failures.push('cross-site navigation exposed state or an opener');
+  }
+  await destination.close();
   if (qaErrors.length) failures.push(`bridge errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} harness guide round trips and fixed sibling links`);
   await qaPage.close();

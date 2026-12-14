@@ -105,6 +105,7 @@ test('control plane comparison uses tool IDs even when counts match', () => {
   const tools: ToolRecord[] = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
   const copilot = controlPlaneCompareKey('copilot-cli', tools);
   const cursor = controlPlaneCompareKey('cursor-agent', tools);
+  assert.equal(copilot.split(',').length, cursor.split(',').length);
   assert.equal(copilot, controlPlaneCompareKey('copilot-cli', tools.filter((t) => t.category === 'control-plane')));
   assert.equal(cursor, controlPlaneCompareKey('cursor-agent', tools.filter((t) => t.category === 'control-plane')));
   assert.notEqual(copilot, cursor);

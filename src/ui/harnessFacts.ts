@@ -7,7 +7,7 @@ export function harnessFacts(harness: HarnessRecord): HTMLElement {
   if (!snapshot) return el('span', { class: 'muted' },
     harness.kind === 'protocol' ? 'Protocol reference' : 'No GitHub snapshot');
   const release = snapshot.latestRelease && snapshot.latestReleaseDate
-    ? `Repo release ${snapshot.latestRelease} · ${snapshot.latestReleaseDate.slice(0, 10)}`
+    ? `Repository release ${snapshot.latestRelease} · ${snapshot.latestReleaseDate.slice(0, 10)}`
     : 'No stable release listed';
   const stars = snapshot.stars === null ? 'Stars unverified' : `${snapshot.stars.toLocaleString('en')} stars`;
   return el('span', { class: 'sbs-note' },

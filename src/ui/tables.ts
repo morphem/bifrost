@@ -466,7 +466,7 @@ export function snapshotDetails(snapshot: GitHubSnapshot): HTMLElement {
   return descriptionList([
     ['Stars', count(snapshot.stars)],
     ['Forks', count(snapshot.forks)],
-    ['License', snapshot.license],
+    ['GitHub license field', snapshot.license],
     ['Latest release', release || 'Unverified'],
     ['Last push', snapshot.lastPush?.slice(0, 10) ?? 'Unverified'],
     ['Open issues & PRs', count(snapshot.openIssuesAndPrs)],

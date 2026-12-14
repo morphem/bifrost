@@ -363,6 +363,7 @@ const snapshotEntry = record({
 // A protocol is a reference. Only products get repository statistics.
 export function repositorySet(tools, registry) {
   const repos = new Set();
+  const spellings = new Map();
   for (const rows of [tools, registry]) {
     check(Array.isArray(rows) && rows.length, 'catalog', 'Enter a non-empty array.');
     for (const row of rows) {
@@ -372,10 +373,30 @@ export function repositorySet(tools, registry) {
       }
       if (row?.repo === null) continue;
       repository(row?.repo, 'catalog.repo');
+      const key = row.repo.toLowerCase();
+      check(!spellings.has(key) || spellings.get(key) === row.repo, 'catalog.repo', 'Use consistent repository casing.');
+      spellings.set(key, row.repo);
       repos.add(row.repo);
     }
   }
   return repos;
+}
+
+export function validateSnapshot(snapshot, repositories) {
+  const path = 'src/data/github-snapshot.json';
+  object(snapshot, path);
+  for (const repo of repositories) {
+    check(Object.hasOwn(snapshot, repo), path, 'Add the snapshot entry for "' + repo + '".');
+  }
+  for (const [repo, entry] of Object.entries(snapshot)) {
+    const entryPath = path + '[' + JSON.stringify(repo) + ']';
+    check(repositories.has(repo), entryPath, 'Use an active tool or harness repository.');
+    snapshotEntry(entry, entryPath);
+    check(entry.sourceUrl === 'https://api.github.com/repos/' + repo, entryPath, 'Match the GitHub API source to the key.');
+    check(entry.repo === repo, entryPath + '.repo', 'Match the repository to its snapshot key.');
+    check((entry.latestRelease === null) === (entry.latestReleaseDate === null),
+      entryPath + '.latestReleaseDate', 'Set the release tag and date together.');
+  }
 }
 
 export function readData(file) {
@@ -575,22 +596,8 @@ export function validateData() {
     }
   }
 
-  const snapshot = readData('github-snapshot.json');
-  const path = 'src/data/github-snapshot.json';
-  object(snapshot, path);
   const repositories = repositorySet(toolRecords, harnessRecords);
-  for (const repo of repositories) {
-    check(Object.hasOwn(snapshot, repo), path, 'Add the snapshot entry for "' + repo + '".');
-  }
-  for (const [repo, entry] of Object.entries(snapshot)) {
-    const entryPath = path + '[' + JSON.stringify(repo) + ']';
-    check(repositories.has(repo), entryPath, 'Use an active tool or harness repository.');
-    snapshotEntry(entry, entryPath);
-    check(entry.sourceUrl === 'https://api.github.com/repos/' + repo, entryPath, 'Match the GitHub API source to the key.');
-    check(entry.repo === repo, entryPath + '.repo', 'Match the repository to its snapshot key.');
-    check((entry.latestRelease === null) === (entry.latestReleaseDate === null),
-      entryPath + '.latestReleaseDate', 'Set the release tag and date together.');
-  }
+  validateSnapshot(readData('github-snapshot.json'), repositories);
 
   return {
     tools: toolRecords.length,
