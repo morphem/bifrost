@@ -7,7 +7,8 @@
 // from nginx.generated.conf to every document. It checks both finders and three tool pages in
 // the dark theme, the light theme, and a 390 px phone viewport. It saves one screenshot per
 // view. It fails when a page logs a console error, throws, violates the CSP, or scrolls
-// sideways. Interactive checks cover finder state, comparison tabs, and pilot expiry.
+// sideways. Interactive checks cover the hero, changelog, finders, and comparisons.
+import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -56,13 +57,186 @@ const PAGES = [
   { name: 'happier', path: '/tools/happier/' },
 ];
 
+async function checkHeroChrome(tab, view) {
+  const layout = await tab.locator('.hero').evaluate((hero) => {
+    const masthead = document.querySelector('.masthead');
+    const band = hero.querySelector('.hero-art-band');
+    const title = getComputedStyle(hero.querySelector('.hero-title'));
+    const heading = getComputedStyle(hero.querySelector('h1'));
+    const description = getComputedStyle(hero.querySelector('.hero-description'));
+    const myth = getComputedStyle(hero.querySelector('#myth-trigger'));
+    const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const fontSize = parseFloat(heading.fontSize);
+    return {
+      masthead: ['display', 'justifyContent', 'flexWrap', 'alignItems'].map((property) => getComputedStyle(masthead)[property]),
+      mastheadOverflow: masthead.scrollWidth - masthead.clientWidth,
+      heading: [heading.fontWeight, fontSize, parseFloat(heading.lineHeight), parseFloat(heading.letterSpacing)],
+      tagline: [parseFloat(description.fontSize), parseFloat(description.lineHeight), parseFloat(description.marginTop), title.marginBottom],
+      myth: [parseFloat(myth.width), parseFloat(myth.height)],
+      separateBand: hero.querySelector('.hero-content').getBoundingClientRect().right <= band.getBoundingClientRect().left,
+      background: getComputedStyle(hero).backgroundColor,
+      rootSize,
+    };
+  });
+  const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < .05, `${label}: ${actual} instead of ${expected}`);
+  const { rootSize } = layout;
+  assert.deepEqual(layout.masthead, ['flex', 'space-between', 'wrap', 'center']);
+  assert.equal(layout.mastheadOverflow, 0);
+  assert.equal(layout.heading[0], '700');
+  near(layout.heading[1], Math.min(3.25 * rootSize, Math.max(2 * rootSize, .04 * view.width)), 'Heading size');
+  near(layout.heading[2], layout.heading[1] * 1.05, 'Heading line height');
+  near(layout.heading[3], layout.heading[1] * -.035, 'Heading letter spacing');
+  near(layout.tagline[0], .95 * rootSize, 'Tagline size');
+  near(layout.tagline[1], layout.tagline[0] * 1.5, 'Tagline line height');
+  near(layout.tagline[2], .35 * rootSize, 'Tagline top margin');
+  assert.equal(layout.tagline[3], '0px');
+  for (const size of layout.myth) near(size, 1.65 * rootSize, 'Myth button size');
+  assert.equal(layout.background, view.theme === 'light' ? 'rgb(251, 251, 253)' : 'rgb(11, 14, 20)');
+  console.log(`     Hero at ${view.width}px: title ${layout.heading.slice(1).join(' / ')}px, tagline ${layout.tagline.slice(0, 3).join(' / ')}px, myth ${layout.myth.join(' × ')}px`);
+
+  const band = tab.locator('.hero-art-band');
+  const preloads = tab.locator('link[rel="preload"][as="image"]');
+  const trigger = tab.locator('#myth-trigger');
+  const tip = tab.locator('#bifrost-myth');
+  const heading = tab.locator('.hero h1');
+  const checkHiddenArt = async () => {
+    assert.equal(await band.evaluate((node) => getComputedStyle(node).display), 'none');
+    assert.ok(await band.evaluate((node) => {
+      const hero = node.parentElement;
+      return getComputedStyle(hero).minHeight === '0px' &&
+        Math.abs(hero.querySelector('.hero-content').getBoundingClientRect().width - hero.clientWidth) < 1;
+    }), 'The text must fill the hero when the art is hidden');
+    assert.equal(await preloads.evaluateAll((links) =>
+      links.filter((link) => matchMedia(link.media).matches).length), 0);
+  };
+  assert.equal(await preloads.count(), 2);
+  const checkTip = async (open) => {
+    await tip.waitFor({ state: open ? 'visible' : 'hidden' });
+    assert.equal(await trigger.getAttribute('aria-expanded'), String(open));
+  };
+  assert.equal(await trigger.getAttribute('aria-describedby'), 'bifrost-myth');
+  if (view.width === 390) {
+    await checkHiddenArt();
+    await trigger.tap();
+    await checkTip(true);
+    await heading.tap();
+    await checkTip(false);
+    return;
+  }
+
+  assert.ok(await band.isVisible() && layout.separateBand, 'The art must be beside the text on desktop');
+  const art = band.locator(`.hero-art-${view.theme}`);
+  assert.ok(await art.isVisible(), 'The current theme must show its art');
+  await tab.waitForFunction((theme) => document.querySelector(`.hero-art-${theme}`).naturalWidth > 0, view.theme);
+  assert.equal(await band.locator('.hero-art:visible').count(), 1);
+  if (view.theme === 'light') return;
+
+  await tab.setViewportSize({ width: 960, height: view.height });
+  await checkHiddenArt();
+  await tab.setViewportSize({ width: 961, height: view.height });
+  assert.ok(await band.isVisible(), 'The art must be visible above 60rem');
+  await tab.setViewportSize({ width: view.width, height: view.height });
+  await tab.emulateMedia({ forcedColors: 'active' });
+  await checkHiddenArt();
+  await tab.emulateMedia({ forcedColors: 'none' });
+
+  await tab.locator('#theme').click();
+  assert.deepEqual(await tab.evaluate(() => [
+    document.documentElement.dataset.theme,
+    document.querySelector('meta[name="color-scheme"]').content,
+    localStorage.getItem('bn.theme'),
+  ]), [undefined, 'light dark', null]);
+  assert.ok(await band.locator('.hero-art-light').isVisible(), 'The art must follow the light system theme');
+  await tab.locator('#theme').click();
+  assert.ok(await band.locator('.hero-art-dark').isVisible(), 'The dark override must restore the dark art');
+
+  await trigger.hover();
+  await checkTip(true);
+  await tip.hover();
+  await checkTip(true);
+  await heading.hover();
+  await checkTip(false);
+  await tab.locator('.masthead-nav a').last().focus();
+  await tab.keyboard.press('Tab');
+  await checkTip(true);
+  assert.ok(await trigger.evaluate((node) => node.matches(':focus-visible')));
+  await tab.keyboard.press('Tab');
+  await checkTip(false);
+  await tab.keyboard.press('Shift+Tab');
+  await checkTip(true);
+  await tab.keyboard.press('Escape');
+  await checkTip(false);
+  assert.ok(await trigger.evaluate((node) => node === document.activeElement));
+  await trigger.click();
+  await checkTip(true);
+  await heading.click();
+  await checkTip(false);
+}
+
+async function checkChangelog(tab, view, opener) {
+  const dialog = tab.locator('#changelog-dialog');
+  const close = dialog.getByRole('button', { name: 'Close changelog' });
+  const done = dialog.getByRole('button', { name: 'Got it' });
+  assert.equal(await dialog.isVisible(), false);
+  await opener.click();
+  await dialog.waitFor();
+  const layout = await dialog.evaluate((node) => {
+    const head = node.querySelector('.news-head');
+    const body = node.querySelector('.news-body');
+    const foot = node.querySelector('.news-foot');
+    const close = head.querySelector('button').getBoundingClientRect();
+    const done = foot.querySelector('button').getBoundingClientRect();
+    const headBox = head.getBoundingClientRect();
+    const footBox = foot.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const headStyle = getComputedStyle(head);
+    const bodyStyle = getComputedStyle(body);
+    const footStyle = getComputedStyle(foot);
+    const { width, height } = node.getBoundingClientRect();
+    body.scrollTop = body.scrollHeight;
+    return {
+      frame: [style.display, style.flexDirection, style.overflow, style.borderTopWidth, style.borderRadius, style.borderTopColor],
+      overscroll: [style.overscrollBehavior, getComputedStyle(node, '::backdrop').overscrollBehavior],
+      width,
+      height,
+      closeAtTopRight: headStyle.justifyContent === 'space-between' &&
+        Math.abs(headBox.right - close.right - parseFloat(headStyle.paddingRight)) < 1 &&
+        Math.abs(close.top - headBox.top - parseFloat(headStyle.paddingTop)) < 1,
+      scrolls: bodyStyle.overflow === 'auto' && bodyStyle.maxHeight === 'none' && body.scrollTop > 0,
+      barsStayInPlace: head.getBoundingClientRect().top === headBox.top && foot.getBoundingClientRect().bottom === footBox.bottom,
+      actionAtRight: footStyle.display === 'flex' &&
+        Math.abs(footBox.right - done.right - parseFloat(footStyle.paddingRight)) < 1,
+    };
+  });
+  const cyan = view.theme === 'light' ? 'rgb(18, 179, 148)' : 'rgb(56, 225, 196)';
+  assert.deepEqual(layout.frame, ['flex', 'column', 'hidden', '2px', '14px', cyan]);
+  assert.deepEqual(layout.overscroll, ['contain', 'contain']);
+  assert.equal(layout.width, Math.min(576, view.width - 32));
+  assert.equal(layout.height, Math.min(.8 * view.height, 760));
+  assert.ok(layout.closeAtTopRight && layout.scrolls && layout.barsStayInPlace && layout.actionAtRight, JSON.stringify(layout));
+  await close.click();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.ok(await opener.evaluate((node) => node === document.activeElement));
+  await opener.click();
+  await done.click();
+  await dialog.waitFor({ state: 'hidden' });
+  await opener.click();
+  await tab.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  console.log(`     Changelog at ${view.width}px: ${layout.width} × ${layout.height}px, 2px ${cyan} top border, 14px radius`);
+}
+
 const failures = [];
 let browser;
 try {
   await waitForServer();
   browser = await chromium.launch();
   for (const view of VIEWS) {
-    const context = await browser.newContext({ viewport: { width: view.width, height: view.height } });
+    const context = await browser.newContext({
+      viewport: { width: view.width, height: view.height },
+      colorScheme: 'light',
+      hasTouch: view.width === 390,
+    });
     await context.addInitScript((theme) => localStorage.setItem('bn.theme', theme), view.theme);
     await context.route('**/*', async (route) => {
       if (route.request().resourceType() !== 'document') return route.continue();
@@ -82,6 +256,17 @@ try {
       const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       const file = join(outDir, `${page.name}-${view.name}.png`);
       await tab.screenshot({ path: file, fullPage: true });
+      const hasHero = page.name === 'home' || page.name === 'harnesses';
+      try {
+        if (hasHero) await checkHeroChrome(tab, view);
+        const opener = tab.locator(hasHero ? '#version-link' : '#changelog-link');
+        await checkChangelog(tab, view, opener);
+      } catch (error) {
+        const failure = `${page.name} ${view.name} chrome: ${error.message}`;
+        console.error(failure);
+        failures.push(failure);
+        await tab.locator('#changelog-dialog[open]').evaluateAll((dialogs) => dialogs.forEach((dialog) => dialog.close()));
+      }
       if (page.name === 'home') {
         await tab.goto(origin + '/#cmp=paseo,orca,hapi,t3-code&req=custom-stt&subs=chatgpt-plus,claude-pro');
         const panel = tab.locator('#plane-compare[open]');

@@ -34,8 +34,8 @@ try {
 }
 </script>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero.webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
-<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero-light.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero.webp" media="(min-width: 60.001rem) and (forced-colors: none) and (prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="preload" as="image" href="./src/assets/bifrost-bridge-hero-light.webp" media="(min-width: 60.001rem) and (forced-colors: none) and (prefers-color-scheme: light)" fetchpriority="high">
 <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 
@@ -78,15 +78,11 @@ try {
 
 <main id="main" class="page-width" tabindex="-1">
   <section class="hero" aria-labelledby="hero-title">
-    <!-- Both images are lazy: the browser fetches only the visible one (CSS hides the other with display: none).
-         The media-matched preload above starts the system-theme hero early. -->
-    <img class="hero-art hero-art-dark" id="hero-art-dark" src="./src/assets/bifrost-bridge-hero.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
-    <img class="hero-art hero-art-light" id="hero-art-light" src="./src/assets/bifrost-bridge-hero-light.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
     <div class="hero-content">
       <div class="hero-title">
         <h1 id="hero-title">Bifrost</h1>
         <span class="myth">
-          <button class="myth-trigger" id="myth-trigger" type="button" aria-label="Why Bifrost?" aria-controls="bifrost-myth" aria-expanded="false">?</button>
+          <button class="myth-trigger" id="myth-trigger" type="button" aria-label="Why Bifrost?" aria-controls="bifrost-myth" aria-describedby="bifrost-myth" aria-expanded="false">?</button>
           <span class="myth-card" id="bifrost-myth" popover="hint" role="tooltip" hidden>
             <strong>Bifröst</strong> is the burning rainbow bridge between worlds in Norse myth. Bifrost connects one person across subscriptions, harnesses, and devices.
           </span>
@@ -98,6 +94,10 @@ try {
         <a class="button hero-action" href="#studio">Find tools</a>
         <a class="button hero-secondary" href="./harnesses/">Compare coding harnesses →</a>
       </div>
+    </div>
+    <div class="hero-art-band" aria-hidden="true">
+      <img class="hero-art hero-art-dark" src="./src/assets/bifrost-bridge-hero.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
+      <img class="hero-art hero-art-light" src="./src/assets/bifrost-bridge-hero-light.webp" alt="" width="1376" height="768" loading="lazy" fetchpriority="high">
     </div>
   </section>
 

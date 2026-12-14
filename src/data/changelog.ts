@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.18.0';
+export const VERSION = '0.18.1';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.18.1',
+    date: '2026-12-14',
+    summary: 'Updated the home and Harnesses headers to match the BlinkNeuron design.',
+    items: [
+      'The bridge art sits beside the title and is hidden on smaller screens and in forced colors.',
+      'Open the Bifrost myth with a pointer, keyboard focus, or a tap. Press Escape to close it.',
+      'The changelog keeps the Close and Got it buttons in view when you scroll the release notes.',
+    ],
+  },
   {
     version: '0.18.0',
     date: '2026-12-14',

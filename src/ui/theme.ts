@@ -138,11 +138,17 @@ export function initMyth() {
       else if (!open && tip.matches(':popover-open')) tip.hidePopover();
     } else {
       tip.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
     }
+    trigger.setAttribute('aria-expanded', String(open));
   }
 
   function cancelClose() { window.clearTimeout(hoverTimer); }
+  function dismiss() {
+    cancelClose();
+    pinned = false;
+    show(false);
+  }
+
   function closeIfIdle() {
     cancelClose();
     hoverTimer = window.setTimeout(() => {
@@ -159,23 +165,21 @@ export function initMyth() {
   tip.addEventListener('pointerenter', cancelClose);
   tip.addEventListener('pointerleave', closeIfIdle);
   trigger.addEventListener('focus', () => {
-    if (trigger.matches(':focus-visible')) show(true);
+    cancelClose();
+    show(true);
   });
-  trigger.addEventListener('blur', closeIfIdle);
+  trigger.addEventListener('blur', dismiss);
   trigger.addEventListener('click', () => {
+    cancelClose();
     pinned = !pinned;
     show(pinned);
   });
   document.addEventListener('pointerdown', (event) => {
     if (event.target instanceof Node && !trigger.contains(event.target) && !tip.contains(event.target)) {
-      pinned = false;
-      show(false);
+      dismiss();
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && (native ? tip.matches(':popover-open') : !tip.hidden)) {
-      pinned = false;
-      show(false);
-    }
+    if (event.key === 'Escape') dismiss();
   });
 }
