@@ -1,3 +1,4 @@
+import { comparisonIds, setComparison } from './comparison.ts';
 import type {
   HarnessAuthRoute,
   HarnessAuthStatus,
@@ -525,14 +526,9 @@ export function encodeHarnessFragment(
   if (activeTab && activeTab !== 'auth') {
     params.set('tab', activeTab);
   }
-  if (compareIds && compareIds.length >= 2) {
-    const isDefault = compareIds.length === DEFAULT_COMPARE_IDS.length
-      && compareIds.every((id, index) => id === DEFAULT_COMPARE_IDS[index]);
-    if (!isDefault) {
-      params.set('cmp', compareIds.join(','));
-    }
-  }
-  if (onlyDifferences) params.set('diff', '1');
+  const isDefault = compareIds?.length === DEFAULT_COMPARE_IDS.length
+    && compareIds.every((id, index) => id === DEFAULT_COMPARE_IDS[index]);
+  setComparison(params, isDefault ? [] : compareIds ?? [], onlyDifferences);
   return `#${params.toString()}`;
 }
 
@@ -573,17 +569,7 @@ export function decodeHarnessFragment(
     ));
   }
 
-  let compareIds: string[] | null = null;
-  if (params.has('cmp')) {
-    const parsed = Array.from(new Set(
-      (params.get('cmp') ?? '')
-        .split(',')
-        .map((item) => item.trim())
-        .filter((item) => SLUG_RE.test(item)),
-    )).slice(0, 4);
-    if (parsed.length >= 2) compareIds = parsed;
-  }
-
+  const compareIds = comparisonIds(params, (id) => SLUG_RE.test(id));
   return { state: base, tab: params.get('tab'), compareIds, onlyDifferences: params.get('diff') === '1' };
 }
 

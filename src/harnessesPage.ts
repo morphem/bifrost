@@ -28,6 +28,7 @@ import type {
 } from './core/types.ts';
 import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, PILOT_NOTICES, TOOLS } from './data/index.ts';
 import { badge, byId, el, link, sourceList } from './ui/dom.ts';
+import { mountComparison } from './ui/comparison.ts';
 import { renderSideBySideComparator } from './ui/harnessCompareSideBySide.ts';
 import { HARNESS_TABS, renderHarnessPanel } from './ui/harnessesTables.ts';
 import type { HarnessTab } from './ui/harnessesTables.ts';
@@ -65,33 +66,9 @@ let activeWorkflowId: string = HARNESS_WORKFLOWS[0]?.id ?? '';
 let matrixMatchedOnly = false;
 let harnesses = HARNESS_COMPARE;
 
-function restoreSideBySideFocus(root: HTMLElement, focusKey: string | null) {
-  if (!focusKey) return;
-  const direct = root.querySelector<HTMLElement>(`[data-focus-key="${CSS.escape(focusKey)}"]`);
-  if (direct && !('disabled' in direct && (direct as HTMLButtonElement | HTMLSelectElement).disabled)) {
-    direct.focus({ preventScroll: true });
-    return;
-  }
-  const removeMatch = /^col-remove-(\d+)$/.exec(focusKey);
-  if (removeMatch) {
-    const idx = Math.min(Number(removeMatch[1]), compareIds.length - 1);
-    root.querySelector<HTMLElement>(`[data-focus-key="col-select-${idx}"]`)?.focus({ preventScroll: true });
-    return;
-  }
-  if (focusKey === 'add-select') {
-    root.querySelector<HTMLElement>(`[data-focus-key="col-select-${compareIds.length - 1}"]`)?.focus({ preventScroll: true });
-  }
-}
-
 function renderSideBySide() {
   const root = byId('harness-compare-root');
-  const prevScrollLeft = root.querySelector<HTMLElement>('.sbs-region')?.scrollLeft ?? 0;
-  const activeEl = document.activeElement instanceof HTMLElement && root.contains(document.activeElement)
-    ? document.activeElement
-    : null;
-  const focusKey = activeEl?.dataset.focusKey ?? null;
-
-  root.replaceChildren(renderSideBySideComparator({
+  mountComparison(root, renderSideBySideComparator({
     allHarnesses: harnesses,
     selectedIds: compareIds,
     mode: state.mode,
@@ -111,13 +88,8 @@ function renderSideBySide() {
     onShare(fallbackInput) {
       void copyShareUrl('Side-by-side comparison link copied.', fallbackInput);
     },
-  }));
+  }), compareIds.length);
 
-  if (prevScrollLeft > 0) {
-    const nextRegion = root.querySelector<HTMLElement>('.sbs-region');
-    if (nextRegion) nextRegion.scrollLeft = prevScrollLeft;
-  }
-  restoreSideBySideFocus(root, focusKey);
 }
 
 function renderWorkflows() {

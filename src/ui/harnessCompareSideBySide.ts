@@ -17,8 +17,10 @@ import type {
 } from '../core/types.ts';
 import { badge, el, link, support } from './dom.ts';
 
-const MAX_COMPARE = 4;
-const MIN_COMPARE = 2;
+import { renderComparison, type CompareGroup, type CompareRow } from './comparison.ts';
+
+type CompareRowSpec = CompareRow<HarnessComparisonRecord>;
+type CompareGroupSpec = CompareGroup<HarnessComparisonRecord>;
 
 const WINDOWS_LABELS: Record<HarnessWindowsSupport, { label: string; tone: SemanticTone }> = {
   native: { label: 'Native Windows', tone: 'cyan' },
@@ -38,17 +40,6 @@ const TELEMETRY_LABELS: Record<HarnessTelemetryDefault, { label: string; tone: S
 function authTone(status: HarnessAuthStatus, base: SemanticTone, mode: HarnessProfileMode): SemanticTone {
   if (status === 'impersonation') return mode === 'organization' ? 'violet' : 'amber';
   return base;
-}
-
-interface CompareRowSpec {
-  label: string;
-  keyValue: (h: HarnessComparisonRecord) => string;
-  render: (h: HarnessComparisonRecord) => HTMLElement | string;
-}
-
-interface CompareGroupSpec {
-  title: string;
-  rows: readonly CompareRowSpec[];
 }
 
 function supportCell(level: SupportLevel, detail?: string): HTMLElement {
@@ -290,16 +281,10 @@ export function renderSideBySideComparator({
   onToggleDifferences,
   onShare,
 }: SideBySideProps): HTMLElement {
-  const byIdMap = new Map(allHarnesses.map((h) => [h.id, h]));
-  const selected = selectedIds
-    .map((id) => byIdMap.get(id))
-    .filter((item): item is HarnessComparisonRecord => item !== undefined)
-    .slice(0, MAX_COMPARE);
-
   const presetBar = el('div', { class: 'preset-list sbs-presets', role: 'group', 'aria-label': 'Quick side-by-side comparisons' },
     ...HARNESS_COMPARE_PRESETS.map((preset) => {
-      const active = preset.ids.length === selected.length
-        && preset.ids.every((id, index) => selected[index]?.id === id);
+      const active = preset.ids.length === selectedIds.length
+        && preset.ids.every((id, index) => selectedIds[index] === id);
       const btn = el('button', {
         type: 'button',
         class: 'preset-button',
@@ -311,150 +296,16 @@ export function renderSideBySideComparator({
       return btn;
     }));
 
-  const unselected = allHarnesses.filter((h) => !selected.some((item) => item.id === h.id));
-  const addSelect = el('select', {
-    id: 'sbs-add-select',
-    class: 'sbs-select',
-    'aria-label': 'Add harness to comparison',
-    'data-focus-key': 'add-select',
-    disabled: selected.length >= MAX_COMPARE || unselected.length === 0,
-  },
-    el('option', { value: '' }, selected.length >= MAX_COMPARE ? `Maximum ${MAX_COMPARE} selected` : '+ Add harness to compare…'),
-    ...unselected.map((h) => el('option', { value: h.id }, h.name)));
-
-  addSelect.addEventListener('change', () => {
-    const chosen = addSelect.value;
-    if (!chosen || selected.length >= MAX_COMPARE) return;
-    onChangeSelected([...selected.map((h) => h.id), chosen]);
-  });
-
-  const diffInput = el('input', {
-    type: 'checkbox',
-    role: 'switch',
-    checked: onlyDifferences,
-    'data-focus-key': 'diff-toggle',
-  });
-  diffInput.addEventListener('change', () => onToggleDifferences(diffInput.checked));
-
-  const shareFallbackInput = el('input', {
-    id: 'sbs-share-fallback',
-    class: 'share-fallback sbs-share-fallback',
-    type: 'url',
-    'aria-label': 'Side-by-side comparison link',
-    readonly: true,
-    hidden: true,
-  });
-
-  const shareBtn = el('button', {
-    type: 'button',
-    class: 'button',
-    'data-focus-key': 'share-btn',
-  }, 'Copy compare link');
-  shareBtn.addEventListener('click', () => onShare(shareFallbackInput));
-
-  const toolbar = el('div', { class: 'sbs-toolbar' },
-    el('div', { class: 'sbs-toolbar-left' },
-      addSelect,
-      el('label', { class: 'switch-label sbs-diff-toggle' }, diffInput, 'Show only differences')),
-    shareBtn);
-
-  const captionId = 'sbs-table-caption';
-  const headRow = el('tr', { role: 'row' },
-    el('th', { scope: 'col', role: 'columnheader', class: 'sbs-feature-col' }, 'Dimension'));
-
-  for (let colIndex = 0; colIndex < selected.length; colIndex += 1) {
-    const harness = selected[colIndex];
-    const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
-    const swapSelect = el('select', {
-      class: 'sbs-col-select',
-      'aria-label': `Change column ${harness.name}`,
-      'data-focus-key': `col-select-${colIndex}`,
-    }, ...allHarnesses.map((candidate) => {
-      const takenElsewhere = selected.some((other) => other.id === candidate.id && other.id !== harness.id);
-      return el('option', {
-        value: candidate.id,
-        selected: candidate.id === harness.id,
-        disabled: takenElsewhere,
-      }, candidate.name);
-    }));
-    swapSelect.addEventListener('change', () => {
-      const next = selected.map((item) => (item.id === harness.id ? swapSelect.value : item.id));
-      onChangeSelected(next);
-    });
-
-    const removeBtn = el('button', {
-      type: 'button',
-      class: 'sbs-remove',
-      'aria-label': `Remove ${harness.name} from comparison`,
-      'data-focus-key': `col-remove-${colIndex}`,
-      disabled: selected.length <= MIN_COMPARE,
-      title: selected.length <= MIN_COMPARE ? `Keep at least ${MIN_COMPARE} harnesses` : `Remove ${harness.name}`,
-    }, '×');
-    removeBtn.addEventListener('click', () => {
-      if (selected.length <= MIN_COMPARE) return;
-      onChangeSelected(selected.filter((item) => item.id !== harness.id).map((item) => item.id));
-    });
-
-    headRow.append(el('th', { scope: 'col', role: 'columnheader', class: 'sbs-harness-col' },
-      el('div', { class: 'sbs-col-head' },
-        swapSelect,
-        removeBtn),
-      el('div', { class: 'sbs-col-meta' },
+  return renderComparison({
+    items: allHarnesses, selectedIds, onlyDifferences, onChangeSelected, onToggleDifferences, onShare,
+    groups: buildGroups(mode, tools), itemLabel: 'harness', presetBar,
+    meta(harness) {
+      const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
+      return el('div', { class: 'sbs-col-meta' },
         link(harness.openSource ? `${harness.license} ↗` : 'Official docs ↗', primaryUrl),
         harness.id === 'opencode' ? badge('Official GitHub partner', 'cyan')
           : harness.id === 'copilot-cli' ? badge('First-party GitHub', 'cyan')
-            : null)));
-  }
-
-  const tbody = el('tbody', { role: 'rowgroup' });
-  const groups = buildGroups(mode, tools);
-  let visibleRowCount = 0;
-
-  for (const group of groups) {
-    const matchingRows = group.rows.filter((row) => {
-      if (!onlyDifferences) return true;
-      const values = new Set(selected.map((h) => row.keyValue(h)));
-      return values.size > 1;
-    });
-    if (matchingRows.length === 0) continue;
-
-    tbody.append(el('tr', { class: 'sbs-group-row', role: 'row' },
-      el('th', { scope: 'colgroup', colSpan: selected.length + 1 },
-        el('span', { class: 'sbs-group-label' }, group.title))));
-
-    for (const row of matchingRows) {
-      visibleRowCount += 1;
-      tbody.append(el('tr', { role: 'row' },
-        el('th', { scope: 'row', role: 'rowheader', class: 'sbs-feature-col' }, row.label),
-        ...selected.map((harness) => el('td', { role: 'cell', 'data-label': harness.name }, row.render(harness)))));
-    }
-  }
-
-  if (visibleRowCount === 0) {
-    tbody.append(el('tr', { role: 'row' },
-      el('td', { colSpan: selected.length + 1, class: 'muted' }, 'All compared rows are identical across the selected harnesses.')));
-  }
-
-  const table = el('table', {
-    class: 'sbs-table',
-    role: 'table',
-    'data-cols': String(selected.length),
-  },
-    el('caption', { id: captionId, class: 'visually-hidden' },
-      `Side-by-side comparison of ${selected.map((h) => h.name).join(', ')}`),
-    el('thead', { role: 'rowgroup' }, headRow),
-    tbody);
-
-  const region = el('div', {
-    class: 'sbs-region',
-    role: 'region',
-    tabindex: 0,
-    'aria-labelledby': captionId,
-  }, table);
-
-  return el('div', { class: 'studio-block sbs-stage' },
-    presetBar,
-    toolbar,
-    shareFallbackInput,
-    region);
+            : null);
+    },
+  });
 }
