@@ -430,7 +430,7 @@ function surfacesPanel(context: HarnessMatrixContext): HTMLElement[] {
 
   // Cross-layer links: show which Bifrost Control Planes drive each harness.
   const bridgeRows = harnesses.map((harness) => {
-    const planes = tools.filter((tool) => tool.harnesses.includes(harness.id));
+    const planes = tools.filter((tool) => tool.category === 'control-plane' && tool.harnesses.includes(harness.id));
     const matched = matchedIds.has(harness.id);
     return el('div', { class: 'bridge-item', 'data-excluded': matched ? false : 'true' },
       el('strong', {}, harness.name),
@@ -495,8 +495,10 @@ function benchmarksPanel({ harnesses, matchedIds }: HarnessMatrixContext): HTMLE
         el('strong', {}, 'GitHub Copilot Fusion (Max) = 60'),
         ' (per GitHub’s 2026-10-28 GA post) — GitHub’s multi-model router inside Copilot CLI and VS Code that dynamically combines Anthropic and OpenAI models via Single, Cascade, and Critique patterns.')),
     el('div', { class: 'hero-actions-row' },
-      el('a', { class: 'button', href: 'https://kvasir.blinkneuron.eu', target: '_blank', rel: 'noopener noreferrer' },
-        'Live board in Kvasir ↗'),
+      el('a', { class: 'button', href: 'https://kvasir.blinkneuron.eu/#agents', target: '_blank', rel: 'noopener noreferrer' },
+        'Coding agent benchmarks in Kvasir ↗'),
+      el('a', { class: 'button', href: 'https://kvasir.blinkneuron.eu/#models', target: '_blank', rel: 'noopener noreferrer' },
+        'Model scores and prices in Kvasir ↗'),
       el('a', { class: 'button', href: 'https://artificialanalysis.ai/agents/coding-agents', target: '_blank', rel: 'noopener noreferrer' },
         'AA Coding Agents ↗'),
       el('a', { class: 'button', href: 'https://docs.github.com/en/copilot/concepts/models/copilot-fusion', target: '_blank', rel: 'noopener noreferrer' },

@@ -433,6 +433,53 @@ try {
   if (pair !== 'codex-cli,claude-code' || !qaPage.url().includes('sanctioned=1')) failures.push('wrong client comparison');
   if (qaErrors.length) failures.push(`playbook and control plane errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} playbook and control plane comparisons`);
+  qaErrors.length = 0;
+  const saved = '#mode=org&providers=github-copilot&sanctioned=1&req=worktree-isolation&tab=surfaces';
+  await qaPage.evaluate((value) => localStorage.setItem('bifrost.harnesses.profile', value), saved);
+  const stored = () => qaPage.evaluate(() => localStorage.getItem('bifrost.harnesses.profile'));
+  await qaPage.goto(origin + '/tools/claude-remote-control/');
+  const bridge = qaPage.locator('.guide-bridge');
+  if (await bridge.locator('a.button').isVisible()) failures.push('single client offered a fabricated pair');
+  await bridge.locator('a[href$="#entry-claude-code"]').click();
+  const excludedEntry = qaPage.locator('#excluded-harnesses[open] #entry-claude-code');
+  await excludedEntry.waitFor();
+  if (await stored() !== saved) failures.push('single entry changed saved filters');
+  await excludedEntry.locator('summary').click();
+  await excludedEntry.locator('a[href="../tools/opencode/"]').click();
+  await bridge.locator('a.button').click();
+  const selection = () => qaPage.locator('.sbs-col-select').evaluateAll((els) => els.map((el) => el.value).join(','));
+  await qaPage.waitForSelector('.sbs-col-select');
+  if (await selection() !== 'opencode,claude-code' || await stored() !== saved ||
+    !await qaPage.locator('#tab-surfaces[aria-selected="true"]').count()) failures.push('tool pair reset the saved profile or tab');
+  await qaPage.goto(origin + '/tools/paseo/');
+  const inputs = bridge.locator('input');
+  if (await inputs.count() < 5 || await bridge.locator('input[value="acp-protocol"]').count()) failures.push('invalid client picker');
+  for (const index of [0, 1, 2, 4]) await inputs.nth(index).check();
+  if (!await inputs.nth(3).isDisabled()) failures.push('picker allowed a fifth column');
+  await inputs.nth(0).uncheck();
+  await inputs.last().check();
+  const expected = await bridge.locator('input:checked').evaluateAll((els) => els.map((el) => el.value).join(','));
+  await bridge.screenshot({ path: join(outDir, 'harness-picker-phone-light.png') });
+  if (await qaPage.evaluate(() => document.documentElement.scrollWidth > innerWidth)) failures.push('picker overflow');
+  if (!await bridge.locator('a[rel~="noreferrer"][href^="https://"]').count()) failures.push('missing upstream route');
+  await bridge.locator('a.button').click();
+  await qaPage.waitForSelector('.sbs-col-select');
+  if (await selection() !== expected || await stored() !== saved) failures.push('chosen harnesses changed during navigation');
+  const siblings = async (selector) => qaPage.locator(selector).evaluateAll((anchors) => anchors.map((a) => {
+    if (!a.relList.contains('noopener') || !a.relList.contains('noreferrer') || a.target !== '_blank' || a.search) {
+      throw new Error('Unsafe cross-site link');
+    }
+    return a.href;
+  }).sort());
+  const board = await siblings('.harness-bench-callout a[href*="kvasir.blinkneuron.eu"]');
+  if (board.join() !== 'https://kvasir.blinkneuron.eu/#agents,https://kvasir.blinkneuron.eu/#models') failures.push('unexpected benchmark target');
+  await qaPage.goto(origin + '/#req=mobile&subs=claude-pro');
+  const labs = await siblings('.lab-links a');
+  const expectedLabs = ['openai', 'anthropic', 'google'].flatMap((lab) =>
+    ['catalog', 'changes'].map((view) => `https://edda.blinkneuron.eu/#view=${view}&lab=${lab}`)).sort();
+  if (labs.join() !== expectedLabs.join()) failures.push('unexpected Edda mapping');
+  if (qaErrors.length) failures.push(`bridge errors: ${qaErrors[0]}`);
+  console.log(`${failures.length ? 'FAIL' : 'ok  '} harness guide round trips and fixed sibling links`);
   await qaPage.close();
   await qaCtx.close();
 } finally {

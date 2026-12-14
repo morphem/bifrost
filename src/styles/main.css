@@ -3122,3 +3122,14 @@ html { scrollbar-gutter: stable; }
 .guide-body aside { padding-block: .7rem; border-block: 1px solid var(--edge); font-size: .9rem; }
 .guide-body aside p + p { margin-block-start: .5rem; }
 .guide-body .button { min-height: 44px; white-space: normal; }
+
+.guide-bridge, .harness-choices { display: grid; min-width: 0; gap: .55rem; }
+.guide-bridge .button { justify-self: start; min-height: 44px; }
+.harness-choices { list-style: none; padding: 0; margin: 0; gap: 0; }
+.harness-choices li { display: flex; align-items: center; border-block-start: 1px solid var(--edge); }
+.harness-choices :is(label, a), .lab-links a { display: flex; min-height: 44px; align-items: center; }
+.harness-choices label { min-width: 44px; justify-content: center; cursor: pointer; }
+.harness-choices input { width: 1.15rem; height: 1.15rem; accent-color: var(--sky); }
+.harness-choices li > :last-child { margin-inline-start: auto; padding-inline-start: .65rem; white-space: nowrap; font-size: .85rem; }
+.harness-choices li > :not(:last-child) { overflow-wrap: anywhere; }
+[id^="entry-"]:target { outline: 2px solid var(--sky); outline-offset: -2px; scroll-margin-block-start: 1rem; }

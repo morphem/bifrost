@@ -159,11 +159,10 @@ function buildGroups(mode: HarnessProfileMode, tools: readonly ToolRecord[]): re
           label: 'Control planes',
           keyValue: (h) => controlPlaneCompareKey(h.id, tools),
           render: (h) => {
-            const planes = tools.filter((t) => t.harnesses.includes(h.id));
+            const planes = tools.filter((t) => t.category === 'control-plane' && t.harnesses.includes(h.id));
             return planes.length > 0
-              ? el('div', { class: 'bridge-links' }, ...planes.slice(0, 6).map((tool) =>
-                el('a', { class: 'bridge-chip', href: `../tools/${tool.id}/` }, tool.name)),
-                planes.length > 6 ? el('span', { class: 'sbs-note' }, `+${planes.length - 6} more`) : null)
+              ? el('div', { class: 'bridge-links' }, ...planes.map((tool) =>
+                el('a', { class: 'bridge-chip', href: `../tools/${tool.id}/` }, tool.name)))
               : el('span', { class: 'sbs-note' }, 'ACP catalog / standalone');
           },
         },

@@ -201,7 +201,12 @@ function glyph(symbol: string): HTMLSpanElement {
   return el('span', { class: 'matrix-glyph', 'aria-hidden': 'true' }, symbol);
 }
 
+const LABS: Partial<Record<SubscriptionId, string>> = {
+  'chatgpt-plus': 'openai', 'claude-pro': 'anthropic', 'google-ai-pro': 'google',
+};
+
 function policyCard(policy: ProviderPolicy): HTMLElement {
+  const lab = LABS[policy.id];
   return el('article', { class: 'evidence-card policy-card', 'data-tone': policy.tone },
     el('header', { class: 'evidence-card-heading' },
       el('h4', {}, policy.name), badge(policy.priceLabel)),
@@ -211,7 +216,10 @@ function policyCard(policy: ProviderPolicy): HTMLElement {
       ['Terms boundary', el('span', { class: 'policy-boundary', 'data-tone': policy.tone }, policy.hardLine)],
       ['Verified', el('time', { datetime: policy.verifiedAt }, policy.verifiedAt)],
     ]),
-    sourceList(policy.sources));
+    sourceList(policy.sources),
+    lab ? el('div', { class: 'section-actions lab-links' },
+      link('Model cards in Edda ↗', `https://edda.blinkneuron.eu/#view=catalog&lab=${lab}`),
+      link('Changes by lab in Edda ↗', `https://edda.blinkneuron.eu/#view=changes&lab=${lab}`)) : null);
 }
 
 function subscriptions(tools: readonly ToolRecord[]): HTMLElement[] {
