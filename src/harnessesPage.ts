@@ -28,6 +28,8 @@ import type {
 } from './core/types.ts';
 import { HARNESS_COMPARE, HARNESS_VERIFIED_AT, HARNESS_WORKFLOWS, PILOT_NOTICES, TOOLS } from './data/index.ts';
 import { badge, byId, el, link, sourceList } from './ui/dom.ts';
+import { playbookIndex } from './ui/playbookIndex.ts';
+import { playbookWorkflow } from './data/playbooks.ts';
 import { mountComparison } from './ui/comparison.ts';
 import { renderSideBySideComparator } from './ui/harnessCompareSideBySide.ts';
 import { HARNESS_TABS, renderHarnessPanel } from './ui/harnessesTables.ts';
@@ -184,6 +186,7 @@ function renderWorkflows() {
       applyButton),
     presetNote,
     pathsGrid,
+    current.id === playbookWorkflow ? playbookIndex('../') : null,
     el('aside', { class: 'workflow-audit-note' },
       el('strong', {}, 'Compliance & audit note: '),
       current.auditNote),
@@ -670,3 +673,6 @@ watchPilotWindows(PILOT_NOTICES, (now) => {
   renderSideBySide();
   renderAll();
 });
+if (new URLSearchParams(location.hash.slice(1)).has('cmp')) {
+  requestAnimationFrame(() => byId('harness-compare').scrollIntoView());
+}

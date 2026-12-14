@@ -82,6 +82,33 @@ try {
       const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       const file = join(outDir, `${page.name}-${view.name}.png`);
       await tab.screenshot({ path: file, fullPage: true });
+      if (page.name === 'home') {
+        await tab.goto(origin + '/#cmp=paseo,orca,hapi,t3-code&req=custom-stt&subs=chatgpt-plus,claude-pro');
+        const panel = tab.locator('#plane-compare[open]');
+        await panel.waitFor();
+        await panel.screenshot({ path: join(outDir, `planes-${view.name}.png`) });
+        const overflow = await panel.evaluate((node) => {
+          const region = node.querySelector('.sbs-region');
+          return Math.max(document.documentElement.scrollWidth - innerWidth, region.scrollWidth - region.clientWidth);
+        });
+        if (overflow > 1) failures.push(`${view.name} four planes overflow by ${overflow}px`);
+        if (view.width > 760) {
+          const drift = await panel.locator('.sbs-region').evaluate((region) => {
+            const heading = region.querySelector('thead th');
+            const top = heading.getBoundingClientRect().top;
+            region.scrollTop = 320;
+            return region.scrollTop ? Math.abs(heading.getBoundingClientRect().top - top) : Infinity;
+          });
+          if (drift > 2) failures.push(`${view.name} plane headers did not stay visible`);
+        }
+      }
+      if (page.name === 'paseo') {
+        await tab.click('#polish-dictation > summary');
+        await tab.locator('#polish-dictation').screenshot({ path: join(outDir, `dictation-${view.name}.png`) });
+        if (await tab.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
+          failures.push(`${view.name} speech example overflow`);
+        }
+      }
       const label = `${page.name} ${view.name}`;
       if (errors.length) failures.push(`${label}: ${errors.length} console or CSP error(s): ${errors[0]}`);
       if (overflow > 0) failures.push(`${label}: page scrolls sideways by ${overflow} px`);
@@ -314,6 +341,69 @@ try {
   }
   if (qaErrors.length) failures.push(`use case and workflow QA errors: ${qaErrors[0]}`);
   console.log(`${failures.length ? 'FAIL' : 'ok  '} use case routes and workflow exclusion checks`);
+  qaErrors.length = 0;
+  await qaPage.evaluate(() => localStorage.setItem('bifrost.profile', '#req=custom-stt&subs=chatgpt-plus'));
+  await qaPage.goto(origin + '/');
+  await qaPage.click('a[href$="paseo/#polish-dictation"]');
+  const speech = qaPage.locator('#polish-dictation[open]');
+  await speech.waitFor();
+  await qaPage.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: { writeText: () => Promise.reject(new Error('denied')) },
+  }));
+  await speech.getByText('Copy local endpoint check').click();
+  if (!await speech.locator('code').evaluate((code) => window.getSelection()?.toString() === code.textContent)) {
+    failures.push('clipboard denial did not select the example');
+  }
+  await speech.getByText('Compare control planes').click();
+  const panel = qaPage.locator('#plane-compare[open]');
+  const columns = () => panel.locator('.sbs-col-select').evaluateAll((els) => els.map((el) => el.value).join(','));
+  await panel.waitFor();
+  const filterRow = panel.locator('tr').filter({ hasText: 'Strict filters' });
+  if (await columns() !== 'paseo,orca,hapi,t3-code' || !(await filterRow.innerText()).includes('Unavailable') ||
+    await qaPage.evaluate(() => localStorage.getItem('bifrost.profile')) !== '#req=custom-stt&subs=chatgpt-plus') {
+    failures.push('playbook lost the control planes, excluded route or saved profile');
+  }
+  await panel.locator('[data-focus-key="col-remove-3"]').click();
+  if (await columns() !== 'paseo,orca,hapi' || !await panel.locator('[data-focus-key="col-select-2"]').evaluate((el) => el === document.activeElement)) {
+    failures.push('remove column changed the wrong selection or lost focus');
+  }
+  await panel.locator('[data-focus-key="col-select-1"]').selectOption('happy');
+  await panel.locator('#sbs-add-select').selectOption('t3-code');
+  if (await columns() !== 'paseo,happy,hapi,t3-code' || !await panel.locator('#sbs-add-select').isDisabled()) {
+    failures.push('swap or add changed another control plane');
+  }
+  await panel.locator('[data-focus-key="diff-toggle"]').focus();
+  await qaPage.keyboard.press('Space');
+  if (await panel.getByRole('rowheader', { name: 'Mobile', exact: true }).count() ||
+    !await filterRow.count() || !await qaPage.evaluate(() => document.activeElement?.dataset.focusKey === 'diff-toggle')) {
+    failures.push('differences did not hide identical mobile support, preserve exclusions and restore focus');
+  }
+  await qaPage.reload();
+  await panel.waitFor();
+  if (await columns() !== 'paseo,happy,hapi,t3-code' || !await panel.locator('[data-focus-key="diff-toggle"]').isChecked() ||
+    !qaPage.url().includes('req=custom-stt')) failures.push('shared comparison did not survive reload');
+  await qaPage.click('#plane-compare > summary');
+  await qaPage.waitForFunction(() => !location.hash.includes('cmp='));
+  if (qaPage.url().includes('diff=')) failures.push('closed comparison left stale differences');
+  await qaPage.goto(origin + '/harnesses/');
+  await qaPage.click('label:has(input[value="ind-multi-sub"])');
+  await qaPage.click('a[href$="paseo/#split-review"]');
+  const review = qaPage.locator('#split-review[open]');
+  await review.waitFor();
+  if (await qaPage.locator('.guide-card textarea, .guide-card input').count()) failures.push('guide requires manual input');
+  await qaPage.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: { writeText: async (value) => { window.copiedExample = value; } },
+  }));
+  await review.getByText('Copy worktree command').click();
+  if (!await qaPage.evaluate(() => window.copiedExample?.startsWith('git worktree add -b'))) failures.push('wrong worktree example');
+  await qaPage.click('#split-providers > summary');
+  if (await qaPage.locator('#split-providers code').count() !== 3) failures.push('missing provider examples');
+  await review.getByText('Compare these two harnesses').click();
+  await qaPage.waitForSelector('#harness-compare-root .sbs-col-select');
+  const pair = await qaPage.locator('.sbs-col-select').evaluateAll((els) => els.map((el) => el.value).join(','));
+  if (pair !== 'codex-cli,claude-code' || !qaPage.url().includes('sanctioned=1')) failures.push('wrong client comparison');
+  if (qaErrors.length) failures.push(`playbook and control plane errors: ${qaErrors[0]}`);
+  console.log(`${failures.length ? 'FAIL' : 'ok  '} playbook and control plane comparisons`);
   await qaPage.close();
   await qaCtx.close();
 } finally {
