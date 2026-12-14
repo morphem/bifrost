@@ -297,7 +297,7 @@ export function renderSideBySideComparator({
 
   return renderComparison({
     items: allHarnesses, selectedIds, onlyDifferences, onChangeSelected, onToggleDifferences, onShare,
-    groups: buildGroups(mode, tools), itemLabel: 'harness', presetBar,
+    groups: buildGroups(mode, tools), itemLabel: 'harness', presetBar, jumpToRow: true,
     meta(harness) {
       const primaryUrl = harness.repo ? `https://github.com/${harness.repo}` : harness.homepage;
       return el('div', { class: 'sbs-col-meta' },

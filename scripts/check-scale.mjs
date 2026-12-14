@@ -41,8 +41,8 @@ async function measure(browser, origin, width, count, home) {
   const comparison = await dimensions();
   assert.equal(comparison.columns, 4);
   assert.equal(comparison.width, 0);
+  assert.equal(comparison.scopedScroll, 0);
   if (home) {
-    assert.equal(comparison.scopedScroll, 0);
     assert.equal(await page.locator('#router-access a').count(), 8);
     assert.ok(await page.locator('#router-canvas').evaluate((node) => node.width > 0 && node.height > 0));
     await page.click('#full-ranking > summary');
