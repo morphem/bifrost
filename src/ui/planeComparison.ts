@@ -27,11 +27,14 @@ export function planeGroups(profile: UserProfile): CompareGroup<ToolRecord>[] {
     },
     render(tool) {
       const route = tool.subscriptions[plan];
+      const caution = route.tone === 'amber' || route.tone === 'violet';
       return el('div', { class: 'sbs-cell' },
-        route.level === 'yes' && route.tosNote ? badge('Supported · Check terms', 'amber') : support(route.level, route.tone),
-        route.tosNote ? el('span', { class: 'plane-caution' }, route.tosNote) : null,
+        route.level === 'yes' && route.tone === 'amber' ? badge('Supported · Check terms', 'amber') : support(route.level, route.tone),
+        // Only caveat and conflict tones show the terms note outside the evidence.
+        route.tosNote && caution ? el('span', { class: 'plane-caution' }, route.tosNote) : null,
         el('details', { class: 'plane-evidence' }, el('summary', {}, 'Sign-in route'),
-          el('p', {}, route.summary), route.sourceUrl ? link('Route source ↗', route.sourceUrl) : null));
+          el('p', {}, route.summary), route.tosNote && !caution ? el('p', {}, route.tosNote) : null,
+          route.sourceUrl ? link('Route source ↗', route.sourceUrl) : null));
     },
   }));
   return [

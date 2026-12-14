@@ -358,7 +358,7 @@ test('real data: each preset with the default plans surfaces its specialists', {
   assert.deepEqual(top3('phone-multi-sub'), ['paseo', 'hapi', 'herdr']);
   assert.deepEqual(top3('privacy-first'), ['paseo', 'hapi', 'herdr']);
   assert.deepEqual(top3('hands-off-automation'), ['paseo', 'orca', 't3-code']);
-  assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'orca']);
+  assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'agent-of-empires']);
 
   // With only an OpenAI plan, the plan routes no longer hide the autonomous bots.
   assert.deepEqual(top3('hands-off-automation', ['chatgpt-plus']), ['hermes-agent', 'openclaw', 'orca']);

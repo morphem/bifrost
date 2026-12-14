@@ -5,9 +5,19 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.16.1';
+export const VERSION = '0.17.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.17.0',
+    date: '2026-12-14',
+    summary: 'Added three phone playbooks for Paseo and a side-by-side comparison of two to four control planes. The Orca Claude route now shows its terms caveat.',
+    items: [
+      'The Paseo guide has three phone playbooks: split implementation and review (#split-review), split providers (#split-providers), and Polish dictation (#polish-dictation). Each step has a snippet that you copy with one tap and a field caution. Links from the home page and from /harnesses/ open each playbook.',
+      'The home page compares two to four control planes side by side. At 390 px, each feature is a stacked card. Feature headings stay visible during scrolling, and "Jump to a feature" moves to a feature. Shortlist links (#cmp=...) keep your profile.',
+      'The Orca Claude route is now amber, not cyan, because Orca stores and swaps Claude.ai OAuth credentials. Scoring, the Optical Router, the matrices, and the comparison show this caveat. Clean routes that use the unmodified binary stay Supported, and their notes are in the sign-in route details.',
+    ],
+  },
   {
     version: '0.16.1',
     date: '2026-12-14',

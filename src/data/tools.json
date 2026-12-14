@@ -446,7 +446,7 @@
       },
       "claude-pro": {
         "level": "yes",
-        "tone": "cyan",
+        "tone": "amber",
         "summary": "Select saved Claude Code accounts in Settings → Accounts. Orca can continue a chat on another account, with opt-in switching at a usage limit.",
         "tosNote": "Orca stores and swaps Claude.ai OAuth credentials, which Anthropic forbids for third-party tools. Automatic rotation at usage limits also carries a high risk of suspension.",
         "sourceUrl": "https://github.com/stablyai/orca/pull/1050"

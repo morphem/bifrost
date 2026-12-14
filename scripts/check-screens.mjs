@@ -96,6 +96,11 @@ try {
         if (!(await account.innerText()).includes('Check terms') || !await account.locator('.plane-caution').isVisible()) {
           failures.push('Orca plan lost its policy warning');
         }
+        const clean = panel.locator('tr').filter({ hasText: 'Anthropic / Claude' }).locator('td[data-label="Paseo"]');
+        const cleanText = await clean.innerText();
+        if (!cleanText.includes('Supported') || cleanText.includes('Check terms') || await clean.locator('.plane-caution').count()) {
+          failures.push(`Paseo clean Claude route shows a terms warning: "${cleanText}"`);
+        }
         if (view.width > 760) {
           const drift = await panel.locator('.sbs-region').evaluate((region) => {
             const heading = region.querySelector('thead th');
