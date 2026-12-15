@@ -5,9 +5,15 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.18.3';
+export const VERSION = '0.18.4';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.18.4',
+    date: '2026-12-15',
+    summary: 'Usage settings in the footer.',
+    items: ['Find usage settings in the footer after you choose. Privacy stays in place when you open it.'],
+  },
   {
     version: '0.18.3',
     date: '2026-12-14',
