@@ -68,7 +68,8 @@ async function checkHeroChrome(tab, view) {
     const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const fontSize = parseFloat(heading.fontSize);
     return {
-      masthead: ['display', 'justifyContent', 'flexWrap', 'alignItems'].map((property) => getComputedStyle(masthead)[property]),
+      themeRight: masthead.getBoundingClientRect().right - masthead.querySelector('#theme').getBoundingClientRect().right,
+      servicesLeft: masthead.querySelector('.siblings').getBoundingClientRect().left - masthead.getBoundingClientRect().left,
       mastheadOverflow: masthead.scrollWidth - masthead.clientWidth,
       heading: [heading.fontWeight, fontSize, parseFloat(heading.lineHeight), parseFloat(heading.letterSpacing)],
       tagline: [parseFloat(description.fontSize), parseFloat(description.lineHeight), parseFloat(description.marginTop), title.marginBottom],
@@ -80,7 +81,8 @@ async function checkHeroChrome(tab, view) {
   });
   const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < .05, `${label}: ${actual} instead of ${expected}`);
   const { rootSize } = layout;
-  assert.deepEqual(layout.masthead, ['flex', 'space-between', 'wrap', 'center']);
+  near(layout.themeRight, 0, 'Theme right inset');
+  near(layout.servicesLeft, 0, 'Services left inset');
   assert.equal(layout.mastheadOverflow, 0);
   assert.equal(layout.heading[0], '700');
   near(layout.heading[1], Math.min(3.25 * rootSize, Math.max(2 * rootSize, .04 * view.width)), 'Heading size');

@@ -5,9 +5,15 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.18.4';
+export const VERSION = '0.18.5';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.18.5',
+    date: '2026-12-15',
+    summary: 'A consistent navigation bar.',
+    items: ['The service links stay in place. The button on the right shows the theme you can switch to.'],
+  },
   {
     version: '0.18.4',
     date: '2026-12-15',
