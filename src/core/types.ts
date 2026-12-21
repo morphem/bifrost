@@ -83,6 +83,22 @@ export interface DomainCapabilities {
   domainsSummary: string;
 }
 
+export type ModelCatalogMode =
+  | 'pass-through'
+  | 'dynamic-host'
+  | 'remote-manifest'
+  | 'dynamic-bundled-sdk'
+  | 'hardcoded';
+
+export interface ModelCatalogInfo {
+  mode: ModelCatalogMode;
+  tone: SemanticTone;
+  escapeHatch: string;
+  summary: string;
+  verifiedAt: string;
+  sourceUrl: string;
+}
+
 export interface DemoLink {
   label: string;
   url: string;
@@ -107,6 +123,7 @@ export interface ToolRecord {
   surfaces: SurfaceMatrix;
   privacy: PrivacyAudit;
   capabilities: DomainCapabilities;
+  modelCatalog: ModelCatalogInfo;
   bestFor: string;
   keyGap: string;
   workflow: [string, string, string];

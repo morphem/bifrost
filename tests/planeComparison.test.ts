@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { readPlaneComparison, withPlaneComparison } from '../src/core/planeComparison.ts';
+import { modelCatalogCompareKey, readPlaneComparison, withPlaneComparison } from '../src/core/planeComparison.ts';
 import { DEFAULT_PROFILE, rankTools } from '../src/core/scoring.ts';
 import type { ToolRecord } from '../src/core/types.ts';
 
@@ -38,4 +38,16 @@ test('the Orca Claude route is a caveat and the Paseo Claude route stays clean',
   assert.equal(paseo.tool.subscriptions['claude-pro'].tone, 'cyan');
   assert.equal(paseo.tosPenalty, 0);
   assert.deepEqual([paseo.cautionSubscriptions, paseo.matchedSubscriptions], [[], ['claude-pro']]);
+});
+
+test('modelCatalogCompareKey collapses identical mode and tone under Show only differences', () => {
+  const tools = JSON.parse(readFileSync(new URL('../src/data/tools.json', import.meta.url), 'utf8')) as ToolRecord[];
+  const byId = new Map(tools.map((t) => [t.id, t]));
+
+  // Herdr and ColliePWA share pass-through + cyan, so Show only differences must collapse the row.
+  assert.equal(modelCatalogCompareKey(byId.get('herdr')!), modelCatalogCompareKey(byId.get('collie-pwa')!));
+  // HAPI (dynamic-host + cyan) and Orca (dynamic-host + amber) differ in tone and must stay visible.
+  assert.notEqual(modelCatalogCompareKey(byId.get('hapi')!), modelCatalogCompareKey(byId.get('orca')!));
+  // Paseo (hardcoded + amber) and T3 Code (remote-manifest + cyan) differ in mode and tone.
+  assert.notEqual(modelCatalogCompareKey(byId.get('paseo')!), modelCatalogCompareKey(byId.get('t3-code')!));
 });

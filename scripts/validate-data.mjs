@@ -160,6 +160,15 @@ const capabilities = record({
   sessionImport: support,
   domainsSummary: string,
 }, { livePreview: string, manualProfiles: string });
+const modelCatalogTone = choice(['cyan', 'amber', 'violet']);
+export const modelCatalog = record({
+  mode: choice(['pass-through', 'dynamic-host', 'remote-manifest', 'dynamic-bundled-sdk', 'hardcoded']),
+  tone: modelCatalogTone,
+  escapeHatch: string,
+  summary: string,
+  verifiedAt: calendarDay,
+  sourceUrl: https,
+});
 const demos = array(record({
   label: string,
   url: https,
@@ -182,6 +191,7 @@ const tools = array(record({
   surfaces,
   privacy,
   capabilities,
+  modelCatalog,
   bestFor: string,
   keyGap: string,
   workflow: tuple(3, string),
@@ -465,6 +475,9 @@ export function validateData() {
           'Add a primary source URL for a supported Copilot or Cursor route.');
       }
     }
+    check(tool.sources.some((source) => source.url === tool.modelCatalog.sourceUrl),
+      path + '.modelCatalog.sourceUrl',
+      'Add the model catalog source URL to the tool sources.');
     const ceiling = evidenceCeilingErrors(tool);
     check(ceiling.length === 0, path + ' (' + tool.id + ')', ceiling.join(' '));
   }

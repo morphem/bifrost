@@ -46,21 +46,6 @@
     "observedAt": "2026-11-27"
   },
   {
-    "id": "paseo-windows-timeouts",
-    "toolId": "paseo",
-    "kind": "friction",
-    "provenance": "practitioner",
-    "claim": "Daemon and provider timeouts occurred with many Git workspaces on Windows.",
-    "axes": [
-      "extensibility"
-    ],
-    "source": {
-      "label": "Paseo discussion #2671",
-      "url": "https://github.com/getpaseo/paseo/discussions/2671"
-    },
-    "observedAt": "2026-11-27"
-  },
-  {
     "id": "paseo-antigravity-usage-manual-refresh",
     "toolId": "paseo",
     "kind": "praise",
@@ -230,22 +215,6 @@
     "source": {
       "label": "Scala practitioner report",
       "url": "https://www.reddit.com/r/scala/comments/1xmpwlc/reviewergates_for_a_scala_codebase_trading_speed/"
-    },
-    "observedAt": "2026-11-27"
-  },
-  {
-    "id": "orca-dense-sidebar",
-    "toolId": "orca",
-    "kind": "friction",
-    "provenance": "practitioner",
-    "claim": "With many repositories, the dense worktree sidebar makes active sessions hard to find.",
-    "context": "The v1.4.280 release notes still list a sidebar overhaul as planned.",
-    "axes": [
-      "extensibility"
-    ],
-    "source": {
-      "label": "Orca discussion #25461",
-      "url": "https://github.com/stablyai/orca/discussions/25461"
     },
     "observedAt": "2026-11-27"
   },
@@ -446,22 +415,6 @@
     "claim": "Claude output is easier to read on a small phone screen.",
     "axes": [
       "mobileRemote"
-    ],
-    "source": {
-      "label": "Happy practitioner discussion",
-      "url": "https://github.com/slopus/happy/discussions/75#discussioncomment-14685695"
-    },
-    "observedAt": "2026-11-27"
-  },
-  {
-    "id": "happy-codex-resume",
-    "toolId": "happy",
-    "kind": "friction",
-    "provenance": "practitioner",
-    "claim": "Resuming Codex locally after a phone session was difficult.",
-    "context": "The CLI 1.2.5 release notes describe fixes for resumable sessions.",
-    "axes": [
-      "tokenSink"
     ],
     "source": {
       "label": "Happy practitioner discussion",
@@ -1441,5 +1394,109 @@
       "url": "https://github.com/happier-dev/happier/issues/346"
     },
     "observedAt": "2026-12-03"
+  },
+  {
+    "id": "paseo-hardcoded-model-manifest",
+    "toolId": "paseo",
+    "kind": "caveat",
+    "provenance": "issue-tracker",
+    "claim": "New Claude models need a Paseo update or additionalModels config; Opus 5.6 shows as Opus 5 in the composer.",
+    "context": "PR #14371 for Opus/Sonnet 5.6 was closed without merge in favor of discovery discussion #9231. Issue #14375 logs the Opus 5 label truncation.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Paseo issue #14375",
+      "url": "https://github.com/getpaseo/paseo/issues/14375"
+    },
+    "observedAt": "2026-12-21",
+    "version": "v0.22.2"
+  },
+  {
+    "id": "orca-claude-catalog-stale-cache",
+    "toolId": "orca",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "Claude model list stayed stale on Opus 5.6 launch day because Claude was omitted from 15-minute cache expiry.",
+    "context": "Manual Refresh worked around it. Open PR #76496 adds 15-minute expiry and PR #76493 adds 5.6 pricing and CLI version checks.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Orca issue #76492",
+      "url": "https://github.com/stablyai/orca/issues/76492"
+    },
+    "observedAt": "2026-12-21",
+    "version": "v1.4.317"
+  },
+  {
+    "id": "happy-mobile-hardcoded-models",
+    "toolId": "happy",
+    "kind": "friction",
+    "provenance": "issue-tracker",
+    "claim": "CLI bumped the Claude SDK for Opus/Sonnet 5.6 on launch day, but iOS and Android pickers stayed hardcoded at 5.5.",
+    "context": "Mobile preserves active 5.6 sessions started from the terminal, but cannot pick 5.6 for a new session until mobile apps ship an update.",
+    "axes": [
+      "mobileRemote",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Happy commit 53f8243b",
+      "url": "https://github.com/slopus/happy/commit/53f8243b"
+    },
+    "observedAt": "2026-12-21"
+  },
+  {
+    "id": "conduit-bundled-sdk-model-lag",
+    "toolId": "conduit",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Claude model discovery is locked to a pinned bundled SDK (0.3.337) with no UI custom model input or host CLI override.",
+    "context": "New Claude releases such as Opus/Sonnet 5.6 stay unavailable in Conduit until an upstream commit bumps @anthropic-ai/claude-agent-sdk.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Conduit Claude probe source",
+      "url": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
+    },
+    "observedAt": "2026-12-21"
+  },
+  {
+    "id": "zed-acp-bundled-sdk-lag",
+    "toolId": "zed",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Zed built-in Anthropic lists new models live, but ACP claude-agent-acp bundles an older SDK unless overridden.",
+    "context": "Set CLAUDE_CODE_EXECUTABLE to the updated host claude binary when claude-agent-acp lags a same-day Claude Code release.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "claude-agent-acp CLI resolver",
+      "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/src/claude-cli.ts"
+    },
+    "observedAt": "2026-12-21"
+  },
+  {
+    "id": "agent-orchestrator-day0-model-catalog",
+    "toolId": "agent-orchestrator",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Uses zero hardcoded Claude lists, syncs live LiteLLM pricing, and lets you type any model ID directly in the picker.",
+    "context": "Minimum CLI versions also self-learn on the first version-too-old error, removing release lag for new models on local hosts.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Agent Orchestrator model catalogs",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/harnesses/model-catalogs.md"
+    },
+    "observedAt": "2026-12-21"
   }
 ]

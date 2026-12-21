@@ -1,9 +1,10 @@
+import { modelCatalogCompareKey } from '../core/planeComparison.ts';
 import { SUBSCRIPTION_META, toolExclusions } from '../core/scoring.ts';
 import type { ToolRecord, UserProfile } from '../core/types.ts';
 import { USE_CASES } from '../data/index.ts';
 import type { CompareGroup, CompareRow } from './comparison.ts';
 import { badge, el, link, support } from './dom.ts';
-import { exclusionList, exclusionMessages, telemetryBadge } from './tables.ts';
+import { exclusionList, exclusionMessages, modelCatalogBadge, telemetryBadge } from './tables.ts';
 
 function textRow(label: string, value: (tool: ToolRecord) => string): CompareRow<ToolRecord> {
   return { label, keyValue: value, render: value };
@@ -14,6 +15,18 @@ function voicePath(tool: ToolRecord) {
   return el('details', { class: 'plane-evidence' },
     el('summary', {}, tool.capabilities.livePreview ?? 'Unverified'),
     el('p', {}, tool.capabilities.voiceSummary));
+}
+
+function modelUpdatePath(tool: ToolRecord) {
+  const { escapeHatch, summary, verifiedAt, sourceUrl } = tool.modelCatalog;
+  return el('div', { class: 'sbs-cell' },
+    modelCatalogBadge(tool),
+    el('details', { class: 'plane-evidence' },
+      el('summary', {}, 'Model update path'),
+      el('p', {}, summary),
+      el('p', {}, `Release-day workaround: ${escapeHatch}`),
+      el('p', { class: 'muted' }, `Verified ${verifiedAt}`),
+      link('Source ↗', sourceUrl)));
 }
 
 export function planeGroups(profile: UserProfile): CompareGroup<ToolRecord>[] {
@@ -60,10 +73,15 @@ export function planeGroups(profile: UserProfile): CompareGroup<ToolRecord>[] {
       { label: 'Telemetry default', keyValue: (t) => t.privacy.telemetryDefault, render: telemetryBadge },
       textRow('Relay exposure', (t) => t.privacy.relayExposure),
     ] },
-    { title: 'Separate sessions', rows: [
+    { title: 'Sessions and models', rows: [
       { label: 'Worktrees and delegation', keyValue: (t) => t.capabilities.worktreesDelegation,
         render: (t) => support(t.capabilities.worktreesDelegation) },
       textRow('Manual account selection', (t) => t.capabilities.manualProfiles ?? 'Unverified'),
+      {
+        label: 'New model updates',
+        keyValue: modelCatalogCompareKey,
+        render: modelUpdatePath,
+      },
       textRow('Session transport', (t) => t.surfaces.transport),
       textRow('Main limitation', (t) => t.keyGap),
     ] },

@@ -2122,6 +2122,7 @@ html { scrollbar-gutter: stable; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   :is(.subscription-matrix, .capability-matrix) tbody th { grid-column: 1 / -1; }
+  .capability-matrix td[data-label="New models"] { grid-column: 1 / -1; }
   :is(.subscription-matrix, .capability-matrix) td { grid-template-columns: minmax(0, 1fr) auto; }
   :is(.subscription-matrix, .capability-matrix) td:has(> .matrix-cell-btn) { justify-items: end; }
 }

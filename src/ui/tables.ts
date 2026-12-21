@@ -1,4 +1,5 @@
 import { harnessFacts } from './harnessFacts.ts';
+import { MODEL_CATALOG_LABELS, modelCatalogRank } from '../core/planeComparison.ts';
 import { SUBSCRIPTION_META, type ToolExclusion } from '../core/scoring.ts';
 import type { GitHubSnapshot, HarnessRecord, ProviderPolicy, SemanticTone, SubscriptionId, SupportLevel, ToolRecord } from '../core/types.ts';
 import { DATA_VERIFIED_AT, HARNESSES, PROVIDER_POLICIES, TOOLS, getGitHubSnapshot, verifiedRange } from '../data/index.ts';
@@ -61,6 +62,10 @@ const HOSTING_LABELS: Record<ToolRecord['surfaces']['hosting'], string> = {
   cloud: 'Cloud',
 };
 
+export function modelCatalogBadge(tool: ToolRecord): HTMLElement {
+  return badge(MODEL_CATALOG_LABELS[tool.modelCatalog.mode], tool.modelCatalog.tone);
+}
+
 const SUPPORT_MATRIX: Record<SupportLevel, { symbol: string; short: string; tone: SemanticTone; rank: number }> = {
   yes: { symbol: '✓', short: 'Supported', tone: 'cyan', rank: 5 },
   partial: { symbol: '~', short: 'Conditional', tone: 'amber', rank: 4 },
@@ -110,6 +115,7 @@ type InspectorCell = {
   content: readonly Cell[];
   kind?: 'glyph' | 'text';
   level?: string;
+  verifiedAt?: string;
 };
 
 /*
@@ -138,7 +144,7 @@ function matrixInspector(id: string) {
     }
   }
 
-  function cell({ tool, column, status: cellStatus, tone, summaries, content, kind = 'text', level }: InspectorCell):
+  function cell({ tool, column, status: cellStatus, tone, summaries, content, kind = 'text', level, verifiedAt }: InspectorCell):
     HTMLButtonElement {
     const button = el('button', {
       class: 'matrix-cell-btn', type: 'button', 'data-tone': tone, 'data-kind': kind, 'data-level': level ?? false,
@@ -159,7 +165,7 @@ function matrixInspector(id: string) {
         el('div', { class: 'matrix-detail-copy route-cell' },
           ...summaries.map((summary, index) => el('p', { class: index === 0 ? 'matrix-summary' : 'route-note' }, summary))),
         el('div', { class: 'matrix-detail-links' },
-          el('span', { class: 'muted' }, `Verified ${tool.verifiedAt}`),
+          el('span', { class: 'muted' }, `Verified ${verifiedAt ?? tool.verifiedAt}`),
           toolLink(tool, `Open ${tool.name} guide →`)),
       );
     }
@@ -253,7 +259,7 @@ type CapabilityColumn = {
   label: string;
   name: string;
   describe: (tool: ToolRecord) => readonly string[];
-  read: (tool: ToolRecord) => { text: string; status: string; tone: SemanticTone; rank: number; level?: string };
+  read: (tool: ToolRecord) => { text: string; status: string; tone: SemanticTone; rank: number; level?: string; verifiedAt?: string };
 };
 
 function surfaceSummary(tool: ToolRecord): readonly string[] {
@@ -266,6 +272,11 @@ function voiceSummary(tool: ToolRecord): readonly string[] {
 
 function domainsSummary(tool: ToolRecord): readonly string[] {
   return [tool.capabilities.domainsSummary];
+}
+
+function modelCatalogSummary(tool: ToolRecord): readonly string[] {
+  const { summary, escapeHatch } = tool.modelCatalog;
+  return [summary, `Release-day workaround: ${escapeHatch}`];
 }
 
 function capabilityColumn(label: string, name: string, read: (tool: ToolRecord) => SupportLevel,
@@ -298,6 +309,14 @@ const CAPABILITY_COLUMNS: readonly CapabilityColumn[] = [
       return { ...HOSTING_MATRIX[hosting], status: HOSTING_LABELS[hosting] };
     },
   },
+  {
+    label: 'New models', name: 'New models', describe: modelCatalogSummary,
+    read(tool) {
+      const { mode, tone, verifiedAt } = tool.modelCatalog;
+      const text = MODEL_CATALOG_LABELS[mode];
+      return { text, status: text, tone, rank: modelCatalogRank(tool), verifiedAt };
+    },
+  },
   capabilityColumn('Voice', 'Voice dictation', (tool) => tool.capabilities.voiceDictation, voiceSummary),
   capabilityColumn('Custom STT', 'Custom STT (speech-to-text)', (tool) => tool.capabilities.customStt, voiceSummary),
   capabilityColumn('Browser', 'Browser use', (tool) => tool.capabilities.browserUse, domainsSummary),
@@ -314,9 +333,9 @@ function capabilities(tools: readonly ToolRecord[]): HTMLElement[] {
   const entries = tools.map((tool) => ({
     tool,
     row: cellRow(toolLink(tool), labels, CAPABILITY_COLUMNS.map((column) => {
-      const { text, status, tone, level } = column.read(tool);
+      const { text, status, tone, level, verifiedAt } = column.read(tool);
       return inspector.cell({
-        tool, column: column.name, status, tone, summaries: column.describe(tool), level,
+        tool, column: column.name, status, tone, summaries: column.describe(tool), level, verifiedAt,
         content: level ? [glyph(text)] : [el('span', { class: 'matrix-label' }, text)], kind: level ? 'glyph' : 'text',
       });
     })),

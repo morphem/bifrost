@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { modelCatalogRank } from '../src/core/planeComparison.ts';
 import { DEFAULT_PROFILE, PRESET_PROFILES, matchPreset, rankTools, snapPriority, toolExclusions, useCasePlanRoutes } from '../src/core/scoring.ts';
 import type { SubscriptionRoute, ToolRecord, UseCase, UserProfile } from '../src/core/types.ts';
 import { decodeProfileFragment, encodeProfileFragment } from '../src/core/urlState.ts';
+import { modelCatalog as validateModelCatalog } from '../scripts/validate-data.mjs';
 
 const neutral: UserProfile = {
   category: 'all',
@@ -71,6 +73,14 @@ function tool(id: string, overrides: Partial<ToolRecord> = {}): ToolRecord {
       worktreesDelegation: 'yes',
       sessionImport: 'no',
       domainsSummary: 'The tool supports worktrees.',
+    },
+    modelCatalog: {
+      mode: 'dynamic-host',
+      tone: 'cyan',
+      escapeHatch: 'Pass --model on launch.',
+      summary: 'Queries the host CLI live.',
+      verifiedAt: '2026-12-21',
+      sourceUrl: source.url,
     },
     bestFor: 'Local use.',
     keyGap: 'No voice input.',
@@ -400,7 +410,7 @@ test('every use case has a verification date, known tools, and HTTPS evidence', 
   const tools = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
   const useCases = JSON.parse(readFileSync('src/data/use-cases.json', 'utf8')) as UseCase[];
   const toolIds = new Set(tools.map(({ id }) => id));
-  assert.equal(useCases.length, 6);
+  assert.equal(useCases.length, 7);
   for (const useCase of useCases) {
     assert.match(useCase.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, useCase.id + ': Enter verifiedAt as YYYY-MM-DD.');
     assert.equal(new Date(useCase.verifiedAt + 'T00:00:00Z').toISOString().slice(0, 10), useCase.verifiedAt,
@@ -411,6 +421,8 @@ test('every use case has a verification date, known tools, and HTTPS evidence', 
   const byId = new Map(useCases.map((useCase) => [useCase.id, useCase]));
   assert.ok(byId.get('parallel-worktrees')!.toolIds.includes('paseo'));
   assert.ok(byId.get('split-build-review')!.toolIds.includes('paseo'));
+  assert.ok(byId.get('day-zero-models')!.toolIds.includes('t3-code'));
+  assert.ok(!byId.get('day-zero-models')!.toolIds.includes('paseo'));
 });
 
 test('use case plan routes come from each tool, not from the scenario plan list', () => {
@@ -424,4 +436,70 @@ test('use case plan routes come from each tool, not from the scenario plan list'
   assert.deepEqual([...routes.keys()], phone.plans);
   assert.equal(routes.get('chatgpt-plus'), 'no', 'Claude Remote Control has no ChatGPT Plus route.');
   assert.equal(routes.get('claude-pro'), 'yes');
+});
+
+test('modelCatalog ranking orders cyan above amber above violet and breaks ties by mode', () => {
+  const mk = (mode: ToolRecord['modelCatalog']['mode'], tone: ToolRecord['modelCatalog']['tone']) =>
+    tool(`${mode}-${tone}`, {
+      modelCatalog: {
+        mode,
+        tone,
+        escapeHatch: 'Pass --model.',
+        summary: 'Summary.',
+        verifiedAt: '2026-12-21',
+        sourceUrl: source.url,
+      },
+    });
+  const nativeCyan = mk('pass-through', 'cyan');
+  const liveCyan = mk('dynamic-host', 'cyan');
+  const remoteCyan = mk('remote-manifest', 'cyan');
+  const liveAmber = mk('dynamic-host', 'amber');
+  const bundledAmber = mk('dynamic-bundled-sdk', 'amber');
+  const hardcodedAmber = mk('hardcoded', 'amber');
+  const bundledViolet = mk('dynamic-bundled-sdk', 'violet');
+  const hardcodedViolet = mk('hardcoded', 'violet');
+
+  assert.ok(modelCatalogRank(nativeCyan) > modelCatalogRank(liveCyan));
+  assert.equal(modelCatalogRank(liveCyan), modelCatalogRank(remoteCyan));
+  assert.ok(modelCatalogRank(remoteCyan) > modelCatalogRank(liveAmber));
+  assert.ok(modelCatalogRank(liveAmber) > modelCatalogRank(bundledAmber));
+  assert.ok(modelCatalogRank(bundledAmber) > modelCatalogRank(hardcodedAmber));
+  assert.ok(modelCatalogRank(hardcodedAmber) > modelCatalogRank(bundledViolet));
+  assert.ok(modelCatalogRank(bundledViolet) > modelCatalogRank(hardcodedViolet));
+});
+
+test('real data: day-zero-models tools have cyan non-static modelCatalog entries and independent verifiedAt', () => {
+  const tools = JSON.parse(readFileSync(toolsFile, 'utf8')) as ToolRecord[];
+  const useCases = JSON.parse(readFileSync('src/data/use-cases.json', 'utf8')) as UseCase[];
+  const byId = new Map(tools.map((t) => [t.id, t]));
+  const dayZero = useCases.find(({ id }) => id === 'day-zero-models')!;
+
+  for (const t of tools) {
+    assert.match(t.modelCatalog.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, t.id + ': modelCatalog.verifiedAt must be YYYY-MM-DD.');
+    assert.ok(['cyan', 'amber', 'violet'].includes(t.modelCatalog.tone), t.id + ': disallowed modelCatalog tone.');
+    assert.ok(t.sources.some((s) => s.url === t.modelCatalog.sourceUrl), t.id + ': modelCatalog.sourceUrl missing from sources.');
+  }
+  for (const id of dayZero.toolIds) {
+    const t = byId.get(id)!;
+    assert.equal(t.modelCatalog.tone, 'cyan', id + ': day-zero-models tool must be cyan.');
+    assert.ok(['pass-through', 'dynamic-host', 'remote-manifest'].includes(t.modelCatalog.mode),
+      id + ': day-zero-models tool must not be bundled-sdk or hardcoded.');
+  }
+});
+
+test('validateModelCatalog rejects invalid modes, disallowed tones, and non-HTTPS sources', () => {
+  const valid = {
+    mode: 'dynamic-host',
+    tone: 'cyan',
+    escapeHatch: 'Use --model.',
+    summary: 'Queries live.',
+    verifiedAt: '2026-12-21',
+    sourceUrl: 'https://example.com/model-catalog',
+  };
+  assert.doesNotThrow(() => validateModelCatalog(valid, 'tool.modelCatalog'));
+  assert.throws(() => validateModelCatalog({ ...valid, mode: 'unknown' }, 'tool.modelCatalog'));
+  assert.throws(() => validateModelCatalog({ ...valid, tone: 'sky' }, 'tool.modelCatalog'));
+  assert.throws(() => validateModelCatalog({ ...valid, tone: 'dim' }, 'tool.modelCatalog'));
+  assert.throws(() => validateModelCatalog({ ...valid, verifiedAt: '2026-02-30' }, 'tool.modelCatalog'));
+  assert.throws(() => validateModelCatalog({ ...valid, sourceUrl: 'http://example.com' }, 'tool.modelCatalog'));
 });

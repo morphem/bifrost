@@ -12,7 +12,7 @@ import { fieldNotesSection } from './ui/fieldNotes.ts';
 import { renderFitAxes } from './ui/fitAxis.ts';
 import { watchPilotWindows } from './ui/notices.ts';
 import { scoreRing } from './ui/scoreRing.ts';
-import { demoList, exclusionList, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
+import { demoList, exclusionList, modelCatalogBadge, privacyDetails, snapshotDetails, telemetryBadge } from './ui/tables.ts';
 import { initChangelog, initTheme, PROFILE_KEY, readStorage } from './ui/theme.ts';
 
 const PLAN_IDS = Object.keys(SUBSCRIPTION_META) as SubscriptionId[];
@@ -150,10 +150,16 @@ function auditCard(tool: ToolRecord): HTMLElement {
           ['Worktrees & delegation', capabilities.worktreesDelegation],
           ['Session import', capabilities.sessionImport],
         ] as const).map(([label, level]) =>
-          el('span', { class: 'route-label' }, label, support(level)))),
+          el('span', { class: 'route-label' }, label, support(level))),
+          el('span', { class: 'route-label' }, 'New model updates', modelCatalogBadge(tool))),
         el('details', { class: 'cell-disclosure' },
-          el('summary', {}, 'Voice and automation notes'),
-          descriptionList([['Voice', capabilities.voiceSummary], ['Automation', capabilities.domainsSummary]])))),
+          el('summary', {}, 'Voice, model updates and automation notes'),
+          descriptionList([
+            ['Voice', capabilities.voiceSummary],
+            ['New models', `${tool.modelCatalog.summary} (Verified ${tool.modelCatalog.verifiedAt}.)`],
+            ['Release-day workaround', tool.modelCatalog.escapeHatch],
+            ['Automation', capabilities.domainsSummary],
+          ])))),
     el('div', { id: 'audit', class: 'tool-sources' },
       el('h3', {}, 'Primary sources'),
       el('p', { class: 'muted' }, 'Verified ', el('time', { datetime: tool.verifiedAt }, tool.verifiedAt)),

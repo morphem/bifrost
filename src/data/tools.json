@@ -103,6 +103,14 @@
       "sessionImport": "yes",
       "domainsSummary": "Desktop built-in browser for previews and browser tools; since v0.18.0, browser tabs in remote workspaces route through the workspace daemon. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified. Since v0.20.0, agents cannot approve or escalate their own permissions, and desktop browser automation tabs, uploads, and profiles are scoped to the active host and workspace."
     },
+    "modelCatalog": {
+      "mode": "hardcoded",
+      "tone": "amber",
+      "escapeHatch": "Add entries under agents.providers.claude.additionalModels in ~/.paseo/config.json and restart the daemon.",
+      "summary": "Uses a static model-manifest.ts list and does not query Claude Code for new models (pull request #14371 closed in favor of discussion #9231). Custom additionalModels entries work after a daemon restart, but hit composer label bug #14375 (showing Opus 5 instead of Opus 5.6).",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/getpaseo/paseo/pull/14371"
+    },
     "bestFor": "Privacy-first users who want one host to serve phone, web, and desktop and to delegate across several subscriptions.",
     "keyGap": "Batch dictation drops audio at each 15 s auto-commit (fix not merged on v0.20.2). Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified. Select the account alias at agent creation. A running agent keeps its original alias.",
     "workflow": [
@@ -207,6 +215,22 @@
       {
         "label": "Paseo request to change providers in a running session",
         "url": "https://github.com/getpaseo/paseo/issues/2780"
+      },
+      {
+        "label": "Paseo Opus/Sonnet 5.6 PR #14371",
+        "url": "https://github.com/getpaseo/paseo/pull/14371"
+      },
+      {
+        "label": "Paseo Claude model-manifest.ts",
+        "url": "https://github.com/getpaseo/paseo/blob/main/packages/server/src/server/agent/providers/claude/model-manifest.ts"
+      },
+      {
+        "label": "Paseo model discovery discussion #9231",
+        "url": "https://github.com/getpaseo/paseo/discussions/9231"
+      },
+      {
+        "label": "Paseo Opus 5 label bug #14375",
+        "url": "https://github.com/getpaseo/paseo/issues/14375"
       }
     ]
   },
@@ -309,6 +333,14 @@
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
       "domainsSummary": "Desktop browser preview and annotation. Scheduled tasks, webhook-triggered tasks, and MCP milestone webhooks. Universal computer use and a standalone CI runner are unverified."
+    },
+    "modelCatalog": {
+      "mode": "remote-manifest",
+      "tone": "cyan",
+      "escapeHatch": "Add arbitrary slugs and capabilities in Settings customModels, or pass launchArgs on session start.",
+      "summary": "Fetches model-manifest.json from GitHub main at runtime (1-hour cache, 5-minute manual refresh) and merges live Claude SDK models. Pull request #62362 shipped Opus 5.6 and Sonnet 5.6 two minutes after Claude Code v2.1.354 without requiring an app upgrade.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/pingdotgg/t3code/blob/main/apps/server/src/provider/ModelManifest.ts"
     },
     "bestFor": "Structured workflows and delegation across devices for users who accept several telemetry switches.",
     "keyGap": "Telemetry is on by default and has several opt-out controls. Dictation has no released custom endpoint.",
@@ -414,6 +446,14 @@
       {
         "label": "T3 Code thread handoff between accounts",
         "url": "https://github.com/pingdotgg/t3code/issues/51219"
+      },
+      {
+        "label": "T3 Code remote ModelManifest.ts",
+        "url": "https://github.com/pingdotgg/t3code/blob/main/apps/server/src/provider/ModelManifest.ts"
+      },
+      {
+        "label": "T3 Code Opus/Sonnet 5.6 PR #62362",
+        "url": "https://github.com/pingdotgg/t3code/pull/62362"
       }
     ]
   },
@@ -519,6 +559,14 @@
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
       "domainsSummary": "Per-worktree browser controls, beta native computer-use helper, PR, issue, and Actions views. Local schedules; bots on repository events, webhooks, Slack, GitHub, and Linear through Orca Cloud."
+    },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "amber",
+      "escapeHatch": "Trigger manual Refresh in the model picker, pass --model/-m in Agent Launch Arguments, or run /model in a PTY terminal tab.",
+      "summary": "Probes the host claude CLI with list_models at runtime, but omitted claude from its 15-minute cache expiry on Opus and Sonnet 5.6 launch day (issue #76492; fix pull request #76496 open). Pricing and minimum CLI version tables remain static (pull request #76493 open).",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/stablyai/orca/issues/76492"
     },
     "bestFor": "Desktop-first users who want browser control, native app control, and worktree views in one product.",
     "keyGap": "Desktop telemetry is on by default. New CLI launches default to permission bypass flags. Automatic account rotation at a usage limit carries a high risk of provider suspension.",
@@ -660,6 +708,18 @@
       {
         "label": "OpenAI Terms of Use",
         "url": "https://openai.com/policies/terms-of-use/"
+      },
+      {
+        "label": "Orca stale Claude model cache issue #76492",
+        "url": "https://github.com/stablyai/orca/issues/76492"
+      },
+      {
+        "label": "Orca 15-minute Claude cache expiry PR #76496",
+        "url": "https://github.com/stablyai/orca/pull/76496"
+      },
+      {
+        "label": "Orca Opus/Sonnet 5.6 pricing and CLI version PR #76493",
+        "url": "https://github.com/stablyai/orca/pull/76493"
       }
     ]
   },
@@ -760,6 +820,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Agents spawn helper agents via CLI/socket API (hc run --bg, hc send) and receive structured reports back. Supports Git worktree spaces, 576 community mods, and notification hooks (such as ntfy). No built-in agent browser or desktop computer use."
     },
+    "modelCatalog": {
+      "mode": "pass-through",
+      "tone": "cyan",
+      "escapeHatch": "Not needed: run native CLI flags (claude --model) or /model directly inside the terminal pane.",
+      "summary": "Runs native agent CLIs inside terminal panes with no model catalog or routing layer. Newly released models appear immediately after the host CLI updates.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/herdrdev/herdr/blob/master/distribution/agent-detection/claude.toml"
+    },
     "bestFor": "Privacy-first engineers who want real terminal panes across multiple machines, native SSH mobile apps, and agent-editable layouts.",
     "keyGap": "Desktop app usage telemetry is on by default. No web browser client or custom STT endpoint (pair with ColliePWA if needed), and no built-in browser or computer-use automation. Not run in the lab.",
     "workflow": [
@@ -824,6 +892,10 @@
       {
         "label": "Issue #6356: missing Android keyboard dictation",
         "url": "https://github.com/herdrdev/herdr/issues/6356"
+      },
+      {
+        "label": "Herdr Claude pass-through manifest",
+        "url": "https://github.com/herdrdev/herdr/blob/master/distribution/agent-detection/claude.toml"
       }
     ]
   },
@@ -926,6 +998,14 @@
       "sessionImport": "yes",
       "domainsSummary": "File browser and remote terminal on the execution host; session-attached jobs; Telegram integration. Since v0.37.0, spawned sessions group under their leader session; since v0.37.3, peer sessions reply through the hub, and Android has an interactive remote terminal and a live status panel. The iOS and Android apps show CLI account quotas (v0.36.8). Agent browser, computer use, CI, webhooks, and recurring scheduler are unverified."
     },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "cyan",
+      "escapeHatch": "Pass hapi claude --model <id>, run /model in the local TUI, or configure ~/.claude/settings.json.",
+      "summary": "Probes the host claude binary on initialize (5-minute cache) with no static version list since pull request #1948, falling back only to four family aliases. Updating the local Claude CLI exposes 5.6 models automatically.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/tiann/hapi/blob/main/cli/src/modules/common/claudeModels.ts"
+    },
     "bestFor": "Users who move between a terminal and a self-hosted phone interface and want no product analytics.",
     "keyGap": "No scheduler, CI, or agent browser found. Official native apps are paid. Not run in the lab.",
     "workflow": [
@@ -997,6 +1077,14 @@
       {
         "label": "Release v0.37.3 (Android terminal, dictation settings, peer replies)",
         "url": "https://github.com/tiann/hapi/releases/tag/v0.37.3"
+      },
+      {
+        "label": "HAPI dynamic host Claude probe",
+        "url": "https://github.com/tiann/hapi/blob/main/cli/src/modules/common/claudeModels.ts"
+      },
+      {
+        "label": "HAPI dynamic Claude model list PR #1948",
+        "url": "https://github.com/tiann/hapi/pull/1948"
       }
     ]
   },
@@ -1092,6 +1180,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Persistent bots, scheduled messages, cross-provider subagents, Telegram and chat bridges, GitHub App webhooks in the backend. CI runner, agent browser, and computer control are unverified."
     },
+    "modelCatalog": {
+      "mode": "hardcoded",
+      "tone": "violet",
+      "escapeHatch": "Run happy --model <id> from a CLI build with SDK >=0.3.354 or set $CLAUDE_CONFIG_DIR/settings.json; mobile keeps active unlisted sessions visible.",
+      "summary": "Bundles @anthropic-ai/claude-agent-sdk in happy-cli (updated to ^0.3.354 on release day in commit 53f8243b), but iOS and Android pickers hardcode Claude models up to Opus 5.5 and cannot start 5.6 sessions from mobile until the apps update.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/slopus/happy/commit/53f8243b"
+    },
     "bestFor": "Teams that want shared sessions with encrypted sync across phone, desktop, and web.",
     "keyGap": "Mixed release streams, beta adapters, and analytics on by default in current iOS settings (catalog v7 sends a hashed account ID when signed in, or an install ID otherwise). A paid Happy Cloud is in development. Not run in the lab.",
     "workflow": [
@@ -1151,6 +1247,18 @@
       {
         "label": "PR #2191 (open): custom transcription endpoint on iOS",
         "url": "https://github.com/slopus/happy/pull/2191"
+      },
+      {
+        "label": "Happy CLI Opus/Sonnet 5.6 SDK bump 53f8243b",
+        "url": "https://github.com/slopus/happy/commit/53f8243b"
+      },
+      {
+        "label": "Happy Android hardcoded model options (ModeOptions.kt)",
+        "url": "https://github.com/slopus/happy/blob/main/packages/happy-android/app/src/main/kotlin/com/slopus/happy/model/settings/ModeOptions.kt"
+      },
+      {
+        "label": "Happy iOS hardcoded model options (ModelModeOptions.swift)",
+        "url": "https://github.com/slopus/happy/blob/main/packages/happy-ios/Sources/HappyCore/Composer/ModelModeOptions.swift"
       }
     ]
   },
@@ -1249,6 +1357,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Starts agents and optional worktrees; WalkyTalky messages across sessions and machines; Tricks for custom views. Experimental Collie API and MCP server with scoped tokens (v1.31.0). Agent browser, computer control, CI, webhooks, and scheduler are unverified. Since v1.32.0: suggested prompt chips, an `@` file picker, a session tree with child sessions under their parent, and Chat and History for Codex panes on Herdr Core, tmux, or zellij. v1.32.0 also stops a `see`-level token from reading the last error line of a Trick."
     },
+    "modelCatalog": {
+      "mode": "pass-through",
+      "tone": "cyan",
+      "escapeHatch": "Type /model or /effort in the session, or launch claude --model via launchers.toml or POST /api/launch.",
+      "summary": "Lifts native CLI menus from multiplexer screens into tappable mobile cards with no static model or context-window tables. New models work immediately unless Claude Code changes its terminal menu layout.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/AltanS/collie/blob/main/web/src/lib/harness/claude/switch-model.ts"
+    },
     "bestFor": "Users who keep a terminal multiplexer as the primary workspace and want phone access to the same panes.",
     "keyGap": "Terminal passthrough, not structured sessions for every harness. tmux and others are experimental. Not run in the lab.",
     "workflow": [
@@ -1305,6 +1421,10 @@
       {
         "label": "Release v1.32.0",
         "url": "https://github.com/AltanS/collie/releases/tag/v1.32.0"
+      },
+      {
+        "label": "ColliePWA Claude model-switch parser",
+        "url": "https://github.com/AltanS/collie/blob/main/web/src/lib/harness/claude/switch-model.ts"
       }
     ]
   },
@@ -1399,6 +1519,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Terminal and tailnet exposure of dev servers; account handoff and session steering; existing OpenCode session discovery. Cross-provider delegation, browser, computer use, CI, webhooks, and schedules are unverified."
     },
+    "modelCatalog": {
+      "mode": "dynamic-bundled-sdk",
+      "tone": "violet",
+      "escapeHatch": "No freeform UI model input and no production override to use the host claude binary.",
+      "summary": "On main (tagged release v0.1.3 supported only OpenCode), Claude discovery queries initializationResult().models from an exact-pinned bundled @anthropic-ai/claude-agent-sdk (0.3.337) plus a static context-window table ending at 5.5. New models wait for an upstream dependency bump.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
+    },
     "bestFor": "Minimal private phone cockpit over Tailscale for OpenCode-centred work.",
     "keyGap": "Very small project; packaged release (v0.1.3, 2026-04-01) is OpenCode-only and far behind main. No automation.",
     "workflow": [
@@ -1430,6 +1558,22 @@
       {
         "label": "npm metadata",
         "url": "https://registry.npmjs.org/conduit-code/latest"
+      },
+      {
+        "label": "Conduit Claude capabilities probe",
+        "url": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
+      },
+      {
+        "label": "Conduit package.json (pinned Claude SDK 0.3.337)",
+        "url": "https://github.com/dibstern/conduit/blob/main/package.json"
+      },
+      {
+        "label": "Conduit model picker UI (ModelSelectionPanel.svelte)",
+        "url": "https://github.com/dibstern/conduit/blob/main/src/lib/frontend/components/model/ModelSelectionPanel.svelte"
+      },
+      {
+        "label": "Conduit Claude SDK 0.3.337 commit 9b4eb4f5",
+        "url": "https://github.com/dibstern/conduit/commit/9b4eb4f5"
       }
     ]
   },
@@ -1525,6 +1669,14 @@
       "sessionImport": "yes",
       "domainsSummary": "Browser toolset, computer_use via cua-driver on macOS, Windows, Linux. Cron scheduler, webhooks, GitHub PR review guide. Imports OpenClaw, Claude Code, Codex, and Cursor config. Since v1.0.0, a remote agent can use the computer that runs Desktop only if the user enables local execution, and the Desktop and Webapp Inbox collects results from scheduled chats."
     },
+    "modelCatalog": {
+      "mode": "remote-manifest",
+      "tone": "cyan",
+      "escapeHatch": "Set model.default in config.yaml, HERMES_MODEL, -m/--model, /model <id>, or run hermes model --refresh.",
+      "summary": "Combines live /v1/models discovery with a 20-minute auto-updating remote model-catalog.json feed. Pull request #174277 merged Opus 5.6 and Sonnet 5.6 within 43 minutes of launch and propagated them without a binary upgrade.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/NousResearch/hermes-agent/pull/174277"
+    },
     "bestFor": "A 24/7 personal agent with strong voice, scheduling, and clear per-provider billing rules.",
     "keyGap": "No native Claude Pro route. The optional Antigravity CLI skill calls agy as a tool. Mobile access uses chat apps, the phone connector, or Termux. The lab has no test record.",
     "workflow": [
@@ -1600,6 +1752,10 @@
       {
         "label": "OpenAI Terms of Use",
         "url": "https://openai.com/policies/terms-of-use/"
+      },
+      {
+        "label": "Hermes Agent Opus/Sonnet 5.6 PR #174277",
+        "url": "https://github.com/NousResearch/hermes-agent/pull/174277"
       }
     ]
   },
@@ -1699,6 +1855,14 @@
       "sessionImport": "yes",
       "domainsSummary": "Browser plugin and control; one computer tool on the Gateway or a paired node (Peekaboo or CUA). Cron jobs and webhooks. ACP spawn for Codex, Claude Code, Gemini. Migrates Claude and Hermes config. Since v2026.12.5, session tool policies apply to ACP agent launches, direct Gateway and MCP calls, and phone-call tools. iPhone automation controls are in beta (v2026.12.6-beta.1)."
     },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "cyan",
+      "escapeHatch": "Set agents.defaults.model.primary or models.providers in openclaw.json, run openclaw models set, or use /model in chat.",
+      "summary": "Discovers models live on the claude-cli route and includes a forward-compatible resolver that accepts unseen Claude 5.x and 6+ IDs before a release. Native 5.6 profiles merged on release day (pull request #229816).",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/openclaw/openclaw/pull/229816"
+    },
     "bestFor": "Maximum automation and channel reach for users who can harden and sandbox a host.",
     "keyGap": "Security record and ToS conflicts on Claude and Google routes. Exposed-gateway counts are unverified.",
     "workflow": [
@@ -1782,6 +1946,10 @@
       {
         "label": "OpenAI Terms of Use",
         "url": "https://openai.com/policies/terms-of-use/"
+      },
+      {
+        "label": "OpenClaw Opus/Sonnet 5.6 PR #229816",
+        "url": "https://github.com/openclaw/openclaw/pull/229816"
       }
     ]
   },
@@ -1876,6 +2044,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Web search and fetch; scheduled tasks with script gates; MCP tools in templates. No computer use. Customization by code changes through a coding agent."
     },
+    "modelCatalog": {
+      "mode": "pass-through",
+      "tone": "amber",
+      "escapeHatch": "Set NANOCLAW_DEFAULT_MODEL or run ncl groups config update --model <id>; arbitrary strings pass through unvalidated.",
+      "summary": "Maintains no model catalog and forwards model strings verbatim to the container runner. However, container builds declare @anthropic-ai/claude-agent-sdk range ^0.3.325, so models needing a newer CLI binary still require a container rebuild.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/nanocoai/nanoclaw/blob/main/container/agent-runner/src/providers/claude-config.ts"
+    },
     "bestFor": "Security-first always-on bots with per-agent container isolation.",
     "keyGap": "No own web, desktop, or mobile app; default Claude route uses the Agent SDK. Not run in the lab.",
     "workflow": [
@@ -1911,6 +2087,14 @@
       {
         "label": "NanoClaw /add-antigravity pull request",
         "url": "https://github.com/nanocoai/nanoclaw/pull/4442"
+      },
+      {
+        "label": "NanoClaw Claude inference pass-through",
+        "url": "https://github.com/nanocoai/nanoclaw/blob/main/container/agent-runner/src/providers/claude-config.ts"
+      },
+      {
+        "label": "NanoClaw container agent-runner package.json",
+        "url": "https://github.com/nanocoai/nanoclaw/blob/main/container/agent-runner/package.json"
       }
     ]
   },
@@ -2006,6 +2190,14 @@
       "sessionImport": "unverified",
       "domainsSummary": "Schedule and webhook automations; integrations with Slack, GitHub, Linear, Notion. Browser use, computer use, and mobile are unverified."
     },
+    "modelCatalog": {
+      "mode": "hardcoded",
+      "tone": "amber",
+      "escapeHatch": "Switch LLM Settings to Advanced view to type any Custom Model string (llm.model), or use live ACP model discovery.",
+      "summary": "Basic LLM pickers rely on static VERIFIED_MODELS (ending at 5.5 on 2026-12-21) plus bundled LiteLLM. Advanced settings accept arbitrary model IDs, and ACP agents discover models live.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/OpenHands/OpenHands/blob/main/src/routes/llm-settings.tsx"
+    },
     "bestFor": "Teams who want open-source automations with an optional managed cloud backend.",
     "keyGap": "Desktop dictation needs a configured transcription endpoint. Browser use, computer use, and mobile support are unverified. The lab has not tested Canvas.",
     "workflow": [
@@ -2061,6 +2253,14 @@
       {
         "label": "Dictation request and recorder",
         "url": "https://github.com/OpenHands/OpenHands/blob/v1.53.0/src/hooks/chat/use-dictation.ts#L35-L174"
+      },
+      {
+        "label": "OpenHands Custom Model settings UI",
+        "url": "https://github.com/OpenHands/OpenHands/blob/main/src/routes/llm-settings.tsx"
+      },
+      {
+        "label": "OpenHands software-agent-sdk verified_models.py",
+        "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/llm/utils/verified_models.py"
       }
     ]
   },
@@ -2162,6 +2362,14 @@
       "sessionImport": "unverified",
       "domainsSummary": "Threads Sidebar runs parallel agent and Terminal Threads with Git worktree isolation. MCP, rules, skills, sandboxing, tool permissions. A fix for image memory retention in ACP threads (PR #67824) is merged but not in a stable release on 2026-12-08."
     },
+    "modelCatalog": {
+      "mode": "dynamic-bundled-sdk",
+      "tone": "amber",
+      "escapeHatch": "Set CLAUDE_CODE_EXECUTABLE=/path/to/claude or CLAUDE_MODEL_CONFIG for ACP; use language_models.anthropic.available_models for built-in API.",
+      "summary": "Amber status applies to the ACP Agent Panel: claude-agent-acp v0.119.0 bundles Claude SDK 0.3.353, so release-day models need CLAUDE_CODE_EXECUTABLE. By contrast, Zed built-in Anthropic queries /v1/models live (only fast-mode and forced-tool helpers stay static).",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/src/claude-cli.ts"
+    },
     "bestFor": "Desktop users who want one editor that hosts many ACP agents side by side.",
     "keyGap": "No mobile or web client (tracked in discussion #26195). Telemetry on by default.",
     "workflow": [
@@ -2201,6 +2409,18 @@
       {
         "label": "PR #67824: ACP thread image memory fix (merged, unreleased)",
         "url": "https://github.com/zed-industries/zed/pull/67824"
+      },
+      {
+        "label": "claude-agent-acp CLI path resolution",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/src/claude-cli.ts"
+      },
+      {
+        "label": "Zed built-in Anthropic /v1/models provider",
+        "url": "https://github.com/zed-industries/zed/blob/main/crates/anthropic/src/anthropic.rs"
+      },
+      {
+        "label": "claude-agent-acp package.json (SDK 0.3.353)",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/package.json"
       }
     ]
   },
@@ -2300,6 +2520,14 @@
       "sessionImport": "unverified",
       "domainsSummary": "Subagents and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace. Scheduled and event-driven automations wake sessions; v2.4.3 adds an Automations view in Desktop. No CI runner verified. Code Mode agents get permission-controlled browser tools when the Desktop browser is attached. v2.4.6 adds model selection for automation subagents."
     },
+    "modelCatalog": {
+      "mode": "remote-manifest",
+      "tone": "cyan",
+      "escapeHatch": "Declare any model under providers.<id>.models in opencode.jsonc, or pass --model and /models.",
+      "summary": "Refreshes models.opencode.ai (models.dev) in the background every 5 minutes without upgrading OpenCode. Opus 5.6 and Sonnet 5.6 went live within 3 to 5 minutes of launch; new API headers and stop reasons follow in pull request #74753.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/models-dev.ts"
+    },
     "bestFor": "A self-hosted agent server that mixes Go, ChatGPT, and Claude models behind one web UI.",
     "keyGap": "No native mobile app or dictation; voice needs a realtime speech model. claude-agent ToS status is unverified. OpenCode keeps one active account per provider.",
     "workflow": [
@@ -2395,6 +2623,14 @@
       {
         "label": "OpenCode request for per-session account selection",
         "url": "https://github.com/anomalyco/opencode/issues/54136"
+      },
+      {
+        "label": "OpenCode live models.dev client",
+        "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/models-dev.ts"
+      },
+      {
+        "label": "OpenCode Opus/Sonnet 5.6 API changes PR #74753",
+        "url": "https://github.com/anomalyco/opencode/pull/74753"
       }
     ]
   },
@@ -2485,6 +2721,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Can enable Claude's Chrome integration on the host. GitHub Actions, Channels, and schedules are separate Claude Code features. Spawns sessions in Git worktrees; subagents stay Claude-only. Since v2.1.339, Remote Control works in Code Mode, shows live command output, and the web picks a folder for a new session; the terminal asks before it turns Remote Control on by default. Host computer use (Claude Code on macOS 14 or later, Desktop denied-app list) is a host feature; its use through Remote Control is unverified."
     },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "amber",
+      "escapeHatch": "Set --model <id>, /model <id>, ANTHROPIC_MODEL, or settings.json on the host Claude Code CLI.",
+      "summary": "First-party Claude Code CLI ships new models on release day (v2.1.354). However, the mobile and web Remote Control picker is curated separately and has open parity and cross-device model-sync issues (#116246, #117827, #109641).",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://code.claude.com/docs/en/model-config.md"
+    },
     "bestFor": "Claude-only users who want the lowest-setup phone access to a local session.",
     "keyGap": "Claude-only lock-in; no API keys, no other harnesses, and transcripts pass through Anthropic.",
     "workflow": [
@@ -2529,6 +2773,26 @@
       {
         "label": "Claude Code v2.1.339 (Code Mode, live output, folder picker)",
         "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+      },
+      {
+        "label": "Claude Code model configuration docs",
+        "url": "https://code.claude.com/docs/en/model-config.md"
+      },
+      {
+        "label": "Claude Code v2.1.354 release",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+      },
+      {
+        "label": "Remote Control picker omits opusplan (#116246)",
+        "url": "https://github.com/anthropics/claude-code/issues/116246"
+      },
+      {
+        "label": "Remote Control model reverts on update (#117827)",
+        "url": "https://github.com/anthropics/claude-code/issues/117827"
+      },
+      {
+        "label": "Remote Control phone-to-desktop model desync (#109641)",
+        "url": "https://github.com/anthropics/claude-code/issues/109641"
       }
     ]
   },
@@ -2635,6 +2899,14 @@
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
       "domainsSummary": "A lead agent splits work into workers, one worktree and branch each. Failed CI, review comments, and merge conflicts return to the owning worker; a reviewer agent can read each PR first. Each worker has a browser panel that agents drive with `ao browser`. Recurring automations take cron or RRULE schedules. GitHub and GitLab issue intake is opt-in. Compatible providers replay native history into Chat. Since v0.15.10, `ao serve` runs the daemon as a service, and `ao task start/status/wait` returns exit codes for scripts."
+    },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "cyan",
+      "escapeHatch": "Type any unlisted model ID directly in the UI combobox (CustomModelEntryDirect), or run ao spawn --model / ao agent default set.",
+      "summary": "Uses provider-owned live discovery with no static Claude list, live LiteLLM pricing sync, and self-learning CLI minimum-version checks. Cloud projects rely on cached catalogs until on-demand refresh (pull request #12231) merges.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/harnesses/model-catalogs.md"
     },
     "bestFor": "Developers who give one feature to a lead agent and want parallel workers carried through CI, review, and merge, with phone alerts and replies.",
     "keyGap": "Telemetry is on by default and identifies the GitHub account. Remote phone access without Tailscale goes through Cloudflare in plaintext. Chat mode for Claude uses the Agent SDK adapter. Not run in the lab.",
@@ -2744,6 +3016,14 @@
       {
         "label": "Anthropic Usage Policy",
         "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "label": "Agent Orchestrator model catalogs design",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/harnesses/model-catalogs.md"
+      },
+      {
+        "label": "Agent Orchestrator Cloud model refresh PR #12231",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12231"
       }
     ]
   },
@@ -2846,6 +3126,14 @@
       "sessionImport": "yes",
       "domainsSummary": "Delegate to another agent with an `@` mention; to-dos run unattended in their own worktrees. Automations run a saved composer on a cron schedule. `codeg-cli` runs prompts from scripts or CI. Computer Use (preview, cua-driver) lets agents read or act on shared windows. The desktop browser shares pages and errors with agents. Imports and resumes history from agent session stores. Since v0.52.0, the user can send guidance to a running board task or delegated work, and a board card can create a pull request with an optional agent-written title and description."
     },
+    "modelCatalog": {
+      "mode": "dynamic-bundled-sdk",
+      "tone": "amber",
+      "escapeHatch": "Add pickerModels in Settings Model Providers JSON, edit ~/.claude/settings.json modelPicker.options, or set agent env_json.",
+      "summary": "Keeps no static Claude list and reads ACP config_options dynamically from claude-agent-acp. Because that third-party adapter bundles its own Claude runtime (SDK 0.3.353 on 2026-12-21), Claude updates wait for an adapter bump unless overridden.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/spacering-net/codeg/blob/main/src-tauri/crates/codeg-acp/src/acp/claude_model_picker.rs"
+    },
     "bestFor": "Users who want every ACP agent in one structured chat, with cross-agent delegation, scheduled to-dos, and access from a phone or a chat app.",
     "keyGap": "No voice input. Claude Code runs only through the Agent SDK adapter. The Web Service needs a user-added HTTPS layer. GitHub Copilot is not built in. Not run in the lab.",
     "workflow": [
@@ -2906,6 +3194,14 @@
       {
         "label": "ACP agent registry source (v0.52.0)",
         "url": "https://github.com/spacering-net/codeg/blob/v0.52.0/src-tauri/src/acp/registry.rs"
+      },
+      {
+        "label": "Codeg Claude ACP model picker bridge",
+        "url": "https://github.com/spacering-net/codeg/blob/main/src-tauri/crates/codeg-acp/src/acp/claude_model_picker.rs"
+      },
+      {
+        "label": "claude-agent-acp package.json (SDK 0.3.353)",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/package.json"
       }
     ]
   },
@@ -3010,6 +3306,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Each session is a plain tmux session, optionally on its own worktree and in a Docker sandbox. A featured cron plugin and a plugin API start structured sessions on a schedule. An opt-in MCP server lets another agent drive AoE sessions. Session resume restores agent session IDs after restarts. No agent browser or computer use."
     },
+    "modelCatalog": {
+      "mode": "pass-through",
+      "tone": "cyan",
+      "escapeHatch": "Use agent_extra_args, /model in tmux, [acp.acp_defaults.<agent>].model, or custom agent_acp_cmd.",
+      "summary": "Cyan status applies on the host: terminal sessions pass through tmux, and Structured ACP sessions inject CLAUDE_CODE_EXECUTABLE pointing at the host claude binary for immediate model updates. Docker sandbox images still require rebuilding.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/main/src/acp/acp_client/resolve_command.rs"
+    },
     "bestFor": "Terminal users who want many agents in persistent tmux sessions, optional Docker sandboxes, and a phone dashboard without an account.",
     "keyGap": "No native mobile app, no voice input, and no browser or computer use. Linux and macOS only (Windows through WSL2). Not run in the lab.",
     "workflow": [
@@ -3098,6 +3402,10 @@
       {
         "label": "Anthropic Usage Policy",
         "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "label": "Agent of Empires host CLI injection",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/main/src/acp/acp_client/resolve_command.rs"
       }
     ]
   },
@@ -3202,6 +3510,14 @@
       "sessionImport": "partial",
       "domainsSummary": "Scheduled sessions and recurring session messages with interval or cron schedules (on by default). Subagents across agents, switching agents mid-session, worktrees, session handoff between machines, and Happier as an MCP server. Usage meters and a usage-limit card resume work after a reset. No agent browser or computer use found. Since v0.2.28, Kimi Code 2.9.0 or later has plan mode, and Herdr Core (`hc`) is a terminal host for Claude on macOS and Linux."
     },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "amber",
+      "escapeHatch": "Enter any model ID via the freeform UI TextInput (supportsFreeform: true) or run happier session set-model.",
+      "summary": "Queries GET /v1/models live (24-hour cache) and provides a freeform model input in the picker. Local CLI runs invoke the host claude binary, while default remote sessions run through the Claude Agent SDK; static fallback lists Opus 5.5 and uncataloged manual IDs hide effort controls until discovery refreshes.",
+      "verifiedAt": "2026-12-21",
+      "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/cli/src/backends/claude/models/resolveClaudeModelCatalog.ts"
+    },
     "bestFor": "Phone-first users who want an end-to-end encrypted client for many agents with strong voice and a self-hostable relay.",
     "keyGap": "Analytics and crash reports are on by default. Claude defaults to the Agent SDK, and account pools and stored Antigravity tokens conflict with provider terms. Not run in the lab.",
     "workflow": [
@@ -3274,6 +3590,14 @@
       {
         "label": "PR #1122: insert the transcript into the composer",
         "url": "https://github.com/happier-dev/happier/pull/1122"
+      },
+      {
+        "label": "Happier live Claude catalog resolver",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/cli/src/backends/claude/models/resolveClaudeModelCatalog.ts"
+      },
+      {
+        "label": "Happier freeform model picker (ModelPickerOverlay.tsx)",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/ui/sources/components/model/ModelPickerOverlay.tsx"
       }
     ]
   }

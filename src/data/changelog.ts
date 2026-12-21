@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.18.5';
+export const VERSION = '0.19.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.19.0',
+    date: '2026-12-21',
+    summary: 'Added release-day model update tracking across all 19 tools, a new day-zero models use case, and fresh field notes from the Claude Opus 5.6 and Sonnet 5.6 release.',
+    items: [
+      'Each tool now records how it picks up newly released models (Native CLI, Live discovery, Remote catalog, Bundled runtime, or Static list) and its documented release-day workaround, verified on 2026-12-21.',
+      'Added a sortable New models column after Hosting in Capabilities & Surfaces, a New model updates row under Sessions and models in the side-by-side comparator, and model update notes on every tool guide.',
+      'Added the "Use newly released models on day zero" use case for tools that can adopt new models without waiting for a control-plane release (subject to provider, plan, host CLI, and catalog refresh interval).',
+      'Added sourced field notes from the 2026-12-21 Opus/Sonnet 5.6 release: Paseo static manifest and Opus 5 label bug (#14375), Orca stale Claude cache (#76492), Happy mobile picker lag, Conduit and Zed ACP bundled runtimes, and Agent Orchestrator live discovery. Refreshed GitHub metadata for 30 of 32 repositories (all 19 tools; two harness entries kept their 2026-12-14 snapshot after GitHub rate limiting).',
+    ],
+  },
   {
     version: '0.18.5',
     date: '2026-12-15',
