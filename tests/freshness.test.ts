@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectUpdates, latestStable } from '../scripts/refresh-github.mjs';
+import { collectUpdates, findLatestStable, latestStable } from '../scripts/refresh-github.mjs';
 
 const timeoutError = () => Object.assign(new Error('timed out'), { name: 'TimeoutError' });
 const statusError = (status: number) => Object.assign(new Error(`HTTP ${status}`), { status });
@@ -67,4 +67,31 @@ test('latestStable returns null for no releases or only prereleases', () => {
 test('latestStable throws on a malformed stable date or an empty tag_name', () => {
   assert.throws(() => latestStable([release('v1.0.0', 'not-a-date')]));
   assert.throws(() => latestStable([release('', '2026-12-01T10:00:00Z')]));
+});
+
+test('findLatestStable paginates past prerelease-saturated pages and falls back cleanly', async () => {
+  const prereleasePage = Array.from({ length: 100 }, (_, i) =>
+    release(`v0.1.0-nightly.${i}`, '2026-12-30T00:00:00Z', false, true));
+  const stable = release('v0.1.18', '2026-12-26T00:00:00Z');
+  const pagesRead: number[] = [];
+  const found = await findLatestStable(async (page: number) => {
+    pagesRead.push(page);
+    return page === 1 ? prereleasePage : [stable];
+  });
+  assert.equal(found, stable);
+  assert.deepEqual(pagesRead, [1, 2]);
+
+  const fallback = await findLatestStable(
+    async () => prereleasePage,
+    async () => stable,
+    2,
+  );
+  assert.equal(fallback, stable);
+
+  const noStable = await findLatestStable(
+    async () => prereleasePage,
+    async () => { throw statusError(404); },
+    2,
+  );
+  assert.equal(noStable, null);
 });

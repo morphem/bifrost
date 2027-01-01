@@ -366,12 +366,12 @@ test('real data: each preset with the default plans surfaces its specialists', {
 
   // A data or weight change that moves these verdicts must update this snapshot on purpose.
   assert.deepEqual(top3('phone-multi-sub'), ['paseo', 'hapi', 'herdr']);
-  assert.deepEqual(top3('privacy-first'), ['paseo', 'hapi', 'herdr']);
-  assert.deepEqual(top3('hands-off-automation'), ['paseo', 'orca', 't3-code']);
-  assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'agent-of-empires']);
+  assert.deepEqual(top3('privacy-first'), ['paseo', 'agent-of-empires', 'hapi']);
+  assert.deepEqual(top3('hands-off-automation'), ['paseo', 'codeg', 'orca']);
+  assert.deepEqual(top3('desktop-power'), ['paseo', 'herdr', 'multica']);
 
   // With only an OpenAI plan, the plan routes no longer hide the autonomous bots.
-  assert.deepEqual(top3('hands-off-automation', ['chatgpt-plus']), ['hermes-agent', 'openclaw', 'orca']);
+  assert.deepEqual(top3('hands-off-automation', ['chatgpt-plus']), ['hermes-agent', 'openclaw', 'codeg']);
 
   // The presets must not all agree on the top 3.
   const verdicts = new Set(PRESET_PROFILES.map(({ id }) => top3(id).join(',')));

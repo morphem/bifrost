@@ -66,18 +66,18 @@
     "id": "paseo-dictation-commit-buffer-drop",
     "toolId": "paseo",
     "kind": "caveat",
-    "provenance": "practitioner",
-    "claim": "Batch dictation lost audio that arrived during the 15 s auto-commit upload. Reproduced on v0.19.3.",
-    "context": "Same report: streaming audio during recording saved a median 0.5 s (30 s clip) and 0.57 s (60 s clip). Fix PR #9028 is open; see also Discussion #12308.",
+    "provenance": "vendor",
+    "claim": "v0.23.0 replaced the 15 s batch dictation cut with a 600 s window and decoupled local recording.",
+    "context": "Fixes the v0.19.3 audio drop during auto-commit uploads (PR #15049, #15035, #15099; old PR #9028 closed unmerged). Verify long batch uploads on custom endpoints.",
     "axes": [
       "voice"
     ],
     "source": {
-      "label": "Paseo Discussion #6739 comment",
-      "url": "https://github.com/getpaseo/paseo/discussions/6739#discussioncomment-20194083"
+      "label": "Paseo v0.23.0 release notes",
+      "url": "https://github.com/getpaseo/paseo/releases/tag/v0.23.0"
     },
-    "observedAt": "2026-12-08",
-    "version": "v0.19.3"
+    "observedAt": "2027-01-01",
+    "version": "v0.23.0"
   },
   {
     "id": "t3-code-server-over-tailscale",
@@ -163,7 +163,7 @@
     "kind": "caveat",
     "provenance": "issue-tracker",
     "claim": "Mobile sends auto as the dictation language when it uses a host or cloud provider.",
-    "context": "Open PR #46953 proposes sending the selected language, such as Polish.",
+    "context": "PR #46953 proposing to pass the selected language (such as Polish) was closed unmerged on 2026-12-24.",
     "axes": [
       "voice"
     ],
@@ -171,7 +171,7 @@
       "label": "T3 Code PR #46953",
       "url": "https://github.com/pingdotgg/t3code/pull/46953"
     },
-    "observedAt": "2026-12-11"
+    "observedAt": "2027-01-01"
   },
   {
     "id": "orca-two-machine-view",
@@ -310,8 +310,9 @@
       "label": "Herdr issue #6168",
       "url": "https://github.com/herdrdev/herdr/issues/6168"
     },
-    "observedAt": "2026-11-27",
-    "version": "v0.9.5"
+    "observedAt": "2027-01-01",
+    "version": "v0.9.5",
+    "context": "Issue #6168 was closed as stale by the repository bot on 2027-01-01 without a documented fix."
   },
   {
     "id": "herdr-desktop-telemetry-default",
@@ -427,16 +428,16 @@
     "toolId": "happy",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "A paid Happy Cloud is in development: waitlist, Stripe credit billing, and a monthly spending cap.",
-    "context": "Mobile billing settings are read-only. Public pricing is not in the repository on 2026-12-08.",
+    "claim": "Happy Cloud moved past read-only Stripe billing and discloses unencrypted device settings and Cloudflare geolocation.",
+    "context": "Commit 6723bc31 enabled mobile Stripe billing onboarding; the 2026-12-29 PRIVACY.md (02e7c7da) notes mandatory Cloudflare approximate geolocation with no opt-out.",
     "axes": [
       "privacy"
     ],
     "source": {
-      "label": "Happy commit 7b596d5",
-      "url": "https://github.com/slopus/happy/commit/7b596d5c63b55e09e2659bdf231347f9b1bf96ad"
+      "label": "Happy PRIVACY.md update (02e7c7da)",
+      "url": "https://github.com/slopus/happy/commit/02e7c7da"
     },
-    "observedAt": "2026-12-08"
+    "observedAt": "2027-01-01"
   },
   {
     "id": "happy-analytics-account-identity",
@@ -1059,7 +1060,7 @@
     "kind": "friction",
     "provenance": "issue-tracker",
     "claim": "Some phone replies appeared in the session but never started a turn.",
-    "context": "The sessions ran in tmux on a Windows Subsystem for Linux host.",
+    "context": "Sessions ran in tmux on WSL. Issue #85187 closed on 2026-11-14, while issue #114361 (lost phone messages to Mac sessions) remains open.",
     "axes": [
       "mobileRemote"
     ],
@@ -1067,7 +1068,7 @@
       "label": "Claude Code issue #85187",
       "url": "https://github.com/anthropics/claude-code/issues/85187"
     },
-    "observedAt": "2026-11-27",
+    "observedAt": "2027-01-01",
     "version": "v2.1.226"
   },
   {
@@ -1136,28 +1137,30 @@
     "observedAt": "2026-12-03"
   },
   {
-    "id": "agent-orchestrator-agy-stuck-status",
+    "id": "agent-orchestrator-local-gguf-no-custom-stt",
     "toolId": "agent-orchestrator",
-    "kind": "friction",
-    "provenance": "issue-tracker",
-    "claim": "An `agy` worker can stay marked as working after an Escape interrupt, because no Stop hook fires.",
-    "context": "Open issue for the terminal `agy` adapter.",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "v0.16.x added 10-model local GGUF dictation including Polish, but custom HTTP STT endpoints remain unsupported.",
+    "context": "Issue #5050 (stuck agy status) closed on 2026-12-07. v0.16.2 also added ao computer CLI/MCP with opt-in Mac screen lending.",
     "axes": [
-      "tokenSink"
+      "voice",
+      "automation"
     ],
     "source": {
-      "label": "Agent Orchestrator issue #5050",
-      "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/5050"
+      "label": "Agent Orchestrator PR #11987",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11987"
     },
-    "observedAt": "2026-12-03"
+    "observedAt": "2027-01-01",
+    "version": "v0.16.3"
   },
   {
     "id": "agent-orchestrator-cloud-agy-proxy",
     "toolId": "agent-orchestrator",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "Nightly AO Cloud runs agy while an Orchestrator model proxy holds and refreshes the Google token.",
-    "context": "Not in v0.15.10. The Antigravity terms forbid OAuth tokens in third-party software and model proxies. Local agy acp stays the clean route.",
+    "claim": "Stable v0.16.0+ AO Cloud runs agy while an Orchestrator model proxy holds and refreshes the Google token.",
+    "context": "Graduated from nightly into stable v0.16.0+. Antigravity terms forbid OAuth tokens in third-party software and model proxies. Local agy acp stays the clean route.",
     "axes": [
       "tokenSink",
       "privacy"
@@ -1166,7 +1169,8 @@
       "label": "Agent Orchestrator PR #9593",
       "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9593"
     },
-    "observedAt": "2026-12-08"
+    "observedAt": "2027-01-01",
+    "version": "v0.16.0"
   },
   {
     "id": "agent-orchestrator-account-vault",
@@ -1400,61 +1404,62 @@
     "toolId": "paseo",
     "kind": "caveat",
     "provenance": "issue-tracker",
-    "claim": "New Claude models need a Paseo update or additionalModels config; Opus 5.6 shows as Opus 5 in the composer.",
-    "context": "PR #14371 for Opus/Sonnet 5.6 was closed without merge in favor of discovery discussion #9231. Issue #14375 logs the Opus 5 label truncation.",
+    "claim": "v0.22.3 added Opus/Sonnet 5.6 and fixed the Opus 5 label bug, but model-manifest.ts stays hardcoded.",
+    "context": "PR #14389 shipped 5.6 models and closed #14375. Future Claude releases still wait for a Paseo manifest update or an additionalModels entry plus daemon restart.",
     "axes": [
       "extensibility",
       "tokenSink"
     ],
     "source": {
-      "label": "Paseo issue #14375",
-      "url": "https://github.com/getpaseo/paseo/issues/14375"
+      "label": "Paseo v0.22.3 release notes",
+      "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.3"
     },
-    "observedAt": "2026-12-21",
-    "version": "v0.22.2"
+    "observedAt": "2027-01-01",
+    "version": "v0.22.3"
   },
   {
     "id": "orca-claude-catalog-stale-cache",
     "toolId": "orca",
-    "kind": "friction",
-    "provenance": "issue-tracker",
-    "claim": "Claude model list stayed stale on Opus 5.6 launch day because Claude was omitted from 15-minute cache expiry.",
-    "context": "Manual Refresh worked around it. Open PR #76496 adds 15-minute expiry and PR #76493 adds 5.6 pricing and CLI version checks.",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Claude model cache staleness from Opus 5.6 launch day was fixed in late December 2026.",
+    "context": "Merged PRs #76496 (15-minute expiry), #76618 (remote model requirements), and #87698 (live model listing) resolved issue #76492 and false minimum-version hints.",
     "axes": [
       "extensibility",
       "tokenSink"
     ],
     "source": {
-      "label": "Orca issue #76492",
-      "url": "https://github.com/stablyai/orca/issues/76492"
+      "label": "Orca PR #76496",
+      "url": "https://github.com/stablyai/orca/pull/76496"
     },
-    "observedAt": "2026-12-21",
-    "version": "v1.4.317"
+    "observedAt": "2027-01-01",
+    "version": "v1.4.329"
   },
   {
     "id": "happy-mobile-hardcoded-models",
     "toolId": "happy",
     "kind": "friction",
     "provenance": "issue-tracker",
-    "claim": "CLI bumped the Claude SDK for Opus/Sonnet 5.6 on launch day, but iOS and Android pickers stayed hardcoded at 5.5.",
-    "context": "Mobile preserves active 5.6 sessions started from the terminal, but cannot pick 5.6 for a new session until mobile apps ship an update.",
+    "claim": "Commit f279eb48 and cli-1.2.10 added Opus/Sonnet 5.6 after a 3 to 6 day lag, but mobile pickers stay hardcoded.",
+    "context": "New Claude releases still require iOS and Android app updates before mobile can start sessions on unlisted models.",
     "axes": [
       "mobileRemote",
       "tokenSink"
     ],
     "source": {
-      "label": "Happy commit 53f8243b",
-      "url": "https://github.com/slopus/happy/commit/53f8243b"
+      "label": "Happy commit f279eb48",
+      "url": "https://github.com/slopus/happy/commit/f279eb48"
     },
-    "observedAt": "2026-12-21"
+    "observedAt": "2027-01-01",
+    "version": "cli-1.2.10"
   },
   {
     "id": "conduit-bundled-sdk-model-lag",
     "toolId": "conduit",
     "kind": "caveat",
     "provenance": "vendor",
-    "claim": "Claude model discovery is locked to a pinned bundled SDK (0.3.337) with no UI custom model input or host CLI override.",
-    "context": "New Claude releases such as Opus/Sonnet 5.6 stay unavailable in Conduit until an upstream commit bumps @anthropic-ai/claude-agent-sdk.",
+    "claim": "Main bumped pinned Claude SDK 0.3.337 to 0.3.354 for 5.6, but bundled SDK lag stays with no host CLI override.",
+    "context": "Future Claude releases still wait for an upstream commit bumping @anthropic-ai/claude-agent-sdk because Conduit offers no freeform model input or host binary override.",
     "axes": [
       "extensibility",
       "tokenSink"
@@ -1463,7 +1468,7 @@
       "label": "Conduit Claude probe source",
       "url": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
     },
-    "observedAt": "2026-12-21"
+    "observedAt": "2027-01-01"
   },
   {
     "id": "zed-acp-bundled-sdk-lag",
@@ -1498,5 +1503,111 @@
       "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/harnesses/model-catalogs.md"
     },
     "observedAt": "2026-12-21"
+  },
+  {
+    "id": "multica-live-host-model-discovery",
+    "toolId": "multica",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Discovers Claude models live from the installed host CLI via stream-json list_models with no static model table.",
+    "context": "Uses --strict-mcp-config with no user message so discovery incurs zero billing and preserves stored explicit models if a downgraded CLI omits them.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Multica claude_models.go",
+      "url": "https://github.com/multica-ai/multica/blob/main/server/pkg/agent/claude_models.go"
+    },
+    "observedAt": "2027-01-01",
+    "version": "v0.19.2"
+  },
+  {
+    "id": "multica-no-filesystem-sandbox",
+    "toolId": "multica",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Daemon runs execute with full OS user permissions and no default filesystem sandbox.",
+    "context": "The security model docs warn that runs can read SSH keys and shell profiles unless you isolate the daemon in a dedicated user, container, or VM.",
+    "axes": [
+      "privacy"
+    ],
+    "source": {
+      "label": "Multica security model",
+      "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/security-model.mdx"
+    },
+    "observedAt": "2027-01-01",
+    "version": "v0.19.2"
+  },
+  {
+    "id": "multica-ios-source-build-no-2fa",
+    "toolId": "multica",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "iOS app must be built from source with Xcode, has no Android version, and cannot sign in with 2FA enabled.",
+    "context": "Not published on the App Store as of v0.19.2; accounts with two-step verification enabled cannot sign into the iOS client.",
+    "axes": [
+      "mobileRemote"
+    ],
+    "source": {
+      "label": "Multica mobile app docs",
+      "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/mobile-app.mdx"
+    },
+    "observedAt": "2027-01-01",
+    "version": "v0.19.2"
+  },
+  {
+    "id": "paradev-worktree-and-live-catalog",
+    "toolId": "paradev",
+    "kind": "praise",
+    "provenance": "vendor",
+    "claim": "Runs parallel agents in isolated Git worktrees with live host model discovery and structured transcript handoff.",
+    "context": "Host model discovery caches results for 60 seconds and injects CLAUDE_CODE_EXECUTABLE so Claude Chat tracks the installed host binary.",
+    "axes": [
+      "extensibility",
+      "tokenSink"
+    ],
+    "source": {
+      "label": "Paradev host model catalog",
+      "url": "https://github.com/ParadevAI/Paradev/blob/main/packages/host-service/src/model-catalog/catalog.ts"
+    },
+    "observedAt": "2027-01-01",
+    "version": "desktop-v2.2.0"
+  },
+  {
+    "id": "paradev-managed-auth-router-tos",
+    "toolId": "paradev",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Managed mode routes model calls through Paradev and priority lists skip accounts at usage limits.",
+    "context": "Local CLAUDE_CONFIG_DIR and CODEX_HOME avoid the router, but Managed OAuth storage and automatic limit skipping conflict with Anthropic and OpenAI terms.",
+    "axes": [
+      "tokenSink",
+      "privacy"
+    ],
+    "source": {
+      "label": "Paradev usage and multi-account docs",
+      "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/usage.mdx"
+    },
+    "observedAt": "2027-01-01",
+    "version": "desktop-v2.2.0"
+  },
+  {
+    "id": "paradev-pro-gate-mobile-automations",
+    "toolId": "paradev",
+    "kind": "caveat",
+    "provenance": "vendor",
+    "claim": "Remote Access, iOS 26+/Android apps, and Automations require paid Paradev Pro, with no push notifications yet.",
+    "context": "Desktop is free on macOS with an experimental Linux AppImage and no Windows build. No supported web dashboard is available.",
+    "axes": [
+      "mobileRemote",
+      "automation"
+    ],
+    "source": {
+      "label": "Paradev FAQ and mobile docs",
+      "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/faq.mdx"
+    },
+    "observedAt": "2027-01-01",
+    "version": "desktop-v2.2.0"
   }
 ]

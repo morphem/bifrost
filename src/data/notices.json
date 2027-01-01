@@ -7,7 +7,7 @@
     "endsAt": "2027-01-09",
     "policyId": "google-ai-pro",
     "harnessProviderId": "google-ai-plan",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "sources": [
       {
         "label": "Google announcement",
@@ -19,6 +19,6 @@
       }
     ],
     "pilotOnlyToolIds": ["opencode"],
-    "pilotOnlyHarnessIds": ["opencode", "pi", "hermes", "oh-my-pi"]
+    "pilotOnlyHarnessIds": ["opencode", "pi", "hermes", "oh-my-pi", "amp", "fx"]
   }
 ]

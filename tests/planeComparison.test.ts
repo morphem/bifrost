@@ -46,8 +46,8 @@ test('modelCatalogCompareKey collapses identical mode and tone under Show only d
 
   // Herdr and ColliePWA share pass-through + cyan, so Show only differences must collapse the row.
   assert.equal(modelCatalogCompareKey(byId.get('herdr')!), modelCatalogCompareKey(byId.get('collie-pwa')!));
-  // HAPI (dynamic-host + cyan) and Orca (dynamic-host + amber) differ in tone and must stay visible.
-  assert.notEqual(modelCatalogCompareKey(byId.get('hapi')!), modelCatalogCompareKey(byId.get('orca')!));
+  // HAPI (dynamic-host + cyan) and Happier (dynamic-host + amber) differ in tone and must stay visible.
+  assert.notEqual(modelCatalogCompareKey(byId.get('hapi')!), modelCatalogCompareKey(byId.get('happier')!));
   // Paseo (hardcoded + amber) and T3 Code (remote-manifest + cyan) differ in mode and tone.
   assert.notEqual(modelCatalogCompareKey(byId.get('paseo')!), modelCatalogCompareKey(byId.get('t3-code')!));
 });

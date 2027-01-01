@@ -5,9 +5,20 @@ export interface ChangelogEntry {
   items: readonly string[];
 }
 
-export const VERSION = '0.19.0';
+export const VERSION = '0.20.0';
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.20.0',
+    date: '2027-01-01',
+    summary: 'Added Multica and Paradev control planes, Amp and fx harnesses, a full 2027-01-01 refresh across all existing tools, harnesses, and provider policies, and release pagination in the GitHub snapshot updater.',
+    items: [
+      'Added two verified control planes (Multica and Paradev) with dark and light hardware renders and link-preview artwork, bringing the catalog to 21 tools and 100 sourced field notes.',
+      'Added Amp and fx (vercel-labs/fx) to src/data/harnesses.json (now 19 comparable harnesses and the ACP protocol reference) so all seven apps in the Google AI Ultra third-party pilot are tracked cleanly.',
+      'Updated all 19 existing tools, 18 harnesses, and 7 provider policies to 2027-01-01 primary sources: Codeg native host Claude launch, built-in voice/custom STT, Copilot, and optional E2EE relay; Agent of Empires custom STT and Pi default; Agent Orchestrator computer use, local GGUF dictation, and stable AO Cloud Antigravity proxy; Paseo v0.23.0 dictation fix and multi-account UI; Orca fixed Claude model cache and Official ACP Registry; T3 Code Copilot and tiered telemetry; Hermes v1.1.2 native mobile apps and OpenCode Go; OpenCode Rust/Rune desktop; OpenHands Antigravity preset; OpenClaw custom STT; Cline acquisition by Replit and ClinePass sunset; and the harness license audit.',
+      'Fixed prerelease pagination in scripts/refresh-github.mjs (scanning up to five pages before falling back to /releases/latest) and refreshed all 35 product repositories in src/data/github-snapshot.json.',
+    ],
+  },
   {
     version: '0.19.0',
     date: '2026-12-21',

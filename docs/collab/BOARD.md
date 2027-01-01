@@ -1,7 +1,7 @@
 # Collaboration Board — Bifrost
 
 ## Current Goal
-Ship **`v0.18.0`** (merged `EXP-03` canonical harness registry, 32-repo freshness, internal & Kvasir/Edda bridges, 30-tool scale check, and `Only matching tools` filter). Next exploration **`EXP-04`** combines two big tracks for Astra: **(A) Watchlist & Dec 2026 Ecosystem Radar** (`Multica`, `Paradev`, `Paperclip`, and emerging tools) and **(B) Structured `via` Routes + Remaining Playbooks (Split-Host & 24/7 Inbox) + License Audit**.
+Ship **`v0.20.0`** (2027-01-01 full freshness refresh across all 21 tools, 19 comparable harnesses + ACP protocol, 7 provider policies, Track B.3 license audit, `Multica`, `Paradev`, `Amp`, and `fx`, plus `refresh-github.mjs` release pagination fix). Remaining **`EXP-04`** Track B architecture work covers structured `via` routes and Playbooks 4–5.
 
 ## Guardrails (Controller)
 - **Zero-framework, strict CSP invariant:** Keep vanilla TypeScript + Vite 6 + DOM/SVG/Canvas. Never add a frontend framework, inline `style="..."`, `element.style.*`, `innerHTML`, or root-relative `/assets/` paths that break `/dev/bifrost/`.
@@ -32,4 +32,4 @@ Status values: `BRIEF` -> `EXPLORING` -> `REVIEW` -> `APPROVED` | `REVISE` | `PA
 - **2026-12-03:** Add a Control Plane hard-requirement filter mode (implemented in `EXP-01`, shipped in `v0.16.0`).
 - **2026-12-08:** Watchlist candidates (`Multica`, `Paradev`) enter `src/data/tools.json` only after a full primary-source review, category-fit check, and owner approval.
 - **2026-12-13:** Dual-agent Mode A (manual Paseo session switch) via committed `docs/collab/` blackboard; delegate sub-tasks to Claude Opus 5.5 (`medium`).
-- **2026-12-14:** Rejected manual Git SHA paste widgets; approved `EXP-02` rev 2 (`v0.17.0`) and `EXP-03` (`v0.18.0`); launched combined Track A + Track B exploration (`EXP-04`).
+- **2027-01-01:** Approved `v0.20.0` Packages A+B+C: fixed `refresh-github.mjs` pagination, refreshed all 19 tools / 18 harnesses / 7 policies + license audit, promoted `Multica` and `Paradev` to `src/data/tools.json`, and added `Amp` and `fx` to `src/data/harnesses.json`. Keep `Paperclip` deferred and `Vibe Kanban` rejected.

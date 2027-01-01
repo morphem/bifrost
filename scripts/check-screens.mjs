@@ -426,7 +426,7 @@ try {
   }
 
   if (qaErrors.length) failures.push(`harnesses interactive QA errors: ${qaErrors[0]}`);
-  await qaPage.goto(`${origin}/harnesses/#mode=ind&providers=google-ai-plan&sanctioned=1&cmp=copilot-cli,cursor-agent&diff=1`);
+  await qaPage.goto(`${origin}/harnesses/#mode=ind&providers=google-ai-plan&sanctioned=1&cmp=qwen-code,mistral-vibe&diff=1`);
   await qaPage.waitForSelector('.terms-notice');
   if (!await qaPage.locator('[data-focus-key="diff-toggle"]').isChecked() ||
       !await qaPage.getByRole('rowheader', { name: 'Control planes', exact: true }).count()) {
@@ -447,7 +447,7 @@ try {
   await qaPage.clock.setFixedTime(afterPilot);
   await qaPage.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   if (await qaPage.locator('.terms-notice').count() ||
-      !(await qaPage.locator('#harness-summary').innerText()).startsWith('1 of 17')) {
+      !(await qaPage.locator('#harness-summary').innerText()).startsWith('1 of 19')) {
     failures.push('harness notice or sanctioned Google routes remained active after expiry');
   }
   if (qaErrors.length) failures.push(`harnesses pilot QA errors: ${qaErrors[0]}`);
@@ -463,7 +463,7 @@ try {
   }
   const link = qaPage.url();
   const ids = await qaPage.locator('#router-access a').evaluateAll((links) => links.map((a) => a.pathname));
-  if (!new URL(link).hash.includes('req=') || ids.join(',') !== '/tools/paseo/,/tools/hapi/') {
+  if (!new URL(link).hash.includes('req=') || ids.join(',') !== '/tools/paseo/,/tools/hapi/,/tools/codeg/,/tools/hermes-agent/') {
     failures.push(`unexpected finder results or fragment ${ids} ${link}`);
   }
   await qaPage.click('#view-results');
@@ -484,7 +484,7 @@ try {
   await qaPage.waitForSelector('#requirements input:checked', { state: 'attached' });
   await qaPage.click('#excluded-summary');
   if (await qaPage.locator('#excluded-list article').count() !== 17 ||
-      await qaPage.locator('#spotlight article').count() !== 2 ||
+      await qaPage.locator('#spotlight article').count() !== 3 ||
       await qaPage.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
     failures.push('shared finder results or exclusions failed on mobile');
   }
@@ -504,7 +504,7 @@ try {
   await qaPage.click('.usecase-chip:has-text("Keep a local agent moving from your phone")');
   if (new URLSearchParams(new URL(qaPage.url()).hash.slice(1)).get('u') !== 'phone-commute' ||
       await qaPage.locator('#spotlight article').count() !== 3 ||
-      await qaPage.locator('#excluded-list article').count() !== 16) {
+      await qaPage.locator('#excluded-list article').count() !== 18) {
     failures.push('workflow and requirements lost tools');
   }
   await qaPage.clock.setFixedTime(afterPilot);

@@ -46,6 +46,31 @@ export function latestStable(releases) {
   return latest;
 }
 
+const MAX_RELEASE_PAGES = 5;
+
+export async function findLatestStable(loadPage, loadLatest = null, maxPages = MAX_RELEASE_PAGES) {
+  for (let page = 1; page <= maxPages; page += 1) {
+    const releases = await loadPage(page);
+    const release = latestStable(releases);
+    if (release) return release;
+    if (releases.length < 100) return null;
+  }
+  if (loadLatest) {
+    try {
+      const latest = await loadLatest();
+      if (latest && !latest.draft && !latest.prerelease) {
+        if (!isText(latest.tag_name) || !isIsoDate(latest.published_at)) {
+          throw new Error('GitHub returned invalid release metadata.');
+        }
+        return latest;
+      }
+    } catch (error) {
+      if (error.status !== 404) throw error;
+    }
+  }
+  return null;
+}
+
 async function refreshRepository(repo) {
   const path = '/repos/' + repo;
   const metadata = await request(path);
@@ -59,11 +84,13 @@ async function refreshRepository(repo) {
     throw new Error('GitHub returned invalid repository metadata.');
   }
 
-  // Do not use /releases/latest: GitHub can mark an old release as "latest" (OpenCode marks
-  // v1.19.6). Use the newest published release that is not a draft or a prerelease.
-  const releases = await request(path + '/releases?per_page=100', true);
-  const release = latestStable(releases);
-  if (!release && releases.length === 100) throw new Error('No stable release in the first 100 entries.');
+  // Do not start with /releases/latest: GitHub can mark an old release as "latest" (OpenCode marks
+  // v1.19.6). Scan up to five pages of releases for the newest non-draft, non-prerelease entry,
+  // and fall back to /releases/latest only if earlier pages are saturated with prereleases.
+  const release = await findLatestStable(
+    (page) => request(path + '/releases?per_page=100&page=' + page, true),
+    () => request(path + '/releases/latest', false),
+  );
 
   return {
     repo,
@@ -108,6 +135,9 @@ async function refresh() {
   const repos = repositorySet(readData('tools.json'), readData('harnesses.json'));
   const current = readSnapshot();
   const targets = process.argv.includes('--missing') ? [...repos].filter((repo) => !Object.hasOwn(current, repo)) : [...repos];
+  if (!process.env.GH_TOKEN && targets.length * 2 > 60) {
+    console.warn('GH_TOKEN is not set. Unauthenticated GitHub requests are limited to 60 per hour and may stop before all ' + targets.length + ' repositories finish.');
+  }
   const updates = await collectUpdates(targets);
   if (updates.size > 0) {
     // Read the current snapshot before applying the updates.

@@ -66,11 +66,11 @@ test('expired pilot harness routes cannot match a sanctioned Google plan filter'
     { ...filter, providers: [...filter.providers], requirements: [] },
   );
   assert.deepEqual(evaluate(lastDay).matched.map(({ harness }) => harness.id).sort(),
-    ['antigravity-cli', 'hermes', 'oh-my-pi', 'opencode', 'pi']);
+    ['amp', 'antigravity-cli', 'fx', 'hermes', 'oh-my-pi', 'opencode', 'pi']);
   for (const now of [before, after]) {
     const { matched, excluded } = evaluate(now);
     assert.deepEqual(matched.map(({ harness }) => harness.id), ['antigravity-cli']);
-    for (const id of ['opencode', 'pi', 'hermes', 'oh-my-pi']) {
+    for (const id of ['opencode', 'pi', 'hermes', 'oh-my-pi', 'amp', 'fx']) {
       const route = excluded.find(({ harness }) => harness.id === id)!.harness.providers['google-ai-plan'];
       assert.equal(route.status, 'unverified');
       assert.equal(route.tone, 'dim');

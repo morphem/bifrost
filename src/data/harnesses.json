@@ -7,12 +7,12 @@
     "license": "GitHub Copilot CLI License (proprietary)",
     "repo": "github/copilot-cli",
     "homepage": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Official GitHub OAuth web/device flow, GHE.com (--host), Entra ID preview for EMU, and Copilot Fusion (--model fusion --fusion-tier standard|high|max; High/Max on Pro+, Business, Enterprise) in both Copilot CLI and the GitHub Copilot desktop app.",
+        "summary": "Official GitHub OAuth web/device flow, GHE.com (--host), Entra ID preview for EMU, and Copilot Fusion (--model fusion --fusion-tier standard|high|max; High/Max on Pro+, Business, Enterprise; standard AI Credit rates apply after the 30% promo ended 2026-12-31) in both Copilot CLI and the GitHub Copilot desktop app.",
         "enterpriseNote": "Controlled by Enterprise/Org policy toggles (the GitHub Copilot app policy is enabled by default and separate from the Copilot CLI policy), model allowlists, content exclusion, and audit logs. Monthly plans bill GitHub AI Credits (Enterprise 3,900/user/mo).",
         "sourceUrl": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app"
       },
@@ -84,8 +84,8 @@
       "schedules": "yes",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "Parallel sessions in dedicated Git worktrees and multi-repo Projects in the GitHub Copilot app, CLI /fleet subagents, /delegate to cloud sandboxes, Shift+Tab plan mode, recurring automations (/every, /after, app automations), MCP, skills, hooks (7 events), and plugin marketplaces.",
-      "sandboxNote": "Local and cloud sandboxes in GitHub Copilot app plus CLI /sandbox and --allow-tool / --deny-tool permissions."
+      "summary": "Parallel sessions in dedicated Git worktrees and multi-repo Projects in the GitHub Copilot app, CLI /fleet subagents, /delegate to cloud sandboxes, Shift+Tab plan mode, recurring automations (/every, /after, app automations), MCP (.copilot/mcp-config.json), skills (.copilot/skills/), hooks (7 events), and Agent Plugins 1.1 marketplaces.",
+      "sandboxNote": "Local and cloud sandboxes in GitHub Copilot app plus CLI /sandbox and --allow-tool / --deny-tool permissions. Built-in Computer Use is disabled by default when MCP sandboxing is enabled (opt in via sandbox.computerUseBypass, managed settings, or /sandbox)."
     },
     "surfaces": {
       "terminal": "yes",
@@ -151,6 +151,14 @@
       {
         "label": "Copilot Computer use (public preview)",
         "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use"
+      },
+      {
+        "label": "GitHub Copilot CLI license",
+        "url": "https://github.com/github/copilot-cli/blob/main/LICENSE.md"
+      },
+      {
+        "label": "GitHub Copilot CLI v1.0.129 release",
+        "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
       }
     ],
     "tools": {
@@ -158,8 +166,8 @@
       "browserUse": "partial",
       "computerUse": "partial",
       "webSearch": "partial",
-      "extensibilityNote": "MCP servers, SKILL.md, 7 lifecycle hooks, custom agents, plugin marketplaces.",
-      "summary": "CLI attaches/pastes images and PDFs (JPEG/PNG/GIF/WEBP/HEIC/HEIF); Browser use and Computer use (macOS/Windows, off by default, admin-controllable) are in public preview; Research agent web search."
+      "extensibilityNote": "MCP servers (.copilot/mcp-config.json), SKILL.md (.copilot/skills/), 7 lifecycle hooks, custom agents, Agent Plugins 1.1 marketplaces.",
+      "summary": "CLI attaches/pastes images, PDFs (JPEG/PNG/GIF/WEBP/HEIC/HEIF), and audio on GPT-6.3 Astra (v1.0.129); Browser use and Computer use (macOS/Windows, off by default, disabled under MCP sandboxing unless opted in, admin-controllable) are in public preview; Research agent web search."
     },
     "governance": {
       "infrastructureNote": "First-party signed GitHub binary & standalone desktop app; separate Enterprise policy toggles (Copilot app enabled by default); GitHub AI Credits & Generative AI Services Terms (no training on Business/Enterprise).",
@@ -181,7 +189,7 @@
     "license": "MIT",
     "repo": "anomalyco/opencode",
     "homepage": "https://opencode.ai/docs",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "official",
@@ -255,26 +263,26 @@
     },
     "agentic": {
       "subagents": "yes",
-      "parallel": "unverified",
+      "parallel": "yes",
       "worktreeIsolation": "unverified",
       "crossHarness": "no",
       "planMode": "yes",
       "schedules": "partial",
       "osSandbox": "no",
       "mcpClient": "yes",
-      "summary": "Built-in subagent tool, dedicated plan agent, background shell tasks (no cron), MCP servers, SKILL.md (reads .claude/skills and .agents/skills), plugins, and automatic compaction.",
+      "summary": "Built-in subagent tool with 2-level nested subagents by default (v2.6.0) and direct local session-to-session messaging, dedicated plan agent, background shell tasks (no cron), MCP servers, SKILL.md (reads .claude/skills and .agents/skills), plugins, and automatic compaction.",
       "sandboxNote": "Allow/ask/deny permission rules only; no built-in OS sandbox (Seatbelt/bubblewrap)."
     },
     "surfaces": {
       "terminal": "yes",
-      "desktop": "partial",
+      "desktop": "yes",
       "web": "yes",
       "ide": "yes",
       "headless": "yes",
       "sdk": "yes",
       "acpServer": "yes",
       "acpClient": "unverified",
-      "summary": "TUI, self-hostable Web UI (opencode serve, pair), beta Desktop app, VS Code extension, headless opencode run, @opencode/sdk, and native opencode acp."
+      "summary": "TUI, opencode-native Rust TUI preview (cli-rs), self-hostable Web UI (opencode serve, pair), native Rust on Rune Desktop app (graduated in v2.6.0, replacing Electron) with experimental Psychoscript GUI plugins on Desktop/Web/remote, VS Code extension, headless opencode run, @opencode/sdk, and native opencode acp."
     },
     "privacy": {
       "telemetryDefault": "none",
@@ -288,7 +296,7 @@
       "aaNote": "Rank 5/13 on GPT-6 Luna · Max ($0.16/task, 20.4 min wall time) in AA Coding Agent Index v2.1."
     },
     "bestFor": "Transparent, auditable open-source daily driver (MIT, zero default telemetry, formal GitHub Copilot partnership tracked in Copilot Usage Metrics API, optional EU/US no-training Go/Zen infra, Desktop-over-WSL2 workflow).",
-    "keyGap": "No built-in OS kernel sandbox (allow/ask/deny permission rules only); Desktop app is still marked beta and V2 Desktop-to-WSL2 server docs lag behind V1.",
+    "keyGap": "No built-in OS kernel sandbox (allow/ask/deny permission rules only); opencode-native Rust TUI and Psychoscript GUI plugins remain in preview.",
     "sources": [
       {
         "label": "OpenCode CLI provider account selection",
@@ -349,6 +357,14 @@
       {
         "label": "OpenCode request for per-session account selection",
         "url": "https://github.com/anomalyco/opencode/issues/54136"
+      },
+      {
+        "label": "OpenCode v2.6.0 release (native Rune desktop & nested subagents)",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      },
+      {
+        "label": "OpenCode v2.7.0 release",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
       }
     ],
     "tools": {
@@ -356,8 +372,8 @@
       "browserUse": "partial",
       "computerUse": "unverified",
       "webSearch": "yes",
-      "extensibilityNote": "MCP servers, SKILL.md (.claude/skills, .agents/skills), plugin hooks, custom commands, @opencode/sdk.",
-      "summary": "Desktop and Web clients support attaching, pasting, or dragging image files; built-in browser namespace controls the browser attached by the OpenCode Desktop app (tabs, snapshots, clicks, forms, screenshots, Lighthouse); web search & fetch included."
+      "extensibilityNote": "MCP servers, SKILL.md (.claude/skills, .agents/skills), plugin hooks, experimental Psychoscript GUI plugins, opencode_api in Code Mode (v2.7.0), custom commands, @opencode/sdk.",
+      "summary": "Desktop and Web clients support attaching, pasting, or dragging image files, plus Gemini audio and video read and inline audio/video input (v2.6.0); sandboxed built-in browser namespace controls the browser attached by the OpenCode Desktop app (tabs, snapshots, clicks, forms, screenshots, Lighthouse, H.264/AAC/HEVC playback); web search and Code Mode fetch included."
     },
     "governance": {
       "infrastructureNote": "MIT open source, zero vendor telemetry by default, own registered GitHub OAuth app (Ov23li8tweQw6odWQebz) under formal GitHub partnership (tracked as client opencode in GitHub Usage Metrics API since 2026-10-23), plus optional OpenCode Go/Zen managed hosting (EU & US regions, paid training endpoints blocked by default).",
@@ -376,10 +392,10 @@
     "name": "Claude Code",
     "tagline": "Anthropic's flagship coding harness with worktree-isolated subagents, 34 lifecycle hooks, OS sandboxing, and Bedrock/Vertex/Foundry support.",
     "openSource": false,
-    "license": "Proprietary (no license file)",
+    "license": "Proprietary (Anthropic Commercial Terms)",
     "repo": "anthropics/claude-code",
     "homepage": "https://code.claude.com/docs/en/overview",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -455,7 +471,7 @@
       "schedules": "yes",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "Parallel subagents with isolation: worktree, experimental agent teams, --permission-mode plan, /loop and desktop/cloud scheduled tasks, 34 hook events, MCP, skills, plugins, --fork-session, /rewind, and --chrome browser use.",
+      "summary": "Parallel subagents with isolation: worktree, experimental agent teams, --permission-mode plan, /loop and desktop/cloud scheduled tasks, 34 hook events, MCP (per-parameter deny/ask rules in v2.1.352, MCP-server skills GA in v2.1.353, MCP event subscriptions beta in v2.1.349), skills, plugins, --fork-session, /rewind, and --chrome browser use.",
       "sandboxNote": "Opt-in Seatbelt (macOS) and bubblewrap (Linux) OS sandboxing plus 6 permission modes."
     },
     "surfaces": {
@@ -467,7 +483,7 @@
       "sdk": "yes",
       "acpServer": "partial",
       "acpClient": "unverified",
-      "summary": "Terminal TUI, Claude Desktop, claude.ai/code web, VS Code & JetBrains extensions, headless -p, Agent SDK (Python/TS), and ACP via claude-agent-acp adapter."
+      "summary": "Terminal TUI, Claude Desktop, claude.ai/code web, VS Code & JetBrains extensions, headless -p, Agent SDK (Python/TS), and ACP via claude-agent-acp v0.120.1 (passes ACP v2)."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -478,7 +494,7 @@
     "benchmark": {
       "aaLunaScore": 22.2,
       "aaLunaCostUsd": 0.18,
-      "aaNote": "Rank 6/13 on GPT-6 Luna · Max ($0.18/task). Top Anthropic runs in AA v2.1: Opus 5.5 · Max = 58.2 ($12.61), Sonnet 5.5 · Max = 56.3 ($11.40)."
+      "aaNote": "Rank 6/13 on GPT-6 Luna · Max ($0.18/task). Top Anthropic runs in AA v2.1: Opus 5.5 · Max = 58.2 ($12.61), Sonnet 5.5 · Max = 56.3 ($11.40). Opus 5.6 and Sonnet 5.6 became default models in v2.1.354 (2026-12-21; AA v2.1 scores pending)."
     },
     "bestFor": "Deep Anthropic engineering workflows on Claude plans or corporate Bedrock/Vertex/Foundry tenants with mature worktrees, hooks, and OS sandboxing.",
     "keyGap": "Locked to Claude models (no native GitHub Copilot or OpenAI/Google routing) and no native ACP without the claude-agent-acp adapter.",
@@ -526,6 +542,14 @@
       {
         "label": "Claude Code computer use",
         "url": "https://code.claude.com/docs/en/computer-use"
+      },
+      {
+        "label": "Claude Code license (Anthropic Commercial Terms)",
+        "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md"
+      },
+      {
+        "label": "claude-agent-acp v0.120.1 release",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/releases/tag/v0.120.1"
       }
     ],
     "tools": {
@@ -533,7 +557,7 @@
       "browserUse": "yes",
       "computerUse": "yes",
       "webSearch": "yes",
-      "extensibilityNote": "MCP client, SKILL.md, 34 lifecycle hooks, CLAUDE.md/AGENTS.md, plugin marketplaces.",
+      "extensibilityNote": "MCP client (per-parameter rules, MCP-server skills GA, event subscriptions beta), SKILL.md, 34 lifecycle hooks, CLAUDE.md/AGENTS.md, plugin marketplaces.",
       "summary": "Image drag/drop & paste (Ctrl+V / Alt+V on Windows/WSL); Claude in Chrome extension (--chrome, direct Anthropic plan only, unsupported in WSL) plus Desktop browser pane; Computer use on macOS 14+ CLI and macOS/Windows Desktop (public beta for Team/Enterprise)."
     },
     "governance": {
@@ -542,7 +566,7 @@
     },
     "kind": "harness",
     "acpSupport": "partial",
-    "acpNote": "Through the `claude-agent-acp` adapter (`agentclientprotocol/claude-agent-acp`, v0.115.0; GitHub lists Apache-2.0 while registry metadata lists proprietary). No native ACP.",
+    "acpNote": "Through the `claude-agent-acp` adapter (`agentclientprotocol/claude-agent-acp`, v0.120.1, passes ACP v2; GitHub lists Apache-2.0 while registry metadata lists proprietary). No native ACP.",
     "subscriptions": "Claude Pro, Max, Ultra, Team, Enterprise (SSO); AWS Bedrock, Google Vertex AI, Azure AI Foundry; Anthropic API key",
     "plansLabel": "Claude plans · Bedrock · Vertex · Foundry",
     "tosTone": "amber",
@@ -556,7 +580,7 @@
     "license": "Apache-2.0",
     "repo": "openai/codex",
     "homepage": "https://github.com/openai/codex",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -571,8 +595,8 @@
       "chatgpt-plan": {
         "status": "native",
         "tone": "cyan",
-        "summary": "Native codex login (browser OAuth, device auth, and enterprise access token) for ChatGPT Plus, Pro, Team, and Enterprise. Select a separate login manually with CODEX_HOME.",
-        "sourceUrl": "https://developers.openai.com/codex/auth"
+        "summary": "Native codex login (browser OAuth, device auth, and enterprise access token) for ChatGPT Go, Plus, Pro, Business, and Enterprise. Select a separate login manually with CODEX_HOME.",
+        "sourceUrl": "https://learn.chatgpt.com/docs/auth"
       },
       "google-ai-plan": {
         "status": "no",
@@ -642,7 +666,7 @@
       "sdk": "yes",
       "acpServer": "partial",
       "acpClient": "unverified",
-      "summary": "Rust TUI, ChatGPT desktop app, Codex Cloud web, IDE extension, headless codex exec, TypeScript/Python SDK, app-server protocol, and ACP via codex-acp v2.13.0."
+      "summary": "Rust TUI (rust-v0.179.0–v0.180.0 with TUI/Cloud realtime voice features), ChatGPT desktop app, Codex Cloud web, IDE extension, headless codex exec (--effort, --verbosity), TypeScript/Python SDK, app-server protocol, and ACP via codex-acp v2.18.0 (passes ACP v2)."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -697,6 +721,10 @@
       {
         "label": "Codex credential isolation by home directory",
         "url": "https://github.com/openai/codex/blob/main/codex-rs/login/src/auth/storage.rs"
+      },
+      {
+        "label": "codex-acp v2.18.0 release",
+        "url": "https://github.com/agentclientprotocol/codex-acp/releases/tag/v2.18.0"
       }
     ],
     "tools": {
@@ -713,8 +741,8 @@
     },
     "kind": "harness",
     "acpSupport": "partial",
-    "acpNote": "Through `codex-acp` v2.13.0 (`agentclientprotocol/codex-acp`). The app-server protocol is a separate path.",
-    "subscriptions": "ChatGPT Plus, Pro, Team, Enterprise; AWS Bedrock; Azure custom provider; OpenAI API key; local `--oss` (Ollama)",
+    "acpNote": "Through `codex-acp` v2.18.0 (`agentclientprotocol/codex-acp`, passes ACP v2). The app-server protocol is a separate path.",
+    "subscriptions": "ChatGPT Go, Plus, Pro, Business, Enterprise; AWS Bedrock; Azure custom provider; OpenAI API key; local `--oss` (Ollama)",
     "plansLabel": "ChatGPT plans · Bedrock · Azure · Local",
     "tosTone": "cyan",
     "tosNote": "Use a separate CODEX_HOME for each login and select it manually. OpenAI forbids rotation to circumvent rate limits."
@@ -724,10 +752,10 @@
     "name": "Antigravity CLI (agy)",
     "tagline": "Google's official CLI and native ACP runtime for Gemini 4+, featuring built-in swarms, OS sandboxing, and the top AA v2.1 single-model score.",
     "openSource": false,
-    "license": "Proprietary (no license file)",
+    "license": "Proprietary (Google Antigravity Terms; no repo LICENSE file)",
     "repo": "google-antigravity/antigravity-cli",
     "homepage": "https://antigravity.google/docs/cli/acp",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -799,7 +827,7 @@
       "schedules": "yes",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "Native invoke_subagent, /swarm and /teamwork multi-agent boards with working-copy isolation, schedule cron tool, /plan, 6 hook events, MCP, .agents/skills, browser subagent, and search_web.",
+      "summary": "Native invoke_subagent, /swarm and /teamwork multi-agent boards with working-copy isolation (/swarm stops auto-switching models on quota exhaustion in 1.6.7), schedule cron tool, /plan, 6 hook events, MCP, .agents/skills, Agent Plugins 1.1.0 (1.6.1), browser subagent, and search_web.",
       "sandboxNote": "Built-in OS sandbox (--sandbox) using Linux namespaces, macOS sandbox-exec, and Windows AppContainer."
     },
     "surfaces": {
@@ -811,7 +839,7 @@
       "sdk": "yes",
       "acpServer": "yes",
       "acpClient": "unverified",
-      "summary": "Terminal TUI, Antigravity App desktop, Web UI, VS Code/JetBrains/Zed/Xcode extensions, headless agy -p, Python SDK, and native agy acp."
+      "summary": "Terminal TUI with agy agentview split-pane conversation manager (1.6.0), Antigravity App desktop, Web UI, VS Code/JetBrains/Zed/Xcode extensions, headless agy -p, --remote-agent sessions with /rewind and /diff (1.6.3), Python SDK, and native agy acp."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -854,6 +882,14 @@
       {
         "label": "Antigravity browser docs",
         "url": "https://antigravity.google/docs/browser/"
+      },
+      {
+        "label": "Google Antigravity Terms of Service",
+        "url": "https://antigravity.google/terms"
+      },
+      {
+        "label": "Antigravity CLI 1.6.7 release",
+        "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7"
       }
     ],
     "tools": {
@@ -861,11 +897,11 @@
       "browserUse": "yes",
       "computerUse": "unverified",
       "webSearch": "yes",
-      "extensibilityNote": "MCP client, .agents/skills, 6 hooks, GEMINI.md/AGENTS.md, Gemini extensions.",
-      "summary": "Browser subagent drives local Chrome 144+ over Chrome DevTools MCP (/browser); App built-in browser adds screenshots to conversation (personal accounts); OS desktop computer use is unverified."
+      "extensibilityNote": "MCP client, .agents/skills, Agent Plugins 1.1.0, 6 hooks, GEMINI.md/AGENTS.md, Gemini extensions.",
+      "summary": "Media-only prompts supported (1.6.1); Browser subagent drives local Chrome 144+ over Chrome DevTools MCP (/browser); App built-in browser adds screenshots to conversation (personal accounts); OS desktop computer use is unverified."
     },
     "governance": {
-      "infrastructureNote": "Proprietary Google runtime under 2026-12-01 Antigravity terms (unmodified agy permitted via ACP, headless -p, and single-user parallel workers); supports Vertex AI / Google Cloud billing.",
+      "infrastructureNote": "Proprietary Google runtime under 2026-12-01 Antigravity terms (unmodified agy permitted via ACP, headless -p, and single-user parallel workers); supports MDM admin_settings.json (1.5.32) and Vertex AI / Google Cloud billing.",
       "wslNote": "Official Windows PowerShell and CMD installs documented with Windows AppContainer sandboxing; WSL2 remote backend is unverified."
     },
     "kind": "harness",
@@ -884,7 +920,7 @@
     "license": "Apache-2.0",
     "repo": "cline/cline",
     "homepage": "https://docs.cline.bot/cli/cli-reference.md",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "official",
@@ -939,7 +975,7 @@
       "local-models": {
         "status": "cloud-api",
         "tone": "cyan",
-        "summary": "Supports local Ollama and LM Studio models.",
+        "summary": "First-class Local Models tab and cline local CLI (v4.1.29 / cli-v3.0.77) for Ollama and LM Studio with hardware sizing, model downloads, and context sliders.",
         "sourceUrl": "https://docs.cline.bot/running-models-locally/overview.md"
       }
     },
@@ -984,8 +1020,8 @@
       "aaLunaCostUsd": null,
       "aaNote": "Not included in the AA Coding Agent Index v2.1 GPT-6 Luna spread."
     },
-    "bestFor": "VS Code/JetBrains developers who want an open-source multi-surface harness using their Copilot seat cleanly through the VS Code LM API.",
-    "keyGap": "Copilot via VS Code LM API works inside VS Code (not standalone terminal CLI); Windows Desktop is still beta and telemetry defaults on.",
+    "bestFor": "VS Code and JetBrains developers who want an open-source multi-surface harness using Copilot through the VS Code LM API, enterprise clouds, or first-class local Ollama/LM Studio models (cline local).",
+    "keyGap": "Replit acquisition ends managed ClinePass and Cline Credits on 2027-01-15; Copilot via VS Code LM API works inside VS Code only (not standalone terminal CLI); non-interactive CLI requires trusted folders; telemetry defaults on.",
     "sources": [
       {
         "label": "Cline VS Code LM API provider",
@@ -1018,6 +1054,18 @@
       {
         "label": "Cline working with files & images",
         "url": "https://docs.cline.bot/core-workflows/working-with-files"
+      },
+      {
+        "label": "Replit acquires Cline announcement (2026-12-16)",
+        "url": "https://replit.com/news/replit-acquires-cline"
+      },
+      {
+        "label": "Cline v4.1.30 release (ClinePass & Credits sunset)",
+        "url": "https://github.com/cline/cline/releases/tag/v4.1.30"
+      },
+      {
+        "label": "Cline v4.1.29 release (Local Models & trusted folders)",
+        "url": "https://github.com/cline/cline/releases/tag/v4.1.29"
       }
     ],
     "tools": {
@@ -1026,10 +1074,10 @@
       "computerUse": "unverified",
       "webSearch": "partial",
       "extensibilityNote": "MCP client, SKILL.md (.claude/skills), SDK plugin hooks, .clinerules & AGENTS.md.",
-      "summary": "IDE attaches images, PDFs, CSVs, and Excel files; VS Code extension includes browser automation (clicks, typing, scrolling — browser-only, not OS desktop control)."
+      "summary": "IDE attaches images, PDFs, CSVs, and Excel files; VS Code extension includes browser automation (clicks, typing, scrolling — browser-only, not OS desktop control) and a first-class Local Models manager for Ollama and LM Studio (v4.1.29)."
     },
     "governance": {
-      "infrastructureNote": "Apache-2.0 open source across IDE, CLI, Desktop, and SDK; uses VS Code official Language Model API for GitHub Copilot seats without spoofing OAuth IDs; opt-out telemetry via DO_NOT_TRACK=1.",
+      "infrastructureNote": "Acquired by Replit on 2026-12-16; core Cline stays Apache-2.0 across IDE, CLI, Desktop, and SDK while managed ClinePass and Cline Credits shut down on 2027-01-15 (v4.1.30). Enforces a mandatory trusted-folder check before loading project rules, skills, hooks, or plugins (non-interactive CLI exits 1 in untrusted folders). Uses VS Code official Language Model API for Copilot seats; opt-out telemetry via DO_NOT_TRACK=1.",
       "wslNote": "VS Code extension runs on Windows (CLI has WSL rules-path fixes in changelog; Windows Desktop app is currently in beta)."
     },
     "kind": "harness",
@@ -1038,7 +1086,7 @@
     "subscriptions": "GitHub Copilot via official VS Code Language Model API; Bedrock, Vertex, OpenAI-compatible/LiteLLM, Ollama, LM Studio",
     "plansLabel": "Copilot via VS Code LM API · Clouds · Local",
     "tosTone": "cyan",
-    "tosNote": "Uses VS Code's sanctioned Language Model API for Copilot seats inside VS Code. Telemetry is on by default (`DO_NOT_TRACK=1` or `CLINE_TELEMETRY_DISABLED=1`)."
+    "tosNote": "Replit acquired Cline on 2026-12-16: core Cline remains Apache-2.0, while managed ClinePass and Cline Credits close on 2027-01-15. Uses VS Code's sanctioned Language Model API for Copilot seats inside VS Code and enforces a mandatory trusted-folder check. Telemetry is on by default (`DO_NOT_TRACK=1` or `CLINE_TELEMETRY_DISABLED=1`)."
   },
   {
     "id": "hermes",
@@ -1048,7 +1096,7 @@
     "license": "MIT",
     "repo": "NousResearch/hermes-agent",
     "homepage": "https://github.com/NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "official",
@@ -1061,13 +1109,13 @@
         "status": "unofficial",
         "tone": "amber",
         "summary": "Strict Anthropic reading: rejects Claude Pro OAuth; supports Claude Max with purchased extra usage only.",
-        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "chatgpt-plan": {
         "status": "official",
         "tone": "cyan",
         "summary": "Supports ChatGPT / Codex OAuth login.",
-        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "google-ai-plan": {
         "status": "official",
@@ -1077,31 +1125,34 @@
         "sourceUrl": "https://ai.dev/connect"
       },
       "opencode-go": {
-        "status": "cloud-api",
+        "status": "official",
         "tone": "cyan",
-        "summary": "Supports OpenCode Go API keys (tracked by Hermes quota plugin).",
-        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+        "summary": "Built-in opencode-go provider pinning the /zen/go/v1 relay with per-model API routing and opaque per-session cache headers.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "aws-bedrock": {
-        "status": "unverified",
-        "tone": "dim",
-        "summary": "Native Bedrock auth not verified in this pass."
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Built-in bedrock provider using the standard AWS SDK (boto3) credential chain and Converse API.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "google-vertex": {
-        "status": "unverified",
-        "tone": "dim",
-        "summary": "Native Vertex ADC not verified in this pass."
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Built-in vertex provider authenticating via OAuth2 service-account JSON or Application Default Credentials (ADC).",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "azure-foundry": {
-        "status": "unverified",
-        "tone": "dim",
-        "summary": "Native Foundry Entra ID not verified in this pass."
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Built-in azure-foundry provider for Azure OpenAI and Microsoft Foundry endpoints.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "custom-gateway": {
         "status": "cloud-api",
         "tone": "cyan",
         "summary": "Supports custom OpenAI-compatible API gateways and Nous Portal.",
-        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "local-models": {
         "status": "cloud-api",
@@ -1126,7 +1177,7 @@
       "schedules": "yes",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "delegate_task runs up to 10 parallel subagents with opt-in worktree_isolation, built-in cron scheduler, MCP client and server (mcp-serve), skills, hooks, and browser_exec.",
+      "summary": "delegate_task runs up to 10 parallel subagents with opt-in worktree_isolation, built-in cron scheduler, hermes machines SSH host control, MCP client and server (mcp-serve), skills, hooks, and browser_exec.",
       "sandboxNote": "Runs tools locally or inside Docker, SSH, Modal, Daytona, and Vercel sandbox backends."
     },
     "surfaces": {
@@ -1138,7 +1189,7 @@
       "sdk": "yes",
       "acpServer": "yes",
       "acpClient": "partial",
-      "summary": "TUI, Hermes Desktop, admin dashboard web, headless (hermes -z, chat -q --oneshot), Python library, native hermes acp, and labs copilot-acp client."
+      "summary": "TUI, Hermes Desktop, native Hermes Mobile apps for iOS and Android (v1.1.x), admin dashboard web, headless (hermes -z, chat -q --oneshot), hermes_sdk Python plugin SDK beta (v1.1.0), native hermes acp, and labs copilot-acp client."
     },
     "privacy": {
       "telemetryDefault": "opt-in",
@@ -1156,7 +1207,7 @@
     "sources": [
       {
         "label": "Hermes providers",
-        "url": "https://github.com/NousResearch/hermes-agent/blob/HEAD/website/docs/integrations/providers.md"
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       {
         "label": "Hermes Agent repository",
@@ -1197,6 +1248,14 @@
       {
         "label": "Hermes Google Gemini guide at v1.0.0",
         "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/guides/google-gemini.md"
+      },
+      {
+        "label": "Hermes Agent LICENSE (MIT with OAuth fork notice)",
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE"
+      },
+      {
+        "label": "Hermes Agent v1.1.0 release",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
       }
     ],
     "tools": {
@@ -1204,11 +1263,11 @@
       "browserUse": "yes",
       "computerUse": "yes",
       "webSearch": "yes",
-      "extensibilityNote": "MCP client & server (mcp-serve), agentskills.io, hooks, plugins, multi-format rules.",
-      "summary": "Clipboard image paste directly in CLI; browser_exec drives Chromium/Chrome CDP/cloud browsers; built-in background Computer Use across macOS, Windows, and Linux with any tool-capable model."
+      "extensibilityNote": "MCP client & server (mcp-serve), hermes_sdk Python plugin SDK beta, agentskills.io, hooks, plugins, multi-format rules.",
+      "summary": "Clipboard image paste in CLI, sub-2s Realtime Voice Chat (v1.1.0), browser_exec over Chromium/Chrome CDP/cloud browsers, and multi-step Computer Use across macOS, Windows, and Linux without a separate Mac driver."
     },
     "governance": {
-      "infrastructureNote": "MIT open source (Nous Research) with strict opt-in telemetry consent on first run and Docker/SSH/Modal/Daytona sandboxes; Copilot support lives in a labs plugin (use copilot-acp, avoid editor OAuth).",
+      "infrastructureNote": "MIT open source (Nous Research; the 2026-12-08 LICENSE file appends an OAuth credential non-reuse notice for forks, making GitHub SPDX report NOASSERTION/Other while code stays MIT) with strict opt-in telemetry consent on first run and Docker/SSH/Modal/Daytona sandboxes; Copilot support lives in a labs plugin (use copilot-acp, avoid editor OAuth).",
       "wslNote": "Native Windows is fully supported and WSL2 is documented; dashboard embedded /chat terminal requires POSIX PTY (WSL2-only on Windows)."
     },
     "kind": "harness",
@@ -1217,7 +1276,7 @@
     "subscriptions": "ChatGPT (Codex OAuth); Claude Max extra usage only; GitHub Copilot (`copilot-acp` labs plugin); OpenCode Go; Nous Portal; API keys; local models",
     "plansLabel": "ChatGPT · Copilot ACP · OpenCode Go · API keys",
     "tosTone": "cyan",
-    "tosNote": "Takes the strict reading of Anthropic terms (no Claude Pro OAuth). For Copilot, use `copilot-acp` (runs official Copilot CLI), not the `copilot` editor-OAuth path. See the harness comparison for Google AI login status."
+    "tosNote": "MIT source code with a 2026-12-08 LICENSE notice forbidding forks from reusing Nous Research's Google Cloud OAuth Client ID (GitHub SPDX reports NOASSERTION/Other). Takes the strict reading of Anthropic terms (no Claude Pro OAuth). For Copilot, use `copilot-acp` (runs official Copilot CLI), not the `copilot` editor-OAuth path. See the harness comparison for Google AI login status."
   },
   {
     "id": "goose",
@@ -1227,7 +1286,7 @@
     "license": "Apache-2.0",
     "repo": "aaif-goose/goose",
     "homepage": "https://github.com/aaif-goose/goose",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "unofficial",
@@ -1305,7 +1364,7 @@
       "schedules": "yes",
       "osSandbox": "partial",
       "mcpClient": "yes",
-      "summary": "Parallel subagents (5 by default), external agents via MCP/ACP, goose schedule --cron, MCP-native extensions, skills, and PreToolUse blocking hooks.",
+      "summary": "Parallel subagents (5 by default), external agents via MCP/ACP, goose schedule --cron, MCP-native extensions, skills, PreToolUse blocking hooks, and PostToolUse hooks receiving tool results and errors (v1.64.0).",
       "sandboxNote": "Three approval modes; extensions can run in Docker, but no built-in host OS kernel sandbox for shell commands."
     },
     "surfaces": {
@@ -1356,6 +1415,10 @@
       {
         "label": "Goose computer controller MCP",
         "url": "https://goose-docs.ai/docs/mcp/computer-controller-mcp"
+      },
+      {
+        "label": "Goose v1.64.0 release",
+        "url": "https://github.com/aaif-goose/goose/releases/tag/v1.64.0"
       }
     ],
     "tools": {
@@ -1363,11 +1426,11 @@
       "browserUse": "partial",
       "computerUse": "partial",
       "webSearch": "unverified",
-      "extensibilityNote": "MCP-native extensions, SKILL.md, PreToolUse blocking hooks, .goosehints/AGENTS.md.",
+      "extensibilityNote": "MCP-native extensions, SKILL.md, PreToolUse and PostToolUse hooks (v1.64.0), models.dev unified provider catalog (v1.64.0), .goosehints/AGENTS.md.",
       "summary": "Desktop source supports image drag/drop; browser automation via Playwright/Chrome DevTools MCP extensions; built-in Computer Controller extension provides macOS UI automation via Peekaboo CLI."
     },
     "governance": {
-      "infrastructureNote": "Apache-2.0 under Linux Foundation (AAIF) governance with opt-in telemetry prompt and first-class AWS Bedrock, Vertex AI, Azure Entra ID, and LiteLLM routing.",
+      "infrastructureNote": "Apache-2.0 under Linux Foundation (AAIF) governance with opt-in telemetry prompt, models.dev unified provider catalog (v1.64.0), and first-class AWS Bedrock, Vertex AI, Azure Entra ID, and LiteLLM routing.",
       "wslNote": "Recommended natively on Windows (Desktop installer/portable ZIP + Git Bash/PowerShell), and CLI also runs inside WSL."
     },
     "kind": "harness",
@@ -1386,7 +1449,7 @@
     "license": "Apache-2.0",
     "repo": "QwenLM/qwen-code",
     "homepage": "https://github.com/QwenLM/qwen-code",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -1446,7 +1509,7 @@
       "gheSso": "no",
       "windowsSupport": "native",
       "windowsNote": "PowerShell install section in README plus Desktop builds for Windows.",
-      "summary": "Telemetry off by default with Docker/Podman/Seatbelt/bubblewrap sandboxing, suited to OpenAI-compatible gateways and local models."
+      "summary": "Telemetry off by default with Docker/Podman/Seatbelt/bubblewrap sandboxing and self-contained AOT single executable (v0.33.1+, zero Node/Bun runtime), suited to OpenAI-compatible gateways and local models."
     },
     "agentic": {
       "subagents": "yes",
@@ -1469,7 +1532,7 @@
       "sdk": "yes",
       "acpServer": "yes",
       "acpClient": "yes",
-      "summary": "TUI, Desktop app, experimental qwen serve web shell, VS Code/Zed/JetBrains extensions, headless -p, TypeScript SDK, native qwen --acp server, and ACP client."
+      "summary": "TUI (single AOT binary since v0.33.1), Desktop app, experimental qwen serve web shell, VS Code/Zed/JetBrains extensions, headless -p, TypeScript and Python SDKs, native qwen --acp server, and ACP client."
     },
     "privacy": {
       "telemetryDefault": "none",
@@ -1504,6 +1567,10 @@
       {
         "label": "Qwen Code browser use",
         "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/browser-use/"
+      },
+      {
+        "label": "Qwen Code v0.36.0 release",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0"
       }
     ],
     "tools": {
@@ -1512,7 +1579,7 @@
       "computerUse": "partial",
       "webSearch": "yes",
       "extensibilityNote": "MCP client, SKILL.md, hooks, QWEN.md/AGENTS.md, plugins, ACP client executors.",
-      "summary": "Clipboard image paste (Ctrl+V / Alt+V) plus /model --vision bridge for text-only main models; Chrome Web Store browser extension (macOS/Linux); native CUA computer-use driver documented for upcoming 0.27.0 release."
+      "summary": "Clipboard image paste (Ctrl+V / Alt+V) plus /model --vision bridge for text-only main models; Chrome Web Store browser extension (macOS/Linux); built-in CUA computer-use driver."
     },
     "governance": {
       "infrastructureNote": "Apache-2.0 open source with telemetry strictly off by default and Seatbelt/Docker/Podman/bubblewrap sandboxing; acts as both ACP server and ACP client for Claude Code and Codex.",
@@ -1520,7 +1587,7 @@
     },
     "kind": "harness",
     "acpSupport": "yes",
-    "acpNote": "Native `qwen --acp` server AND ACP client that delegates to Claude Code (`claude-agent-acp`) and Codex executors.",
+    "acpNote": "Native `qwen --acp` server (ACP Registry runs `[\"--acp\"]` directly at v0.36.0, dropping `--experimental-skills`) AND ACP client that delegates to Claude Code (`claude-agent-acp`) and Codex executors.",
     "subscriptions": "Qwen / DashScope OAuth and API; OpenAI-compatible gateways; local Ollama and vLLM",
     "plansLabel": "Qwen / DashScope · OpenAI-compatible · Local",
     "tosTone": "cyan",
@@ -1534,7 +1601,7 @@
     "license": "MIT",
     "repo": "Kilo-Org/kilocode",
     "homepage": "https://kilo.ai/docs/code-with-ai/platforms/cli",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "unverified",
@@ -1619,7 +1686,7 @@
       "sdk": "partial",
       "acpServer": "yes",
       "acpClient": "unverified",
-      "summary": "TUI, Desktop, Cloud Agent web, VS Code & JetBrains extensions, headless kilo run --auto, plugin SDK, and native kilo acp."
+      "summary": "TUI (v7.11.3; active transition to v2 branch), Desktop, Cloud Agent web, VS Code and JetBrains extensions (jetbrains/v7.2.1 adds hosted Cloud Agent Manager and managed speech-to-text), headless kilo run --auto, plugin SDK, and native kilo acp."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -1665,7 +1732,7 @@
       "summary": "Desktop image viewer and image-capable model flags; built-in browser automation across VS Code, CLI (Playwright in kilo.jsonc), and Desktop in-app browser; web search & fetch included."
     },
     "governance": {
-      "infrastructureNote": "MIT OpenCode fork adding Unix OS sandboxing (Seatbelt/bubblewrap) and Kilo cloud platform; telemetry defaults on (KILO_TELEMETRY_LEVEL=off); no formal GitHub Copilot partnership.",
+      "infrastructureNote": "MIT OpenCode fork adding Unix OS sandboxing (Seatbelt/bubblewrap) and Kilo cloud platform (actively transitioning to the v2 branch while main is feature-frozen); telemetry defaults on (KILO_TELEMETRY_LEVEL=off); no formal GitHub Copilot partnership.",
       "wslNote": "Standalone Windows ZIP and VS Code on WSL are supported (Desktop supports WSL share folders); OS sandboxing is unavailable on native Windows."
     },
     "kind": "harness",
@@ -1684,7 +1751,7 @@
     "license": "MIT",
     "repo": "earendil-works/pi",
     "homepage": "https://github.com/earendil-works/pi",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "impersonation",
@@ -1709,7 +1776,7 @@
       "google-ai-plan": {
         "status": "official",
         "tone": "amber",
-        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v1.9.0 (PR #12614), /login google-ai-ultra signs in to the Google AI Ultra plan. Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v1.9.0 (PR #12614), /login google-ai-ultra signs in to the Google AI Ultra plan (Gemini Helium default on Ultra as of v1.12.0). Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
         "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key for confidential code.",
         "sourceUrl": "https://ai.dev/connect"
       },
@@ -1829,6 +1896,10 @@
       {
         "label": "Pi subscriptions docs at v1.9.0",
         "url": "https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/subscriptions.md"
+      },
+      {
+        "label": "Pi v1.12.0 release",
+        "url": "https://github.com/earendil-works/pi/releases/tag/v1.12.0"
       }
     ],
     "tools": {
@@ -1846,7 +1917,7 @@
     "kind": "harness",
     "acpSupport": "partial",
     "acpNote": "Through the registry adapter `pi-acp`. HAPI uses Pi's own JSON-line RPC.",
-    "subscriptions": "OAuth modules for Anthropic (Claude Pro/Max), ChatGPT/Codex, GitHub Copilot (impersonates VS Code Copilot Chat ID), OpenCode Go; Bedrock, Vertex, Azure, API keys",
+    "subscriptions": "Radius managed membership (v1.9.1+); OAuth modules for Anthropic (Claude Pro/Max; Opus/Sonnet 5.6), ChatGPT/Codex (GPT-6.3 Astra), GitHub Copilot (impersonates VS Code Copilot Chat ID), Google AI Ultra pilot, OpenCode Go; Bedrock, Vertex, Azure, API keys",
     "plansLabel": "Claude · ChatGPT · Copilot (impersonation) · Clouds",
     "tosTone": "amber",
     "tosNote": "Its GitHub Copilot OAuth module uses the VS Code Copilot Chat client ID (`Iv1.b507a08c87ecfe98`) and headers, which fails corporate OAuth audits. Its Anthropic OAuth module runs Claude plan credentials outside the Claude Code binary. See the harness comparison for Google AI login status."
@@ -1859,7 +1930,7 @@
     "license": "MIT",
     "repo": "can1357/oh-my-pi",
     "homepage": "https://github.com/can1357/oh-my-pi",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "impersonation",
@@ -2014,6 +2085,10 @@
       {
         "label": "OpenAI Terms of Use",
         "url": "https://openai.com/policies/terms-of-use/"
+      },
+      {
+        "label": "Oh My Pi v19.9.1 release",
+        "url": "https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1"
       }
     ],
     "tools": {
@@ -2025,7 +2100,7 @@
       "summary": "Clipboard image paste (Ctrl+V / Alt+V); built-in browser tool (Puppeteer over Chromium / CDP / Chrome relay); built-in computer tool driving native host desktop windows, screenshots, and AX tree."
     },
     "governance": {
-      "infrastructureNote": "MIT Pi fork with zero vendor telemetry and strong local/API tooling, but borrows OpenCode and Copilot CLI OAuth client IDs for GitHub Copilot and fingerprints Claude Code (disqualified for corporate seat audits).",
+      "infrastructureNote": "MIT Pi fork with zero vendor telemetry, omp pass / Stencil media budget, and auth-broker credential adoption (POST /v1/credential/adopt in v19.9.1), but borrows OpenCode and Copilot CLI OAuth client IDs for GitHub Copilot and fingerprints Claude Code (disqualified for corporate seat audits).",
       "wslNote": "Native Windows executable (omp.exe) via PowerShell; WSL is also mentioned in README; no standalone Desktop GUI."
     },
     "kind": "harness",
@@ -2034,17 +2109,17 @@
     "subscriptions": "60+ providers, including ChatGPT Codex OAuth, GitHub Copilot (borrows OpenCode ID on github.com and Copilot CLI ID on GHE.com), `antigravity-cli`, Bedrock, Vertex, Azure, Ollama",
     "plansLabel": "60+ providers · Impersonated Copilot · Antigravity",
     "tosTone": "violet",
-    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth. Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. Automatic rotation of subscription OAuth accounts at usage limits carries high enforcement risk. Google does not authorize the antigravity-cli provider. See the harness comparison for Google AI login status."
+    "tosNote": "The `antigravity-cli` provider drives `agy` inside Oh My Pi's loop on consumer OAuth, and v19.9.x adds auth-broker credential adoption (`POST /v1/credential/adopt`). Its GitHub Copilot module borrows OpenCode and Copilot CLI client IDs and mimics Copilot CLI headers, failing corporate OAuth audits. Automatic rotation of subscription OAuth accounts at usage limits carries high enforcement risk. Google does not authorize the antigravity-cli provider. See the harness comparison for Google AI login status."
   },
   {
     "id": "cursor-agent",
     "name": "Grok Build CLI (formerly Cursor Agent CLI)",
     "tagline": "Rebranded after SpaceX's August 2026 Cursor acquisition: native worktrees, OS sandbox profiles, /rewind, and high same-model benchmark rank.",
     "openSource": false,
-    "license": "Proprietary (no public source repository)",
+    "license": "Proprietary binaries (xAI/Cursor Terms; lagged Apache-2.0 source mirror)",
     "repo": null,
     "homepage": "https://docs.grok.com/build/overview",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -2161,6 +2236,14 @@
       {
         "label": "Grok Build headless & ACP",
         "url": "https://docs.grok.com/build/cli/headless-scripting"
+      },
+      {
+        "label": "Grok Build lagged source mirror license (Apache-2.0)",
+        "url": "https://github.com/xai-org/grok-build/blob/main/LICENSE"
+      },
+      {
+        "label": "xAI Terms of Service",
+        "url": "https://x.ai/legal/terms-of-service"
       }
     ],
     "tools": {
@@ -2172,7 +2255,7 @@
       "summary": "CLI documents /imagine (image generation, not image input) and web search flag; image input, browser use, and computer use are unverified after the SpaceX Grok Build rebrand."
     },
     "governance": {
-      "infrastructureNote": "Proprietary closed binary rebranded from Cursor to Grok Build after SpaceX acquisition (August 2026); Enterprise Privacy Mode (ZDR, no training) defaults on, but CLI telemetry and legacy Cursor plan continuity remain unverified.",
+      "infrastructureNote": "Proprietary closed binaries rebranded from Cursor to Grok Build after SpaceX acquisition (August 2026), with a lagged Apache-2.0 source mirror at xai-org/grok-build; Enterprise Privacy Mode (ZDR, no training) defaults on, but CLI telemetry and legacy Cursor plan continuity remain unverified.",
       "wslNote": "Separate Windows (PowerShell) and macOS/Linux/WSL installers documented; GUI-to-WSL2 backend is unverified."
     },
     "kind": "harness",
@@ -2191,7 +2274,7 @@
     "license": "MIT",
     "repo": "deepseek-ai/deepseek-harness",
     "homepage": "https://github.com/deepseek-ai/deepseek-harness",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "unverified",
@@ -2236,7 +2319,7 @@
       "custom-gateway": {
         "status": "cloud-api",
         "tone": "cyan",
-        "summary": "Supports DeepSeek API and providers via its pi-ai adapter.",
+        "summary": "Supports DeepSeek API and providers via its pi-ai 1.12.0 adapter.",
         "sourceUrl": "https://github.com/deepseek-ai/deepseek-harness"
       },
       "local-models": {
@@ -2261,8 +2344,8 @@
       "schedules": "partial",
       "osSandbox": "yes",
       "mcpClient": "yes",
-      "summary": "Plugin-first architecture with subagent-acp, subagent-claude-code, and subagent-codex cross-harness delegation, team board, plan/schedule/jobs packages, MCP, and browser/computer-use packages.",
-      "sandboxNote": "Built-in bubblewrap, Landlock, and Seatbelt OS sandbox backends."
+      "summary": "Plugin-first architecture (0.4.x pre-releases up to dsh-v0.4.1-alpha.1; 0 stable releases) with subagent-acp, subagent-claude-code, and subagent-codex cross-harness delegation, multi-folder workspaces, session full-text search, team board, plan/schedule/jobs packages, MCP, and browser/computer-use packages.",
+      "sandboxNote": "Built-in bubblewrap, Landlock (Python SDK Landlock fix in 0.4.x), and Seatbelt OS sandbox backends."
     },
     "surfaces": {
       "terminal": "unverified",
@@ -2304,6 +2387,10 @@
       {
         "label": "DeepSeek Desktop analytics README",
         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842/packages/client/product-analytics/README.md"
+      },
+      {
+        "label": "DeepSeek Harness dsh-v0.4.1-alpha.1 release",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1"
       }
     ],
     "tools": {
@@ -2312,7 +2399,7 @@
       "computerUse": "partial",
       "webSearch": "yes",
       "extensibilityNote": "Plugin-first architecture, MCP client, ACP server & client (drives Claude Code/Codex).",
-      "summary": "Durable local image attachments replayed in history; experimental browser-use and computer-use packages exist in repo; web search included."
+      "summary": "Durable local image attachments replayed in history; experimental browser-use and computer-use packages (with PowerShell and Windows Computer Use fixes in 0.4.x); session full-text search and web search included."
     },
     "governance": {
       "infrastructureNote": "MIT open-source alpha developer preview without a security audit; split telemetry (feedback-gated sessions vs always-on Desktop product analytics).",
@@ -2334,7 +2421,7 @@
     "license": "MIT",
     "repo": "langchain-ai/deepagents",
     "homepage": "https://docs.langchain.com/oss/python/deepagents/cli",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -2451,6 +2538,10 @@
       {
         "label": "Deep Agents CLI docs",
         "url": "https://docs.langchain.com/oss/python/deepagents/cli"
+      },
+      {
+        "label": "ACP Registry quarantine list",
+        "url": "https://github.com/agentclientprotocol/registry/blob/main/quarantine.json"
       }
     ],
     "tools": {
@@ -2467,7 +2558,7 @@
     },
     "kind": "harness",
     "acpSupport": "yes",
-    "acpNote": "Native `dcode --acp`. Also listed in the ACP registry as `deepagents` via the JS adapter `deepagents-acp` 0.1.7.",
+    "acpNote": "Native `dcode --acp` remains in the Python CLI (`deepagents==0.7.58` / `deepagents-code==0.2.30`). The ACP Registry entry `deepagents` (`deepagents-acp` 0.1.7) is currently quarantined (\"Missing npm dependency\").",
     "subscriptions": "Any tool-calling LLM through API keys, LangChain cloud integrations, or local models (Ollama, vLLM); no consumer-plan login found",
     "plansLabel": "API keys · LangChain clouds · Local",
     "tosTone": "cyan",
@@ -2481,7 +2572,7 @@
     "license": "Apache-2.0",
     "repo": "mistralai/mistral-vibe",
     "homepage": "https://docs.mistral.ai/vibe/code/overview",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -2540,8 +2631,8 @@
       "copilotPosture": "none",
       "gheSso": "no",
       "windowsSupport": "native",
-      "windowsNote": "Install uv via PowerShell, then install Vibe natively on Windows.",
-      "summary": "Official European vendor Apache-2.0 harness with native Windows support and offline models, but lacks an OS sandbox and defaults telemetry on."
+      "windowsNote": "Install uv via PowerShell, then install Vibe natively on Windows; ships a windows-aarch64 ACP binary.",
+      "summary": "Official European vendor Apache-2.0 harness with native Windows support, MDM managed_config.toml and managed hooks (v3.2.4+), and offline models, but lacks a local OS sandbox and defaults telemetry on."
     },
     "agentic": {
       "subagents": "yes",
@@ -2549,10 +2640,10 @@
       "worktreeIsolation": "unverified",
       "crossHarness": "partial",
       "planMode": "partial",
-      "schedules": "partial",
+      "schedules": "yes",
       "osSandbox": "no",
       "mcpClient": "yes",
-      "summary": "Up to 32 concurrent subagents, user-defined plan agent, background processes (no cron), MCP, .vibe/skills and .agents/skills, and hooks.toml.",
+      "summary": "Up to 32 concurrent subagents, user-defined plan agent, /loop repeating schedules with pause/resume manager (v3.2.10), /goal sessions with USD cost budgets (v3.2.5), background processes, MCP, .vibe/skills and .agents/skills, and hooks.toml.",
       "sandboxNote": "4 approval policies only; no built-in local OS sandbox."
     },
     "surfaces": {
@@ -2595,6 +2686,10 @@
       {
         "label": "Mistral Vibe configuration reference",
         "url": "https://docs.mistral.ai/vibe/code/cli/configuration-reference"
+      },
+      {
+        "label": "Mistral Vibe v3.2.10 release",
+        "url": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.10"
       }
     ],
     "tools": {
@@ -2606,12 +2701,12 @@
       "summary": "Clipboard image paste (Ctrl+V / Alt+V / /paste-image) and ACP image blocks; web search connector; built-in browser and computer use are unverified."
     },
     "governance": {
-      "infrastructureNote": "Apache-2.0 official European vendor harness (Mistral) supporting offline local OpenAI-compatible servers; telemetry defaults on (enable_telemetry = false); no local OS sandbox.",
+      "infrastructureNote": "Apache-2.0 official European vendor harness (Mistral) supporting MDM-deployed managed_config.toml and managed hooks (hooks.toml, hooks.d/*.toml) plus offline local OpenAI-compatible servers; telemetry defaults on (enable_telemetry = false); no local OS sandbox.",
       "wslNote": "Native Windows install via uv PowerShell; WSL2 workflow is unverified."
     },
     "kind": "harness",
     "acpSupport": "yes",
-    "acpNote": "Native `vibe-acp` server alongside TUI, Web, Desktop, and VS Code extension.",
+    "acpNote": "Native `vibe-acp` server (including `windows-aarch64` binary and ACP `session/set_title` in v3.2.10) alongside TUI, Web, Desktop, and VS Code extension.",
     "subscriptions": "Mistral API and subscriptions; OpenAI-compatible local/offline servers",
     "plansLabel": "Mistral · Local OpenAI-compatible",
     "tosTone": "amber",
@@ -2625,7 +2720,7 @@
     "license": "Proprietary (AWS)",
     "repo": "kirodotdev/Kiro",
     "homepage": "https://kiro.dev/docs/cli/",
-    "verifiedAt": "2026-12-07",
+    "verifiedAt": "2027-01-01",
     "providers": {
       "github-copilot": {
         "status": "no",
@@ -2708,7 +2803,7 @@
       "sdk": "unverified",
       "acpServer": "yes",
       "acpClient": "unverified",
-      "summary": "Terminal CLI 3.0 (CLI desktop app retired), headless --no-interactive, native kiro-cli acp, paired with separate Kiro IDE."
+      "summary": "Terminal CLI (v3.14.0 adds kmux layout and multiplexing commands; CLI desktop app retired in 3.0), headless --no-interactive (emits stderr credit stats), native kiro-cli acp, paired with separate Kiro IDE."
     },
     "privacy": {
       "telemetryDefault": "on",
@@ -2743,6 +2838,10 @@
       {
         "label": "Kiro CLI image input",
         "url": "https://kiro.dev/docs/cli/chat/images/"
+      },
+      {
+        "label": "Kiro License Terms",
+        "url": "https://kiro.dev/license/"
       }
     ],
     "tools": {
@@ -2766,18 +2865,399 @@
     "tosNote": "Telemetry is on by default on free and individual tiers. Native Windows support lists Windows 11 (PowerShell); CLI desktop app retired in 3.0."
   },
   {
+    "id": "amp",
+    "name": "Amp",
+    "tagline": "Proprietary multi-model coding platform with cloud sandbox Orbs, native desktop/mobile/CLI sync, enterprise SSO/MDR, and an Apache-2.0 ACP v2 adapter.",
+    "openSource": false,
+    "license": "Proprietary (Amp CLI; Apache-2.0 amp-acp adapter)",
+    "repo": null,
+    "homepage": "https://ampcode.com",
+    "verifiedAt": "2027-01-01",
+    "providers": {
+      "github-copilot": {
+        "status": "unofficial",
+        "tone": "amber",
+        "summary": "Connects via Amp for Copilot device authorization or personal token in Model Routing, sending requests from Amp's servers; requires Copilot CLI enabled in GitHub settings, with no formal GitHub partner announcement.",
+        "enterpriseNote": "Corporate security teams must review cloud credential storage on Amp's servers and the absence of a formal GitHub Copilot partner agreement.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "claude-plan": {
+        "status": "unofficial",
+        "tone": "amber",
+        "summary": "Links up to 10 Claude subscriptions in Model Routing and runs Claude Agent SDK on Amp's servers with automatic rotation across linked accounts at usage limits.",
+        "enterpriseNote": "Server-side Claude Agent SDK execution and multi-subscription rotation carry Anthropic Terms of Service risk; use Bedrock, Vertex, or API keys in organizations.",
+        "sourceUrl": "https://ampcode.com/docs/model-selector"
+      },
+      "chatgpt-plan": {
+        "status": "official",
+        "tone": "cyan",
+        "summary": "Listed on OpenAI's official Sign in with ChatGPT plan-usage partner list (ChatGPT Go, Plus, Pro, and Business); also supports legacy direct OpenAI login.",
+        "sourceUrl": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+      },
+      "google-ai-plan": {
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): eligible for personal Google AI Ultra accounts with a separate monthly allowance. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key or Vertex AI for confidential code.",
+        "sourceUrl": "https://ai.dev/connect"
+      },
+      "opencode-go": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Built-in OpenCode Go connection in Model Routing with usage limit tracking.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "aws-bedrock": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Supported as a first-class cloud platform connection in personal and workspace Model Routing.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "google-vertex": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Supported via Google Cloud Agent Platform (Vertex) in Model Routing.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "azure-foundry": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Supported via Microsoft Foundry (Azure AI Foundry) in Model Routing.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "custom-gateway": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Supports OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway, ngrok AI Gateway, Ollama Cloud, and custom OpenAI- or Anthropic-compatible URLs.",
+        "sourceUrl": "https://ampcode.com/docs/customize/model-routing"
+      },
+      "local-models": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "Amp sends model requests from its own servers; supports Ollama Cloud or public custom URLs rather than direct localhost Ollama."
+      }
+    },
+    "enterprise": {
+      "copilotPosture": "unverified",
+      "gheSso": "yes",
+      "windowsSupport": "native",
+      "windowsNote": "Native Windows 10/11 desktop app (x64 and ARM64) with built-in runner; CLI installs via PowerShell (irm https://ampcode.com/install.ps1 | iex) or WSL.",
+      "summary": "SOC 2 Type II proprietary platform with SAML/OIDC SSO, SCIM, SIEM audit logs, MCP registry allowlists, allowed-model controls, Minimal Data Retention, and self-hosted Kubernetes Orbs."
+    },
+    "agentic": {
+      "subagents": "yes",
+      "parallel": "yes",
+      "worktreeIsolation": "partial",
+      "crossHarness": "partial",
+      "planMode": "partial",
+      "schedules": "yes",
+      "osSandbox": "yes",
+      "mcpClient": "yes",
+      "summary": "Parallel Task and Read Thread subagents, Puck meta-agent, cloud Orbs per thread, repeating natural-language Automations and webhooks, MCP servers, TypeScript/JavaScript plugins, skills, and AGENTS.md.",
+      "sandboxNote": "Cloud Orbs isolate each thread in its own ephemeral VM (E2B or self-hosted Kubernetes); local CLI runs tools without approval by default and without a host OS sandbox."
+    },
+    "surfaces": {
+      "terminal": "yes",
+      "desktop": "yes",
+      "web": "yes",
+      "ide": "partial",
+      "headless": "yes",
+      "sdk": "yes",
+      "acpServer": "partial",
+      "acpClient": "no",
+      "summary": "Terminal TUI and execute mode (amp -x / -ox), ampcode.com Web UI, native macOS/Windows/Linux/iOS/Android apps, TypeScript and Python SDKs, and ACP via Apache-2.0 amp-acp v0.15.0 (passes ACP v2)."
+    },
+    "privacy": {
+      "telemetryDefault": "on",
+      "optOut": "Cloud-hosted thread sync and server-side model routing are core to Amp; Enterprise plans disable model training and enable Minimal Data Retention (MDR).",
+      "tone": "amber",
+      "summary": "Cloud-routed proprietary service with SOC 2 Type II and Minimal Data Retention; thread data and routing pass through Amp infrastructure."
+    },
+    "benchmark": {
+      "aaLunaScore": null,
+      "aaLunaCostUsd": null,
+      "aaNote": "Not included in the AA Coding Agent Index v2.1 GPT-6 Luna spread."
+    },
+    "bestFor": "Teams and multi-device builders wanting cloud sandbox Orbs, cross-device web/mobile/desktop/CLI sync, enterprise SSO/MDR, and multi-provider Model Routing.",
+    "keyGap": "Proprietary cloud-routed architecture (no direct localhost Ollama), local CLI runs tools without approval or an OS sandbox by default, and Claude/Copilot subscription bridges carry terms risk.",
+    "sources": [
+      {
+        "label": "Amp homepage",
+        "url": "https://ampcode.com"
+      },
+      {
+        "label": "Amp pricing",
+        "url": "https://ampcode.com/pricing"
+      },
+      {
+        "label": "Amp Terms of Service",
+        "url": "https://ampcode.com/terms"
+      },
+      {
+        "label": "Amp Security Reference",
+        "url": "https://ampcode.com/security"
+      },
+      {
+        "label": "Amp Model Routing docs",
+        "url": "https://ampcode.com/docs/customize/model-routing"
+      },
+      {
+        "label": "Amp Model Selector & subscriptions",
+        "url": "https://ampcode.com/docs/model-selector"
+      },
+      {
+        "label": "Amp Orbs overview",
+        "url": "https://ampcode.com/docs/orbs"
+      },
+      {
+        "label": "Amp Web Use docs",
+        "url": "https://ampcode.com/docs/web-use"
+      },
+      {
+        "label": "Amp Automations & Webhooks",
+        "url": "https://ampcode.com/docs/orbs/automations"
+      },
+      {
+        "label": "Amp CLI docs",
+        "url": "https://ampcode.com/docs/cli"
+      },
+      {
+        "label": "Amp SDK docs",
+        "url": "https://ampcode.com/docs/sdk"
+      },
+      {
+        "label": "Amp for Windows",
+        "url": "https://ampcode.com/docs/apps/windows"
+      },
+      {
+        "label": "Amp Minimal Data Retention",
+        "url": "https://ampcode.com/docs/enterprise/minimal-data-retention"
+      },
+      {
+        "label": "amp-acp adapter repository (Apache-2.0)",
+        "url": "https://github.com/tao12345666333/amp-acp"
+      },
+      {
+        "label": "ACP Registry entry for amp-acp",
+        "url": "https://github.com/agentclientprotocol/registry/blob/main/amp-acp/agent.json"
+      },
+      {
+        "label": "OpenAI Sign in with ChatGPT partners",
+        "url": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "yes",
+      "computerUse": "partial",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP servers (enterprise registry allowlist), TypeScript/JavaScript plugins (@ampcode/plugin), skills, AGENTS.md, Puck meta-agent.",
+      "summary": "Direct image, PDF, audio, and video attachments; Orb Web Use drives a full Chrome instance with saved login profiles and an interactive Desktop/Portals view; web search included."
+    },
+    "governance": {
+      "infrastructureNote": "Proprietary platform (Amp Frontier Corporation) with SOC 2 Type II, SAML/OIDC SSO, SCIM, SIEM audit logs, Minimal Data Retention (MDR), and optional self-hosted Kubernetes Orbs; model requests route through Amp's servers (published egress IPs).",
+      "wslNote": "Native Windows desktop app (x64/ARM64) with built-in runner and PowerShell CLI installer; CLI also supports WSL."
+    },
+    "kind": "harness",
+    "acpSupport": "yes",
+    "acpNote": "Through the Apache-2.0 `amp-acp` adapter (`tao12345666333/amp-acp` v0.15.0 in the official ACP Registry; passes ACP v2). No built-in native ACP server flag.",
+    "subscriptions": "Amp credits and plans (Hobby, Megawatt, Gigawatt, Teams, Enterprise); Sign in with ChatGPT; Google AI Ultra pilot; Claude subscriptions (server-side SDK, up to 10 accounts); GitHub Copilot (Amp for Copilot); OpenCode Go; Bedrock, Vertex, Azure Foundry, gateways",
+    "plansLabel": "Amp · ChatGPT · Google Ultra pilot · Clouds",
+    "tosTone": "amber",
+    "tosNote": "Sign in with ChatGPT is an official OpenAI partner route, and Google AI Ultra is in the 30-day pilot (through 2027-01-09, Unpaid Services data terms). Server-side Claude Agent SDK routing with multi-account rotation and non-partner GitHub Copilot bridging carry provider terms risk."
+  },
+  {
+    "id": "fx",
+    "name": "fx",
+    "tagline": "Vercel Labs' experimental Apache-2.0 Zig coding agent with native fx acp, zero product telemetry, libfx JS/WASM SDK, and multi-provider sign-in.",
+    "openSource": true,
+    "license": "Apache-2.0",
+    "repo": "vercel-labs/fx",
+    "homepage": "https://fx.sh",
+    "verifiedAt": "2027-01-01",
+    "providers": {
+      "github-copilot": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "No GitHub Copilot sign-in."
+      },
+      "claude-plan": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "No Claude consumer plan sign-in; access Claude models via Vercel AI Gateway or an Anthropic-compatible custom connection."
+      },
+      "chatgpt-plan": {
+        "status": "official",
+        "tone": "cyan",
+        "summary": "Built-in fx login codex supports ChatGPT Plus, Pro, Business, Enterprise, and Edu subscriptions (Vercel is an official OpenAI Sign in with ChatGPT partner).",
+        "sourceUrl": "https://fx.sh/docs/getting-started/authentication"
+      },
+      "google-ai-plan": {
+        "status": "official",
+        "tone": "amber",
+        "summary": "Official Google AI Ultra 30-day pilot (through 2027-01-09): since v0.0.20, fx login google signs in directly to Google with fx's registered OAuth client. Re-login every 7 days. Personal Ultra only; Google AI Pro is not eligible.",
+        "enterpriseNote": "Unpaid Services data terms: Google may log prompts and code and use them to train models; use a paid Gemini API key (GEMINI_API_KEY) for confidential code.",
+        "sourceUrl": "https://ai.dev/connect"
+      },
+      "opencode-go": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "Not a built-in provider; OpenAI- or Anthropic-compatible endpoints can be configured as custom connections."
+      },
+      "aws-bedrock": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "No direct AWS IAM Bedrock auth in CLI; Bedrock is reachable only as an upstream route behind Vercel AI Gateway."
+      },
+      "google-vertex": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "No direct Google Vertex AI ADC support documented."
+      },
+      "azure-foundry": {
+        "status": "no",
+        "tone": "dim",
+        "summary": "No direct Azure Entra ID auth documented; compatible endpoints can be added as custom connections."
+      },
+      "custom-gateway": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Native Vercel AI Gateway (Vercel account, Token Pass, or AI_GATEWAY_API_KEY) plus custom OpenAI- or Anthropic-compatible endpoints (OpenRouter, gateways) in ~/.fx/settings.json.",
+        "sourceUrl": "https://fx.sh/docs/configure-fx/custom-model-connections"
+      },
+      "local-models": {
+        "status": "cloud-api",
+        "tone": "cyan",
+        "summary": "Supports local Ollama and vLLM via custom openai-chat-completions, openai-responses, or anthropic-messages connections.",
+        "sourceUrl": "https://fx.sh/docs/configure-fx/custom-model-connections"
+      }
+    },
+    "enterprise": {
+      "copilotPosture": "none",
+      "gheSso": "no",
+      "windowsSupport": "unverified",
+      "windowsNote": "Native CLI binary ships for macOS and Linux (x64, arm64) only; no native Windows CLI binary (only the libfx JavaScript library falls back to WebAssembly on Windows).",
+      "summary": "Experimental 0.0.x Apache-2.0 binary with zero product telemetry and optional Vercel AI Gateway Zero Data Retention, but no local OS sandbox and no native Windows CLI."
+    },
+    "agentic": {
+      "subagents": "yes",
+      "parallel": "yes",
+      "worktreeIsolation": "no",
+      "crossHarness": "no",
+      "planMode": "no",
+      "schedules": "no",
+      "osSandbox": "no",
+      "mcpClient": "yes",
+      "summary": "Named parallel subagents in the same workspace with crash auto-recovery on resume, multiple terminal instances, MCP client with /trust approval, skills, agent profiles, and /undo for file edits.",
+      "sandboxNote": "CLI runs shell commands with your user account's access and defaults to auto permission mode (use --ask for manual approval); experimental Vercel Sandbox execution is dev-channel/opt-in only."
+    },
+    "surfaces": {
+      "terminal": "yes",
+      "desktop": "no",
+      "web": "no",
+      "ide": "no",
+      "headless": "yes",
+      "sdk": "yes",
+      "acpServer": "yes",
+      "acpClient": "no",
+      "summary": "Fast native Zig TUI (v0.0.21), headless fx ask (--json, --stream-events), native fx acp (ACP v1 over stdio), and libfx JS/TS library (native addon on macOS/Linux plus WebAssembly for browsers and Windows)."
+    },
+    "privacy": {
+      "telemetryDefault": "none",
+      "optOut": "Sends no product telemetry, analytics, or automatic crash reports. Auto-updates check releases.fx.sh every 30 minutes without machine IDs; disable with FX_AUTO_UPGRADE=0 or fx config set auto_upgrade false.",
+      "tone": "cyan",
+      "summary": "Zero product telemetry or analytics; optional browser-encrypted /trace sharing expires after 48 hours."
+    },
+    "benchmark": {
+      "aaLunaScore": null,
+      "aaLunaCostUsd": null,
+      "aaNote": "Not included in the AA Coding Agent Index v2.1 GPT-6 Luna spread."
+    },
+    "bestFor": "macOS and Linux developers wanting a fast, zero-telemetry Apache-2.0 Zig CLI with native ACP, libfx JS/WASM embedding, and clean ChatGPT, AI Gateway, or local Ollama routing.",
+    "keyGap": "Experimental 0.0.x stability (breaking changes possible between releases), no local OS sandbox (defaults to auto permission mode), and no native Windows CLI binary.",
+    "sources": [
+      {
+        "label": "fx homepage",
+        "url": "https://fx.sh"
+      },
+      {
+        "label": "fx repository",
+        "url": "https://github.com/vercel-labs/fx"
+      },
+      {
+        "label": "fx authentication docs",
+        "url": "https://fx.sh/docs/getting-started/authentication"
+      },
+      {
+        "label": "fx installation docs",
+        "url": "https://fx.sh/docs/getting-started/installation"
+      },
+      {
+        "label": "fx ACP server docs",
+        "url": "https://fx.sh/docs/using-fx/acp"
+      },
+      {
+        "label": "fx stability and auto mode",
+        "url": "https://fx.sh/docs/stability"
+      },
+      {
+        "label": "fx privacy policy",
+        "url": "https://fx.sh/privacy"
+      },
+      {
+        "label": "fx custom model connections",
+        "url": "https://fx.sh/docs/configure-fx/custom-model-connections"
+      },
+      {
+        "label": "fx subagents docs",
+        "url": "https://fx.sh/docs/capabilities/subagents"
+      },
+      {
+        "label": "libfx JavaScript/WebAssembly SDK",
+        "url": "https://fx.sh/docs/lib"
+      },
+      {
+        "label": "Google AI Studio: Google AI Ultra plan in eligible coding agents",
+        "url": "https://ai.dev/connect"
+      }
+    ],
+    "tools": {
+      "vision": "yes",
+      "browserUse": "no",
+      "computerUse": "no",
+      "webSearch": "yes",
+      "extensibilityNote": "MCP client, skills, AGENTS.md, agent profiles, libfx JS/WASM custom tools, signed --control-dir IPC.",
+      "summary": "PNG, JPEG, GIF, and WebP image attachments (/paste, /image, --image, @file) with vision fallback helper models; built-in web_search and public-only web_fetch; no built-in browser or computer use."
+    },
+    "governance": {
+      "infrastructureNote": "Apache-2.0 experimental (0.0.x) Vercel Labs project with zero product telemetry, direct-to-provider traffic, and optional Vercel AI Gateway Zero Data Retention; forks must register their own Google OAuth client ID instead of reusing fx's.",
+      "wslNote": "CLI ships native binaries for macOS and Linux (x64/arm64) only; Windows users need WSL/Linux for the CLI or WebAssembly via libfx."
+    },
+    "kind": "harness",
+    "acpSupport": "yes",
+    "acpNote": "Native `fx acp` (ACP v1 over stdio) exposing provider, model, mode, effort, fast, and ultrafast selectors; not yet in the ACP Registry.",
+    "subscriptions": "Vercel AI Gateway (Vercel account, Token Pass, or API key); Google AI Ultra pilot or Gemini API key; ChatGPT subscriptions (`fx login codex`); SuperGrok/X Premium (`fx login grok`); Ollama, vLLM, OpenRouter",
+    "plansLabel": "AI Gateway · Google Ultra pilot · ChatGPT · Local",
+    "tosTone": "amber",
+    "tosNote": "Experimental 0.0.x release whose CLI defaults to auto permission mode without a local OS sandbox (use `--ask` for manual approval). Google AI Ultra sign-in runs under Google's 30-day pilot (through 2027-01-09) and Unpaid Services terms. Forks must register their own Google OAuth client."
+  },
+  {
     "id": "acp-protocol",
     "name": "Agent Client Protocol (ACP)",
     "repo": "agentclientprotocol/agent-client-protocol",
     "license": "Apache-2.0",
     "acpSupport": "yes",
-    "acpNote": "ACP connects code editors to coding agents. Each agent supplies its own authentication.",
+    "acpNote": "ACP (v1.26.1 / schema-v1.39.1 / schema-v2.0.0-beta.9) connects code editors to coding agents. Stabilized auth status, speed option, session titles, and session options; unstable quota/status, session/rewind, and token_usage. Nightly ACP v2 compatibility probing reports 3 passing agents: amp-acp (v0.15.0), claude-acp (v0.120.1), and codex-acp (v2.18.0). Each agent supplies its own authentication.",
     "subscriptions": "Not applicable. Each agent owns its own auth and billing.",
     "plansLabel": "Billing per agent",
     "tosTone": "dim",
     "tosNote": "The protocol adds no terms. The provider terms of the agent behind it apply.",
     "kind": "protocol",
-    "verifiedAt": "2026-12-14",
+    "verifiedAt": "2027-01-01",
     "sources": [
       {
         "label": "Agent Client Protocol",
@@ -2786,6 +3266,10 @@
       {
         "label": "ACP introduction",
         "url": "https://agentclientprotocol.com/get-started/introduction"
+      },
+      {
+        "label": "ACP v1.26.1 release",
+        "url": "https://github.com/agentclientprotocol/agent-client-protocol/releases/tag/v1.26.1"
       }
     ]
   }

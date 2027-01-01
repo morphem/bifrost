@@ -2,7 +2,7 @@ import type { HarnessProviderId, SourceRef, SubscriptionId } from '../core/types
 
 export const playbookHost = 'paseo';
 export const playbookWorkflow = 'ind-multi-sub';
-export const checked = '2026-12-14';
+export const checked = '2027-01-01';
 
 export const clients = [
   { harnessId: 'codex-cli', providerId: 'chatgpt-plan', planId: 'chatgpt-plus', name: 'Codex CLI · ChatGPT Plus' },
@@ -69,7 +69,7 @@ export const playbooks: Playbook[] = [
       { label: 'Paseo · custom profiles', url: 'https://github.com/getpaseo/paseo/blob/main/docs/custom-providers.md#multiple-profiles-for-the-same-provider' },
       { label: 'Paseo · account scope', url: 'https://github.com/getpaseo/paseo/pull/11149' },
       { label: 'OpenAI · CODEX_HOME', url: 'https://developers.openai.com/codex/config-advanced' },
-      { label: 'OpenAI · credential storage', url: 'https://developers.openai.com/codex/auth' },
+      { label: 'OpenAI · credential storage', url: 'https://learn.chatgpt.com/docs/auth' },
       { label: 'Anthropic · CLAUDE_CONFIG_DIR', url: 'https://code.claude.com/docs/en/env-vars' },
     ],
   },
@@ -84,10 +84,11 @@ export const playbooks: Playbook[] = [
       { text: 'Check the transcript. In Paseo, set the dictation provider to OpenAI, the base URL to the server origin, the model to whisper-1 and the language to pl.' },
       { text: 'Dictate a filename, a number and a negation on the phone. Wait for the final draft. Correct all three before sending. If the draft cannot be edited, type the request instead.' },
     ],
-    caution: 'A successful file upload checks batch transcription only. Test live text and interrupted uploads separately.',
+    caution: 'A successful file upload checks batch transcription only. Paseo v0.23.0 widened the OpenAI batch window to 600 s and decoupled recording; verify live streaming and interrupted uploads on your server.',
     fieldNote: 'paseo-dictation-commit-buffer-drop',
     sources: [
       { label: 'Paseo · dictation settings', url: 'https://github.com/getpaseo/paseo/blob/v0.17.4/public-docs/voice.md' },
+      { label: 'Paseo · v0.23.0 dictation decoupling', url: 'https://github.com/getpaseo/paseo/releases/tag/v0.23.0' },
       { label: 'OpenAI · transcription request', url: 'https://developers.openai.com/api/docs/guides/speech-to-text/' },
       { label: 'curl · file uploads', url: 'https://curl.se/docs/manpage.html' },
     ],

@@ -53,7 +53,7 @@ async function measure(browser, origin, width, count, home) {
     await page.click('#tab-' + id);
     const table = page.locator(`#panel-${id} .table-region table`).first();
     const rows = table.locator('tbody tr');
-    assert.equal(await rows.count(), home ? (id === 'harnesses' ? 18 : count) : 17);
+    assert.equal(await rows.count(), home ? (id === 'harnesses' ? 20 : count) : 19);
     await rows.last().scrollIntoViewIfNeeded();
     assert.equal((await dimensions()).width, 0, `${id} page overflow at ${width}px`);
     stats[id] = await table.evaluate((node) => Math.round(node.getBoundingClientRect().height));
@@ -71,14 +71,14 @@ async function measure(browser, origin, width, count, home) {
     const matches = (count === tools.length ? tools : fixture).filter((t) =>
       t.surfaces.mobile === 'yes' && t.capabilities.customStt === 'yes').length;
     for (const id of tabs) {
-      assert.equal(await page.locator(`#panel-${id} .table-region tbody tr`).count(), id === 'harnesses' ? 18 : matches);
+      assert.equal(await page.locator(`#panel-${id} .table-region tbody tr`).count(), id === 'harnesses' ? 20 : matches);
     }
     const subscriptions = page.locator('#panel-subscriptions .table-region table');
     stats.filtered = Math.round(await subscriptions.evaluate((node) => node.getBoundingClientRect().height));
     stats.matches = matches;
     assert.equal(page.url(), profileUrl);
     assert.notEqual(original, profileUrl);
-    await page.goto(origin + '/#cat=autonomous-bot&req=mobile,custom-stt,no-telemetry');
+    await page.goto(origin + '/#cat=acp-editor&req=mobile,custom-stt,no-telemetry');
     await page.waitForFunction(() => document.querySelector('#matrix-scope').textContent.includes('No tools match'));
     await page.uncheck('#matrix-matched-only');
     assert.equal(await subscriptions.locator('tbody tr').count(), count);

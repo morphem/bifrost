@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readData, repositorySet, validateData, validateSnapshot } from '../scripts/validate-data.mjs';
 
 test('tool and harness snapshots cover the exact product union', () => {
-  assert.equal(validateData().repositories, 32);
+  assert.equal(validateData().repositories, 35);
   const registry = readData('harnesses.json');
   const repos = repositorySet(readData('tools.json'), registry);
   assert.deepEqual(new Set(Object.keys(readData('github-snapshot.json'))), repos);

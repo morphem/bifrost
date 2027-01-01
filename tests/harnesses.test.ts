@@ -103,23 +103,23 @@ test('shared harness comparison links preserve differences mode', () => {
 
 test('control plane comparison uses tool IDs even when counts match', () => {
   const tools: ToolRecord[] = JSON.parse(readFileSync('src/data/tools.json', 'utf8'));
-  const copilot = controlPlaneCompareKey('copilot-cli', tools);
-  const cursor = controlPlaneCompareKey('cursor-agent', tools);
-  assert.equal(copilot.split(',').length, cursor.split(',').length);
-  assert.equal(copilot, controlPlaneCompareKey('copilot-cli', tools.filter((t) => t.category === 'control-plane')));
-  assert.equal(cursor, controlPlaneCompareKey('cursor-agent', tools.filter((t) => t.category === 'control-plane')));
-  assert.notEqual(copilot, cursor);
-  assert.equal(controlPlaneCompareKey('copilot-cli', [...tools].reverse()), copilot);
+  const qwen = controlPlaneCompareKey('qwen-code', tools);
+  const mistral = controlPlaneCompareKey('mistral-vibe', tools);
+  assert.equal(qwen.split(',').length, mistral.split(',').length);
+  assert.equal(qwen, controlPlaneCompareKey('qwen-code', tools.filter((t) => t.category === 'control-plane')));
+  assert.equal(mistral, controlPlaneCompareKey('mistral-vibe', tools.filter((t) => t.category === 'control-plane')));
+  assert.notEqual(qwen, mistral);
+  assert.equal(controlPlaneCompareKey('qwen-code', [...tools].reverse()), qwen);
 });
 
-test('the canonical registry contains 17 comparable harnesses and one protocol', () => {
+test('the canonical registry contains 19 comparable harnesses and one protocol', () => {
   assert.deepEqual(HARNESSES.filter((h) => h.kind === 'protocol').map((h) => h.id), ['acp-protocol']);
   for (const entry of HARNESSES) {
     assert.match(entry.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
     for (const field of ['starsLabel', 'latestRelease', 'wrapsOrImportedBy']) assert.ok(!(field in entry));
   }
   const ids = new Set(HARNESSES.map(({ id }) => id));
-  assert.equal(HARNESS_COMPARE.length, 17);
+  assert.equal(HARNESS_COMPARE.length, 19);
   assert.equal(ids.size, HARNESSES.length);
   for (const entry of HARNESS_COMPARE) {
     assert.ok(entry.sources.length > 0, `${entry.id} must have at least one primary source`);

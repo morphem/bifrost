@@ -8,7 +8,7 @@
     "licenseLabel": "Apache-2.0 with third-party terms",
     "homepage": "https://paseo.sh/",
     "repo": "getpaseo/paseo",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": true,
     "labNote": "Lab runs 0.17.4 over the tailnet with relay and usage polling disabled. A human-driven Antigravity lead delegated four read-only tasks to Codex, Claude, and OpenCode Go; all four returned the expected facts. The Huginn bridge transcribed and rewrote 56.5 s of audio in 7.96 s.",
     "axes": {
@@ -23,13 +23,13 @@
       "chatgpt-plus": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the official Codex CLI. Custom provider aliases use extends and a separate CODEX_HOME per login. Usage has a card per configured account.",
+        "summary": "Runs the official Codex CLI. Since v0.23.0, a native multi-account Settings interface manages separate CODEX_HOME directories with manual picker ordering and no automatic rotation. Usage has a card per configured account.",
         "sourceUrl": "https://github.com/getpaseo/paseo/pull/11149"
       },
       "claude-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified Claude Code binary. Custom provider aliases use extends and a separate CLAUDE_CONFIG_DIR per login. Usage has a card per configured account.",
+        "summary": "Runs the unmodified Claude Code binary. Since v0.23.0, a native multi-account Settings interface manages separate CLAUDE_CONFIG_DIR directories with manual picker ordering and no automatic rotation. Usage has a card per configured account.",
         "tosNote": "Clean for the user's own human-driven sessions. Confirm Anthropic commercial terms before offering access to others.",
         "sourceUrl": "https://github.com/getpaseo/paseo/pull/11149"
       },
@@ -72,7 +72,10 @@
       "hermes",
       "acp-protocol",
       "copilot-cli",
-      "cursor-agent"
+      "cursor-agent",
+      "mistral-vibe",
+      "kiro-cli",
+      "fx"
     ],
     "surfaces": {
       "web": "yes",
@@ -86,7 +89,7 @@
       "telemetryDefault": "none",
       "optOutQuality": "No product telemetry found in v0.17.4 source review. Usage polling and relay each have their own switch. Since v0.20.0, Claude Code MCP credentials go over stdin, not the command line (Claude Code 2.1.326 or later is required for MCP sessions). A daemon password can be set, changed, or removed live from Devices or the CLI with no restart. Local speech model downloads are checked against pinned SHA-256 digests.",
       "authFileReads": "Optional usage polling reads Codex, Claude, and OpenCode Go credential stores for quotas. It has a disable switch. Since v0.19.0, Antigravity quota runs headless `agy -p /usage` only when you select Refresh; it reads no `agy` login file.",
-      "relayExposure": "Relay is off by default. Since v0.19.0, relay connections require end-to-end encryption by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path. Since v0.18.2, plugins can open public HTTPS tunnels (cloudflared or Tailscale Funnel) to local HTTP services; no tunnel opens unless a plugin requests it. Since v0.20.0, large WebSocket frames are compressed and protected relay traffic uses binary frames (up to 80% less sync and diff bandwidth).",
+      "relayExposure": "Relay is off by default. Since v0.19.0, relay connections require end-to-end encryption by default. When on, it can observe IP addresses, timing, sizes, and session identifiers. Native Expo push is a separate path; v0.22.4 adds an opt-in Hide notification previews switch so push payloads omit message text. Since v0.18.2, plugins can open public HTTPS tunnels (cloudflared or Tailscale Funnel) to local HTTP services; no tunnel opens unless a plugin requests it. Since v0.20.0, large WebSocket frames are compressed and protected relay traffic uses binary frames (up to 80% less sync and diff bandwidth).",
       "verdictTone": "cyan",
       "summary": "Cleanest reviewed source. Stock Android network traffic is unverified."
     },
@@ -95,24 +98,24 @@
       "customStt": "yes",
       "livePreview": "No live text in the mobile pilot. Check the final draft.",
       "manualProfiles": "Separate Claude and Codex profiles. Start the session with the intended login.",
-      "voiceSummary": "Dictation on by default; opt-in Voice Mode with STT and TTS. Local models or OpenAI-compatible endpoints with separate keys and base URLs. Mobile overlay did not render live partials in the pilot; no Polish local TTS voice found. Known defect on v0.20.2: OpenAI-compatible batch dictation drops audio that arrives while a 15 s auto-commit segment uploads (reproduced on v0.19.3; fix PR #9028 is open). Workaround: PASEO_DICTATION_AUTO_COMMIT_SECONDS=0, with a 25 s finalization cap.",
+      "voiceSummary": "Dictation on by default; opt-in Voice Mode with STT and TTS. Local models or OpenAI-compatible endpoints with separate keys and base URLs. Mobile overlay did not render live partials in the pilot; no Polish local TTS voice found. v0.23.0 (PRs #15049, #15035, #15099) replaced the 15 s batch dictation cut with a 600 s window and decoupled local recording (older PR #9028 was closed unmerged).",
       "browserUse": "partial",
       "computerUse": "unverified",
       "cicdSchedules": "partial",
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
-      "domainsSummary": "Desktop built-in browser for previews and browser tools; since v0.18.0, browser tabs in remote workspaces route through the workspace daemon. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified. Since v0.20.0, agents cannot approve or escalate their own permissions, and desktop browser automation tabs, uploads, and profiles are scoped to the active host and workspace."
+      "domainsSummary": "Desktop built-in browser for previews and browser tools; since v0.18.0, browser tabs in remote workspaces route through the workspace daemon. Local schedules; optional Paseo Hub for GitHub, Linear, Slack, Discord events and webhooks. General CI runner and full-desktop computer control are unverified. Since v0.20.0, agents cannot approve or escalate their own permissions, and desktop browser automation tabs, uploads, and profiles are scoped to the active host and workspace. v0.23.0 through v0.23.2 added SQLite daemon state, experimental Multiplayer hosts, and an experimental native GPUI desktop preview for Apple Silicon macOS and Linux."
     },
     "modelCatalog": {
       "mode": "hardcoded",
       "tone": "amber",
       "escapeHatch": "Add entries under agents.providers.claude.additionalModels in ~/.paseo/config.json and restart the daemon.",
-      "summary": "Uses a static model-manifest.ts list and does not query Claude Code for new models (pull request #14371 closed in favor of discussion #9231). Custom additionalModels entries work after a daemon restart, but hit composer label bug #14375 (showing Opus 5 instead of Opus 5.6).",
-      "verifiedAt": "2026-12-21",
-      "sourceUrl": "https://github.com/getpaseo/paseo/pull/14371"
+      "summary": "Uses a static model-manifest.ts list and does not query Claude Code for new models. v0.22.3 (PR #14389) added Opus 5.6 and Sonnet 5.6 and fixed composer label bug #14375, but future releases still wait for a manifest update or additionalModels override.",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/getpaseo/paseo/blob/main/packages/server/src/server/agent/providers/claude/model-manifest.ts"
     },
     "bestFor": "Privacy-first users who want one host to serve phone, web, and desktop and to delegate across several subscriptions.",
-    "keyGap": "Batch dictation drops audio at each 15 s auto-commit (fix not merged on v0.20.2). Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified. Select the account alias at agent creation. A running agent keeps its original alias.",
+    "keyGap": "Mobile live dictation partials did not render in the pilot, and full-desktop computer use is unverified. Select the account alias at agent creation; a running agent keeps its original alias. New Claude models still require a manifest update or config override.",
     "workflow": [
       "Start an agent session on your host.",
       "Connect from your phone over LAN or Tailscale.",
@@ -197,7 +200,7 @@
         "url": "https://github.com/getpaseo/paseo/discussions/6739#discussioncomment-20194083"
       },
       {
-        "label": "PR #9028: keep audio during the 15 s commit (open)",
+        "label": "PR #9028: keep audio during the 15 s commit (closed unmerged)",
         "url": "https://github.com/getpaseo/paseo/pull/9028"
       },
       {
@@ -231,6 +234,30 @@
       {
         "label": "Paseo Opus 5 label bug #14375",
         "url": "https://github.com/getpaseo/paseo/issues/14375"
+      },
+      {
+        "label": "Release v0.22.3 (Opus/Sonnet 5.6, #14375 fix)",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.3"
+      },
+      {
+        "label": "PR #14389: Opus 5.6 and Sonnet 5.6 in model manifest",
+        "url": "https://github.com/getpaseo/paseo/pull/14389"
+      },
+      {
+        "label": "Release v0.22.4 (Hide notification previews)",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.4"
+      },
+      {
+        "label": "Release v0.23.0 (600 s dictation, multi-account UI, GPUI preview)",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.23.0"
+      },
+      {
+        "label": "PR #15049: 600 s batch dictation window",
+        "url": "https://github.com/getpaseo/paseo/pull/15049"
+      },
+      {
+        "label": "Release v0.23.2",
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.23.2"
       }
     ]
   },
@@ -243,7 +270,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://t3.codes/",
     "repo": "pingdotgg/t3code",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": true,
     "labNote": "Lab piloted v0.1.11. It verified Codex and Claude delegation from OpenCode with a Codex worktree, and Huginn keyboard input in the composer. The audit found unsalted SHA-256 attribution from provider auth files and an Antigravity usage probe. The lab stopped T3 and kept its data.",
     "axes": {
@@ -275,15 +302,16 @@
         "sourceUrl": "https://github.com/pingdotgg/t3code/pull/43026"
       },
       "github-copilot": {
-        "level": "partial",
-        "tone": "dim",
-        "summary": "Reachable through the generic ACP catalog; dedicated Copilot behavior is unverified."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in GitHub Copilot CLI provider shipped in v0.1.18 with structured sessions using the local Copilot sign-in.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-copilot.md"
       },
       "cursor": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Documented Cursor provider. It runs the Cursor local agent with a paid Cursor plan or `CURSOR_API_KEY`.",
-        "sourceUrl": "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/cursor.md"
+        "summary": "Documented Grok and Cursor provider running the local CLI with a paid plan or API key.",
+        "sourceUrl": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-grok.md"
       },
       "opencode-go": {
         "level": "partial",
@@ -303,7 +331,11 @@
       "opencode",
       "pi",
       "deepseek-harness",
-      "acp-protocol"
+      "acp-protocol",
+      "copilot-cli",
+      "cursor-agent",
+      "kiro-cli",
+      "fx"
     ],
     "surfaces": {
       "web": "yes",
@@ -315,18 +347,18 @@
     },
     "privacy": {
       "telemetryDefault": "on",
-      "optOutQuality": "Several independent switches: T3CODE_TELEMETRY_ENABLED=false or DO_NOT_TRACK=1 for server events and relay traces, separate mobile crash and trace switches, a host switch for Connect activity. Hosted web tracing has no client switch.",
+      "optOutQuality": "v0.1.18 (PR #56412) replaced the boolean switch with tiered telemetry: Minimal (default), Full, or Off via T3CODE_TELEMETRY_TIER or DO_NOT_TRACK=1. Separate mobile crash/trace switches and a host switch for Connect activity remain. Hosted web tracing has no client switch.",
       "authFileReads": "v0.1.12 and later identify the install with a random ID. v0.1.11 hashed IDs from ~/.codex/auth.json and ~/.claude.json. v0.1.13 removed Antigravity quota reads through internal Google APIs.",
       "relayExposure": "T3 Connect can publish project and thread titles, models, status, and identifiers. Lab capture saw Expo, Clerk, and Axiom handshakes at app launch. Since v0.1.15, every signed-in T3 Connect client adds and connects to every machine on the account by default.",
       "verdictTone": "amber",
-      "summary": "Server product events go to T3 ingest by default outside CI. v0.1.13 removed obsolete PostHog naming. Full deletion behaviour is unverified. Since v0.1.15, configured OTLP endpoint and download URLs are redacted from telemetry."
+      "summary": "Server product events default to the Minimal tier in v0.1.18 outside CI (set T3CODE_TELEMETRY_TIER=off or DO_NOT_TRACK=1 to stop). Full deletion behaviour is unverified. Since v0.1.15, configured OTLP endpoint and download URLs are redacted from telemetry."
     },
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "no",
       "livePreview": "Mobile text appears after recording stops.",
       "manualProfiles": "Separate Claude and Codex instances. Hand off a thread manually.",
-      "voiceSummary": "Cloud dictation uses four fixed endpoints: OpenAI, xAI, OpenRouter, and ElevenLabs. Open PR #44270 proposes a batch endpoint for web and desktop only. It has a merge conflict and no maintainer vouch. The host runs local GGUF speech models with Vulkan or Metal, including models that support Polish. Mobile shows text after recording stops. Nightly build 6055 removed the desktop live text box in PR #52979. Optional read-aloud is available in stable v0.1.15.",
+      "voiceSummary": "Cloud dictation uses four fixed endpoints: OpenAI, xAI, OpenRouter, and ElevenLabs. Custom STT PR #44270 and mobile dictation language PR #46953 were closed unmerged on 2026-12-24. The host runs local GGUF speech models with Vulkan or Metal, including Polish models, plus macOS 26 Apple Speech. v0.1.17 added raw audio voice notes. Mobile shows text after recording stops; optional read-aloud shipped in v0.1.15.",
       "browserUse": "partial",
       "computerUse": "unverified",
       "cicdSchedules": "yes",
@@ -339,7 +371,7 @@
       "tone": "cyan",
       "escapeHatch": "Add arbitrary slugs and capabilities in Settings customModels, or pass launchArgs on session start.",
       "summary": "Fetches model-manifest.json from GitHub main at runtime (1-hour cache, 5-minute manual refresh) and merges live Claude SDK models. Pull request #62362 shipped Opus 5.6 and Sonnet 5.6 two minutes after Claude Code v2.1.354 without requiring an app upgrade.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/pingdotgg/t3code/blob/main/apps/server/src/provider/ModelManifest.ts"
     },
     "bestFor": "Structured workflows and delegation across devices for users who accept several telemetry switches.",
@@ -388,7 +420,7 @@
         "url": "https://github.com/pingdotgg/t3code/blob/6faf584c52e7bd45ffe23c4fac88a3d9e8beebb6/apps/server/src/speech/catalog.json"
       },
       {
-        "label": "PR #44270 (open): custom transcription endpoint",
+        "label": "PR #44270 (closed unmerged): custom transcription endpoint",
         "url": "https://github.com/pingdotgg/t3code/pull/44270"
       },
       {
@@ -454,6 +486,34 @@
       {
         "label": "T3 Code Opus/Sonnet 5.6 PR #62362",
         "url": "https://github.com/pingdotgg/t3code/pull/62362"
+      },
+      {
+        "label": "Release v0.1.17 (raw audio voice notes)",
+        "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17"
+      },
+      {
+        "label": "Release v0.1.18 (Copilot provider, tiered telemetry)",
+        "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18"
+      },
+      {
+        "label": "Copilot provider docs",
+        "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-copilot.md"
+      },
+      {
+        "label": "Grok and Cursor provider docs",
+        "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-grok.md"
+      },
+      {
+        "label": "Kiro provider docs",
+        "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-kiro.md"
+      },
+      {
+        "label": "Telemetry tiers docs (main)",
+        "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/telemetry.md"
+      },
+      {
+        "label": "PR #56412: tiered telemetry (Minimal/Full/Off)",
+        "url": "https://github.com/pingdotgg/t3code/pull/56412"
       }
     ]
   },
@@ -466,7 +526,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://orca.dev/",
     "repo": "stablyai/orca",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 74,
@@ -496,7 +556,7 @@
         "tone": "amber",
         "summary": "Runs the unmodified `agy acp` in Orca chat (since v1.4.295, each chat runs on its own isolated Antigravity ACP server) and the `agy` CLI in terminals. Since v1.4.288, the usage meter is on by default and polls headless `agy -p /usage` while signed in and its status bar item shows. Headless `agy` writes commit text again. Select saved Antigravity accounts in Settings → Accounts. v1.4.305 shows quota for each saved account.",
         "tosNote": "Orca stores and swaps Antigravity OAuth credentials, which Google forbids outside the official runtime. Opt-in rotation at usage limits covers Antigravity terminals since v1.4.304 and carries a high risk of suspension.",
-        "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.305"
+        "sourceUrl": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/agents/antigravity-accounts.mdx"
       },
       "github-copilot": {
         "level": "yes",
@@ -505,9 +565,10 @@
         "sourceUrl": "https://github.com/stablyai/orca/blob/v1.4.278/docs/site/content/docs/agents/supported.mdx"
       },
       "cursor": {
-        "level": "partial",
-        "tone": "dim",
-        "summary": "Terminal panes can run installed CLIs; a dedicated structured Cursor adapter is unverified."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Documented in the Orca agent catalog with deep structured chat integration for Cursor CLI and Grok.",
+        "sourceUrl": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/agents/supported.mdx"
       },
       "opencode-go": {
         "level": "yes",
@@ -529,14 +590,22 @@
       "oh-my-pi",
       "hermes",
       "deepseek-harness",
-      "copilot-cli"
+      "copilot-cli",
+      "acp-protocol",
+      "cursor-agent",
+      "goose",
+      "kilo-cli",
+      "kiro-cli",
+      "qwen-code",
+      "cline",
+      "mistral-vibe"
     ],
     "surfaces": {
       "web": "partial",
       "desktop": "yes",
       "terminal": "yes",
       "mobile": "yes",
-      "transport": "Direct LAN or Tailscale; SSH workspaces; optional account-backed Orca Relay; hosted sandboxes",
+      "transport": "Direct LAN or Tailscale; SSH workspaces; supervised Linux headless server with automatic updates (v1.4.329); optional account-backed Orca Relay; hosted sandboxes",
       "hosting": "hybrid"
     },
     "privacy": {
@@ -558,15 +627,15 @@
       "cicdSchedules": "yes",
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
-      "domainsSummary": "Per-worktree browser controls, beta native computer-use helper, PR, issue, and Actions views. Local schedules; bots on repository events, webhooks, Slack, GitHub, and Linear through Orca Cloud."
+      "domainsSummary": "Per-worktree browser controls, beta native computer-use helper, PR, issue, and Actions views. Local schedules; bots on repository events, webhooks, Slack, GitHub, and Linear through Orca Cloud. v1.4.327 through v1.4.329 added Official ACP Registry and custom ACP/CLI agents, Windows ARM64 builds, supervised Linux headless auto-updates, and a mobile Workspaces tab with inline edit diffs."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
-      "tone": "amber",
+      "tone": "cyan",
       "escapeHatch": "Trigger manual Refresh in the model picker, pass --model/-m in Agent Launch Arguments, or run /model in a PTY terminal tab.",
-      "summary": "Probes the host claude CLI with list_models at runtime, but omitted claude from its 15-minute cache expiry on Opus and Sonnet 5.6 launch day (issue #76492; fix pull request #76496 open). Pricing and minimum CLI version tables remain static (pull request #76493 open).",
-      "verifiedAt": "2026-12-21",
-      "sourceUrl": "https://github.com/stablyai/orca/issues/76492"
+      "summary": "Probes the host claude CLI with list_models at runtime. Stale-cache issue #76492 was fixed by merged PRs #76496 (15-minute Claude cache expiry), #76618 (remote model requirements), and #87698 (live model listing).",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/stablyai/orca/pull/76496"
     },
     "bestFor": "Desktop-first users who want browser control, native app control, and worktree views in one product.",
     "keyGap": "Desktop telemetry is on by default. New CLI launches default to permission bypass flags. Automatic account rotation at a usage limit carries a high risk of provider suspension.",
@@ -630,8 +699,8 @@
         "url": "https://github.com/stablyai/orca/pull/54404"
       },
       {
-        "label": "Orca agy account selection source",
-        "url": "https://github.com/stablyai/orca/blob/main/src/main/antigravity/agy-account-selection.ts"
+        "label": "Orca Antigravity accounts documentation",
+        "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/agents/antigravity-accounts.mdx"
       },
       {
         "label": "Release v1.4.288 (Antigravity usage on by default)",
@@ -720,6 +789,26 @@
       {
         "label": "Orca Opus/Sonnet 5.6 pricing and CLI version PR #76493",
         "url": "https://github.com/stablyai/orca/pull/76493"
+      },
+      {
+        "label": "Supported agents (main)",
+        "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/agents/supported.mdx"
+      },
+      {
+        "label": "PR #76618: remote model requirements",
+        "url": "https://github.com/stablyai/orca/pull/76618"
+      },
+      {
+        "label": "PR #87698: live model listing",
+        "url": "https://github.com/stablyai/orca/pull/87698"
+      },
+      {
+        "label": "Release v1.4.328 (Official ACP Registry, custom ACP/CLI)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.328"
+      },
+      {
+        "label": "Release v1.4.329 (supervised Linux headless auto-updates)",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.329"
       }
     ]
   },
@@ -732,7 +821,7 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://herdr.dev/",
     "repo": "herdrdev/herdr",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -812,20 +901,20 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "no",
-      "voiceSummary": "Herdr Mobile source code is private. Its compose sheet uses Parakeet TDT 0.6B v3 through sherpa-onnx or the Apple or Google device recognizer. Parakeet supports Polish. The app has no documented custom endpoint. Open issues #6143 and #6356 report a model download timeout and missing Android keyboard dictation in terminal input.",
+      "voiceSummary": "Herdr Mobile source code is private. Its compose sheet uses Parakeet TDT 0.6B v3 through sherpa-onnx or the Apple or Google device recognizer. Parakeet supports Polish. The app has no documented custom endpoint. Issue #6143 (model download timeout) was closed as stale by the repository bot on 2027-01-01 without a documented fix; issue #6356 (missing Android keyboard dictation in terminal input) remains open.",
       "browserUse": "unverified",
       "computerUse": "no",
       "cicdSchedules": "partial",
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
-      "domainsSummary": "Agents spawn helper agents via CLI/socket API (hc run --bg, hc send) and receive structured reports back. Supports Git worktree spaces, 576 community mods, and notification hooks (such as ntfy). No built-in agent browser or desktop computer use."
+      "domainsSummary": "Agents spawn helper agents via CLI/socket API (hc run --bg, hc send) and receive structured reports back. Supports Git worktree spaces, community mods (.herdr/mods/), and notification hooks (such as ntfy). Active daily development continues in the split herdrdev/herdr-core (post-quantum herdr-net) and herdrdev/herdr-app repositories while herdrdev/herdr TUI remains at v0.9.5. No built-in agent browser or desktop computer use."
     },
     "modelCatalog": {
       "mode": "pass-through",
       "tone": "cyan",
       "escapeHatch": "Not needed: run native CLI flags (claude --model) or /model directly inside the terminal pane.",
       "summary": "Runs native agent CLIs inside terminal panes with no model catalog or routing layer. Newly released models appear immediately after the host CLI updates.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/herdrdev/herdr/blob/master/distribution/agent-detection/claude.toml"
     },
     "bestFor": "Privacy-first engineers who want real terminal panes across multiple machines, native SSH mobile apps, and agent-editable layouts.",
@@ -896,6 +985,10 @@
       {
         "label": "Herdr Claude pass-through manifest",
         "url": "https://github.com/herdrdev/herdr/blob/master/distribution/agent-detection/claude.toml"
+      },
+      {
+        "label": "Herdr Core repository (post-quantum herdr-net)",
+        "url": "https://github.com/herdrdev/herdr-core"
       }
     ]
   },
@@ -908,7 +1001,7 @@
     "licenseLabel": "AGPL-3.0",
     "homepage": "https://hapi.run/",
     "repo": "tiann/hapi",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
@@ -933,7 +1026,7 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs the unmodified `agy acp`. Reads plan quota with headless `agy -p /usage` and `agy -p /credits`. Since v0.36.8, `agy` gets the HAPI MCP tools and a system prompt addition through the ACP extension that `agy` advertises.",
+        "summary": "Runs the unmodified `agy acp`. Reads plan quota with headless `agy -p /usage` and `agy -p /credits`; v0.37.5 adds an `agy` model-group quota bar and Antigravity 1.6 login detection. Since v0.36.8, `agy` gets the HAPI MCP tools and a system prompt addition through the ACP extension that `agy` advertises.",
         "sourceUrl": "https://github.com/tiann/hapi/blob/main/cli/src/agy/utils/agyAcpBackend.ts"
       },
       "github-copilot": {
@@ -972,7 +1065,7 @@
     ],
     "surfaces": {
       "web": "yes",
-      "desktop": "unverified",
+      "desktop": "partial",
       "terminal": "yes",
       "mobile": "yes",
       "transport": "Direct HTTPS over LAN or Tailscale (Android requires HTTPS); optional WireGuard and TLS relay; Telegram Mini App",
@@ -996,14 +1089,14 @@
       "cicdSchedules": "unverified",
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
-      "domainsSummary": "File browser and remote terminal on the execution host; session-attached jobs; Telegram integration. Since v0.37.0, spawned sessions group under their leader session; since v0.37.3, peer sessions reply through the hub, and Android has an interactive remote terminal and a live status panel. The iOS and Android apps show CLI account quotas (v0.36.8). Agent browser, computer use, CI, webhooks, and recurring scheduler are unverified."
+      "domainsSummary": "File browser and remote terminal on the execution host; session-attached jobs; Telegram integration. Supports 10 native agents including Grok Build and Kimi. Since v0.37.0, spawned sessions group under their leader session; v0.37.3 added peer replies and an Android interactive terminal; v0.37.5 adds a Queue versus Steer selector. Native paid apps cover iOS, Android, and macOS Apple Silicon (Catalyst). Agent browser, computer use, CI, webhooks, and recurring scheduler are unverified."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
       "tone": "cyan",
       "escapeHatch": "Pass hapi claude --model <id>, run /model in the local TUI, or configure ~/.claude/settings.json.",
       "summary": "Probes the host claude binary on initialize (5-minute cache) with no static version list since pull request #1948, falling back only to four family aliases. Updating the local Claude CLI exposes 5.6 models automatically.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/tiann/hapi/blob/main/cli/src/modules/common/claudeModels.ts"
     },
     "bestFor": "Users who move between a terminal and a self-hosted phone interface and want no product analytics.",
@@ -1085,6 +1178,14 @@
       {
         "label": "HAPI dynamic Claude model list PR #1948",
         "url": "https://github.com/tiann/hapi/pull/1948"
+      },
+      {
+        "label": "Native apps guide (iOS, Android, macOS Catalyst)",
+        "url": "https://github.com/tiann/hapi/blob/main/docs/guide/native-apps.md"
+      },
+      {
+        "label": "Release v0.37.5 (agy quota bar, Queue vs Steer)",
+        "url": "https://github.com/tiann/hapi/releases/tag/v0.37.5"
       }
     ]
   },
@@ -1097,7 +1198,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://happy.engineering/",
     "repo": "slopus/happy",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 85,
@@ -1122,7 +1223,7 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "cyan",
-        "summary": "The repository CLI runs headless `agy --print` once per turn, which the 2026-12-01 terms allow. The stable npm release (1.1.9) is older than this backend.",
+        "summary": "The CLI (stable cli-1.2.10) runs headless `agy --print` once per turn, which the 2026-12-01 terms allow.",
         "sourceUrl": "https://github.com/slopus/happy/blob/main/packages/happy-cli/src/agy/runAgy.ts"
       },
       "github-copilot": {
@@ -1165,9 +1266,9 @@
       "telemetryDefault": "on",
       "optOutQuality": "PostHog telemetry with a settings opt-out that clears local analytics state. Current iOS settings default to analytics permitted. Effective defaults per build are unverified. In analytics catalog v7 (2026-12-04), the iOS client attaches a hashed account identity when signed in and falls back to the install ID otherwise; Happy Relay forwards its existing anonId without re-hashing, and distinct_id stays the install ID.",
       "authFileReads": "Happy Agent reads vendor credentials from the host for inference. The older policy describes a short provider-account hash.",
-      "relayExposure": "Sync stores encrypted conversations with plaintext timestamps, session IDs, and device IDs. Voice traffic to ElevenLabs is outside the encrypted channel. A paid hosted Happy Cloud is in development (waitlist, Stripe credit billing, monthly spending cap); public pricing is not published.",
+      "relayExposure": "Sync stores encrypted conversations with plaintext timestamps, session IDs, and device IDs. Voice traffic to ElevenLabs is outside the encrypted channel. The 2026-12-29 PRIVACY.md discloses that Happy Cloud stores unencrypted device settings and mandatory Cloudflare approximate geolocation with no opt-out. Mobile Stripe credit billing moved past read-only onboarding in mid-December 2026.",
       "verdictTone": "amber",
-      "summary": "Encrypted sync, but analytics, voice, push, and relay are independent data flows with build-specific defaults."
+      "summary": "Encrypted conversation sync, but analytics, voice, push, and Happy Cloud metadata (unencrypted device settings and mandatory Cloudflare approximate geolocation) are independent flows with build-specific defaults."
     },
     "capabilities": {
       "voiceDictation": "partial",
@@ -1182,11 +1283,11 @@
     },
     "modelCatalog": {
       "mode": "hardcoded",
-      "tone": "violet",
-      "escapeHatch": "Run happy --model <id> from a CLI build with SDK >=0.3.354 or set $CLAUDE_CONFIG_DIR/settings.json; mobile keeps active unlisted sessions visible.",
-      "summary": "Bundles @anthropic-ai/claude-agent-sdk in happy-cli (updated to ^0.3.354 on release day in commit 53f8243b), but iOS and Android pickers hardcode Claude models up to Opus 5.5 and cannot start 5.6 sessions from mobile until the apps update.",
-      "verifiedAt": "2026-12-21",
-      "sourceUrl": "https://github.com/slopus/happy/commit/53f8243b"
+      "tone": "amber",
+      "escapeHatch": "Run happy --model <id> from cli-1.2.10 or later, or set $CLAUDE_CONFIG_DIR/settings.json; mobile keeps active unlisted sessions visible.",
+      "summary": "Commit f279eb48 and cli-1.2.10 added Opus 5.6 and Sonnet 5.6 to the iOS and Android pickers after a 3 to 6 day lag, but mobile pickers remain hardcoded and require app updates for future Claude releases.",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/slopus/happy/commit/f279eb48"
     },
     "bestFor": "Teams that want shared sessions with encrypted sync across phone, desktop, and web.",
     "keyGap": "Mixed release streams, beta adapters, and analytics on by default in current iOS settings (catalog v7 sends a hashed account ID when signed in, or an install ID otherwise). A paid Happy Cloud is in development. Not run in the lab.",
@@ -1259,6 +1360,22 @@
       {
         "label": "Happy iOS hardcoded model options (ModelModeOptions.swift)",
         "url": "https://github.com/slopus/happy/blob/main/packages/happy-ios/Sources/HappyCore/Composer/ModelModeOptions.swift"
+      },
+      {
+        "label": "Release cli-1.2.10",
+        "url": "https://github.com/slopus/happy/releases/tag/cli-1.2.10"
+      },
+      {
+        "label": "Commit f279eb48: Opus/Sonnet 5.6 in mobile pickers",
+        "url": "https://github.com/slopus/happy/commit/f279eb48"
+      },
+      {
+        "label": "Commit 02e7c7da: PRIVACY.md update (2026-12-29)",
+        "url": "https://github.com/slopus/happy/commit/02e7c7da"
+      },
+      {
+        "label": "Commit 6723bc31: mobile Stripe billing onboarding",
+        "url": "https://github.com/slopus/happy/commit/6723bc31"
       }
     ]
   },
@@ -1271,7 +1388,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://colliepwa.dev/",
     "repo": "AltanS/collie",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 78,
@@ -1307,7 +1424,7 @@
       "cursor": {
         "level": "unverified",
         "tone": "dim",
-        "summary": "Terminal panes can display a Cursor CLI, but a dedicated Cursor adapter is unverified."
+        "summary": "A `cursor` input profile exists in `bridge/mux/agents.ts` for terminal panes, with no dedicated launch entry or structured Cursor adapter."
       },
       "opencode-go": {
         "level": "yes",
@@ -1355,14 +1472,14 @@
       "cicdSchedules": "unverified",
       "worktreesDelegation": "partial",
       "sessionImport": "partial",
-      "domainsSummary": "Starts agents and optional worktrees; WalkyTalky messages across sessions and machines; Tricks for custom views. Experimental Collie API and MCP server with scoped tokens (v1.31.0). Agent browser, computer control, CI, webhooks, and scheduler are unverified. Since v1.32.0: suggested prompt chips, an `@` file picker, a session tree with child sessions under their parent, and Chat and History for Codex panes on Herdr Core, tmux, or zellij. v1.32.0 also stops a `see`-level token from reading the last error line of a Trick."
+      "domainsSummary": "Starts agents and optional worktrees; WalkyTalky messages across sessions and machines; Tricks for custom views; Rex 1.0 (graduated from experimental). Collie API and MCP server support scoped and owner tokens (v1.33.0). v1.33.2 added PDF uploads from a phone, v1.34.0 added Devin CLI pane recognition, and v1.34.1 is the latest release. Agent browser, computer control, CI, webhooks, and scheduler are unverified."
     },
     "modelCatalog": {
       "mode": "pass-through",
       "tone": "cyan",
       "escapeHatch": "Type /model or /effort in the session, or launch claude --model via launchers.toml or POST /api/launch.",
       "summary": "Lifts native CLI menus from multiplexer screens into tappable mobile cards with no static model or context-window tables. New models work immediately unless Claude Code changes its terminal menu layout.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/AltanS/collie/blob/main/web/src/lib/harness/claude/switch-model.ts"
     },
     "bestFor": "Users who keep a terminal multiplexer as the primary workspace and want phone access to the same panes.",
@@ -1425,6 +1542,26 @@
       {
         "label": "ColliePWA Claude model-switch parser",
         "url": "https://github.com/AltanS/collie/blob/main/web/src/lib/harness/claude/switch-model.ts"
+      },
+      {
+        "label": "Mux agent input profiles (bridge/mux/agents.ts)",
+        "url": "https://github.com/AltanS/collie/blob/main/bridge/mux/agents.ts"
+      },
+      {
+        "label": "Release v1.33.0 (owner API tokens)",
+        "url": "https://github.com/AltanS/collie/releases/tag/v1.33.0"
+      },
+      {
+        "label": "Release v1.33.2 (PDF phone uploads)",
+        "url": "https://github.com/AltanS/collie/releases/tag/v1.33.2"
+      },
+      {
+        "label": "Release v1.34.0 (Devin CLI pane recognition)",
+        "url": "https://github.com/AltanS/collie/releases/tag/v1.34.0"
+      },
+      {
+        "label": "Release v1.34.1",
+        "url": "https://github.com/AltanS/collie/releases/tag/v1.34.1"
       }
     ]
   },
@@ -1437,7 +1574,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://github.com/dibstern/conduit#readme",
     "repo": "dibstern/conduit",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "labNote": "Retired in the lab on 2026-11-29 in favor of Paseo / OpenCode mobile. Previously ran as a lab fork on X1-255 with OpenCode, Tailscale HTTPS, and a Huginn microphone (batch capture). Current main and the npm package are unverified on Node304.",
     "axes": {
@@ -1517,14 +1654,14 @@
       "cicdSchedules": "unverified",
       "worktreesDelegation": "partial",
       "sessionImport": "partial",
-      "domainsSummary": "Terminal and tailnet exposure of dev servers; account handoff and session steering; existing OpenCode session discovery. Cross-provider delegation, browser, computer use, CI, webhooks, and schedules are unverified."
+      "domainsSummary": "Terminal and tailnet exposure of dev servers; account handoff and session steering; existing OpenCode session discovery. Commits on main through 2026-12-31 add multi-machine Tailscale pairing and worker pools, while the latest tagged release stays v0.1.3. Cross-provider delegation, browser, computer use, CI, webhooks, and schedules are unverified."
     },
     "modelCatalog": {
       "mode": "dynamic-bundled-sdk",
       "tone": "violet",
       "escapeHatch": "No freeform UI model input and no production override to use the host claude binary.",
-      "summary": "On main (tagged release v0.1.3 supported only OpenCode), Claude discovery queries initializationResult().models from an exact-pinned bundled @anthropic-ai/claude-agent-sdk (0.3.337) plus a static context-window table ending at 5.5. New models wait for an upstream dependency bump.",
-      "verifiedAt": "2026-12-21",
+      "summary": "On main (tagged release v0.1.3 supported only OpenCode), commits through 2026-12-31 bumped the exact-pinned bundled @anthropic-ai/claude-agent-sdk from 0.3.337 to 0.3.354 with family regex context windows. Future models still wait for an upstream dependency bump with no host binary override or freeform UI input.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
     },
     "bestFor": "Minimal private phone cockpit over Tailscale for OpenCode-centred work.",
@@ -1564,7 +1701,7 @@
         "url": "https://github.com/dibstern/conduit/blob/main/src/lib/provider/claude/claude-capabilities-probe.ts"
       },
       {
-        "label": "Conduit package.json (pinned Claude SDK 0.3.337)",
+        "label": "Conduit package.json (pinned Claude SDK 0.3.354)",
         "url": "https://github.com/dibstern/conduit/blob/main/package.json"
       },
       {
@@ -1586,7 +1723,7 @@
     "licenseLabel": "MIT (forks must register their own Google OAuth client)",
     "homepage": "https://hermes-agent.nousresearch.com/docs/",
     "repo": "NousResearch/hermes-agent",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 60,
@@ -1628,9 +1765,10 @@
         "summary": "Imports Cursor config via `hermes import-agent`, but no Cursor runtime subscription provider is documented."
       },
       "opencode-go": {
-        "level": "unverified",
-        "tone": "dim",
-        "summary": "Not a named provider. An OpenAI-compatible custom endpoint is possible."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in `opencode-go` provider documented in the Hermes providers guide.",
+        "sourceUrl": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       "api-keys": {
         "level": "yes",
@@ -1646,8 +1784,8 @@
       "web": "yes",
       "desktop": "yes",
       "terminal": "yes",
-      "mobile": "partial",
-      "transport": "Chat channels (Telegram, Discord, Slack, WhatsApp, Signal, Email, Home Assistant); dashboard on 127.0.0.1:9119; official phone connector (installed per profile, idle until paired); Hermes Cloud machines after Nous sign-in",
+      "mobile": "yes",
+      "transport": "Native Hermes Mobile apps (iOS App Store and Google Play); chat channels (Telegram, Discord, Slack, WhatsApp, Signal, Email, Home Assistant); dashboard on 127.0.0.1:9119; Hermes Cloud machines after Nous sign-in",
       "hosting": "hybrid"
     },
     "privacy": {
@@ -1661,24 +1799,24 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "CLI push-to-talk, wake word, spoken replies on Telegram and Discord, Discord voice channels. Streaming STT with partials. Local Faster-Whisper or custom STT_OPENAI_BASE_URL (Huginn fit unverified in the lab).",
+      "voiceSummary": "v1.1.0 through v1.1.2 add Realtime Voice Chat (1.2 to 2.2 s response latency) alongside CLI push-to-talk, wake word, spoken replies on Telegram and Discord, and Discord voice channels. Streaming STT with partials; local Faster-Whisper or custom STT_OPENAI_BASE_URL (Huginn fit unverified in the lab).",
       "browserUse": "yes",
       "computerUse": "yes",
       "cicdSchedules": "yes",
       "worktreesDelegation": "partial",
       "sessionImport": "yes",
-      "domainsSummary": "Browser toolset, computer_use via cua-driver on macOS, Windows, Linux. Cron scheduler, webhooks, GitHub PR review guide. Imports OpenClaw, Claude Code, Codex, and Cursor config. Since v1.0.0, a remote agent can use the computer that runs Desktop only if the user enables local execution, and the Desktop and Webapp Inbox collects results from scheduled chats."
+      "domainsSummary": "Browser toolset and multi-step Computer Use without a separate macOS driver (v1.1.0+). Cron scheduler, webhooks, GitHub PR review guide, `hermes_sdk` beta, and `hermes machines` SSH host control. Dropped ClawHub and skills.sh integration and added a revoked-skill blocklist. Imports OpenClaw, Claude Code, Codex, and Cursor config; Desktop and Webapp Inbox collects results from scheduled chats."
     },
     "modelCatalog": {
       "mode": "remote-manifest",
       "tone": "cyan",
       "escapeHatch": "Set model.default in config.yaml, HERMES_MODEL, -m/--model, /model <id>, or run hermes model --refresh.",
       "summary": "Combines live /v1/models discovery with a 20-minute auto-updating remote model-catalog.json feed. Pull request #174277 merged Opus 5.6 and Sonnet 5.6 within 43 minutes of launch and propagated them without a binary upgrade.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/NousResearch/hermes-agent/pull/174277"
     },
     "bestFor": "A 24/7 personal agent with strong voice, scheduling, and clear per-provider billing rules.",
-    "keyGap": "No native Claude Pro route. The optional Antigravity CLI skill calls agy as a tool. Mobile access uses chat apps, the phone connector, or Termux. The lab has no test record.",
+    "keyGap": "No native Claude Pro route. The optional Antigravity CLI skill calls agy as a tool. Borrowed CLI logins are enabled by default. The lab has no test record.",
     "workflow": [
       "Connect a chat channel to the gateway.",
       "Send a task in chat.",
@@ -1699,19 +1837,19 @@
       },
       {
         "label": "Providers and subscription plans",
-        "url": "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/integrations/providers.md"
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
       },
       {
         "label": "Security: borrowed CLI logins",
-        "url": "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/security.md"
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/security.md"
       },
       {
         "label": "Voice mode",
-        "url": "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/voice-mode.md"
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/voice-mode.md"
       },
       {
         "label": "Computer use",
-        "url": "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/computer-use.md"
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/computer-use.md"
       },
       {
         "label": "Providers (v0.23.4)",
@@ -1756,6 +1894,18 @@
       {
         "label": "Hermes Agent Opus/Sonnet 5.6 PR #174277",
         "url": "https://github.com/NousResearch/hermes-agent/pull/174277"
+      },
+      {
+        "label": "Hermes Mobile download page (iOS and Android)",
+        "url": "https://hermesagent.com/mobile#download"
+      },
+      {
+        "label": "Release v1.1.0 (Realtime Voice, native Computer Use, hermes_sdk)",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+      },
+      {
+        "label": "Release v1.1.2",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
       }
     ]
   },
@@ -1768,7 +1918,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://openclaw.ai",
     "repo": "openclaw/openclaw",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 88,
@@ -1846,21 +1996,21 @@
     },
     "capabilities": {
       "voiceDictation": "yes",
-      "customStt": "unverified",
-      "voiceSummary": "Talk mode, voice wake, voice calls plugin, Discord voice, local TTS plugins, Deepgram and Azure speech plugins. A custom STT endpoint is unverified.",
+      "customStt": "yes",
+      "voiceSummary": "Talk mode, Tap-to-talk, direct iPhone voice notes, voice wake, voice calls plugin, Discord voice, local TTS plugins, Deepgram and Azure speech plugins. Verified custom OpenAI-compatible STT endpoints and local whisper-cli, sherpa-onnx-offline, and parakeet-mlx CLIs in docs/nodes/audio.md.",
       "browserUse": "yes",
       "computerUse": "yes",
       "cicdSchedules": "yes",
       "worktreesDelegation": "partial",
       "sessionImport": "yes",
-      "domainsSummary": "Browser plugin and control; one computer tool on the Gateway or a paired node (Peekaboo or CUA). Cron jobs and webhooks. ACP spawn for Codex, Claude Code, Gemini. Migrates Claude and Hermes config. Since v2026.12.5, session tool policies apply to ACP agent launches, direct Gateway and MCP calls, and phone-call tools. iPhone automation controls are in beta (v2026.12.6-beta.1)."
+      "domainsSummary": "Browser plugin and control; one computer tool on the Gateway or a paired node (Peekaboo or CUA). Cron jobs and webhooks. ACP spawn for Codex, Claude Code, Gemini. Migrates Claude and Hermes config. v2026.12.21 through v2026.12.26 added self-repairing automations, agentless remote SSH host control, pre-install skill and plugin review cards, failed-upgrade rollback, and an extended-stable LTS track (v2026.11.36)."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
       "tone": "cyan",
       "escapeHatch": "Set agents.defaults.model.primary or models.providers in openclaw.json, run openclaw models set, or use /model in chat.",
       "summary": "Discovers models live on the claude-cli route and includes a forward-compatible resolver that accepts unseen Claude 5.x and 6+ IDs before a release. Native 5.6 profiles merged on release day (pull request #229816).",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/openclaw/openclaw/pull/229816"
     },
     "bestFor": "Maximum automation and channel reach for users who can harden and sandbox a host.",
@@ -1950,6 +2100,18 @@
       {
         "label": "OpenClaw Opus/Sonnet 5.6 PR #229816",
         "url": "https://github.com/openclaw/openclaw/pull/229816"
+      },
+      {
+        "label": "Audio and custom STT docs (docs/nodes/audio.md)",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/nodes/audio.md"
+      },
+      {
+        "label": "Release v2026.12.26",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26"
+      },
+      {
+        "label": "Extended-stable LTS v2026.11.36",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.36"
       }
     ]
   },
@@ -1962,7 +2124,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://nanoclaw.dev",
     "repo": "nanocoai/nanoclaw",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 55,
@@ -2042,14 +2204,14 @@
       "cicdSchedules": "yes",
       "worktreesDelegation": "unverified",
       "sessionImport": "partial",
-      "domainsSummary": "Web search and fetch; scheduled tasks with script gates; MCP tools in templates. No computer use. Customization by code changes through a coding agent."
+      "domainsSummary": "Web search and fetch; scheduled tasks with script gates; MCP tools in templates. No computer use. Customization by code changes through a coding agent. Main adds Agent Plugins 1.1.0 and cross-provider plugin hooks (PRs #4745 and #4789), while v2026.11.0 remains the latest stable release alongside v2026.12.0-beta.1."
     },
     "modelCatalog": {
       "mode": "pass-through",
       "tone": "amber",
       "escapeHatch": "Set NANOCLAW_DEFAULT_MODEL or run ncl groups config update --model <id>; arbitrary strings pass through unvalidated.",
-      "summary": "Maintains no model catalog and forwards model strings verbatim to the container runner. However, container builds declare @anthropic-ai/claude-agent-sdk range ^0.3.325, so models needing a newer CLI binary still require a container rebuild.",
-      "verifiedAt": "2026-12-21",
+      "summary": "Maintains no model catalog and forwards model strings verbatim to the container runner. Main and v2026.12.0-beta.1 bump @anthropic-ai/claude-agent-sdk to ^0.3.352, though models needing a newer CLI binary still require a container rebuild.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/nanocoai/nanoclaw/blob/main/container/agent-runner/src/providers/claude-config.ts"
     },
     "bestFor": "Security-first always-on bots with per-agent container isolation.",
@@ -2095,6 +2257,18 @@
       {
         "label": "NanoClaw container agent-runner package.json",
         "url": "https://github.com/nanocoai/nanoclaw/blob/main/container/agent-runner/package.json"
+      },
+      {
+        "label": "Release v2026.12.0-beta.1 (SDK ^0.3.352)",
+        "url": "https://github.com/nanocoai/nanoclaw/releases/tag/v2026.12.0-beta.1"
+      },
+      {
+        "label": "PR #4745: Agent Plugins 1.1.0",
+        "url": "https://github.com/nanocoai/nanoclaw/pull/4745"
+      },
+      {
+        "label": "PR #4789: cross-provider plugin hooks",
+        "url": "https://github.com/nanocoai/nanoclaw/pull/4789"
       }
     ]
   },
@@ -2107,7 +2281,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://docs.openhands.dev",
     "repo": "OpenHands/OpenHands",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 25,
@@ -2130,10 +2304,10 @@
         "tosNote": "Plan login is clean only for human-driven use of the unmodified binary; scheduled or webhook automations need care."
       },
       "google-ai-pro": {
-        "level": "unverified",
-        "tone": "dim",
-        "summary": "Agent SDK v1.64.0 adds an opt-in `agy acp` provider with a Gemini API key. Canvas has no Antigravity preset. Plan sign-in is unverified.",
-        "sourceUrl": "https://github.com/OpenHands/software-agent-sdk/pull/6633"
+        "level": "partial",
+        "tone": "cyan",
+        "summary": "v1.54.0 (PR #20341, closing #20025) surfaced the `antigravity` `agy acp` preset in Canvas with live ACP model discovery, alongside the SDK Gemini API key route.",
+        "sourceUrl": "https://github.com/OpenHands/OpenHands/pull/20341"
       },
       "github-copilot": {
         "level": "partial",
@@ -2161,14 +2335,15 @@
       "codex-cli",
       "pi",
       "opencode",
-      "acp-protocol"
+      "acp-protocol",
+      "antigravity-cli"
     ],
     "surfaces": {
       "web": "yes",
       "desktop": "yes",
       "terminal": "yes",
       "mobile": "unverified",
-      "transport": "Local by default; Docker, VM, OpenHands Cloud, or Enterprise backends",
+      "transport": "Local by default with QR and one-time-link device pairing (v1.55.0, PR #18711); Docker, VM, OpenHands Cloud, or Enterprise backends",
       "hosting": "hybrid"
     },
     "privacy": {
@@ -2188,14 +2363,14 @@
       "cicdSchedules": "yes",
       "worktreesDelegation": "unverified",
       "sessionImport": "unverified",
-      "domainsSummary": "Schedule and webhook automations; integrations with Slack, GitHub, Linear, Notion. Browser use, computer use, and mobile are unverified."
+      "domainsSummary": "Schedule and webhook automations; integrations with Slack, GitHub, Linear, Notion. v1.54.0 through v1.60.1 added the Antigravity ACP preset, QR and one-time-link device pairing, Factories and metric dashboards, Extensions Marketplace, Apps, and browser message queueing. Native mobile apps and computer use remain unverified."
     },
     "modelCatalog": {
       "mode": "hardcoded",
       "tone": "amber",
       "escapeHatch": "Switch LLM Settings to Advanced view to type any Custom Model string (llm.model), or use live ACP model discovery.",
-      "summary": "Basic LLM pickers rely on static VERIFIED_MODELS (ending at 5.5 on 2026-12-21) plus bundled LiteLLM. Advanced settings accept arbitrary model IDs, and ACP agents discover models live.",
-      "verifiedAt": "2026-12-21",
+      "summary": "Basic LLM pickers rely on static VERIFIED_ANTHROPIC_MODELS (still ending at Claude 5.5 on 2027-01-01; GPT-6.3 Astra and Gemini 4 were added) plus bundled LiteLLM. Advanced settings accept arbitrary model IDs, and ACP agents discover models live since v1.54.0.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/OpenHands/OpenHands/blob/main/src/routes/llm-settings.tsx"
     },
     "bestFor": "Teams who want open-source automations with an optional managed cloud backend.",
@@ -2261,6 +2436,26 @@
       {
         "label": "OpenHands software-agent-sdk verified_models.py",
         "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/llm/utils/verified_models.py"
+      },
+      {
+        "label": "Release v1.54.0 (Antigravity ACP preset)",
+        "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+      },
+      {
+        "label": "PR #20341: Antigravity agy acp preset",
+        "url": "https://github.com/OpenHands/OpenHands/pull/20341"
+      },
+      {
+        "label": "Release v1.55.0 (QR and one-time-link pairing)",
+        "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0"
+      },
+      {
+        "label": "PR #18711: QR and one-time-link device pairing",
+        "url": "https://github.com/OpenHands/OpenHands/pull/18711"
+      },
+      {
+        "label": "Release v1.60.1 (Factories, metric dashboards)",
+        "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.60.1"
       }
     ]
   },
@@ -2273,7 +2468,7 @@
     "licenseLabel": "GPL-3.0-or-later (Apache-2.0 parts)",
     "homepage": "https://zed.dev",
     "repo": "zed-industries/zed",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 10,
@@ -2360,14 +2555,14 @@
       "cicdSchedules": "no",
       "worktreesDelegation": "yes",
       "sessionImport": "unverified",
-      "domainsSummary": "Threads Sidebar runs parallel agent and Terminal Threads with Git worktree isolation. MCP, rules, skills, sandboxing, tool permissions. A fix for image memory retention in ACP threads (PR #67824) is merged but not in a stable release on 2026-12-08."
+      "domainsSummary": "Threads Sidebar runs parallel agent and Terminal Threads with Git worktree isolation, plus `agents sidebar: import threads`. MCP, rules, skills, sandboxing, and tool permissions. The ACP thread image memory fix (PR #67824) shipped in stable release v1.33.0 (2026-12-16)."
     },
     "modelCatalog": {
       "mode": "dynamic-bundled-sdk",
       "tone": "amber",
       "escapeHatch": "Set CLAUDE_CODE_EXECUTABLE=/path/to/claude or CLAUDE_MODEL_CONFIG for ACP; use language_models.anthropic.available_models for built-in API.",
-      "summary": "Amber status applies to the ACP Agent Panel: claude-agent-acp v0.119.0 bundles Claude SDK 0.3.353, so release-day models need CLAUDE_CODE_EXECUTABLE. By contrast, Zed built-in Anthropic queries /v1/models live (only fast-mode and forced-tool helpers stay static).",
-      "verifiedAt": "2026-12-21",
+      "summary": "Amber status applies to the ACP Agent Panel: claude-agent-acp v0.120.1 bundles Claude SDK 0.3.358, so release-day models still need CLAUDE_CODE_EXECUTABLE when the adapter lags. By contrast, Zed built-in Anthropic queries /v1/models live.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/src/claude-cli.ts"
     },
     "bestFor": "Desktop users who want one editor that hosts many ACP agents side by side.",
@@ -2407,7 +2602,7 @@
         "url": "https://antigravity.google/docs/ide/extensions/zed"
       },
       {
-        "label": "PR #67824: ACP thread image memory fix (merged, unreleased)",
+        "label": "PR #67824: ACP thread image memory fix (shipped in v1.33.0)",
         "url": "https://github.com/zed-industries/zed/pull/67824"
       },
       {
@@ -2419,8 +2614,16 @@
         "url": "https://github.com/zed-industries/zed/blob/main/crates/anthropic/src/anthropic.rs"
       },
       {
-        "label": "claude-agent-acp package.json (SDK 0.3.353)",
+        "label": "claude-agent-acp package.json (SDK 0.3.358)",
         "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/package.json"
+      },
+      {
+        "label": "Release v1.33.0",
+        "url": "https://github.com/zed-industries/zed/releases/tag/v1.33.0"
+      },
+      {
+        "label": "claude-agent-acp v0.120.1 release",
+        "url": "https://github.com/agentclientprotocol/claude-agent-acp/releases/tag/v0.120.1"
       }
     ]
   },
@@ -2433,14 +2636,14 @@
     "licenseLabel": "MIT",
     "homepage": "https://opencode.ai",
     "repo": "anomalyco/opencode",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": true,
     "labNote": "Lab runs `opencode serve --service` on :8447 with claude-agent connected (12 Claude Pro models) and subagent profiles for GPT-6.2 Sol, GPT-6.1 Terra, Opus, Sonnet, and GLM 5.3 via OpenCode Go.",
     "axes": {
       "mobileRemote": 60,
       "privacy": 62,
       "tokenSink": 84,
-      "voice": 25,
+      "voice": 40,
       "automation": 55,
       "extensibility": 84
     },
@@ -2461,7 +2664,7 @@
       "google-ai-pro": {
         "level": "partial",
         "tone": "amber",
-        "summary": "Google AI Ultra only: since v2.5.1 (PR #69307), the built-in Google AI Ultra plan sign-in runs Gemini 4 models on Google's official 30-day pilot allowance (through 2027-01-09; Google lists OpenCode). Google AI Pro, Plus, and Workspace are not eligible. A built-in agy acp provider is still an open pull request.",
+        "summary": "Google AI Ultra only: since v2.5.1 (PR #69307), the built-in Google AI Ultra plan sign-in runs Gemini 4 models on Google's official 30-day pilot allowance (through 2027-01-09; Google lists OpenCode). Google AI Pro, Plus, and Workspace are not eligible. Pull request #65489 for a built-in agy acp provider was closed unmerged on 2026-12-19.",
         "tosNote": "Pilot requests follow the Gemini API Unpaid Services terms: Google may log prompts and code and use them to train models, so use a paid Gemini API key for confidential code. Re-login every 7 days. Community plugins that reuse Antigravity OAuth tokens still breach the terms.",
         "sourceUrl": "https://ai.dev/connect"
       },
@@ -2495,7 +2698,7 @@
     ],
     "surfaces": {
       "web": "yes",
-      "desktop": "partial",
+      "desktop": "yes",
       "terminal": "yes",
       "mobile": "partial",
       "transport": "Localhost by default; one-time pairing link or QR; SSH port forward; CORS config; optional public OpenTunnel relay or a self-hosted relay for remote pairing",
@@ -2510,26 +2713,26 @@
       "summary": "Local server with password-protected web UI. Telemetry default is unverified."
     },
     "capabilities": {
-      "voiceDictation": "no",
-      "customStt": "unverified",
-      "voiceSummary": "Realtime speech models power voice sessions in the app. Hosted voice uses OpenCode Console settings; a provider connection can supply other realtime models. Dictation is not built yet.",
+      "voiceDictation": "partial",
+      "customStt": "no",
+      "voiceSummary": "v2.6.0 integrated local Hex voice dictation on Desktop, alongside realtime speech models for voice sessions. No built-in web or mobile dictation and no custom HTTP STT server.",
       "browserUse": "partial",
       "computerUse": "unverified",
       "cicdSchedules": "partial",
       "worktreesDelegation": "partial",
       "sessionImport": "unverified",
-      "domainsSummary": "Subagents and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace. Scheduled and event-driven automations wake sessions; v2.4.3 adds an Automations view in Desktop. No CI runner verified. Code Mode agents get permission-controlled browser tools when the Desktop browser is attached. v2.4.6 adds model selection for automation subagents."
+      "domainsSummary": "Subagents (including 2-level nested subagents) and agent profiles; MCP servers, skills, plugins, web search; provider policies per workspace. v2.6.0 through v2.7.0 graduated the native Rust on Rune desktop app (replacing Electron), added the opencode-native Rust TUI preview (cli-rs-v0.1.0-preview.11), Psychoscript GUI plugins on Web and remote, and Code Mode opencode_api alongside permission-controlled desktop browser tools. Scheduled and event-driven automations wake sessions; no CI runner verified."
     },
     "modelCatalog": {
       "mode": "remote-manifest",
       "tone": "cyan",
       "escapeHatch": "Declare any model under providers.<id>.models in opencode.jsonc, or pass --model and /models.",
-      "summary": "Refreshes models.opencode.ai (models.dev) in the background every 5 minutes without upgrading OpenCode. Opus 5.6 and Sonnet 5.6 went live within 3 to 5 minutes of launch; new API headers and stop reasons follow in pull request #74753.",
-      "verifiedAt": "2026-12-21",
+      "summary": "Refreshes models.opencode.ai (models.dev) in the background every 5 minutes without upgrading OpenCode. Opus 5.6 and Sonnet 5.6 went live within minutes of launch, and API updates merged in pull requests #74842, #74845, and #74847.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/models-dev.ts"
     },
     "bestFor": "A self-hosted agent server that mixes Go, ChatGPT, and Claude models behind one web UI.",
-    "keyGap": "No native mobile app or dictation; voice needs a realtime speech model. claude-agent ToS status is unverified. OpenCode keeps one active account per provider.",
+    "keyGap": "No native mobile app, no web or mobile dictation, and no custom HTTP STT endpoint. claude-agent ToS status is unverified. OpenCode keeps one active account per provider.",
     "workflow": [
       "Start the agent server.",
       "Open the paired web interface.",
@@ -2585,7 +2788,7 @@
         "url": "https://github.com/anomalyco/opencode/pull/67463"
       },
       {
-        "label": "OpenCode built-in Antigravity provider PR",
+        "label": "OpenCode built-in Antigravity provider PR (closed unmerged)",
         "url": "https://github.com/anomalyco/opencode/pull/65489"
       },
       {
@@ -2629,8 +2832,24 @@
         "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/models-dev.ts"
       },
       {
-        "label": "OpenCode Opus/Sonnet 5.6 API changes PR #74753",
-        "url": "https://github.com/anomalyco/opencode/pull/74753"
+        "label": "Release v2.6.0 (Rust/Rune desktop, Hex dictation)",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      },
+      {
+        "label": "Release v2.7.0",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+      },
+      {
+        "label": "OpenCode Opus/Sonnet 5.6 API updates PR #74842",
+        "url": "https://github.com/anomalyco/opencode/pull/74842"
+      },
+      {
+        "label": "OpenCode Opus/Sonnet 5.6 API updates PR #74845",
+        "url": "https://github.com/anomalyco/opencode/pull/74845"
+      },
+      {
+        "label": "OpenCode Opus/Sonnet 5.6 API updates PR #74847",
+        "url": "https://github.com/anomalyco/opencode/pull/74847"
       }
     ]
   },
@@ -2643,7 +2862,7 @@
     "licenseLabel": "Proprietary",
     "homepage": "https://code.claude.com/docs/en/remote-control",
     "repo": "anthropics/claude-code",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2027-01-01",
     "labPilot": true,
     "labNote": "Lab uses Remote Control sessions for its per-project workspace workflow, with a separate user subscription and outbound-only connectivity. The lab did not measure mobile network traffic or push content.",
     "axes": {
@@ -2719,14 +2938,14 @@
       "cicdSchedules": "partial",
       "worktreesDelegation": "partial",
       "sessionImport": "partial",
-      "domainsSummary": "Can enable Claude's Chrome integration on the host. GitHub Actions, Channels, and schedules are separate Claude Code features. Spawns sessions in Git worktrees; subagents stay Claude-only. Since v2.1.339, Remote Control works in Code Mode, shows live command output, and the web picks a folder for a new session; the terminal asks before it turns Remote Control on by default. Host computer use (Claude Code on macOS 14 or later, Desktop denied-app list) is a host feature; its use through Remote Control is unverified."
+      "domainsSummary": "Can enable Claude's Chrome integration on the host. GitHub Actions, Channels, and schedules are separate Claude Code features. Spawns sessions in Git worktrees; subagents stay Claude-only. v2.1.352 through v2.1.358 added Remote Control host sleep recovery, MCP subscription persistence past 30 minutes, a telemetry-off live streaming fix, and Opus 5.6 and Sonnet 5.6 defaults. Host computer use (macOS 14+ CLI, Desktop denied-app list) is a host feature; its use through Remote Control is unverified."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
       "tone": "amber",
       "escapeHatch": "Set --model <id>, /model <id>, ANTHROPIC_MODEL, or settings.json on the host Claude Code CLI.",
-      "summary": "First-party Claude Code CLI ships new models on release day (v2.1.354). However, the mobile and web Remote Control picker is curated separately and has open parity and cross-device model-sync issues (#116246, #117827, #109641).",
-      "verifiedAt": "2026-12-21",
+      "summary": "First-party Claude Code CLI (v2.1.358) ships new models on release day. However, the mobile and web Remote Control picker is curated separately and still has open parity and cross-device model-sync issues (#116246, #117827, #109641).",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://code.claude.com/docs/en/model-config.md"
     },
     "bestFor": "Claude-only users who want the lowest-setup phone access to a local session.",
@@ -2793,6 +3012,10 @@
       {
         "label": "Remote Control phone-to-desktop model desync (#109641)",
         "url": "https://github.com/anthropics/claude-code/issues/109641"
+      },
+      {
+        "label": "Claude Code v2.1.358 release",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
       }
     ]
   },
@@ -2805,13 +3028,13 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://orchestrator.inc/",
     "repo": "OrchestratorInc/agent-orchestrator",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 84,
       "privacy": 40,
       "tokenSink": 88,
-      "voice": 35,
+      "voice": 55,
       "automation": 84,
       "extensibility": 88
     },
@@ -2833,9 +3056,9 @@
       "google-ai-pro": {
         "level": "yes",
         "tone": "amber",
-        "summary": "Chat runs the unmodified agy acp (since v0.15.3); terminals run interactive agy with its own sign-in. This local route is clean. Since v0.15.10, AO imports agy sessions. Nightly builds add saved agy accounts, agy quota under Usage > Limits, and an AO Cloud agy agent; v0.15.10 does not ship them.",
+        "summary": "Chat runs the unmodified agy acp (since v0.15.3); terminals run interactive agy with its own sign-in. This local route is clean. Stable v0.16.0 and later (current v0.16.3) ship saved agy accounts, agy quota under Usage > Limits, and an AO Cloud agy agent alongside agy session import.",
         "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9593",
-        "tosNote": "In nightly builds, the AO Cloud agy agent signs in with the agy OAuth client, and an Orchestrator model proxy holds and refreshes the real Google token (PR #9593). This puts an Antigravity token in third-party software behind a proxy, which the terms forbid. Use only local agy acp."
+        "tosNote": "In stable v0.16.0+, the AO Cloud agy agent signs in with the agy OAuth client, and an Orchestrator model proxy holds and refreshes the real Google token (PR #9593). This puts an Antigravity token in third-party software behind a proxy, which Google terms forbid. Use only local agy acp."
       },
       "github-copilot": {
         "level": "yes",
@@ -2871,7 +3094,10 @@
       "deepseek-harness",
       "copilot-cli",
       "cursor-agent",
-      "acp-protocol"
+      "acp-protocol",
+      "qwen-code",
+      "kilo-cli",
+      "fx"
     ],
     "surfaces": {
       "web": "no",
@@ -2883,29 +3109,29 @@
     },
     "privacy": {
       "telemetryDefault": "on",
-      "optOutQuality": "Usage analytics (PostHog) and error events (Sentry) are on by default in release builds. One switch in Settings > General > Privacy turns them off for the desktop, the daemon, and a paired phone. Since v0.15.10, events also carry the AO Cloud plan, first app version, and session state rollups, and automatic updates on the Stable channel are on by default.",
+      "optOutQuality": "Usage analytics (PostHog) and error events (Sentry) are on by default in release builds. One switch in Settings > General > Privacy turns them off for the desktop, the daemon, and a paired phone. A Local only kill-switch (`ao serve --local-only` or `AO_LOCAL_ONLY=1`) blocks cloud and remote egress. Automatic updates on the Stable channel are on by default.",
       "authFileReads": "Account folders keep each CLI login; the project says AO never reads a Claude or Codex token. AO can save a `claude setup-token` token in an account folder and pass it to that folder's CLI.",
-      "relayExposure": "Analytics events carry an installation ID and the GitHub username, plus the AO Cloud email when signed in. The Cloudflare quick tunnel ends TLS at Cloudflare, so prompts, terminal output, and the bearer password pass through it as plaintext. LAN transport is plain HTTP. AO Cloud is a paid hosted option: Starter $20 per month or $200 per year, Pro $400 per year (prices from client code).",
+      "relayExposure": "Analytics events carry an installation ID and the GitHub username, plus the AO Cloud email when signed in. The Cloudflare quick tunnel ends TLS at Cloudflare, so prompts, terminal output, and the bearer password pass through it as plaintext. LAN transport is plain HTTP. AO Cloud offers a free first hour plus paid plans: Starter $20/month ($200/year), Pro ($400/year), and Scale ($100/month).",
       "verdictTone": "amber",
       "summary": "Code stays on the machine, but telemetry is on by default and is not anonymous. Remote phone access off the LAN goes through Cloudflare without end-to-end encryption."
     },
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "no",
-      "voiceSummary": "iOS and Android use the device speech recognizer. Main chat inserts text after recording stops. Reviewer replies show live text. Mac Chat uses Apple Speech and requests on-device recognition where available. Polish depends on the platform. The app provides no custom transcription endpoint or spoken replies.",
+      "voiceSummary": "Adds a 10-model local GGUF multilingual dictation catalog (Parakeet and Whisper models including Polish; PRs #11987, #12381, #13505, #13708) alongside iOS, Android, and macOS device speech recognition. Main mobile chat inserts text after recording stops; reviewer replies show live text. No custom HTTP transcription endpoint or spoken replies.",
       "browserUse": "yes",
-      "computerUse": "no",
+      "computerUse": "partial",
       "cicdSchedules": "yes",
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
-      "domainsSummary": "A lead agent splits work into workers, one worktree and branch each. Failed CI, review comments, and merge conflicts return to the owning worker; a reviewer agent can read each PR first. Each worker has a browser panel that agents drive with `ao browser`. Recurring automations take cron or RRULE schedules. GitHub and GitLab issue intake is opt-in. Compatible providers replay native history into Chat. Since v0.15.10, `ao serve` runs the daemon as a service, and `ao task start/status/wait` returns exit codes for scripts."
+      "domainsSummary": "A lead agent splits work into workers, one worktree and branch each. Failed CI, review comments, and merge conflicts return to the owning worker; a reviewer agent can read each PR first. Each worker has a browser panel (`ao browser`), and v0.16.2 added Computer Use (`ao computer` CLI/MCP and opt-in cross-machine Mac screen lending). Recurring automations take cron or RRULE schedules. GitHub and GitLab issue intake is opt-in. `ao serve` runs the daemon as a service, and `ao task start/status/wait` returns exit codes for scripts."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
       "tone": "cyan",
       "escapeHatch": "Type any unlisted model ID directly in the UI combobox (CustomModelEntryDirect), or run ao spawn --model / ao agent default set.",
       "summary": "Uses provider-owned live discovery with no static Claude list, live LiteLLM pricing sync, and self-learning CLI minimum-version checks. Cloud projects rely on cached catalogs until on-demand refresh (pull request #12231) merges.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/harnesses/model-catalogs.md"
     },
     "bestFor": "Developers who give one feature to a lead agent and want parallel workers carried through CI, review, and merge, with phone alerts and replies.",
@@ -2990,7 +3216,7 @@
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/v0.15.10/docs/telemetry.md"
       },
       {
-        "label": "PR #9593: AO Cloud agy agent with proxy-held token (nightly)",
+        "label": "PR #9593: AO Cloud agy agent with proxy-held token (stable v0.16.0+)",
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9593"
       },
       {
@@ -3024,6 +3250,26 @@
       {
         "label": "Agent Orchestrator Cloud model refresh PR #12231",
         "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12231"
+      },
+      {
+        "label": "Release v0.16.0 (AO Cloud agy, saved accounts)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.16.0"
+      },
+      {
+        "label": "Release v0.16.2 (ao computer, Mac screen lending)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.16.2"
+      },
+      {
+        "label": "Release v0.16.3",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.16.3"
+      },
+      {
+        "label": "Product telemetry and Local only mode (main)",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/blob/main/docs/telemetry.md"
+      },
+      {
+        "label": "PR #11987: local GGUF multilingual dictation",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11987"
       }
     ]
   },
@@ -3036,13 +3282,13 @@
     "licenseLabel": "Apache-2.0",
     "homepage": "https://docs.codeg.app/",
     "repo": "spacering-net/codeg",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 78,
       "privacy": 72,
       "tokenSink": 84,
-      "voice": 10,
+      "voice": 78,
       "automation": 82,
       "extensibility": 90
     },
@@ -3054,22 +3300,23 @@
         "sourceUrl": "https://docs.codeg.app/guide/supported-agents"
       },
       "claude-pro": {
-        "level": "partial",
+        "level": "yes",
         "tone": "amber",
-        "summary": "Claude Code runs only through `claude-agent-acp` with the `~/.claude` sign-in. There is no plain terminal mode for the Claude agent.",
-        "tosNote": "The adapter uses the Claude Agent SDK, and Anthropic says Agent SDK developers should use API keys. Plan sign-in through it is a caution route.",
-        "sourceUrl": "https://docs.codeg.app/guide/supported-agents"
+        "summary": "v0.61.0 dropped claude-agent-acp and launches the host `claude` CLI directly via stream-json (`CLAUDE_CODE_ENTRYPOINT=codeg`) using the local login. v0.62.1 adds multi-account failover lists.",
+        "tosNote": "Direct host `claude` execution is clean for single-account human-driven use, but automatic multi-account rollover at usage limits carries subscription suspension risk.",
+        "sourceUrl": "https://github.com/spacering-net/codeg/releases/tag/v0.61.0"
       },
       "google-ai-pro": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Runs `agy acp` from a pinned, official `agy` binary that Codeg installs from the Google release page (Antigravity 1.5.25 in v0.52.0). Sign-in drives the CLI's own `agy acp --login` paste-code flow, and the CLI keeps the credential. Optional binding to a separate model provider through the CLI gateway settings.",
-        "sourceUrl": "https://github.com/spacering-net/codeg/blob/v0.52.0/src-tauri/src/acp/registry.rs"
+        "summary": "Runs `agy acp` from a pinned, official `agy` binary that Codeg installs from the Google release page (Antigravity 1.6.5 in v0.62.1). Sign-in drives the CLI's own `agy acp --login` flow, and the CLI keeps the credential. Optional binding to a separate model provider through CLI gateway settings.",
+        "sourceUrl": "https://github.com/spacering-net/codeg/releases/tag/v0.62.1"
       },
       "github-copilot": {
-        "level": "unverified",
-        "tone": "dim",
-        "summary": "Not one of the 20 built-in agents. Codeg can add any agent from the public ACP registry; a Copilot setup in Codeg is unverified."
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in GitHub Copilot CLI provider shipped in v0.61.0 alongside multi-agent account lists.",
+        "sourceUrl": "https://github.com/spacering-net/codeg/releases/tag/v0.61.0"
       },
       "cursor": {
         "level": "yes",
@@ -3097,51 +3344,52 @@
       "hermes",
       "deepseek-harness",
       "cursor-agent",
-      "acp-protocol"
+      "acp-protocol",
+      "copilot-cli"
     ],
     "surfaces": {
       "web": "yes",
       "desktop": "yes",
       "terminal": "partial",
       "mobile": "yes",
-      "transport": "Browser or iOS/Android app to the desktop Web Service or `codeg-server` (port 3080) with an access token; no built-in TLS, so use HTTPS, a VPN, or a tunnel. Telegram and Lark connect directly; WeChat uses the iLink relay",
+      "transport": "Browser or iOS/Android app (mobile-v2.4.0) to the desktop Web Service or `codeg-server` (port 3080) with an access token; optional end-to-end encrypted SpaceRing relay (`relay.codeg.app`, Frankfurt EU), self-hostable `codeg-relay` (relay-v0.1.7), and end-to-end encrypted push (`push.codeg.app`). Direct LAN/server still needs HTTPS, VPN, or a tunnel. Telegram and Lark connect directly; WeChat uses the iLink relay",
       "hosting": "self-hosted"
     },
     "privacy": {
       "telemetryDefault": "none",
-      "optOutQuality": "Documented as no analytics, telemetry, or tracking. Update checks, a daily models.dev price list, and an optional SpaceRing catalog check (`CODEG_HARNESS=off`) remain. Codeg turns on the Claude Code switch that disables its telemetry.",
+      "optOutQuality": "Documented as no analytics, telemetry, or advertising SDKs across server and mobile apps (docs/CLIENT-PRIVACY.md). Update checks, a daily models.dev price list, and an optional SpaceRing catalog check (`CODEG_HARNESS=off`) remain. Codeg enables the Claude Code switch that disables its telemetry.",
       "authFileReads": "Agents keep their own sign-ins (`~/.claude`, `~/.codex`, the `agy` store). Token statistics come from transcripts on disk. No reads of provider auth files found in the docs.",
-      "relayExposure": "No Codeg relay. The Web Service binds to all interfaces by default and keeps its access token unencrypted in SQLite. WeChat bots pass through the iLink service.",
+      "relayExposure": "Optional end-to-end encrypted SpaceRing relay (`relay.codeg.app` in Frankfurt, EU) or self-hostable `codeg-relay`, plus end-to-end encrypted push (`push.codeg.app`), with no analytics or ad SDKs (docs/CLIENT-PRIVACY.md). The local Web Service binds to all interfaces by default and keeps its access token unencrypted in SQLite. WeChat bots pass through the iLink service.",
       "verdictTone": "cyan",
       "summary": "Local-first with no product telemetry. Remote access is only as safe as the HTTPS, VPN, or tunnel the user adds in front of it."
     },
     "capabilities": {
-      "voiceDictation": "no",
-      "customStt": "no",
-      "voiceSummary": "No built-in dictation, speech-to-text, or spoken replies found in the docs or the source. Use the phone keyboard dictation in the mobile app.",
+      "voiceDictation": "yes",
+      "customStt": "yes",
+      "voiceSummary": "v0.60.0 and mobile-v2.3.0 added built-in voice input on desktop and phone with local GGUF speech models (including Polish `cohere-transcribe-2-nano-q8` and `qwen3-asr-0.6b-q8`) and custom OpenAI-compatible STT endpoints.",
       "browserUse": "partial",
       "computerUse": "partial",
       "cicdSchedules": "yes",
       "worktreesDelegation": "yes",
       "sessionImport": "yes",
-      "domainsSummary": "Delegate to another agent with an `@` mention; to-dos run unattended in their own worktrees. Automations run a saved composer on a cron schedule. `codeg-cli` runs prompts from scripts or CI. Computer Use (preview, cua-driver) lets agents read or act on shared windows. The desktop browser shares pages and errors with agents. Imports and resumes history from agent session stores. Since v0.52.0, the user can send guidance to a running board task or delegated work, and a board card can create a pull request with an optional agent-written title and description."
+      "domainsSummary": "Delegate to another agent with an `@` mention or switch agents mid-conversation (v0.61.0); to-dos run unattended in their own worktrees. Automations run a saved composer on a cron schedule; Extensions shipped in v0.54.0. `codeg-cli` runs prompts from scripts or CI. Computer Use (preview, cua-driver) lets agents read or act on shared windows. Desktop browser shares pages and errors with agents. Includes local full-text search, session history import, and multi-account failover (v0.62.1)."
     },
     "modelCatalog": {
-      "mode": "dynamic-bundled-sdk",
-      "tone": "amber",
+      "mode": "dynamic-host",
+      "tone": "cyan",
       "escapeHatch": "Add pickerModels in Settings Model Providers JSON, edit ~/.claude/settings.json modelPicker.options, or set agent env_json.",
-      "summary": "Keeps no static Claude list and reads ACP config_options dynamically from claude-agent-acp. Because that third-party adapter bundles its own Claude runtime (SDK 0.3.353 on 2026-12-21), Claude updates wait for an adapter bump unless overridden.",
-      "verifiedAt": "2026-12-21",
-      "sourceUrl": "https://github.com/spacering-net/codeg/blob/main/src-tauri/crates/codeg-acp/src/acp/claude_model_picker.rs"
+      "summary": "v0.61.0 dropped claude-agent-acp and launches the host `claude` CLI directly via stream-json, discovering models live from the installed host binary without waiting for an adapter update.",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/spacering-net/codeg/blob/main/src-tauri/crates/codeg-acp/src/drivers/claude/launch.rs"
     },
     "bestFor": "Users who want every ACP agent in one structured chat, with cross-agent delegation, scheduled to-dos, and access from a phone or a chat app.",
-    "keyGap": "No voice input. Claude Code runs only through the Agent SDK adapter. The Web Service needs a user-added HTTPS layer. GitHub Copilot is not built in. Not run in the lab.",
+    "keyGap": "Direct Web Service access still needs a user-added HTTPS layer unless using the E2EE relay. Multi-account automatic rollover carries provider ToS risk. Not run in the lab.",
     "workflow": [
       "Run Codeg on the desktop or as `codeg-server` in Docker.",
       "Pick an agent per chat and delegate subtasks to other agents with `@`.",
       "Follow and approve turns from the phone app or a Telegram bot."
     ],
-    "privacySignal": "No telemetry · Token auth without built-in TLS",
+    "privacySignal": "No analytics or ad SDKs · Optional E2EE relay",
     "demos": [
       {
         "label": "Workspace screenshot",
@@ -3202,6 +3450,38 @@
       {
         "label": "claude-agent-acp package.json (SDK 0.3.353)",
         "url": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/package.json"
+      },
+      {
+        "label": "Client privacy policy (docs/CLIENT-PRIVACY.md)",
+        "url": "https://github.com/spacering-net/codeg/blob/main/docs/CLIENT-PRIVACY.md"
+      },
+      {
+        "label": "Codeg direct Claude CLI launcher (launch.rs)",
+        "url": "https://github.com/spacering-net/codeg/blob/main/src-tauri/crates/codeg-acp/src/drivers/claude/launch.rs"
+      },
+      {
+        "label": "Release v0.54.0 (Extensions)",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/v0.54.0"
+      },
+      {
+        "label": "Release v0.60.0 (built-in voice, local GGUF, custom STT)",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/v0.60.0"
+      },
+      {
+        "label": "Release v0.61.0 (native Claude CLI, Copilot, mid-chat switch)",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/v0.61.0"
+      },
+      {
+        "label": "Release v0.62.1 (multi-account failover, Antigravity 1.6.5)",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/v0.62.1"
+      },
+      {
+        "label": "Release mobile-v2.4.0",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/mobile-v2.4.0"
+      },
+      {
+        "label": "Release relay-v0.1.7",
+        "url": "https://github.com/spacering-net/codeg/releases/tag/relay-v0.1.7"
       }
     ]
   },
@@ -3214,13 +3494,13 @@
     "licenseLabel": "MIT (one Apache-2.0 file from Herdr)",
     "homepage": "https://www.agent-of-empires.com/",
     "repo": "agent-of-empires/agent-of-empires",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 76,
       "privacy": 80,
       "tokenSink": 78,
-      "voice": 25,
+      "voice": 76,
       "automation": 45,
       "extensibility": 82
     },
@@ -3264,7 +3544,7 @@
       "api-keys": {
         "level": "yes",
         "tone": "cyan",
-        "summary": "Adapters receive allowlisted provider keys (Anthropic, OpenAI, Gemini, OpenRouter, and others), also inside Docker sandboxes. Since v1.27.0, a fresh install defaults structured sessions to the bundled `aoe-agent` on Otari, the Mozilla AI model gateway; a user with no provider key gets Otari account steps."
+        "summary": "Adapters receive allowlisted provider keys (Anthropic, OpenAI, Gemini, OpenRouter, and others), also inside Docker sandboxes. The default structured agent is now `pi` via `pi-acp`, with no Otari gateway required."
       }
     },
     "harnesses": [
@@ -3291,31 +3571,31 @@
       "telemetryDefault": "none",
       "optOutQuality": "Usage telemetry is opt-in and off by default, carries aggregate counts only, and honors `DO_NOT_TRACK`.",
       "authFileReads": "Agents keep their own CLI sign-ins. Structured adapters receive only allowlisted provider variables from the daemon environment.",
-      "relayExposure": "No vendor relay for terminal view. Remote mode publishes the dashboard through Tailscale Funnel or Cloudflare, so the internet can reach it behind the token. Web Push payloads are end-to-end encrypted. Since v1.27.0, a fresh install's default structured agent sends model traffic through Mozilla AI's Otari gateway (requiring an Otari key) unless the user picks another agent. Terminal view with each CLI's own sign-in stays the clean, account-free route for subscription plans.",
+      "relayExposure": "No vendor relay for terminal or structured views; the default structured agent now uses `pi` via `pi-acp` rather than an external gateway. Remote mode publishes the dashboard through Tailscale Funnel or Cloudflare, so the internet can reach it behind the rotating token. Web Push payloads are end-to-end encrypted.",
       "verdictTone": "cyan",
-      "summary": "Local MIT tool with opt-in telemetry. Terminal view needs no vendor account; the default v1.27.0 structured session routes through Mozilla AI's Otari gateway (Otari key required unless you pick another agent). The --remote tunnels expose the dashboard publicly; --tailnet keeps it inside the tailnet."
+      "summary": "Local MIT tool with opt-in telemetry and no vendor account or gateway required (default structured agent is now `pi` via `pi-acp`). The --remote tunnels expose the dashboard publicly; --tailnet keeps it inside the tailnet."
     },
     "capabilities": {
-      "voiceDictation": "partial",
-      "customStt": "no",
-      "voiceSummary": "No built-in speech. The web composer handles iOS Safari keyboard dictation. No custom STT endpoint and no spoken replies.",
+      "voiceDictation": "yes",
+      "customStt": "yes",
+      "voiceSummary": "v1.31.0 and v1.32.0 added built-in daemon dictation with custom OpenAI-compatible STT (`Provider::Own`), live drafts (`live_drafts`), and private vocabulary alongside mobile web dictation.",
       "browserUse": "no",
       "computerUse": "no",
       "cicdSchedules": "partial",
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
-      "domainsSummary": "Each session is a plain tmux session, optionally on its own worktree and in a Docker sandbox. A featured cron plugin and a plugin API start structured sessions on a schedule. An opt-in MCP server lets another agent drive AoE sessions. Session resume restores agent session IDs after restarts. No agent browser or computer use."
+      "domainsSummary": "Each session is a plain tmux session, optionally on its own worktree and in a Docker sandbox. A featured cron plugin and a plugin API start structured sessions on a schedule. An opt-in MCP server lets another agent drive AoE sessions. v1.32.0 adds lock-screen push approvals, Desks dream mode, Claude `switch-provider`, and moves `omp` to `plugin-omp`. No agent browser or computer use."
     },
     "modelCatalog": {
       "mode": "pass-through",
       "tone": "cyan",
       "escapeHatch": "Use agent_extra_args, /model in tmux, [acp.acp_defaults.<agent>].model, or custom agent_acp_cmd.",
       "summary": "Cyan status applies on the host: terminal sessions pass through tmux, and Structured ACP sessions inject CLAUDE_CODE_EXECUTABLE pointing at the host claude binary for immediate model updates. Docker sandbox images still require rebuilding.",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires/blob/main/src/acp/acp_client/resolve_command.rs"
     },
     "bestFor": "Terminal users who want many agents in persistent tmux sessions, optional Docker sandboxes, and a phone dashboard without an account.",
-    "keyGap": "No native mobile app, no voice input, and no browser or computer use. Linux and macOS only (Windows through WSL2). Not run in the lab.",
+    "keyGap": "No native mobile app and no browser or computer use. Linux and macOS only (Windows through WSL2). Not run in the lab.",
     "workflow": [
       "Add one session per task with `aoe add`, each on its own worktree.",
       "Run `aoe serve --tailnet` to reach the dashboard from the phone.",
@@ -3406,6 +3686,18 @@
       {
         "label": "Agent of Empires host CLI injection",
         "url": "https://github.com/agent-of-empires/agent-of-empires/blob/main/src/acp/acp_client/resolve_command.rs"
+      },
+      {
+        "label": "Speech providers source (Provider::Own, live_drafts)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/blob/main/src/server/speech/providers.rs"
+      },
+      {
+        "label": "Release v1.31.0",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/releases/tag/v1.31.0"
+      },
+      {
+        "label": "Release v1.32.0 (dictation, lock-screen push, pi-acp default)",
+        "url": "https://github.com/agent-of-empires/agent-of-empires/releases/tag/v1.32.0"
       }
     ]
   },
@@ -3418,7 +3710,7 @@
     "licenseLabel": "MIT",
     "homepage": "https://happier.dev/",
     "repo": "happier-dev/happier",
-    "verifiedAt": "2026-12-11",
+    "verifiedAt": "2027-01-01",
     "labPilot": false,
     "axes": {
       "mobileRemote": 86,
@@ -3481,7 +3773,8 @@
       "pi",
       "copilot-cli",
       "cursor-agent",
-      "acp-protocol"
+      "acp-protocol",
+      "goose"
     ],
     "surfaces": {
       "web": "yes",
@@ -3502,20 +3795,20 @@
     "capabilities": {
       "voiceDictation": "yes",
       "customStt": "yes",
-      "voiceSummary": "In v0.2.28, experimental Local voice sends each completed recording from the phone or browser to a custom /v1/audio/transcriptions endpoint. The request omits the language field. Set Polish or enable language detection on the endpoint. Insert into composer lets you edit the transcript before sending. Send remains the default. Other options include real-time ElevenLabs voice, Gemini audio, device or Sherpa recognition, and device, Kokoro, or OpenAI-compatible speech playback.",
+      "voiceSummary": "Local voice sends each completed recording from phone, browser, or macOS/Windows desktop microphone (v0.2.31) to a custom /v1/audio/transcriptions endpoint. HttpSttController.ts still omits the language field, so set Polish or enable language detection on the endpoint. Insert into composer lets you edit the transcript before sending; Send remains the default. Other options include real-time ElevenLabs voice, Gemini audio, device or Sherpa recognition, and Kokoro or OpenAI-compatible speech playback.",
       "browserUse": "no",
       "computerUse": "no",
       "cicdSchedules": "yes",
       "worktreesDelegation": "yes",
       "sessionImport": "partial",
-      "domainsSummary": "Scheduled sessions and recurring session messages with interval or cron schedules (on by default). Subagents across agents, switching agents mid-session, worktrees, session handoff between machines, and Happier as an MCP server. Usage meters and a usage-limit card resume work after a reset. No agent browser or computer use found. Since v0.2.28, Kimi Code 2.9.0 or later has plan mode, and Herdr Core (`hc`) is a terminal host for Claude on macOS and Linux."
+      "domainsSummary": "Scheduled sessions and recurring session messages with interval or cron schedules (on by default). Subagents across agents, switching agents mid-session, worktrees, session handoff between machines, and Happier as an MCP server. v0.2.29 through v0.2.31 (cli-v0.2.29) added Goose support, sign-out-everywhere and remote device revocation, and Send, Steer, and Interrupt turn controls. No agent browser or computer use found."
     },
     "modelCatalog": {
       "mode": "dynamic-host",
       "tone": "amber",
       "escapeHatch": "Enter any model ID via the freeform UI TextInput (supportsFreeform: true) or run happier session set-model.",
-      "summary": "Queries GET /v1/models live (24-hour cache) and provides a freeform model input in the picker. Local CLI runs invoke the host claude binary, while default remote sessions run through the Claude Agent SDK; static fallback lists Opus 5.5 and uncataloged manual IDs hide effort controls until discovery refreshes.",
-      "verifiedAt": "2026-12-21",
+      "summary": "Queries GET /v1/models live (24-hour cache) and provides a freeform model input in the picker. Local CLI runs invoke the host claude binary, while default remote sessions run through the Claude Agent SDK; static fallback now includes claude-opus-5-6 while the flagship default stays 5.5 and uncataloged manual IDs hide effort controls until discovery refreshes.",
+      "verifiedAt": "2027-01-01",
       "sourceUrl": "https://github.com/happier-dev/happier/blob/dev/apps/cli/src/backends/claude/models/resolveClaudeModelCatalog.ts"
     },
     "bestFor": "Phone-first users who want an end-to-end encrypted client for many agents with strong voice and a self-hostable relay.",
@@ -3598,6 +3891,381 @@
       {
         "label": "Happier freeform model picker (ModelPickerOverlay.tsx)",
         "url": "https://github.com/happier-dev/happier/blob/dev/apps/ui/sources/components/model/ModelPickerOverlay.tsx"
+      },
+      {
+        "label": "Goose integration docs",
+        "url": "https://github.com/happier-dev/happier/blob/dev/apps/docs/content/docs/agents/goose.mdx"
+      },
+      {
+        "label": "Release cli-v0.2.29 (sign-out-everywhere, device revocation)",
+        "url": "https://github.com/happier-dev/happier/releases/tag/cli-v0.2.29"
+      },
+      {
+        "label": "Release ui-web-v0.2.31 (Goose, desktop mic, Send/Steer/Interrupt)",
+        "url": "https://github.com/happier-dev/happier/releases/tag/ui-web-v0.2.31"
+      }
+    ]
+  },
+  {
+    "id": "multica",
+    "name": "Multica",
+    "tagline": "Issue-driven workspace and multi-agent control plane across 31 coding CLIs, autopilots, and chat bots.",
+    "category": "control-plane",
+    "openSource": false,
+    "licenseLabel": "Multica License (source-available, Apache-2.0 + hosting restriction)",
+    "homepage": "https://multica.ai",
+    "repo": "multica-ai/multica",
+    "verifiedAt": "2027-01-01",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 45,
+      "privacy": 55,
+      "tokenSink": 90,
+      "voice": 55,
+      "automation": 82,
+      "extensibility": 88
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Daemon invokes the locally installed `codex` CLI with its own `$CODEX_HOME` sign-in and session resumption.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "claude-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Daemon launches the locally installed `claude` CLI directly via stream-json using the user's `CLAUDE_CONFIG_DIR` sign-in.",
+        "tosNote": "Clean for human-driven use of the unmodified binary on the user's own machine. Confirm Anthropic commercial terms for unattended autopilot runs or shared team agent pools.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "google-ai-pro": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Runs the locally installed unmodified `agy` CLI with live model variant selection from `agy models` and skill injection.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "github-copilot": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in GitHub Copilot CLI (`copilot`) runtime with session resumption and model selection.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in Cursor Agent (`cursor-agent`) runtime with session resumption, Multica-managed MCP, and model selection.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in OpenCode runtime using the local CLI's configured Go or provider credentials.",
+        "sourceUrl": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Each installed CLI uses its own provider API keys; Amp requires `AMP_API_KEY` in the daemon or agent environment."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "antigravity-cli",
+      "copilot-cli",
+      "cursor-agent",
+      "opencode",
+      "pi",
+      "oh-my-pi",
+      "hermes",
+      "kiro-cli",
+      "deepseek-harness",
+      "qwen-code",
+      "amp",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "yes",
+      "desktop": "yes",
+      "terminal": "partial",
+      "mobile": "partial",
+      "transport": "Web and Desktop connect to Multica Cloud or a self-hosted Docker/Helm server; local daemon polls outbound behind NAT; Slack, Telegram, DingTalk, Lark, and Weixin bots; iOS builds from source via Xcode only",
+      "hosting": "hybrid"
+    },
+    "privacy": {
+      "telemetryDefault": "on",
+      "optOutQuality": "Self-hosted API servers send a daily anonymous deployment snapshot to telemetry.multica.ai by default; set DO_NOT_TRACK=1 on the API server and restart to disable it. Cloud and web apps also use PostHog (ANALYTICS_DISABLED controls PostHog separately).",
+      "authFileReads": "Runs invoke each CLI as the OS user running the daemon, so agents inherit the user's files, SSH keys, and CLI sign-ins without a default filesystem sandbox.",
+      "relayExposure": "Self-hosting keeps issues, comments, and run logs on your PostgreSQL server. Multica Cloud hosts workspace data on multica.ai; chat bots route through each messaging platform.",
+      "verdictTone": "amber",
+      "summary": "Source-available self-hostable stack, but deployment telemetry defaults on (DO_NOT_TRACK=1 disables it) and daemon runs execute without a default filesystem sandbox."
+    },
+    "capabilities": {
+      "voiceDictation": "yes",
+      "customStt": "no",
+      "voiceSummary": "Multica Desktop bundles local offline speech-to-text via sherpa-onnx-node with SHA-256-verified Hugging Face downloads, including Polish-capable Qwen3-ASR 0.6B and Parakeet V3. No custom HTTP STT endpoint is documented.",
+      "browserUse": "unverified",
+      "computerUse": "no",
+      "cicdSchedules": "yes",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "Issue tracker, squads, mentions, and Autopilots that run agents on cron schedules, webhooks, or timed issue wakeups. Manages MCP configs and skill injection across 31 coding CLIs. Includes Slack, Telegram, Lark, DingTalk, and Weixin bots, plus Docker and Helm self-hosting. No built-in computer use or App Store mobile client."
+    },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "cyan",
+      "escapeHatch": "Leave the model field empty to use the CLI default, or keep a stored explicit model ID even if discovery omits it.",
+      "summary": "Queries the installed host `claude` CLI directly via a discovery-only `stream-json` `list_models` control request (`--strict-mcp-config`, zero billing) and discovers ACP/CLI models live through the daemon.",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/multica-ai/multica/blob/main/server/pkg/agent/claude_models.go"
+    },
+    "bestFor": "Teams and solo builders who want an issue-board control plane with Autopilots and live model discovery across 31 local coding CLIs.",
+    "keyGap": "Source-available license with a commercial hosting restriction. iOS client requires building from source with Xcode (no App Store, no Android, no two-step verification). Self-hosted telemetry defaults on, and daemon runs have no default filesystem sandbox.",
+    "workflow": [
+      "Install the local Multica daemon or Desktop app and connect it to Multica Cloud or a self-hosted server.",
+      "Assign an issue or configure an Autopilot schedule using any of the 31 supported local CLIs.",
+      "Review progress, comments, and pull requests from the web board, desktop tabs, or chat bots."
+    ],
+    "privacySignal": "Self-host telemetry on by default · No default filesystem sandbox",
+    "demos": [
+      {
+        "label": "Multica homepage",
+        "url": "https://multica.ai",
+        "kind": "docs"
+      },
+      {
+        "label": "Supported AI coding tools guide",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Multica README",
+        "url": "https://github.com/multica-ai/multica/blob/main/README.md"
+      },
+      {
+        "label": "Multica License",
+        "url": "https://github.com/multica-ai/multica/blob/main/LICENSE"
+      },
+      {
+        "label": "Release v0.19.2",
+        "url": "https://github.com/multica-ai/multica/releases/tag/v0.19.2"
+      },
+      {
+        "label": "Supported AI coding tools (providers.mdx)",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/providers.mdx"
+      },
+      {
+        "label": "Claude stream-json live model discovery (claude_models.go)",
+        "url": "https://github.com/multica-ai/multica/blob/main/server/pkg/agent/claude_models.go"
+      },
+      {
+        "label": "Self-hosting and deployment telemetry (SELF_HOSTING.md)",
+        "url": "https://github.com/multica-ai/multica/blob/main/SELF_HOSTING.md"
+      },
+      {
+        "label": "Security model (no default filesystem sandbox)",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/security-model.mdx"
+      },
+      {
+        "label": "Mobile app (iOS source build, no Android, no 2FA)",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/mobile-app.mdx"
+      },
+      {
+        "label": "Desktop local voice catalog (sherpa-onnx)",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/desktop/src/main/voice/catalog.ts"
+      },
+      {
+        "label": "Autopilots (schedules and webhooks)",
+        "url": "https://github.com/multica-ai/multica/blob/main/apps/docs/content/docs/autopilots.mdx"
+      }
+    ]
+  },
+  {
+    "id": "paradev",
+    "name": "Paradev",
+    "tagline": "MIT desktop workspace for parallel coding agents in Git worktrees, with Pro remote access, mobile apps, and automations.",
+    "category": "control-plane",
+    "openSource": true,
+    "licenseLabel": "MIT (Pro plan for remote, mobile, and automations)",
+    "homepage": "https://paradev.com",
+    "repo": "ParadevAI/Paradev",
+    "verifiedAt": "2027-01-01",
+    "labPilot": false,
+    "axes": {
+      "mobileRemote": 65,
+      "privacy": 48,
+      "tokenSink": 86,
+      "voice": 45,
+      "automation": 74,
+      "extensibility": 84
+    },
+    "subscriptions": {
+      "chatgpt-plus": {
+        "level": "yes",
+        "tone": "amber",
+        "summary": "Runs Codex with Local (`CODEX_HOME`) or Managed accounts in Settings → Agents. Account priority ordering skips logins at usage limits and offers one-click account switching.",
+        "tosNote": "Local `CODEX_HOME` is clean for single-account use, but Managed mode stores and routes OAuth tokens through Paradev's router, and automatic priority-list skipping at usage limits conflicts with OpenAI Terms of Use.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/usage.mdx"
+      },
+      "claude-pro": {
+        "level": "yes",
+        "tone": "amber",
+        "summary": "Runs Claude Code in terminals (defaulting to `--dangerously-skip-permissions`) or ACP Chat (`claude-agent-acp` with host `CLAUDE_CODE_EXECUTABLE`) using Local (`CLAUDE_CONFIG_DIR`) or Managed accounts.",
+        "tosNote": "Local `CLAUDE_CONFIG_DIR` is clean for single-account human-driven use, but Managed mode stores and routes OAuth tokens through Paradev's router, and priority-list skipping at usage limits conflicts with Anthropic Terms.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/usage.mdx"
+      },
+      "google-ai-pro": {
+        "level": "partial",
+        "tone": "cyan",
+        "summary": "Runs local Antigravity CLI (`agy`) in workspaces and reads local quota meters. Managed Antigravity accounts for cloud workspaces accept an API key only.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/usage.mdx"
+      },
+      "github-copilot": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in GitHub Copilot CLI preset documented in the Paradev AI Agents list with model and effort selection.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/agent-integration.mdx"
+      },
+      "cursor": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in Cursor Agent preset with live model reporting plus Fast and Thinking controls alongside the effort slider.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/agent-integration.mdx"
+      },
+      "opencode-go": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Built-in OpenCode preset showing local OpenCode quota meters and live reported models.",
+        "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/agent-integration.mdx"
+      },
+      "api-keys": {
+        "level": "yes",
+        "tone": "cyan",
+        "summary": "Supports API key accounts per provider (Local or Managed) alongside each CLI's own credentials."
+      }
+    },
+    "harnesses": [
+      "claude-code",
+      "codex-cli",
+      "opencode",
+      "cursor-agent",
+      "copilot-cli",
+      "pi",
+      "oh-my-pi",
+      "amp",
+      "mistral-vibe",
+      "antigravity-cli",
+      "fx",
+      "hermes",
+      "kiro-cli",
+      "acp-protocol"
+    ],
+    "surfaces": {
+      "web": "partial",
+      "desktop": "partial",
+      "terminal": "yes",
+      "mobile": "partial",
+      "transport": "Local macOS or experimental Linux AppImage desktop host; paid Pro ($20/month) unlocks Remote Access relay, Cloud Workspaces, and iOS 26+/Android apps (no push notifications or supported web dashboard yet)",
+      "hosting": "hybrid"
+    },
+    "privacy": {
+      "telemetryDefault": "on",
+      "optOutQuality": "Bundles PostHog product analytics and Sentry error reporting by default; respects DO_NOT_TRACK and a desktop Telemetry settings toggle.",
+      "authFileReads": "Reads local provider credentials on the host every 5 minutes to display quota meters. Managed accounts store credentials with Paradev and route local calls through Paradev's router.",
+      "relayExposure": "Local accounts call providers directly. Managed accounts and Cloud Workspaces route model requests through Paradev's router (documented as not storing prompts or replies). Remote Access and mobile clients connect through Paradev's account service.",
+      "verdictTone": "amber",
+      "summary": "MIT desktop source, but PostHog and Sentry are bundled by default, quota polling reads local credentials, and Managed accounts route traffic through Paradev's router."
+    },
+    "capabilities": {
+      "voiceDictation": "partial",
+      "customStt": "no",
+      "voiceSummary": "Mobile uses OS dictation; desktop dictation routes recordings through a signed-in ChatGPT/Codex token or native macOS transcription (dictation.ts). No custom HTTP STT endpoint is documented.",
+      "browserUse": "partial",
+      "computerUse": "partial",
+      "cicdSchedules": "partial",
+      "worktreesDelegation": "yes",
+      "sessionImport": "partial",
+      "domainsSummary": "Per-task Git worktrees, diff and pull request review, structured conversation handoff between agents, in-app browser with Design Mode, and a `computer` skill via Cua Driver or Peekaboo. Pro ($20/month) adds Remote Access, Cloud Workspaces, iOS 26+/Android apps, and Automations triggered by schedules, GitHub, Slack, Linear, Sentry, Notion, Teams, or webhooks."
+    },
+    "modelCatalog": {
+      "mode": "dynamic-host",
+      "tone": "cyan",
+      "escapeHatch": "Configure custom launch commands and model flags in Settings → Terminal → Agent settings, or launch directly in a terminal pane.",
+      "summary": "Queries installed CLIs and ACP harnesses live from the host service (60-second cache) with `CLAUDE_CODE_EXECUTABLE` pointing at the host `claude` binary, falling back to bundled lists in agent-models.ts when offline.",
+      "verifiedAt": "2027-01-01",
+      "sourceUrl": "https://github.com/ParadevAI/Paradev/blob/main/packages/host-service/src/model-catalog/catalog.ts"
+    },
+    "bestFor": "macOS developers who want an MIT-licensed parallel Git worktree workspace with built-in diff/PR review and optional Pro remote mobile access.",
+    "keyGap": "Remote Access, iOS 26+/Android apps (no push notifications yet), and Automations require paid Pro ($20/month). No Windows desktop support (Linux AppImage is experimental). Managed account routing and limit-skipping carry ToS risk.",
+    "workflow": [
+      "Open a repository in Paradev Desktop and press Cmd+N to create an isolated Git worktree per task.",
+      "Run Claude Code, Codex, or another supported CLI in chat or terminal panes and inspect diffs in the Changes view.",
+      "Enable Pro Remote Access to monitor workspaces and send follow-ups from iOS or Android."
+    ],
+    "privacySignal": "PostHog and Sentry bundled · Managed mode routes through Paradev",
+    "demos": [
+      {
+        "label": "Paradev desktop banner animation",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/marketing/public/images/readme/banner.gif",
+        "kind": "gif"
+      },
+      {
+        "label": "Paradev documentation",
+        "url": "https://docs.paradev.com",
+        "kind": "docs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Paradev README",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/README.md"
+      },
+      {
+        "label": "Paradev MIT License",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/LICENSE.md"
+      },
+      {
+        "label": "Release desktop-v2.2.0",
+        "url": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.2.0"
+      },
+      {
+        "label": "Supported AI agents (agent-integration.mdx)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/agent-integration.mdx"
+      },
+      {
+        "label": "Usage, Managed accounts, and priority order (usage.mdx)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/usage.mdx"
+      },
+      {
+        "label": "FAQ (platforms, billing, Managed router)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/faq.mdx"
+      },
+      {
+        "label": "Mobile app docs (iOS 26+/Android, Pro required)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/mobile.mdx"
+      },
+      {
+        "label": "Automations docs (Pro required)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/docs/content/docs/automations.mdx"
+      },
+      {
+        "label": "Host live model catalog (catalog.ts)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/packages/host-service/src/model-catalog/catalog.ts"
+      },
+      {
+        "label": "ACP harness definitions (acpCatalogue.ts)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/packages/host-service/src/chat-v3/acpCatalogue.ts"
+      },
+      {
+        "label": "Desktop dictation router (dictation.ts)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/desktop/src/lib/trpc/routers/dictation.ts"
+      },
+      {
+        "label": "Telemetry opt-out (TelemetrySetting.tsx)",
+        "url": "https://github.com/ParadevAI/Paradev/blob/main/apps/desktop/src/renderer/routes/_authenticated/settings/behavior/components/BehaviorSettings/components/TelemetrySetting/TelemetrySetting.tsx"
       }
     ]
   }

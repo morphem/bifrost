@@ -36,6 +36,10 @@ import toolAgentOrchestratorLight from '../assets/tool-agent-orchestrator-light.
 import toolCodegLight from '../assets/tool-codeg-light.webp';
 import toolAgentOfEmpiresLight from '../assets/tool-agent-of-empires-light.webp';
 import toolHappierLight from '../assets/tool-happier-light.webp';
+import toolMultica from '../assets/tool-multica.webp';
+import toolMulticaLight from '../assets/tool-multica-light.webp';
+import toolParadev from '../assets/tool-paradev.webp';
+import toolParadevLight from '../assets/tool-paradev-light.webp';
 import type { ToolCategory, ToolRecord } from '../core/types.ts';
 import { el } from './dom.ts';
 
@@ -59,6 +63,8 @@ const TOOL_SPECIFIC_ART: Record<string, string> = {
   codeg: toolCodeg,
   'agent-of-empires': toolAgentOfEmpires,
   happier: toolHappier,
+  multica: toolMultica,
+  paradev: toolParadev,
 };
 
 const CATEGORY_ART: Record<ToolCategory, string> = {
@@ -67,7 +73,7 @@ const CATEGORY_ART: Record<ToolCategory, string> = {
   'acp-editor': toolOpencode,
 };
 
-// Light lab-aluminum renders for all 19 tools. A tool without an entry uses its dark art in both themes.
+// Light lab-aluminum renders for all 21 tools. A tool without an entry uses its dark art in both themes.
 const TOOL_LIGHT_ART: Record<string, string> = {
   paseo: toolPaseoLight,
   hapi: toolHapiLight,
@@ -88,6 +94,8 @@ const TOOL_LIGHT_ART: Record<string, string> = {
   codeg: toolCodegLight,
   'agent-of-empires': toolAgentOfEmpiresLight,
   happier: toolHappierLight,
+  multica: toolMulticaLight,
+  paradev: toolParadevLight,
 };
 
 type ArtTool = Pick<ToolRecord, 'id' | 'category'>;

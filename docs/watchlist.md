@@ -1,33 +1,31 @@
 # Control plane watchlist
 
-This file lists candidate control planes that Bifrost does not track yet. A candidate goes into `src/data/tools.json` only after a full review with primary sources, a category-fit decision, and owner approval.
+This file lists candidate control planes that Bifrost does not track yet. A candidate enters `src/data/tools.json` only after a full review with primary sources, a category-fit decision, and owner approval.
 
-- **Last check:** 2026-12-08.
-- **Source:** [`research/freshness-2026-12-08-specialists.md`](research/freshness-2026-12-08-specialists.md), section "Ecosystem radar".
+- **Last check:** 2027-01-01.
 - **Rule:** The numbers below are a snapshot. Verify them again before you add a tool.
 
-## Active candidates
+## Promoted to `src/data/tools.json` (`v0.20.0`, 2027-01-01)
 
-### Multica
+- **Multica** ([multica-ai/multica](https://github.com/multica-ai/multica)) — Promoted on 2027-01-01 (`v0.19.2`, ~62,600 stars, source-available Multica License + `ee/` interim terms, `openSource: false`).
+- **Paradev, formerly Superset** ([ParadevAI/Paradev](https://github.com/ParadevAI/Paradev)) — Promoted on 2027-01-01 (`desktop-v2.2.0`, ~17,800 stars, MIT license with Pro paywall for remote/mobile/automations and `amber` ToS caveats for Managed router + auto-skip).
 
-- **Repository:** [multica-ai/multica](https://github.com/multica-ai/multica)
-- **Size and release:** About 59,600 stars. Latest release [v0.14.2](https://github.com/multica-ai/multica/releases/tag/v0.14.2) (2026-12-08).
-- **What it is:** A team board for coding agents, with web, desktop, and mobile clients and a self-hosting option.
-- **License:** The main [LICENSE](https://github.com/multica-ai/multica/blob/main/LICENSE) is Apache-2.0 with added conditions. A hosted or embedded service for third parties needs a commercial license. On 2026-12-08, the `ee/` directories got interim terms that allow free use; later versions can use other terms ([#12244](https://github.com/multica-ai/multica/pull/12244)).
-- **Caution:** Do not label Multica "open source" without a note about the commercial hosting restriction and the interim `ee/` terms.
-- **Open questions:** Which harnesses run, and how each one signs in to a subscription. Telemetry default. Voice input. Fit to the `control-plane` category.
+## Active candidates (December 2026 radar)
 
-### Paradev (formerly Superset)
+| Project | Snapshot (2027-01-01) | License | Notes |
+|---|---|---|---|
+| [anywhere-labs/Agents-Anywhere](https://github.com/anywhere-labs/Agents-Anywhere) | ~4,450 stars · `v3.0.1` | Apache-2.0 | Cross-device workbench (macOS, Windows, Linux, iOS, iPadOS, Android, Web + Docker self-host, 19 built-in agents). High-signal mobile/remote candidate. |
+| [leepokai/Codync](https://github.com/leepokai/Codync) | ~3,100 stars · active | Apache-2.0 | Mobile-first control plane (iOS App Store, macOS, Windows) with no paid tier, wrapping BYO subscription agents. |
+| [loopx-project/loopx](https://github.com/loopx-project/loopx) | ~6,920 stars · active | Apache-2.0 | Self-hosted control plane for 24/7 always-on agents across Codex, Claude Code, and custom runtimes. |
+| [builderz-labs/mission-control](https://github.com/builderz-labs/mission-control) | ~6,630 stars · active | MIT | Self-hosted task dispatch, run review, and spend tracking across OpenClaw, Claude Code, and Codex. |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | ~4,030 stars · active | MIT | Native control plane for Claude Code, Codex, Cursor, and Devin. |
+| [compozy/compozy](https://github.com/compozy/compozy) | ~2,960 stars · active | MIT | Autonomous control plane to inspect and steer Claude Code, Codex, and Cursor sessions. |
 
-- **Repository:** [ParadevAI/Paradev](https://github.com/ParadevAI/Paradev)
-- **Size and activity:** About 17,300 stars. Active on 2026-12-08. The rename reached the CLI and the mobile app on 2026-12-07 ([#10702](https://github.com/ParadevAI/Paradev/pull/10702), [#10709](https://github.com/ParadevAI/Paradev/pull/10709)).
-- **License:** [MIT](https://github.com/ParadevAI/Paradev/blob/main/LICENSE.md), after a relicense in November 2026 ([#9356](https://github.com/ParadevAI/Paradev/pull/9356)).
-- **Caution:** The [README](https://github.com/ParadevAI/Paradev#readme) says that remote access, automations, and the mobile apps need the paid Pro plan. The `mobileRemote` and `automation` axes must show this limit.
-- **Open questions:** What the free tier includes. Telemetry default. Subscription routes for each harness.
+Note: [openclaw/acpx](https://github.com/openclaw/acpx) (~3,600 stars, MIT) is a headless CLI client for stateful ACP sessions (infrastructure bridge rather than a GUI control plane).
 
 ## Deferred or rejected
 
 | Project | Status | Reason |
 |---|---|---|
-| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | Deferred | About 120,400 stars, MIT, active ([v2026.1207.0](https://github.com/paperclipai/paperclip/releases/tag/v2026.1207.0)). It is an "app to manage agents at work". Its fit to the Bifrost categories needs a separate review. |
-| [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban) | Rejected | The [README](https://github.com/BloopAI/vibe-kanban#readme) says that the project is sunsetting. Do not add it. The date of the notice is not verified. |
+| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | Deferred | ~126,000 stars, MIT, active ([v2026.1221.0](https://github.com/paperclipai/paperclip/releases/tag/v2026.1221.0)). Multi-agent "company" org-chart and spend-budget orchestrator ("manage business goals, not pull requests"). Outside the current `control-plane` and `autonomous-bot` scope. |
+| [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban) | Rejected | Sunsetting banner added on 2026-04-24 ([commit 9f101503](https://github.com/BloopAI/vibe-kanban/commit/9f101503)). Security-only patch `v0.1.48` on 2026-12-05; do not add. |
